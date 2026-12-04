@@ -5043,13 +5043,58 @@
 
     function setExamAnswer(qNo, val, silent = false) {
       if (!activeExamSession) return;
-      activeExamSession.answers[qNo] = val;
+      activeExamSession.answers[qNo] = String(val ?? "");
       const counterEl = document.getElementById(`char-count-${qNo}`);
-      if (counterEl) counterEl.textContent = val.replace(/\s+/g, "").length;
+      if (counterEl) counterEl.textContent = activeExamSession.answers[qNo].replace(/\s+/g, "").length;
       const totalAnswered = Object.values(activeExamSession.answers).filter(v => (v || "").trim().length > 0).length;
       const globalCounter = document.getElementById("exam-answered-counter");
       if (globalCounter) globalCounter.textContent = `已作答：${totalAnswered} / ${activeExamSession.allQuestions.length} 题`;
-      if (!silent) renderExamRoom();
+
+      // Cập nhật trực tiếp trạng thái chọn của các nút đáp án cho câu qNo mà không vẽ lại toàn bộ khung đề
+      if (!silent) {
+        const s = activeExamSession;
+        const stage = s.stages[s.stageIdx];
+        const cluster = stage.clusters[s.clusterIdx];
+        const q = cluster.questions.find(item => String(item.Question_No) === String(qNo));
+        if (q && (q.Question_Type === "TFN" || q.Question_Type === "MCQ" || q.Question_Type === "ORDER")) {
+          // Tìm đúng khối câu hỏi chứa nút của qNo và cập nhật class active
+          const qButtons = document.querySelectorAll(`#exam-questions-container button[onclick^="setExamAnswer('${qNo}',"]`);
+          qButtons.forEach(btn => {
+            const matchVal = btn.getAttribute("onclick").match(/^setExamAnswer\('[^']+',\s*'([^']*)'\)/);
+            const btnVal = matchVal ? matchVal[1] : "";
+            const isSelected = btnVal === activeExamSession.answers[qNo];
+            const badge = btn.querySelector("span:first-child");
+
+            if (isSelected) {
+              btn.className = btn.className
+                .replace(/bg-white hover:bg-paperWarm text-inkCharcoal border-bambooLine/g, "")
+                .trim();
+              if (!btn.className.includes("bg-lanternRed")) {
+                btn.className += " bg-lanternRed text-white border-lanternRed shadow-xs";
+              }
+              if (badge) {
+                badge.className = badge.className
+                  .replace(/bg-paperWarm text-lanternDark border border-bambooLine/g, "")
+                  .trim() + " bg-white text-lanternRed";
+              }
+            } else {
+              btn.className = btn.className
+                .replace(/bg-lanternRed text-white border-lanternRed shadow-xs/g, "")
+                .trim();
+              if (!btn.className.includes("bg-white")) {
+                btn.className += " bg-white hover:bg-paperWarm text-inkCharcoal border-bambooLine";
+              }
+              if (badge) {
+                badge.className = badge.className
+                  .replace(/bg-white text-lanternRed/g, "")
+                  .trim() + " bg-paperWarm text-lanternDark border border-bambooLine";
+              }
+            }
+          });
+        } else {
+          renderExamRoom();
+        }
+      }
     }
 
     function jumpToExamCluster(cIdx) {
