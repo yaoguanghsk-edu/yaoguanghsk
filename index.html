@@ -4697,6 +4697,71 @@
       renderExamLobby();
     }
 
+    function formatExamDisplayTitle(examId, level) {
+      const id = String(examId || "").trim();
+      const lvl = String(level || "").trim();
+      const zhMap = {
+        "1": "一级",
+        "2": "二级",
+        "3": "三级",
+        "4": "四级",
+        "5": "五级",
+        "6": "六级",
+        "7-9": "七—九级"
+      };
+      const viMap = {
+        "1": "HSK1",
+        "2": "HSK2",
+        "3": "HSK3",
+        "4": "HSK4",
+        "5": "HSK5",
+        "6": "HSK6",
+        "7-9": "HSK 7–9"
+      };
+      const zhLvl = zhMap[lvl] || `${lvl}级`;
+      const viLvl = viMap[lvl] || `HSK${lvl}`;
+      const sampleMatch = id.match(/_SAMPLE_0*(\d+)$/i);
+      if (sampleMatch) {
+        const num = parseInt(sampleMatch[1], 10);
+        const suffix = num > 1 ? `（第${num}套）` : "";
+        const viSuffix = num > 1 ? ` — Đề ${num}` : "";
+        return `HSK（${zhLvl}）样卷${suffix} — Đề Thi Thử ${viLvl}${viSuffix}`;
+      }
+      const mockMatch = id.match(/_(?:MOCK|TEST|DE)_0*(\d+)$/i);
+      if (mockMatch) {
+        const num = parseInt(mockMatch[1], 10);
+        return `HSK（${zhLvl}）模拟卷（第${num}套） — Đề Thi Thử ${viLvl} (Đề ${num})`;
+      }
+      return `HSK（${zhLvl}）样卷 — Đề Thi Thử ${viLvl} (${id})`;
+    }
+
+    function formatExamRoomHeaderTitle(examId, level) {
+      const id = String(examId || "").trim();
+      const lvl = String(level || "").trim();
+      const zhMap = {
+        "1": "一级",
+        "2": "二级",
+        "3": "三级",
+        "4": "四级",
+        "5": "五级",
+        "6": "六级",
+        "7-9": "七—九级"
+      };
+      const zhLvl = zhMap[lvl] || `${lvl}级`;
+      const sampleMatch = id.match(/_SAMPLE_0*(\d+)$/i);
+      if (sampleMatch) {
+        const num = parseInt(sampleMatch[1], 10);
+        const suffix = num > 1 ? `（第${num}套）` : "";
+        return `中文水平考试 HSK（${zhLvl}）样卷${suffix}`;
+      }
+      const mockMatch = id.match(/_(?:MOCK|TEST|DE)_0*(\d+)$/i);
+      if (mockMatch) {
+        const num = parseInt(mockMatch[1], 10);
+        return `中文水平考试 HSK（${zhLvl}）模拟卷（第${num}套）`;
+      }
+      return `中文水平考试 HSK（${zhLvl}）样卷`;
+    }
+
     function renderExamLobby() {
       document.getElementById("exam-lobby").classList.remove("hidden");
       document.getElementById("exam-room-wrapper").classList.add("hidden");
@@ -4728,9 +4793,7 @@
         const lvl = qs[0].Level || "7-9";
         if (selectedExamLevelFilter !== "ALL" && lvl !== selectedExamLevelFilter) return;
         const skills = Array.from(new Set(qs.map(q => q.Skill)));
-        const title = examId === "HSK79_SAMPLE_01"
-          ? "HSK（七—九级）样卷 — Đề Thi Thử HSK 7–9"
-          : `Bộ Đề Thi Thử ${examId} (HSK ${lvl})`;
+        const title = formatExamDisplayTitle(examId, lvl);
 
         cards.push(`
           <div class="scroll-card rounded-3xl p-5 flex flex-col justify-between space-y-4 border-2 border-imperialGold/60">
@@ -4838,22 +4901,51 @@
       return t === "EXAMPLE" || no === "例如" || no.startsWith("例如");
     }
 
+    function isPlaceholderToken(val) {
+      return /^\[.*\]$/.test(String(val || "").trim());
+    }
+
+    function cleanExamField(val) {
+      const s = String(val || "").trim();
+      if (!s || isPlaceholderToken(s)) return "";
+      return s;
+    }
+
     function groupQuestionsIntoClusters(qs) {
       const clusters = [];
       let current = null;
+      let pendingPartExample = null;
+      let pendingPartName = "";
 
       qs.forEach((q, idx) => {
+        const partName = String(q.Part || q.Skill || "").trim();
+        if (partName !== pendingPartName) {
+          pendingPartExample = null;
+          pendingPartName = partName;
+        }
+
         const isEx = isExamExampleRow(q);
         const qNo = parseInt(q.Question_No, 10) || (idx + 1);
-        const hasNewPassage = (q.Passage || "").trim().length > 0;
+        const cleanPassage = cleanExamField(q.Passage);
+        const cleanMedia = cleanExamField(q.Media_URL);
+        const hasNewPassage = cleanPassage.length > 0;
+
+        if (isEx) {
+          // Each 例如 row belongs strictly to this Part and attaches ONLY to the next real question
+          // cluster of the same Part (never across parts or merged with other 例如 rows)
+          pendingPartExample = {
+            ...q,
+            Part: partName,
+            Passage: cleanPassage,
+            Media_URL: cleanMedia
+          };
+          return;
+        }
 
         let startNew = false;
         if (!current) {
           startNew = true;
-        } else if (current.part !== (q.Part || q.Skill)) {
-          startNew = true;
-        } else if (isEx) {
-          // Example row starts a new cluster for that part
+        } else if (current.part !== partName) {
           startNew = true;
         } else if (q.Skill === "Nghe") {
           const realCount = current.questions.filter(x => !isExamExampleRow(x)).length;
@@ -4865,21 +4957,25 @@
         }
 
         if (startNew) {
-          const realQs = isEx ? [] : [q];
-          const firstNo = realQs[0] ? realQs[0].Question_No : q.Question_No;
+          const clusterQs = [];
+          if (pendingPartExample) {
+            clusterQs.push(pendingPartExample);
+            pendingPartExample = null;
+          }
+          clusterQs.push(q);
           current = {
-            id: `CL_${q.Part || q.Skill}_${qNo}_${idx}`,
-            part: q.Part || q.Skill,
-            label: realQs.length > 0 ? `第${firstNo}题` : "例题",
-            passage: q.Passage || "",
-            mediaUrl: q.Media_URL || "",
-            questions: [q]
+            id: `CL_${partName}_${qNo}_${idx}`,
+            part: partName,
+            label: `第${q.Question_No}题`,
+            passage: cleanPassage,
+            mediaUrl: cleanMedia,
+            questions: clusterQs
           };
           clusters.push(current);
         } else {
           current.questions.push(q);
-          if (!current.passage && q.Passage) current.passage = q.Passage;
-          if (!current.mediaUrl && q.Media_URL) current.mediaUrl = q.Media_URL;
+          if (!current.passage && cleanPassage) current.passage = cleanPassage;
+          if (!current.mediaUrl && cleanMedia) current.mediaUrl = cleanMedia;
           const realQs = current.questions.filter(x => !isExamExampleRow(x));
           if (realQs.length > 0) {
             const firstNo = realQs[0].Question_No;
@@ -4984,7 +5080,7 @@
 
       const subjLabel = activeExamSession.level === "7-9" ? "HSK（七—九级）" : `HSK（${activeExamSession.level}级）`;
       document.getElementById("exam-room-title").textContent =
-        examId === "HSK79_SAMPLE_01" ? "中文水平考试 HSK（七—九级）样卷" : `中文水平考试 ${examId}（${subjLabel}）`;
+        formatExamRoomHeaderTitle(examId, activeExamSession.level);
       document.getElementById("cand-subject").textContent = subjLabel;
       const candName = (currentAuthUser && currentAuthUser.fullName) || examConfig.candidateName || "—";
       const candEmail = (currentAuthUser && currentAuthUser.email) || examConfig.candidateEmail || "—";
@@ -5350,17 +5446,16 @@
               <div class="text-[11px] font-extrabold text-lanternRed flex items-center justify-between">
                 <span>📜 考试材料（${escapeHtml(cluster.label)}）</span>
               </div>
-              <div class="${isTranslationVi ? 'font-sans' : 'font-hanzi'} ${fClass} text-inkCharcoal leading-relaxed whitespace-pre-line">${escapeHtml((cluster.passage || "").replace(/\s*【配图说明[^】]*】/g, "")).replace(/(https?:\/\/[^\s<]+\.(?:png|jpe?g|gif|webp)(?:\?[^\s<]*)?)/gi, (u) => `<div class="my-2 text-center"><img src="${u}" alt="题干图片" class="max-h-60 max-w-full rounded-xl border border-bambooLine object-contain mx-auto" loading="lazy" /></div>`)}</div>
+              <div class="${isTranslationVi ? 'font-sans' : 'font-hanzi'} ${fClass} text-inkCharcoal leading-relaxed whitespace-pre-line">${escapeHtml((cluster.passage || "").replace(/\s*【配图说明[^】]*】/g, "")).replace(/(https?:\/\/(?:drive\.google\.com\/[^\s<]+|[^\s<]+\.(?:png|jpe?g|gif|webp|bmp)(?:\?[^\s<]*)?))/gi, (u) => `<div class="my-2 text-center">${renderSmartExamImage(u, "题干图片", "max-h-60 max-w-full rounded-xl border border-bambooLine object-contain mx-auto")}</div>`)}</div>
             </div>
           `;
         }
       }
 
-      const imgUrl = convertDriveShareToDirectImage(cluster.mediaUrl);
-      if (imgUrl && stage.skill !== "Nghe") {
+      if (cluster.mediaUrl && isLikelyImageUrl(cluster.mediaUrl)) {
         topContextHtml += `
           <div class="p-3 rounded-2xl bg-white border border-bambooLine text-center">
-            <img src="${escapeHtml(imgUrl)}" alt="试题配图" class="max-h-72 mx-auto rounded-xl object-contain" />
+            ${renderSmartExamImage(cluster.mediaUrl, "试题配图", "max-h-72 max-w-full mx-auto rounded-xl object-contain")}
           </div>
         `;
       }
@@ -5376,12 +5471,12 @@
             { key: "E", text: q.Option_E },
             { key: "F", text: q.Option_F }
           ].filter(o => (o.text || "").trim().length > 0);
-          const isImgU = (v) => /^https?:\/\//i.test(String(v || "").trim()) || /^data:image\//i.test(String(v || "").trim());
+          const isImgU = (v) => isLikelyImageUrl(v);
           const allExImgs = exOpts.length > 0 && exOpts.every(o => isImgU(o.text));
           const renderExOpt = (v) => {
             const cl = String(v || "").trim();
             return isImgU(cl)
-              ? `<img src="${escapeHtml(cl)}" alt="例题图片" class="max-h-32 max-w-full rounded-lg object-contain mx-auto my-1" loading="lazy" />`
+              ? renderSmartExamImage(cl, "例题图片", "max-h-32 max-w-full rounded-lg object-contain mx-auto my-1")
               : `<span class="font-hanzi">${escapeHtml(cl)}</span>`;
           };
           const exRawText = String(q.Question_Text || "").trim();
@@ -5483,13 +5578,13 @@
             { key: "F", text: q.Option_F }
           ].filter(o => (o.text || "").trim().length > 0);
 
-          const isImgUrl = (val) => /^https?:\/\//i.test(String(val || "").trim()) || /^data:image\//i.test(String(val || "").trim());
+          const isImgUrl = (val) => isLikelyImageUrl(val);
           const allImgs = opts.length > 0 && opts.every(o => isImgUrl(o.text));
 
           const renderOptContent = (val) => {
             const clean = String(val || "").trim();
             if (isImgUrl(clean)) {
-              return `<img src="${escapeHtml(clean)}" alt="选项图片" class="max-h-36 max-w-full rounded-lg object-contain mx-auto my-1" loading="lazy" />`;
+              return renderSmartExamImage(clean, "选项图片", "max-h-36 max-w-full rounded-lg object-contain mx-auto my-1");
             }
             return `<span class="font-hanzi">${escapeHtml(clean)}</span>`;
           };
@@ -5611,7 +5706,7 @@
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-start gap-2.5">
                 <span class="px-2.5 py-1 rounded-lg bg-lanternRed text-white font-extrabold text-xs shrink-0">${qNo}</span>
-                ${rawQText ? `<div class="font-hanzi ${fClass} font-bold text-inkCharcoal leading-snug">${escapeHtml(rawQText)}</div>` : ""}
+                ${(rawQText && !isPlaceholderToken(rawQText)) ? `<div class="font-hanzi ${fClass} font-bold text-inkCharcoal leading-snug">${escapeHtml(rawQText)}</div>` : ""}
               </div>
             </div>
             ${inputControlHtml}
@@ -6407,29 +6502,94 @@
     }
 
     function extractGoogleDriveFileId(url) {
-      const u = (url || "").trim();
+      const u = String(url || "").trim();
       if (!u) return "";
-      let m = u.match(/drive\.google\.com\/file\/d\/([^/?#]+)/);
+      let m = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
       if (m) return m[1];
-      m = u.match(/[?&]id=([^&#]+)/);
+      m = u.match(/drive\.google\.com\/open\?.*?id=([a-zA-Z0-9_-]+)/);
+      if (m) return m[1];
+      m = u.match(/docs\.google\.com\/uc\?.*?id=([a-zA-Z0-9_-]+)/);
+      if (m) return m[1];
+      m = u.match(/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
+      if (m) return m[1];
+      m = u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
       if (m) return m[1];
       return "";
     }
 
     function convertDriveShareToDirectAudio(url) {
-      const u = (url || "").trim();
+      const u = String(url || "").trim();
       if (!u) return "";
       const fileId = extractGoogleDriveFileId(u);
       if (fileId) return `https://docs.google.com/uc?export=open&id=${fileId}`;
       return u;
     }
 
-    function convertDriveShareToDirectImage(url) {
-      const u = (url || "").trim();
-      if (!u) return "";
+    function isLikelyImageUrl(val) {
+      const s = String(val || "").trim();
+      if (!s) return false;
+      if (/^\[.*\]$/.test(s)) return false; // ignore [Dán link ảnh...] placeholders
+      if (/^data:image\//i.test(s)) return true;
+      if (/^https?:\/\//i.test(s)) {
+        if (/drive\.google\.com|docs\.google\.com\/uc|lh3\.googleusercontent\.com/i.test(s)) return true;
+        if (/\.(?:png|jpe?g|gif|webp|bmp|svg)(?:[?#].*)?$/i.test(s)) return true;
+        if (/images|img|photo|picture|media|upload|cdn|assets/i.test(s)) return true;
+      }
+      if (/^(?:\.?\/)?(?:images|img|assets|audio|media)\/.+\.(?:png|jpe?g|gif|webp|bmp|svg)(?:[?#].*)?$/i.test(s)) return true;
+      return false;
+    }
+
+    function getImageCandidateUrls(url) {
+      const u = String(url || "").trim();
+      if (!u || /^\[.*\]$/.test(u)) return [];
       const fileId = extractGoogleDriveFileId(u);
-      if (fileId) return `https://lh3.googleusercontent.com/d/${fileId}`;
-      return u;
+      if (fileId) {
+        return [
+          `https://lh3.googleusercontent.com/d/${fileId}=w1200`,
+          `https://drive.google.com/thumbnail?id=${fileId}&sz=w1200`,
+          `https://docs.google.com/uc?export=view&id=${fileId}`
+        ];
+      }
+      return [u];
+    }
+
+    function convertDriveShareToDirectImage(url) {
+      const cands = getImageCandidateUrls(url);
+      return cands[0] || "";
+    }
+
+    function handleExamImgError(imgEl) {
+      if (!imgEl) return;
+      const step = parseInt(imgEl.dataset.fbStep || "0", 10);
+      const cands = (imgEl.dataset.fbList || "").split("||").filter(Boolean);
+      const nextIdx = step + 1;
+      if (nextIdx < cands.length) {
+        imgEl.dataset.fbStep = String(nextIdx);
+        imgEl.src = cands[nextIdx];
+        return;
+      }
+      imgEl.style.display = "none";
+      const fb = imgEl.nextElementSibling;
+      if (fb && fb.classList && fb.classList.contains("img-fallback-note")) {
+        fb.classList.remove("hidden");
+      }
+    }
+
+    function renderSmartExamImage(rawUrl, altText, clsName) {
+      const cands = getImageCandidateUrls(rawUrl);
+      if (cands.length === 0) return "";
+      const joined = escapeHtml(cands.join("||"));
+      const firstSrc = escapeHtml(cands[0]);
+      const safeAlt = escapeHtml(altText || "试题图片");
+      const safeCls = clsName || "max-h-48 max-w-full rounded-xl object-contain mx-auto";
+      return `
+        <img src="${firstSrc}" data-fb-list="${joined}" data-fb-step="0"
+          alt="${safeAlt}" class="${safeCls}" loading="lazy"
+          onerror="handleExamImgError(this)" />
+        <div class="img-fallback-note hidden text-[11px] text-amber-800 bg-amber-100/80 border border-amber-300 rounded-lg px-2 py-1 mt-1">
+          ⚠️ 无法加载图片，请确认链接公开访问权限（任何人可查看）
+        </div>
+      `;
     }
 
     // =========================================================================
