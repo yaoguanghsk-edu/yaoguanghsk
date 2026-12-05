@@ -4625,6 +4625,7 @@
                   hdr.forEach((h, idx) => { obj[h] = (rows[r][idx] || "").trim(); });
                   if (!obj.Level && /^HSK1/i.test(String(obj.Exam_ID || ""))) obj.Level = "1";
                   if (obj.Exam_ID && obj.Question_No) {
+                    obj._rowOrder = collectedFromGids.length;
                     const cleanQ = sanitizeExamQuestionRow(obj);
                     collectedFromGids.push(cleanQ);
                     seenExamIds.add(cleanQ.Exam_ID);
@@ -4800,7 +4801,7 @@
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <span class="px-2.5 py-0.5 rounded-lg bg-lanternRed text-white text-xs font-extrabold">HSK ${escapeHtml(lvl)}</span>
-                <span class="text-xs font-bold text-goldDark">${qs.length} câu hỏi</span>
+                <span class="text-xs font-bold text-goldDark">${qs.filter(q => !isExamExampleRow(q)).length} câu hỏi</span>
               </div>
               <h3 class="font-extrabold text-base text-inkCharcoal">${escapeHtml(title)}</h3>
               <p class="text-xs text-stone-600 leading-relaxed">
@@ -4894,6 +4895,103 @@
       return result;
     }
 
+    function hasChineseChars(str) {
+      return /[\u4e00-\u9fff]/.test(String(str || ""));
+    }
+
+    function hasLatinPinyinChars(str) {
+      return /[a-zA-Zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(String(str || ""));
+    }
+
+    function formatHanziFirstHtml(rawText, extraCls = "") {
+      const txt = String(rawText || "").trim();
+      if (!txt || isPlaceholderToken(txt)) return "";
+
+      // Case A: Inline "Hanzi (pinyin)" -> render Hanzi first, then Pinyin right after/below
+      const inlineMatch = txt.match(/^([^()（）\n]*[\u4e00-\u9fff][^()（）\n]*?)\s*[（(]\s*([^()（）\n]+?)\s*[）)]\s*$/);
+      if (inlineMatch && hasLatinPinyinChars(inlineMatch[2]) && !hasChineseChars(inlineMatch[2])) {
+        const hz = inlineMatch[1].trim();
+        const py = inlineMatch[2].trim();
+        return `<span class="inline-flex flex-col leading-tight ${extraCls}"><span class="font-hanzi">${escapeHtml(hz)}</span><span class="text-[11px] sm:text-xs font-sans font-medium text-stone-500">${escapeHtml(py)}</span></span>`;
+      }
+
+      // Case B: Multi-line text where Pinyin line comes BEFORE Hanzi line -> reorder so Hanzi is ALWAYS first, Pinyin second!
+      const lines = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (lines.length >= 2) {
+        const reordered = [];
+        let i = 0;
+        while (i < lines.length) {
+          const cur = lines[i];
+          const nxt = lines[i + 1];
+          const curIsPyOnly = hasLatinPinyinChars(cur) && !hasChineseChars(cur) && !/^https?:\/\//i.test(cur);
+          const nxtHasHz = nxt && hasChineseChars(nxt);
+          if (curIsPyOnly && nxtHasHz) {
+            reordered.push({ hz: nxt, py: cur });
+            i += 2;
+          } else {
+            reordered.push({ raw: cur });
+            i += 1;
+          }
+        }
+        return reordered.map(item => {
+          if (item.hz) {
+            return `<div class="leading-snug ${extraCls}"><div class="font-hanzi">${escapeHtml(item.hz)}</div><div class="text-[11px] sm:text-xs font-sans font-medium text-stone-500">${escapeHtml(item.py)}</div></div>`;
+          }
+          return `<div class="font-hanzi leading-snug ${extraCls}">${escapeHtml(item.raw)}</div>`;
+        }).join("");
+      }
+
+      return `<span class="font-hanzi ${extraCls}">${escapeHtml(txt)}</span>`;
+    }
+
+    function renderPassageContentWithImages(rawPassage, isTranslationVi, fClass) {
+      const cleaned = String(rawPassage || "").replace(/\s*【配图说明[^】]*】/g, "").trim();
+      if (!cleaned) return "";
+
+      // If passage itself is a single image URL (e.g. 6-picture grid A-F for 11-15 or 21-25)
+      if (isLikelyImageUrl(cleaned)) {
+        return `<div class="my-1 text-center">${renderSmartExamImage(cleaned, "考试材料图片", "max-h-96 max-w-full rounded-xl border border-bambooLine object-contain mx-auto")}</div>`;
+      }
+
+      // Split lines so any line with an image URL renders as <img>, and text lines render Hanzi-first!
+      const lines = cleaned.split(/\r?\n/);
+      const out = [];
+      let i = 0;
+      while (i < lines.length) {
+        const line = lines[i].trim();
+        if (!line) {
+          i++;
+          continue;
+        }
+        if (isLikelyImageUrl(line)) {
+          out.push(`<div class="my-2 text-center">${renderSmartExamImage(line, "考试材料图片", "max-h-96 max-w-full rounded-xl border border-bambooLine object-contain mx-auto")}</div>`);
+          i++;
+          continue;
+        }
+        // Check if Pinyin line precedes Hanzi line in Passage
+        const nxt = (lines[i + 1] || "").trim();
+        const curIsPyOnly = !isTranslationVi && hasLatinPinyinChars(line) && !hasChineseChars(line) && !/^https?:\/\//i.test(line);
+        const nxtHasHz = !isTranslationVi && nxt && hasChineseChars(nxt);
+        if (curIsPyOnly && nxtHasHz) {
+          out.push(`<div class="mb-1"><div class="font-hanzi ${fClass} text-inkCharcoal leading-relaxed">${escapeHtml(nxt)}</div><div class="text-xs font-sans text-stone-500">${escapeHtml(line)}</div></div>`);
+          i += 2;
+          continue;
+        }
+        // Also support inline URL inside a line
+        const urlRegex = /(https?:\/\/(?:drive\.google\.com\/[^\s<]+|[^\s<]+\.(?:png|jpe?g|gif|webp|bmp)(?:\?[^\s<]*)?))/gi;
+        if (urlRegex.test(line)) {
+          const replaced = escapeHtml(line).replace(urlRegex, (u) => `<div class="my-2 text-center">${renderSmartExamImage(u, "题干图片", "max-h-80 max-w-full rounded-xl border border-bambooLine object-contain mx-auto")}</div>`);
+          out.push(`<div class="${isTranslationVi ? 'font-sans' : 'font-hanzi'} ${fClass} text-inkCharcoal leading-relaxed">${replaced}</div>`);
+        } else if (!isTranslationVi) {
+          out.push(`<div class="${fClass} text-inkCharcoal leading-relaxed">${formatHanziFirstHtml(line)}</div>`);
+        } else {
+          out.push(`<div class="font-sans ${fClass} text-inkCharcoal leading-relaxed">${escapeHtml(line)}</div>`);
+        }
+        i++;
+      }
+      return out.join("");
+    }
+
     function isExamExampleRow(q) {
       if (!q) return false;
       const t = String(q.Question_Type || "").trim().toUpperCase();
@@ -4931,8 +5029,6 @@
         const hasNewPassage = cleanPassage.length > 0;
 
         if (isEx) {
-          // Each 例如 row belongs strictly to this Part and attaches ONLY to the next real question
-          // cluster of the same Part (never across parts or merged with other 例如 rows)
           pendingPartExample = {
             ...q,
             Part: partName,
@@ -4958,7 +5054,17 @@
 
         if (startNew) {
           const clusterQs = [];
+          let inheritedPassage = cleanPassage;
+          let inheritedMedia = cleanMedia;
           if (pendingPartExample) {
+            // For Reading Part 4 (36-40), each question has its own short passage, while 例如 has its own example passage
+            // For Listening Part 3 (11-15) & Reading Parts 1-3 (21-35), the shared image/word-bank is in 例如's Passage!
+            if (!inheritedPassage && pendingPartExample.Passage) {
+              inheritedPassage = pendingPartExample.Passage;
+            }
+            if (!inheritedMedia && pendingPartExample.Media_URL) {
+              inheritedMedia = pendingPartExample.Media_URL;
+            }
             clusterQs.push(pendingPartExample);
             pendingPartExample = null;
           }
@@ -4967,8 +5073,8 @@
             id: `CL_${partName}_${qNo}_${idx}`,
             part: partName,
             label: `第${q.Question_No}题`,
-            passage: cleanPassage,
-            mediaUrl: cleanMedia,
+            passage: inheritedPassage,
+            mediaUrl: inheritedMedia,
             questions: clusterQs
           };
           clusters.push(current);
@@ -5047,7 +5153,15 @@
       loadExamConfig();
       const qs = allExamQuestions
         .filter(q => q.Exam_ID === examId)
-        .sort((a, b) => (parseInt(a.Question_No, 10) || 0) - (parseInt(b.Question_No, 10) || 0));
+        .sort((a, b) => {
+          if (typeof a._rowOrder === "number" && typeof b._rowOrder === "number") {
+            return a._rowOrder - b._rowOrder;
+          }
+          const na = parseInt(a.Question_No, 10);
+          const nb = parseInt(b.Question_No, 10);
+          if (!isNaN(na) && !isNaN(nb)) return na - nb;
+          return 0;
+        });
 
       const stages = buildExamStages(qs);
       if (stages.length === 0) return;
@@ -5446,7 +5560,7 @@
               <div class="text-[11px] font-extrabold text-lanternRed flex items-center justify-between">
                 <span>📜 考试材料（${escapeHtml(cluster.label)}）</span>
               </div>
-              <div class="${isTranslationVi ? 'font-sans' : 'font-hanzi'} ${fClass} text-inkCharcoal leading-relaxed whitespace-pre-line">${escapeHtml((cluster.passage || "").replace(/\s*【配图说明[^】]*】/g, "")).replace(/(https?:\/\/(?:drive\.google\.com\/[^\s<]+|[^\s<]+\.(?:png|jpe?g|gif|webp|bmp)(?:\?[^\s<]*)?))/gi, (u) => `<div class="my-2 text-center">${renderSmartExamImage(u, "题干图片", "max-h-60 max-w-full rounded-xl border border-bambooLine object-contain mx-auto")}</div>`)}</div>
+              <div class="space-y-1.5">${renderPassageContentWithImages(cluster.passage, isTranslationVi, fClass)}</div>
             </div>
           `;
         }
@@ -5477,9 +5591,12 @@
             const cl = String(v || "").trim();
             return isImgU(cl)
               ? renderSmartExamImage(cl, "例题图片", "max-h-32 max-w-full rounded-lg object-contain mx-auto my-1")
-              : `<span class="font-hanzi">${escapeHtml(cl)}</span>`;
+              : formatHanziFirstHtml(cl);
           };
-          const exRawText = String(q.Question_Text || "").trim();
+          const exRawText = cleanExamField(q.Question_Text);
+          const exOwnPassage = (cleanExamField(q.Passage) && cleanExamField(q.Passage) !== cleanExamField(cluster.passage))
+            ? cleanExamField(q.Passage)
+            : "";
           const exGridHtml = allExImgs
             ? `<div class="grid grid-cols-3 gap-2.5 pt-1.5">
                 ${exOpts.map(o => {
@@ -5513,12 +5630,13 @@
               </div>`;
 
           return `
-            <div class="p-3.5 rounded-2xl border-2 border-dashed border-imperialGold bg-amber-50/75 space-y-2">
+            <div class="p-3.5 rounded-2xl border-2 border-dashed border-imperialGold bg-amber-50/80 space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <span class="px-2.5 py-0.5 rounded-lg bg-imperialGold text-inkCharcoal font-black text-xs">例如：（例题示范 • 无需作答）</span>
                 ${exAns ? `<span class="text-xs font-extrabold text-emerald-700">标准答案：${escapeHtml(exAns)} ✓</span>` : ""}
               </div>
-              ${exRawText ? `<div class="font-hanzi ${fClass} font-bold text-inkCharcoal whitespace-pre-line leading-snug">${escapeHtml(exRawText)}</div>` : ""}
+              ${exOwnPassage ? `<div class="p-2.5 rounded-xl bg-white/80 border border-amber-300/70 space-y-1">${renderPassageContentWithImages(exOwnPassage, false, fClass)}</div>` : ""}
+              ${exRawText ? `<div class="${fClass} font-bold text-inkCharcoal space-y-1">${formatHanziFirstHtml(exRawText)}</div>` : ""}
               ${exOpts.length > 0 ? exGridHtml : ""}
             </div>
           `;
@@ -5586,7 +5704,7 @@
             if (isImgUrl(clean)) {
               return renderSmartExamImage(clean, "选项图片", "max-h-36 max-w-full rounded-lg object-contain mx-auto my-1");
             }
-            return `<span class="font-hanzi">${escapeHtml(clean)}</span>`;
+            return formatHanziFirstHtml(clean);
           };
 
           inputControlHtml = allImgs
@@ -5706,7 +5824,7 @@
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-start gap-2.5">
                 <span class="px-2.5 py-1 rounded-lg bg-lanternRed text-white font-extrabold text-xs shrink-0">${qNo}</span>
-                ${(rawQText && !isPlaceholderToken(rawQText)) ? `<div class="font-hanzi ${fClass} font-bold text-inkCharcoal leading-snug">${escapeHtml(rawQText)}</div>` : ""}
+                ${(rawQText && !isPlaceholderToken(rawQText)) ? `<div class="${fClass} font-bold text-inkCharcoal space-y-1">${formatHanziFirstHtml(rawQText)}</div>` : ""}
               </div>
             </div>
             ${inputControlHtml}
@@ -5714,7 +5832,14 @@
         `;
       }).join("");
 
-      qContainer.innerHTML = topContextHtml + questionsHtml;
+      qContainer.innerHTML = `
+        <div class="rounded-2xl border-2 border-imperialGold/60 bg-paper/35 p-3.5 sm:p-4 space-y-4">
+          ${topContextHtml}
+          <div class="space-y-3.5">
+            ${questionsHtml}
+          </div>
+        </div>
+      `;
       qContainer.scrollTop = 0;
 
       const autoSpeakQ = cluster.questions.find(qq => qq.Question_Type === "SPEAK" && isSpeakingLockedQuestion(qq.Question_No));
@@ -5751,7 +5876,7 @@
 
       const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().length > 0).length;
       document.getElementById("exam-answered-counter").textContent =
-        `已作答：${totalAnswered} / ${s.allQuestions.length} 题`;
+        `已作答：${totalAnswered} / ${s.allQuestions.filter(q => !isExamExampleRow(q)).length} 题`;
 
       const prevBtn = document.getElementById("exam-prev-cluster-btn");
       const curHasLockedSpeak = cluster.questions.some(q => isSpeakingLockedQuestion(q.Question_No));
@@ -5914,7 +6039,7 @@
 
       const totalAnswered = Object.values(activeExamSession.answers).filter(v => (v || "").trim().length > 0).length;
       const globalCounter = document.getElementById("exam-answered-counter");
-      if (globalCounter) globalCounter.textContent = `已作答：${totalAnswered} / ${activeExamSession.allQuestions.length} 题`;
+      if (globalCounter) globalCounter.textContent = `已作答：${totalAnswered} / ${activeExamSession.allQuestions.filter(q => !isExamExampleRow(q)).length} 题`;
 
       if (!silent) {
         const qButtons = document.querySelectorAll(`#exam-questions-container button[data-qno="${qNo}"]`);
