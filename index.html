@@ -134,26 +134,44 @@
 </head>
 <body class="min-h-screen flex flex-col font-sans selection:bg-lanternRed selection:text-white">
 
+  <!-- ==================== GLOBAL MULTI-LANGUAGE BAR (VI / EN / ZH / RU / JA / FR) ==================== -->
+  <div id="global-lang-bar" class="bg-inkCharcoal text-amber-100 border-b border-imperialGold/40 px-3 sm:px-6 py-1.5 text-xs z-50">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 text-[11px] text-amber-200/85 font-semibold">
+        <span>🌐</span>
+        <span data-i18n="lang_bar_label">Ngôn ngữ giao diện:</span>
+      </div>
+      <div class="flex items-center gap-1 flex-wrap" id="lang-switcher-pills">
+        <button type="button" onclick="setAppLanguage('vi')" data-lang-btn="vi" class="px-2 py-0.5 rounded-lg font-extrabold text-[11px] transition bg-lanternRed text-white border border-amber-300/60">🇻🇳 Tiếng Việt</button>
+        <button type="button" onclick="setAppLanguage('en')" data-lang-btn="en" class="px-2 py-0.5 rounded-lg font-bold text-[11px] transition bg-white/10 hover:bg-white/20 text-amber-100">🇬🇧 English</button>
+        <button type="button" onclick="setAppLanguage('zh')" data-lang-btn="zh" class="px-2 py-0.5 rounded-lg font-bold text-[11px] transition bg-white/10 hover:bg-white/20 text-amber-100">🇨🇳 中文</button>
+        <button type="button" onclick="setAppLanguage('ru')" data-lang-btn="ru" class="px-2 py-0.5 rounded-lg font-bold text-[11px] transition bg-white/10 hover:bg-white/20 text-amber-100">🇷🇺 Русский</button>
+        <button type="button" onclick="setAppLanguage('ja')" data-lang-btn="ja" class="px-2 py-0.5 rounded-lg font-bold text-[11px] transition bg-white/10 hover:bg-white/20 text-amber-100">🇯🇵 日本語</button>
+        <button type="button" onclick="setAppLanguage('fr')" data-lang-btn="fr" class="px-2 py-0.5 rounded-lg font-bold text-[11px] transition bg-white/10 hover:bg-white/20 text-amber-100">🇫🇷 Français</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== TRANG CHỦ GIỚI THIỆU (HIỂN THỊ KHI CHƯA ĐĂNG NHẬP) ==================== -->
   <div id="home-landing-screen" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-6">
     <!-- Hero giới thiệu web -->
     <div class="rounded-3xl bg-gradient-to-r from-lanternDark via-lanternRed to-lanternDark text-paper p-6 sm:p-10 border-2 border-imperialGold shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
       <div class="space-y-3 max-w-2xl text-center md:text-left">
         <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/60 text-amber-200 text-xs font-extrabold">
-          YAOGUANGHSK • HỆ THỐNG HỌC & KHẢO THÍ HÁN NGỮ HSK 1–9
+          <span data-i18n="hero_badge">YAOGUANGHSK • HỆ THỐNG HỌC & KHẢO THÍ HÁN NGỮ HSK 1–9</span>
         </span>
         <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
-          Chinh Phục <span class="text-amber-300">HSK 1 – HSK 7-9</span> Bài Bản & Chuẩn Xác
+          <span data-i18n="hero_title">Chinh Phục <span class="text-amber-300">HSK 1 – HSK 7-9</span> Bài Bản & Chuẩn Xác</span>
         </h2>
         <p class="text-xs sm:text-sm text-amber-100/95 leading-relaxed">
-          Nền tảng luyện từ vựng, 10 chế độ luyện tập, 8 trò chơi tương tác và phòng thi thử HSK mô phỏng chuẩn cấu trúc đề thi thực tế.
+          <span data-i18n="hero_desc">Nền tảng luyện từ vựng, 10 chế độ luyện tập, 8 trò chơi tương tác và phòng thi thử HSK mô phỏng chuẩn cấu trúc đề thi thực tế.</span>
         </p>
         <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
           <button onclick="openAuthModal()" class="px-6 py-3 rounded-2xl bg-imperialGold hover:bg-amber-400 text-inkCharcoal font-black text-xs sm:text-sm shadow-lg transition">
-            Đăng nhập / Đăng ký để vào học →
+            <span data-i18n="hero_cta_login">Đăng nhập / Đăng ký để vào học →</span>
           </button>
           <a href="#teacher-profile-card" class="px-5 py-3 rounded-2xl bg-black/30 hover:bg-black/45 text-amber-100 border border-amber-300/40 font-bold text-xs sm:text-sm transition">
-            Tìm hiểu giáo viên & lớp học
+            <span data-i18n="hero_cta_about">Tìm hiểu giáo viên & lớp học</span>
           </a>
         </div>
       </div>
@@ -169,9 +187,9 @@
           <div class="flex items-center gap-3.5">
             <img src="data:image/jpeg;base64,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" alt="Giáo viên đứng đầu YaoguangHSK" class="w-16 h-16 rounded-2xl border-2 border-imperialGold object-cover shrink-0 shadow" />
             <div>
-              <span class="px-2.5 py-0.5 rounded-full bg-lanternRed text-white text-[10px] font-extrabold">GIÁO VIÊN ĐỨNG ĐẦU (ADMIN)</span>
-              <h3 class="text-base sm:text-lg font-black text-inkCharcoal mt-1">YaoguangHSK • Giảng Viên Hán Ngữ</h3>
-              <p class="text-xs text-stone-600">Chuyên đào tạo HSK 1–6 & HSK 7-9 (IBT), luyện nghe–nói–dịch thực chiến.</p>
+              <span class="px-2.5 py-0.5 rounded-full bg-lanternRed text-white text-[10px] font-extrabold"><span data-i18n="teacher_badge">GIÁO VIÊN ĐỨNG ĐẦU (ADMIN)</span></span>
+              <h3 class="text-base sm:text-lg font-black text-inkCharcoal mt-1"><span data-i18n="teacher_name">YaoguangHSK • Giảng Viên Hán Ngữ</span></h3>
+              <p class="text-xs text-stone-600"><span data-i18n="teacher_bio">Chuyên đào tạo HSK 1–6 & HSK 7-9 (IBT), luyện nghe–nói–dịch thực chiến.</span></p>
             </div>
           </div>
           <div class="bg-paperWarm/90 p-3.5 rounded-2xl border border-bambooLine text-xs text-inkCharcoal space-y-1.5">
@@ -181,7 +199,7 @@
           </div>
         </div>
         <button onclick="openAuthModal()" class="w-full py-2.5 rounded-xl bg-lanternRed hover:bg-lanternDark text-white font-extrabold text-xs sm:text-sm shadow transition">
-          Đăng nhập / Đăng ký học viên
+          <span data-i18n="teacher_btn_login">Đăng nhập / Đăng ký học viên</span>
         </button>
       </div>
 
@@ -189,28 +207,28 @@
       <div class="lg:col-span-7 scroll-card rounded-3xl p-5 sm:p-6 border-2 border-imperialGold/70 space-y-4">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <h3 class="text-base sm:text-lg font-black text-inkCharcoal">🎓 Các Lớp Học Đã Tuyển & Đang Mở</h3>
-            <p class="text-xs text-stone-600">Đăng nhập tài khoản để truy cập kho từ vựng, bài luyện tập và phòng thi thử.</p>
+            <h3 class="text-base sm:text-lg font-black text-inkCharcoal"><span data-i18n="classes_title">🎓 Các Lớp Học Đã Tuyển & Đang Mở</span></h3>
+            <p class="text-xs text-stone-600"><span data-i18n="classes_sub">Đăng nhập tài khoản để truy cập kho từ vựng, bài luyện tập và phòng thi thử.</span></p>
           </div>
           <span class="px-2.5 py-1 rounded-xl bg-paperWarm border border-bambooLine text-[11px] font-extrabold text-lanternDark">HSK 1–9</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           <div class="p-3.5 rounded-2xl bg-paperWarm/80 border border-bambooLine space-y-1">
-            <div class="font-extrabold text-lanternRed">Lớp Nền Tảng HSK 1 – HSK 3</div>
-            <p class="text-stone-700">Xây dựng nền tảng chữ Hán, Pinyin, thanh điệu và giao tiếp cơ bản vững chắc.</p>
+            <div class="font-extrabold text-lanternRed"><span data-i18n="class_1_title">Lớp Nền Tảng HSK 1 – HSK 3</span></div>
+            <p class="text-stone-700"><span data-i18n="class_1_desc">Xây dựng nền tảng chữ Hán, Pinyin, thanh điệu và giao tiếp cơ bản vững chắc.</span></p>
           </div>
           <div class="p-3.5 rounded-2xl bg-paperWarm/80 border border-bambooLine space-y-1">
-            <div class="font-extrabold text-lanternRed">Lớp Trung – Cao Cấp HSK 4 – HSK 6</div>
-            <p class="text-stone-700">Mở rộng vốn từ, đọc hiểu văn bản dài, viết đoạn và tăng tốc độ xử lý đề thi.</p>
+            <div class="font-extrabold text-lanternRed"><span data-i18n="class_2_title">Lớp Trung – Cao Cấp HSK 4 – HSK 6</span></div>
+            <p class="text-stone-700"><span data-i18n="class_2_desc">Mở rộng vốn từ, đọc hiểu văn bản dài, viết đoạn và tăng tốc độ xử lý đề thi.</span></p>
           </div>
           <div class="p-3.5 rounded-2xl bg-paperWarm/80 border border-bambooLine space-y-1">
-            <div class="font-extrabold text-lanternRed">Lớp Chuyên Sâu HSK 7–9 (IBT)</div>
-            <p class="text-stone-700">Luyện đề chuẩn cấu trúc IBT: Nghe, Đọc, Viết, Dịch (viết/nói) và Nói.</p>
+            <div class="font-extrabold text-lanternRed"><span data-i18n="class_3_title">Lớp Chuyên Sâu HSK 7–9 (IBT)</span></div>
+            <p class="text-stone-700"><span data-i18n="class_3_desc">Luyện đề chuẩn cấu trúc IBT: Nghe, Đọc, Viết, Dịch (viết/nói) và Nói.</span></p>
           </div>
           <div class="p-3.5 rounded-2xl bg-paperWarm/80 border border-bambooLine space-y-1">
-            <div class="font-extrabold text-lanternRed">Lớp Luyện Phản Xạ & Game Hán Ngữ</div>
-            <p class="text-stone-700">Ghi nhớ từ vựng qua 10 chế độ luyện tập và 8 trò chơi tương tác sinh động.</p>
+            <div class="font-extrabold text-lanternRed"><span data-i18n="class_4_title">Lớp Luyện Phản Xạ & Game Hán Ngữ</span></div>
+            <p class="text-stone-700"><span data-i18n="class_4_desc">Ghi nhớ từ vựng qua 10 chế độ luyện tập và 8 trò chơi tương tác sinh động.</span></p>
           </div>
         </div>
       </div>
@@ -256,17 +274,17 @@
 
         <button id="header-sync-btn" onclick="syncAllSheets(true)" class="hidden items-center gap-1.5 bg-amber-500/25 hover:bg-amber-500/40 text-amber-100 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold transition shadow-sm border border-amber-300/45" title="Tải dữ liệu mới nhất từ Google Sheet">
           <i id="sync-icon" class="fa-solid fa-arrows-rotate"></i>
-          <span class="hidden md:inline">Đồng bộ Sheet</span>
+          <span class="hidden md:inline" data-i18n="btn_sync_sheet">Đồng bộ Sheet</span>
         </button>
 
         <button onclick="openVoiceModal()" class="flex items-center gap-1.5 bg-black/25 hover:bg-black/40 text-amber-100 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold transition shadow-sm border border-amber-300/40" title="Cài đặt giọng đọc tiếng Trung">
           <span>🎙️</span>
-          <span class="hidden sm:inline">Giọng đọc</span>
+          <span class="hidden sm:inline" data-i18n="btn_voice">Giọng đọc</span>
         </button>
 
         <button id="header-admin-btn" onclick="openAdminModal()" class="hidden items-center gap-1.5 bg-imperialGold hover:bg-amber-500 text-inkCharcoal px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-extrabold transition shadow-sm border border-amber-200" title="Quản trị & Tùy chỉnh Server">
           <span>👑</span>
-          <span class="hidden sm:inline">Quản trị</span>
+          <span class="hidden sm:inline" data-i18n="btn_admin">Quản trị</span>
         </button>
       </div>
     </div>
@@ -320,31 +338,31 @@
       <button onclick="switchMainTab('hsk_index')" id="tab-btn-hsk_index"
         class="main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition bg-lanternRed text-white shadow border border-amber-300/30">
         <i class="fa-solid fa-book-open"></i>
-        <span>Học HSK 1–9</span>
+        <span data-i18n="nav_learn">Học HSK 1–9</span>
       </button>
       <button onclick="switchMainTab('exam_index')" id="tab-btn-exam_index"
         class="main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-inkCharcoal hover:bg-white/80">
         <i class="fa-solid fa-scroll text-lanternRed"></i>
-        <span>Thi Thử HSK</span>
+        <span data-i18n="nav_exam">Thi Thử HSK</span>
       </button>
       <button onclick="switchMainTab('games_hub')" id="tab-btn-games_hub"
         class="main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-inkCharcoal hover:bg-white/80">
         <i class="fa-solid fa-gamepad text-lanternRed"></i>
-        <span>Luyện & Game</span>
+        <span data-i18n="nav_practice_game">Luyện & Game</span>
       </button>
       <button onclick="switchMainTab('progress')" id="tab-btn-progress"
         class="main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-inkCharcoal hover:bg-white/80">
         <i class="fa-solid fa-award text-goldDark"></i>
-        <span>Bảng Vàng</span>
+        <span data-i18n="nav_progress">Bảng Vàng</span>
       </button>
       <button onclick="switchMainTab('soon_ai')" id="tab-btn-soon_ai"
         class="main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition text-stone-600 hover:bg-white/80">
-        <span>✨ Chấm AI</span>
-        <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-200/80 text-lanternDark font-extrabold">(sắp ra mắt)</span>
+        <span data-i18n="nav_ai_grade">✨ Chấm AI</span>
+        <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-200/80 text-lanternDark font-extrabold"><span data-i18n="coming_soon_tag">(sắp ra mắt)</span></span>
       </button>
       <button onclick="switchMainTab('soon_club')" id="tab-btn-soon_club"
         class="main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition text-stone-600 hover:bg-white/80">
-        <span>🎙️ Luyện Nói</span>
+        <span data-i18n="nav_speaking_club">🎙️ Luyện Nói</span>
         <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-200/80 text-lanternDark font-extrabold">(sắp ra mắt)</span>
       </button>
     </div>
@@ -356,8 +374,8 @@
     <!-- ==================== MỤC LỤC HỌC HSK 1–9 ==================== -->
     <section id="view-hsk-index" class="space-y-4">
       <div class="bg-gradient-to-r from-lanternDark via-lanternRed to-lanternDark text-paper p-5 rounded-3xl border-2 border-imperialGold shadow-md">
-        <h2 class="text-lg sm:text-xl font-extrabold text-white">📚 Mục Lục Chương Trình Học HSK 1 – HSK 7-9</h2>
-        <p class="text-xs text-amber-100/90 mt-1">Chọn cấp độ bạn muốn học để mở danh sách từ vựng và bài học tương ứng.</p>
+        <h2 class="text-lg sm:text-xl font-extrabold text-white"><span data-i18n="idx_hsk_title">📚 Mục Lục Chương Trình Học HSK 1 – HSK 7-9</span></h2>
+        <p class="text-xs text-amber-100/90 mt-1"><span data-i18n="idx_hsk_sub">Chọn cấp độ bạn muốn học để mở danh sách từ vựng và bài học tương ứng.</span></p>
       </div>
       <div id="hsk-index-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
     </section>
@@ -365,8 +383,8 @@
     <!-- ==================== MỤC LỤC THI THỬ HSK ==================== -->
     <section id="view-exam-index" class="hidden space-y-4">
       <div class="bg-gradient-to-r from-lanternDark via-lanternRed to-lanternDark text-paper p-5 rounded-3xl border-2 border-imperialGold shadow-md">
-        <h2 class="text-lg sm:text-xl font-extrabold text-white">📜 Mục Lục Phòng Thi Thử HSK</h2>
-        <p class="text-xs text-amber-100/90 mt-1">Chọn cấp độ đề thi để xem danh sách đề và bắt đầu làm bài.</p>
+        <h2 class="text-lg sm:text-xl font-extrabold text-white"><span data-i18n="idx_exam_title">📜 Mục Lục Phòng Thi Thử HSK</span></h2>
+        <p class="text-xs text-amber-100/90 mt-1"><span data-i18n="idx_exam_sub">Chọn cấp độ đề thi để xem danh sách đề và bắt đầu làm bài.</span></p>
       </div>
       <div id="exam-index-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
     </section>
@@ -374,18 +392,18 @@
     <!-- ==================== MỤC LỤC LUYỆN TẬP & TRÒ CHƠI ==================== -->
     <section id="view-games-hub" class="hidden space-y-4">
       <div class="bg-gradient-to-r from-lanternDark via-lanternRed to-lanternDark text-paper p-5 rounded-3xl border-2 border-imperialGold shadow-md">
-        <h2 class="text-lg sm:text-xl font-extrabold text-white">🎮 Mục Lục Luyện Tập & Trò Chơi Tương Tác</h2>
-        <p class="text-xs text-amber-100/90 mt-1">Chọn chế độ luyện tập hoặc trò chơi bạn muốn vào ngay.</p>
+        <h2 class="text-lg sm:text-xl font-extrabold text-white"><span data-i18n="idx_hub_title">🎮 Mục Lục Luyện Tập & Trò Chơi Tương Tác</span></h2>
+        <p class="text-xs text-amber-100/90 mt-1"><span data-i18n="idx_hub_sub">Chọn chế độ luyện tập hoặc trò chơi bạn muốn vào ngay.</span></p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <button onclick="switchMainTab('practice')" class="scroll-card rounded-3xl p-6 text-left hover:scale-[1.01] transition space-y-2 border-2 border-imperialGold/70">
           <div class="text-3xl">✍️</div>
-          <div class="text-lg font-extrabold text-inkCharcoal">10 Chế Độ Luyện Tập Chuyên Sâu</div>
+          <div class="text-lg font-extrabold text-inkCharcoal"><span data-i18n="hub_practice_title">10 Chế Độ Luyện Tập Chuyên Sâu</span></div>
           <p class="text-xs text-stone-600">Flashcard 3D, Trắc nghiệm, Ghép cặp, Điền câu, Nghe chép chính tả, Thanh điệu, Dịch Việt–Trung, Từ loại, Sổ tay từ hay sai, Thi 60s.</p>
         </button>
         <button onclick="switchMainTab('games')" class="scroll-card rounded-3xl p-6 text-left hover:scale-[1.01] transition space-y-2 border-2 border-imperialGold/70">
           <div class="text-3xl">🏮</div>
-          <div class="text-lg font-extrabold text-inkCharcoal">Đấu Trường 8 Trò Chơi Hán Ngữ</div>
+          <div class="text-lg font-extrabold text-inkCharcoal"><span data-i18n="hub_games_title">Đấu Trường 8 Trò Chơi Hán Ngữ</span></div>
           <p class="text-xs text-stone-600">Chém hoa quả, Đập chuột, Bắn gà không gian, Đố đèn lồng thính âm, Trúc giản xếp câu, Mạt chược, Trấn thủ ải quan, Long môn.</p>
         </button>
       </div>
@@ -401,7 +419,7 @@
           Tính năng này đang được hoàn thiện và sẽ mở chính thức trong bản cập nhật sắp tới của YaoguangHSK.
         </p>
         <button onclick="switchMainTab('hsk_index')" class="px-5 py-2.5 rounded-xl bg-lanternRed hover:bg-lanternDark text-white text-xs sm:text-sm font-extrabold shadow">
-          ← Quay về Mục Lục Học HSK 1–9
+          <span data-i18n="btn_back_hsk_idx">← Quay về Mục Lục Học HSK 1–9</span>
         </button>
       </div>
     </section>
@@ -862,8 +880,8 @@
         <div class="flex items-center gap-2.5">
           <span class="text-xl">👑</span>
           <div>
-            <h3 class="font-extrabold text-base text-white">Quản Trị Dữ Liệu & Tạo Ví Dụ Thông Minh</h3>
-            <p class="text-[11px] text-amber-100/90">Cấu hình Google Sheets 7 cấp độ & Khóa AI Gemini (tùy chọn)</p>
+            <h3 class="font-extrabold text-base text-white"><span data-i18n="admin_title">Quản Trị Dữ Liệu & Tạo Ví Dụ Thông Minh</span></h3>
+            <p class="text-[11px] text-amber-100/90"><span data-i18n="admin_sub">Cấu hình Google Sheets 7 cấp độ & Khóa AI Gemini (tùy chọn)</span></p>
           </div>
         </div>
         <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center">
@@ -876,7 +894,7 @@
         <div class="bg-gradient-to-br from-amber-50 to-paperWarm p-4 rounded-2xl border-2 border-imperialGold space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <span class="font-extrabold text-lanternDark flex items-center gap-1.5">
-              <span>🌐</span> Máy Chủ Tài Khoản & Điểm Thi (Google Apps Script Web App URL)
+              <span>🌐</span> <span data-i18n="admin_srv_title">Máy Chủ Tài Khoản & Điểm Thi (Google Apps Script Web App URL)</span>
             </span>
             <span id="server-conn-badge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-stone-200 text-stone-700">Chưa gắn URL</span>
           </div>
@@ -887,7 +905,7 @@
             <input id="admin-server-url" type="text" placeholder="https://script.google.com/macros/s/...../exec"
               class="flex-1 px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs font-mono focus:outline-none focus:border-lanternRed" />
             <button onclick="saveServerWebAppUrl()" class="px-4 py-2 rounded-xl bg-lanternRed hover:bg-lanternDark text-white font-bold text-xs shrink-0">
-              Kết nối Server
+              <span data-i18n="admin_btn_connect">Kết nối Server</span>
             </button>
           </div>
         </div>
@@ -896,10 +914,10 @@
         <div id="admin-server-dashboard" class="hidden bg-white p-4 rounded-2xl border-2 border-lanternRed/40 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-bambooLine pb-2">
             <span class="font-extrabold text-lanternRed flex items-center gap-1.5">
-              <span>🛡️</span> Bảng Quản Lý Thành Viên & Bảng Điểm Thi (Chủ Server)
+              <span>🛡️</span> <span data-i18n="admin_dash_title">Bảng Quản Lý Thành Viên & Bảng Điểm Thi (Chủ Server)</span>
             </span>
             <button onclick="loadAdminServerDashboard()" class="px-3 py-1 rounded-lg bg-paperWarm hover:bg-bambooLine text-xs font-extrabold text-lanternDark">
-              🔄 Làm mới danh sách
+              <span data-i18n="admin_btn_refresh">🔄 Làm mới danh sách</span>
             </button>
           </div>
           <div id="admin-users-table-wrap" class="overflow-x-auto text-xs">
@@ -948,8 +966,8 @@
         <!-- Sheet Status Summary -->
         <div class="bg-white p-4 rounded-2xl border border-bambooLine space-y-2">
           <div class="flex items-center justify-between">
-            <span class="font-extrabold text-inkCharcoal">📊 Trạng thái 7 tab Google Sheet đã kết nối</span>
-            <button onclick="syncAllSheets(true)" class="text-xs font-bold text-lanternRed hover:underline">🔄 Tải lại ngay</button>
+            <span class="font-extrabold text-inkCharcoal"><span data-i18n="admin_sheet_status">📊 Trạng thái 7 tab Google Sheet đã kết nối</span></span>
+            <button onclick="syncAllSheets(true)" class="text-xs font-bold text-lanternRed hover:underline"><span data-i18n="admin_btn_reload">🔄 Tải lại ngay</span></button>
           </div>
           <div id="admin-sheet-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
         </div>
@@ -1010,8 +1028,8 @@
         <div class="flex items-center gap-2.5">
           <img src="data:image/jpeg;base64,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" alt="YaoguangHSK Logo" class="w-10 h-10 rounded-xl border border-imperialGold shadow-sm object-cover shrink-0 select-none" />
           <div>
-            <h3 id="auth-modal-title" class="font-extrabold text-base text-white">Cổng Thành Viên YaoguangHSK</h3>
-            <p class="text-[11px] text-amber-100/90">Đồng bộ tiến độ học tập & kết quả thi IBT đa thiết bị</p>
+            <h3 id="auth-modal-title" class="font-extrabold text-base text-white"><span data-i18n="auth_title">Cổng Thành Viên YaoguangHSK</span></h3>
+            <p class="text-[11px] text-amber-100/90"><span data-i18n="auth_sub">Đồng bộ tiến độ học tập & kết quả thi IBT đa thiết bị</span></p>
           </div>
         </div>
         <button onclick="closeAuthModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center">
@@ -1028,25 +1046,25 @@
           </button>
           <button id="auth-tab-register" onclick="switchAuthTab('register')"
             class="py-2 rounded-lg text-xs font-bold text-inkCharcoal hover:bg-white/70 transition">
-            Đăng ký tài khoản mới
+            <span data-i18n="auth_tab_reg">Đăng ký tài khoản mới</span>
           </button>
         </div>
 
         <!-- Form Đăng Nhập -->
         <form id="login-form" onsubmit="submitLoginForm(event)" class="space-y-3 text-xs sm:text-sm">
           <div>
-            <label class="font-bold text-xs text-stone-700 block mb-1">Email đăng nhập:</label>
+            <label class="font-bold text-xs text-stone-700 block mb-1"><span data-i18n="auth_email_lbl">Email đăng nhập:</span></label>
             <input id="login-email" type="email" required placeholder="hocvien@gmail.com"
               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-bambooLine focus:border-lanternRed focus:outline-none" />
           </div>
           <div>
-            <label class="font-bold text-xs text-stone-700 block mb-1">Mật khẩu:</label>
+            <label class="font-bold text-xs text-stone-700 block mb-1"><span data-i18n="auth_pass_lbl">Mật khẩu:</span></label>
             <input id="login-password" type="password" required placeholder="••••••••"
               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-bambooLine focus:border-lanternRed focus:outline-none" />
           </div>
           <button type="submit" id="login-submit-btn"
             class="w-full py-3 rounded-xl bg-lanternRed hover:bg-lanternDark text-white font-extrabold text-xs sm:text-sm shadow-md transition">
-            🏮 Đăng nhập vào lớp học
+            <span data-i18n="auth_btn_login">🏮 Đăng nhập vào lớp học</span>
           </button>
         </form>
 
@@ -1083,7 +1101,7 @@
           </div>
           <button type="submit" id="reg-submit-btn"
             class="w-full py-3 rounded-xl bg-gradient-to-r from-imperialGold to-amber-500 hover:from-amber-500 hover:to-amber-600 text-inkCharcoal font-black text-xs sm:text-sm shadow-md transition">
-            ✨ Tạo tài khoản & Bắt đầu học
+            <span data-i18n="auth_btn_reg">✨ Tạo tài khoản & Bắt đầu học</span>
           </button>
         </form>
 
@@ -1107,7 +1125,7 @@
         <div class="grid grid-cols-1 gap-2">
           <button onclick="syncUserProgressToCloud(true)"
             class="w-full py-2.5 rounded-xl bg-lanternRed hover:bg-lanternDark text-white font-extrabold text-xs shadow transition">
-            ☁️ Đồng bộ tiến độ lên máy chủ ngay
+            <span data-i18n="auth_btn_sync">☁️ Đồng bộ tiến độ lên máy chủ ngay</span>
           </button>
           <button id="member-open-admin-btn" onclick="closeAuthModal(); openAdminModal(); loadAdminServerDashboard();"
             class="hidden w-full py-2.5 rounded-xl bg-imperialGold hover:bg-amber-500 text-inkCharcoal font-extrabold text-xs shadow transition">
@@ -1115,7 +1133,7 @@
           </button>
           <button onclick="logoutCurrentUser()"
             class="w-full py-2.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold text-xs transition">
-            🚪 Đăng xuất tài khoản
+            <span data-i18n="auth_btn_logout">🚪 Đăng xuất tài khoản</span>
           </button>
         </div>
       </div>
@@ -6730,6 +6748,676 @@
         showToast(res.error || "Thao tác thất bại", "gold");
       }
     }
+
+
+    // =========================================================================
+    // 13. HỆ THỐNG ĐA NGÔN NGỮ TOÀN TRANG (VI / EN / ZH / RU / JA / FR)
+    // =========================================================================
+    const APP_LANG_STORAGE_KEY = "yaoguang_app_lang_v1";
+    let currentAppLang = localStorage.getItem(APP_LANG_STORAGE_KEY) || "vi";
+
+    const I18N_DICT = {
+      vi: {
+        lang_bar_label: "Ngôn ngữ giao diện:",
+        hero_badge: "YAOGUANGHSK • HỆ THỐNG HỌC & KHẢO THÍ HÁN NGỮ HSK 1–9",
+        hero_title: 'Chinh Phục <span class="text-amber-300">HSK 1 – HSK 7-9</span> Bài Bản & Chuẩn Xác',
+        hero_desc: "Nền tảng luyện từ vựng, 10 chế độ luyện tập, 8 trò chơi tương tác và phòng thi thử HSK mô phỏng chuẩn cấu trúc đề thi thực tế.",
+        hero_cta_login: "Đăng nhập / Đăng ký để vào học →",
+        hero_cta_about: "Tìm hiểu giáo viên & lớp học",
+        teacher_badge: "GIÁO VIÊN ĐỨNG ĐẦU (ADMIN)",
+        teacher_name: "YaoguangHSK • Giảng Viên Hán Ngữ",
+        teacher_bio: "Chuyên đào tạo HSK 1–6 & HSK 7-9 (IBT), luyện nghe–nói–dịch thực chiến.",
+        teacher_btn_login: "Đăng nhập / Đăng ký học viên",
+        classes_title: "🎓 Các Lớp Học Đã Tuyển & Đang Mở",
+        classes_sub: "Đăng nhập tài khoản để truy cập kho từ vựng, bài luyện tập và phòng thi thử.",
+        class_1_title: "Lớp Nền Tảng HSK 1 – HSK 3",
+        class_1_desc: "Xây dựng nền tảng chữ Hán, Pinyin, thanh điệu và giao tiếp cơ bản vững chắc.",
+        class_2_title: "Lớp Trung – Cao Cấp HSK 4 – HSK 6",
+        class_2_desc: "Mở rộng vốn từ, đọc hiểu văn bản dài, viết đoạn và tăng tốc độ xử lý đề thi.",
+        class_3_title: "Lớp Chuyên Sâu HSK 7–9 (IBT)",
+        class_3_desc: "Luyện đề chuẩn cấu trúc IBT: Nghe, Đọc, Viết, Dịch (viết/nói) và Nói.",
+        class_4_title: "Lớp Luyện Phản Xạ & Game Hán Ngữ",
+        class_4_desc: "Ghi nhớ từ vựng qua 10 chế độ luyện tập và 8 trò chơi tương tác sinh động.",
+        btn_sync_sheet: "Đồng bộ Sheet",
+        btn_voice: "Giọng đọc",
+        btn_admin: "Quản trị",
+        nav_learn: "Học HSK 1–9",
+        nav_exam: "Thi Thử HSK",
+        nav_practice_game: "Luyện & Game",
+        nav_progress: "Bảng Vàng",
+        nav_ai_grade: "✨ Chấm AI",
+        nav_speaking_club: "🎙️ Luyện Nói",
+        coming_soon_tag: "(sắp ra mắt)",
+        idx_hsk_title: "📚 Mục Lục Chương Trình Học HSK 1 – HSK 7-9",
+        idx_hsk_sub: "Chọn cấp độ bạn muốn học để mở danh sách từ vựng và bài học tương ứng.",
+        idx_exam_title: "📜 Mục Lục Phòng Thi Thử HSK",
+        idx_exam_sub: "Chọn cấp độ đề thi để xem danh sách đề và bắt đầu làm bài.",
+        idx_hub_title: "🎮 Mục Lục Luyện Tập & Trò Chơi Tương Tác",
+        idx_hub_sub: "Chọn chế độ luyện tập hoặc trò chơi bạn muốn vào ngay.",
+        hub_practice_title: "10 Chế Độ Luyện Tập Chuyên Sâu",
+        hub_games_title: "Đấu Trường 8 Trò Chơi Hán Ngữ",
+        btn_back_hsk_idx: "← Quay về Mục Lục Học HSK 1–9",
+        auth_title: "Cổng Thành Viên YaoguangHSK",
+        auth_sub: "Đồng bộ tiến độ học tập & kết quả thi IBT đa thiết bị",
+        auth_tab_reg: "Đăng ký tài khoản mới",
+        auth_email_lbl: "Email đăng nhập:",
+        auth_pass_lbl: "Mật khẩu:",
+        auth_btn_login: "🏮 Đăng nhập vào lớp học",
+        auth_btn_reg: "✨ Tạo tài khoản & Bắt đầu học",
+        auth_btn_sync: "☁️ Đồng bộ tiến độ lên máy chủ ngay",
+        auth_btn_logout: "🚪 Đăng xuất tài khoản",
+        admin_title: "Quản Trị Dữ Liệu & Tạo Ví Dụ Thông Minh",
+        admin_sub: "Cấu hình Google Sheets 7 cấp độ & Khóa AI Gemini (tùy chọn)",
+        admin_srv_title: "Máy Chủ Tài Khoản & Điểm Thi (Google Apps Script Web App URL)",
+        admin_btn_connect: "Kết nối Server",
+        admin_dash_title: "Bảng Quản Lý Thành Viên & Bảng Điểm Thi (Chủ Server)",
+        admin_btn_refresh: "🔄 Làm mới danh sách",
+        admin_sheet_status: "📊 Trạng thái 7 tab Google Sheet đã kết nối",
+        admin_btn_reload: "🔄 Tải lại ngay",
+        search_placeholder: "Tìm chữ Hán, Pinyin hoặc nghĩa..."
+      },
+      en: {
+        lang_bar_label: "Interface Language:",
+        hero_badge: "YAOGUANGHSK • CHINESE LEARNING & HSK 1–9 MOCK EXAM SYSTEM",
+        hero_title: 'Master <span class="text-amber-300">HSK 1 – HSK 7-9</span> Systematically & Accurately',
+        hero_desc: "A comprehensive platform for vocabulary mastery, 10 intensive practice modes, 8 interactive games, and authentic HSK IBT mock exams.",
+        hero_cta_login: "Sign In / Register to Start Learning →",
+        hero_cta_about: "Meet the Instructor & Courses",
+        teacher_badge: "LEAD INSTRUCTOR (ADMIN)",
+        teacher_name: "YaoguangHSK • Chinese Language Lecturer",
+        teacher_bio: "Specializing in HSK 1–6 & HSK 7-9 (IBT) preparation, practical listening, speaking, and translation.",
+        teacher_btn_login: "Student Sign In / Registration",
+        classes_title: "🎓 Enrolled & Open Courses",
+        classes_sub: "Sign in to access the vocabulary bank, practice drills, and IBT mock exam rooms.",
+        class_1_title: "Foundation Course HSK 1 – HSK 3",
+        class_1_desc: "Build a rock-solid foundation in Chinese characters, Pinyin, tones, and everyday communication.",
+        class_2_title: "Intermediate–Advanced HSK 4 – HSK 6",
+        class_2_desc: "Expand vocabulary, master long-passage reading, essay writing, and test-taking speed.",
+        class_3_title: "Intensive HSK 7–9 (IBT) Track",
+        class_3_desc: "Authentic IBT exam training: Listening, Reading, Writing, Translation (written/oral), and Speaking.",
+        class_4_title: "Reflex & Gamified Chinese Lab",
+        class_4_desc: "Retain vocabulary effortlessly through 10 training drills and 8 interactive arcade games.",
+        btn_sync_sheet: "Sync Sheets",
+        btn_voice: "Voice Settings",
+        btn_admin: "Admin Panel",
+        nav_learn: "Study HSK 1–9",
+        nav_exam: "HSK Mock Exam",
+        nav_practice_game: "Practice & Games",
+        nav_progress: "Leaderboard",
+        nav_ai_grade: "✨ AI Grader",
+        nav_speaking_club: "🎙️ Speaking Lab",
+        coming_soon_tag: "(coming soon)",
+        idx_hsk_title: "📚 HSK 1 – HSK 7-9 Curriculum Directory",
+        idx_hsk_sub: "Select your target proficiency level to open its vocabulary list and lessons.",
+        idx_exam_title: "📜 HSK Mock Exam Directory",
+        idx_exam_sub: "Select an exam level to view available papers and enter the IBT test room.",
+        idx_hub_title: "🎮 Practice Drills & Interactive Games Hub",
+        idx_hub_sub: "Choose a training mode or interactive game to launch immediately.",
+        hub_practice_title: "10 Intensive Practice Modes",
+        hub_games_title: "8 Interactive Chinese Arcade Games",
+        btn_back_hsk_idx: "← Back to HSK 1–9 Directory",
+        auth_title: "YaoguangHSK Member Portal",
+        auth_sub: "Sync learning progress & IBT exam records across devices",
+        auth_tab_reg: "Create New Account",
+        auth_email_lbl: "Login Email:",
+        auth_pass_lbl: "Password:",
+        auth_btn_login: "🏮 Sign In to Classroom",
+        auth_btn_reg: "✨ Create Account & Start Learning",
+        auth_btn_sync: "☁️ Sync Progress to Cloud Now",
+        auth_btn_logout: "🚪 Sign Out",
+        admin_title: "Data Management & Smart Example Generator",
+        admin_sub: "Configure 7-Level Google Sheets & Optional Gemini AI Key",
+        admin_srv_title: "Member & Exam Server (Google Apps Script Web App URL)",
+        admin_btn_connect: "Connect Server",
+        admin_dash_title: "Member & Exam Scoreboard Management (Admin)",
+        admin_btn_refresh: "🔄 Refresh List",
+        admin_sheet_status: "📊 Status of 7 Connected Google Sheet Tabs",
+        admin_btn_reload: "🔄 Reload Now",
+        search_placeholder: "Search Hanzi, Pinyin, or meaning..."
+      },
+      zh: {
+        lang_bar_label: "界面语言：",
+        hero_badge: "YAOGUANGHSK • 新HSK 1–9 汉语学习与模拟考试系统",
+        hero_title: '系统科学攻克 <span class="text-amber-300">HSK 1 – HSK 7-9</span>',
+        hero_desc: "集分级词汇库、10种深度训练模式、8款互动汉语言游戏及全真HSK机考（IBT）模拟考场于一体的综合学习平台。",
+        hero_cta_login: "登录 / 注册并开始学习 →",
+        hero_cta_about: "了解主讲教师与课程体系",
+        teacher_badge: "首席主讲教师（管理员）",
+        teacher_name: "YaoguangHSK • 国际中文教师",
+        teacher_bio: "专注 HSK 1–6 及 HSK 7-9（高等）机考培训，强化听说读写译实战能力。",
+        teacher_btn_login: "学员登录 / 注册入口",
+        classes_title: "🎓 已开设及招生班级",
+        classes_sub: "登录账号即可解锁完整分级词汇库、专项训练及全真模拟考场。",
+        class_1_title: "HSK 1 – HSK 3 基础夯实班",
+        class_1_desc: "扎实掌握汉字书写、拼音声调与日常基础交际表达。",
+        class_2_title: "HSK 4 – HSK 6 中高级进阶班",
+        class_2_desc: "系统扩充词汇量，提升长篇阅读理解、书面表达与应试速度。",
+        class_3_title: "HSK 7–9（高等）冲刺班",
+        class_3_desc: "严格对标高等机考标准：听力、阅读、写作、笔译、口译与口语全真演练。",
+        class_4_title: "汉语反应与趣味闯关班",
+        class_4_desc: "通过10种专项练习与8款互动游戏高效巩固记忆。",
+        btn_sync_sheet: "同步词库",
+        btn_voice: "语音设置",
+        btn_admin: "后台管理",
+        nav_learn: "学习 HSK 1–9",
+        nav_exam: "HSK 模拟考试",
+        nav_practice_game: "练习与游戏",
+        nav_progress: "学习进度榜",
+        nav_ai_grade: "✨ AI 智能批改",
+        nav_speaking_club: "🎙️ 口语陪练",
+        coming_soon_tag: "（即将上线）",
+        idx_hsk_title: "📚 HSK 1 – HSK 7-9 分级课程目录",
+        idx_hsk_sub: "请选择目标等级以浏览对应词汇表与例句解析。",
+        idx_exam_title: "📜 HSK 全真模拟考场目录",
+        idx_exam_sub: "请选择考试等级以查看试卷列表并进入模拟考场。",
+        idx_hub_title: "🎮 专项训练与互动游戏中心",
+        idx_hub_sub: "选择您想要体验的训练模式或互动游戏。",
+        hub_practice_title: "10 种深度专项训练模式",
+        hub_games_title: "8 款汉语言互动闯关游戏",
+        btn_back_hsk_idx: "← 返回 HSK 1–9 课程目录",
+        auth_title: "YaoguangHSK 学员与教师中心",
+        auth_sub: "多端实时同步学习进度与 IBT 模考成绩",
+        auth_tab_reg: "注册新账号",
+        auth_email_lbl: "登录邮箱：",
+        auth_pass_lbl: "登录密码：",
+        auth_btn_login: "🏮 登录进入课堂",
+        auth_btn_reg: "✨ 创建账号并开始学习",
+        auth_btn_sync: "☁️ 立即同步进度至云端",
+        auth_btn_logout: "🚪 退出当前账号",
+        admin_title: "数据管理与智能例句配置",
+        admin_sub: "管理 7 个等级 Google Sheets 词库及 Gemini API 密钥",
+        admin_srv_title: "学员账号与模考成绩服务器（Apps Script Web App URL）",
+        admin_btn_connect: "连接服务器",
+        admin_dash_title: "注册学员管理与模考成绩单（管理员）",
+        admin_btn_refresh: "🔄 刷新列表",
+        admin_sheet_status: "📊 已连接的 7 个 Google Sheet 词库状态",
+        admin_btn_reload: "🔄 立即重新同步",
+        search_placeholder: "搜索汉字、拼音或释义..."
+      },
+      ru: {
+        lang_bar_label: "Язык интерфейса:",
+        hero_badge: "YAOGUANGHSK • СИСТЕМА ИЗУЧЕНИЯ КИТАЙСКОГО ЯЗЫКА И ЭКЗАМЕНОВ HSK 1–9",
+        hero_title: 'Освойте <span class="text-amber-300">HSK 1 – HSK 7-9</span> Системно и Точно',
+        hero_desc: "Платформа для изучения лексики, 10 режимов интенсивных тренировок, 8 интерактивных игр и пробный экзамен HSK IBT в реальном формате.",
+        hero_cta_login: "Войти / Регистрация для обучения →",
+        hero_cta_about: "О преподавателе и курсах",
+        teacher_badge: "ВЕДУЩИЙ ПРЕПОДАВАТЕЛЬ (АДМИН)",
+        teacher_name: "YaoguangHSK • Преподаватель китайского языка",
+        teacher_bio: "Подготовка к HSK 1–6 и HSK 7-9 (IBT): аудирование, устная речь и перевод.",
+        teacher_btn_login: "Вход / Регистрация студента",
+        classes_title: "🎓 Открытые Курсы и Группы",
+        classes_sub: "Войдите в аккаунт, чтобы открыть словарь, тренажёры и экзаменационный зал.",
+        class_1_title: "Базовый курс HSK 1 – HSK 3",
+        class_1_desc: "Надёжная база иероглифики, пиньиня, тонов и повседневного общения.",
+        class_2_title: "Средний и продвинутый HSK 4 – HSK 6",
+        class_2_desc: "Расширение словарного запаса, чтение длинных текстов, письмо и скорость решения тестов.",
+        class_3_title: "Интенсив HSK 7–9 (IBT)",
+        class_3_desc: "Подготовка по стандарту IBT: аудирование, чтение, письмо, перевод (письменный/устный) и говорение.",
+        class_4_title: "Тренажёр реакции и языковые игры",
+        class_4_desc: "Эффективное запоминание слов через 10 режимов практики и 8 интерактивных игр.",
+        btn_sync_sheet: "Синхронизация",
+        btn_voice: "Озвучка",
+        btn_admin: "Админ-панель",
+        nav_learn: "Учить HSK 1–9",
+        nav_exam: "Пробный HSK",
+        nav_practice_game: "Практика и Игры",
+        nav_progress: "Достижения",
+        nav_ai_grade: "✨ ИИ-проверка",
+        nav_speaking_club: "🎙️ Разговорный клуб",
+        coming_soon_tag: "(скоро)",
+        idx_hsk_title: "📚 Каталог Программы HSK 1 – HSK 7-9",
+        idx_hsk_sub: "Выберите уровень, чтобы открыть список слов и примеры употребления.",
+        idx_exam_title: "📜 Каталог Пробных Экзаменов HSK",
+        idx_exam_sub: "Выберите уровень экзамена, чтобы просмотреть варианты и начать тест.",
+        idx_hub_title: "🎮 Центр Тренировок и Интерактивных Игр",
+        idx_hub_sub: "Выберите режим тренировки или игру для быстрого старта.",
+        hub_practice_title: "10 Режимов Глубокой Тренировки",
+        hub_games_title: "8 Интерактивных Игр на Китайском",
+        btn_back_hsk_idx: "← Назад к каталогу HSK 1–9",
+        auth_title: "Портал Участников YaoguangHSK",
+        auth_sub: "Синхронизация прогресса и результатов IBT на всех устройствах",
+        auth_tab_reg: "Регистрация нового аккаунта",
+        auth_email_lbl: "Электронная почта:",
+        auth_pass_lbl: "Пароль:",
+        auth_btn_login: "🏮 Войти в учебный класс",
+        auth_btn_reg: "✨ Создать аккаунт и начать",
+        auth_btn_sync: "☁️ Синхронизировать прогресс сейчас",
+        auth_btn_logout: "🚪 Выйти из аккаунта",
+        admin_title: "Управление Данными и Генератор Примеров",
+        admin_sub: "Настройка 7 вкладок Google Sheets и ключа Gemini AI",
+        admin_srv_title: "Сервер Аккаунтов и Экзаменов (Google Apps Script URL)",
+        admin_btn_connect: "Подключить",
+        admin_dash_title: "Управление Студентами и Журнал Экзаменов (Админ)",
+        admin_btn_refresh: "🔄 Обновить список",
+        admin_sheet_status: "📊 Статус 7 подключённых вкладок Google Sheet",
+        admin_btn_reload: "🔄 Перезагрузить",
+        search_placeholder: "Поиск иероглифов, пиньиня или значения..."
+      },
+      ja: {
+        lang_bar_label: "表示言語：",
+        hero_badge: "YAOGUANGHSK • 新HSK 1–9 中国語学習・模擬試験システム",
+        hero_title: '<span class="text-amber-300">HSK 1 – HSK 7-9</span> を体系的かつ正確に攻略',
+        hero_desc: "級別単語帳、10種類の集中トレーニング、8種類のインタラクティブゲーム、本番同様のHSKネット試験（IBT）模擬環境を搭載。",
+        hero_cta_login: "ログイン / 新規登録して学習を始める →",
+        hero_cta_about: "担当講師・開講クラスを見る",
+        teacher_badge: "主任講師（管理者）",
+        teacher_name: "YaoguangHSK • 中国語専任講師",
+        teacher_bio: "HSK 1–6 および HSK 7-9（上級IBT）対策、聴解・会話・翻訳の実戦指導を専門としています。",
+        teacher_btn_login: "受講生ログイン / 新規登録",
+        classes_title: "🎓 開講中・募集中のクラス一覧",
+        classes_sub: "ログインすると単語帳、各種トレーニング、模擬試験ルームをご利用いただけます。",
+        class_1_title: "基礎マスタークラス HSK 1 – HSK 3",
+        class_1_desc: "漢字、ピンイン、声調、日常会話の基礎をしっかりと固めます。",
+        class_2_title: "中上級ステップアップ HSK 4 – HSK 6",
+        class_2_desc: "語彙力を大幅に広げ、長文読解・作文・解答スピードを強化します。",
+        class_3_title: "上級集中クラス HSK 7–9（IBT）",
+        class_3_desc: "IBT形式完全準拠：聴解・読解・作文・翻訳（筆記/口頭）・口頭試験を徹底演習。",
+        class_4_title: "反射力＆中国語ゲーム演習クラス",
+        class_4_desc: "10種類の練習モードと8種類のゲームで楽しく確実に語彙を定着させます。",
+        btn_sync_sheet: "シート同期",
+        btn_voice: "音声設定",
+        btn_admin: "管理画面",
+        nav_learn: "HSK 1–9 学習",
+        nav_exam: "HSK 模擬試験",
+        nav_practice_game: "練習＆ゲーム",
+        nav_progress: "学習成績表",
+        nav_ai_grade: "✨ AI添削",
+        nav_speaking_club: "🎙️ 会話練習",
+        coming_soon_tag: "（近日公開）",
+        idx_hsk_title: "📚 HSK 1 – HSK 7-9 カリキュラム目次",
+        idx_hsk_sub: "学習したい級を選択すると、単語一覧と例文が表示されます。",
+        idx_exam_title: "📜 HSK 模擬試験ルーム目次",
+        idx_exam_sub: "受験する級を選択して模擬試験一覧を表示します。",
+        idx_hub_title: "🎮 集中トレーニング＆ゲームセンター",
+        idx_hub_sub: "挑戦したい練習モードまたはゲームを選択してください。",
+        hub_practice_title: "10種類の集中トレーニングモード",
+        hub_games_title: "8種類の中国語インタラクティブゲーム",
+        btn_back_hsk_idx: "← HSK 1–9 目次へ戻る",
+        auth_title: "YaoguangHSK 会員ポータル",
+        auth_sub: "学習進捗とIBT模擬試験結果をマルチデバイスで同期",
+        auth_tab_reg: "新規アカウント登録",
+        auth_email_lbl: "メールアドレス：",
+        auth_pass_lbl: "パスワード：",
+        auth_btn_login: "🏮 ログインして学習開始",
+        auth_btn_reg: "✨ アカウント作成・学習開始",
+        auth_btn_sync: "☁️ 今すぐクラウドへ進捗を同期",
+        auth_btn_logout: "🚪 ログアウト",
+        admin_title: "データ管理・スマート例文生成設定",
+        admin_sub: "7級分のGoogleシート連携およびGemini APIキー設定",
+        admin_srv_title: "会員・試験成績サーバー（Apps Script Web App URL）",
+        admin_btn_connect: "サーバー接続",
+        admin_dash_title: "受講生アカウント＆模擬試験成績管理（管理者）",
+        admin_btn_refresh: "🔄 一覧を更新",
+        admin_sheet_status: "📊 連携済みGoogleシート（7タブ）の状態",
+        admin_btn_reload: "🔄 今すぐ再読込",
+        search_placeholder: "漢字・ピンイン・意味を検索..."
+      },
+      fr: {
+        lang_bar_label: "Langue de l'interface :",
+        hero_badge: "YAOGUANGHSK • PLATEFORME D'APPRENTISSAGE ET D'EXAMENS BLANCS HSK 1–9",
+        hero_title: 'Maîtrisez le <span class="text-amber-300">HSK 1 – HSK 7-9</span> avec Méthode et Précision',
+        hero_desc: "Plateforme complète : vocabulaire classé par niveau, 10 modes d'entraînement, 8 jeux interactifs et salle d'examen blanc HSK IBT.",
+        hero_cta_login: "Se connecter / S'inscrire pour étudier →",
+        hero_cta_about: "Découvrir l'enseignant et les cours",
+        teacher_badge: "ENSEIGNANT PRINCIPAL (ADMIN)",
+        teacher_name: "YaoguangHSK • Professeur de Chinois",
+        teacher_bio: "Spécialisé dans la préparation aux examens HSK 1–6 et HSK 7-9 (IBT) : compréhension, expression orale et traduction.",
+        teacher_btn_login: "Connexion / Inscription Étudiant",
+        classes_title: "🎓 Cours Ouverts et Inscriptions",
+        classes_sub: "Connectez-vous pour accéder au lexique, aux exercices et aux examens blancs IBT.",
+        class_1_title: "Cours Fondamental HSK 1 – HSK 3",
+        class_1_desc: "Acquérir des bases solides en caractères chinois, pinyin, tons et communication courante.",
+        class_2_title: "Cours Intermédiaire–Avancé HSK 4 – HSK 6",
+        class_2_desc: "Enrichir son vocabulaire, maîtriser la lecture longue, la rédaction et la rapidité d'examen.",
+        class_3_title: "Cycle Intensif HSK 7–9 (IBT)",
+        class_3_desc: "Préparation officielle IBT : écoute, lecture, écriture, traduction (écrite/orale) et expression orale.",
+        class_4_title: "Atelier Réflexes & Jeux Linguistiques",
+        class_4_desc: "Mémorisez durablement le vocabulaire grâce à 10 modes d'entraînement et 8 jeux interactifs.",
+        btn_sync_sheet: "Synchroniser",
+        btn_voice: "Voix",
+        btn_admin: "Administration",
+        nav_learn: "Étudier HSK 1–9",
+        nav_exam: "Examen Blanc HSK",
+        nav_practice_game: "Exercices & Jeux",
+        nav_progress: "Tableau d'Honneur",
+        nav_ai_grade: "✨ Correction IA",
+        nav_speaking_club: "🎙️ Expression Orale",
+        coming_soon_tag: "(bientôt disponible)",
+        idx_hsk_title: "📚 Programme d'Étude HSK 1 – HSK 7-9",
+        idx_hsk_sub: "Sélectionnez votre niveau pour ouvrir la liste de vocabulaire et les exemples.",
+        idx_exam_title: "📜 Salle d'Examens Blancs HSK",
+        idx_exam_sub: "Choisissez un niveau d'examen pour afficher les sujets disponibles.",
+        idx_hub_title: "🎮 Centre d'Exercices et de Jeux Interactifs",
+        idx_hub_sub: "Choisissez un mode d'entraînement ou un jeu pour commencer immédiatement.",
+        hub_practice_title: "10 Modes d'Entraînement Approfondis",
+        hub_games_title: "8 Jeux Interactifs de Chinois",
+        btn_back_hsk_idx: "← Retour au programme HSK 1–9",
+        auth_title: "Portail Membre YaoguangHSK",
+        auth_sub: "Synchronisez vos progrès et résultats IBT sur tous vos appareils",
+        auth_tab_reg: "Créer un nouveau compte",
+        auth_email_lbl: "E-mail de connexion :",
+        auth_pass_lbl: "Mot de passe :",
+        auth_btn_login: "🏮 Entrer dans la classe",
+        auth_btn_reg: "✨ Créer un compte et commencer",
+        auth_btn_sync: "☁️ Synchroniser les progrès maintenant",
+        auth_btn_logout: "🚪 Se déconnecter",
+        admin_title: "Gestion des Données & Générateur d'Exemples",
+        admin_sub: "Configuration des 7 onglets Google Sheets et clé Gemini AI",
+        admin_srv_title: "Serveur Membres & Examens (Google Apps Script URL)",
+        admin_btn_connect: "Connecter",
+        admin_dash_title: "Gestion des Étudiants et Résultats d'Examens (Admin)",
+        admin_btn_refresh: "🔄 Actualiser la liste",
+        admin_sheet_status: "📊 État des 7 onglets Google Sheet connectés",
+        admin_btn_reload: "🔄 Recharger",
+        search_placeholder: "Rechercher un caractère, pinyin ou sens..."
+      }
+    };
+
+    // Bảng ánh xạ cụm từ động (cho cả giao diện học sinh & quản trị viên)
+    const DYNAMIC_PHRASE_MAP = {
+      en: {
+        "Đăng nhập / Đăng ký": "Sign In / Register",
+        "HỌC VIÊN": "STUDENT",
+        "👑 QUẢN TRỊ VIÊN (ADMIN)": "👑 ADMINISTRATOR (ADMIN)",
+        "Tất cả loại từ": "All parts of speech",
+        "Toàn bộ từ trong cấp độ": "All words in level",
+        "Trước": "Prev",
+        "Sau": "Next",
+        "Trang trước": "Previous Page",
+        "Trang sau": "Next Page",
+        "Tổng từ đã thuộc": "Total Mastered Words",
+        "Tổng điểm XP": "Total XP Earned",
+        "Danh hiệu hiện tại": "Current Rank",
+        "Xuất tiến độ (.CSV)": "Export Progress (.CSV)",
+        "Cài Đặt Giọng Đọc Tiếng Trung": "Chinese Voice Settings",
+        "Chọn giọng đọc trên thiết bị:": "Select device voice:",
+        "Làm mới": "Refresh",
+        "Tốc độ đọc mặc định (Rate):": "Default Speech Rate:",
+        "Cao độ giọng (Pitch):": "Voice Pitch:",
+        "Xong": "Done",
+        "Lưu Key": "Save Key",
+        "Vào chơi": "Play Now",
+        "Chọn trò khác": "Switch Game",
+        "Vào phòng thi": "Enter Exam Room",
+        "Chuẩn thời gian thi": "Official Exam Timing",
+        "Tất cả cấp độ": "All Levels",
+        "Chế độ luyện tập (cho phép bỏ qua thời gian nghỉ khóa màn hình)": "Practice Mode (allow skipping mandatory break screen locks)",
+        "Cấu hình GID Sheet đề thi": "Configure Exam Sheet GIDs",
+        "Tải đề từ Sheet": "Load Exams from Sheet",
+        "Đã đồng bộ trực tuyến": "Synced online",
+        "Đang dùng bộ nhớ đệm": "Using offline cache",
+        "Chưa gắn URL": "No URL set",
+        "✓ Đã thuộc": "✓ Mastered",
+        "○ Đánh dấu thuộc": "○ Mark Mastered",
+        "🔄 Đổi mẫu": "🔄 Next Example",
+        "✨ Ví dụ gợi ý tự động": "✨ Smart Auto-Generated Example",
+        "Mở danh sách từ vựng & câu ví dụ": "Open vocabulary list & example sentences",
+        "Mở danh sách đề thi mô phỏng": "Open mock exam papers"
+      },
+      zh: {
+        "Đăng nhập / Đăng ký": "登录 / 注册",
+        "HỌC VIÊN": "学员",
+        "👑 QUẢN TRỊ VIÊN (ADMIN)": "👑 管理员 (ADMIN)",
+        "Tất cả loại từ": "全部词性",
+        "Toàn bộ từ trong cấp độ": "本级别全部词汇",
+        "Trước": "上一页",
+        "Sau": "下一页",
+        "Trang trước": "上一页",
+        "Trang sau": "下一页",
+        "Tổng từ đã thuộc": "已掌握词汇总数",
+        "Tổng điểm XP": "累计经验值 XP",
+        "Danh hiệu hiện tại": "当前头衔",
+        "Xuất tiến độ (.CSV)": "导出学习进度 (.CSV)",
+        "Cài Đặt Giọng Đọc Tiếng Trung": "中文朗读语音设置",
+        "Chọn giọng đọc trên thiết bị:": "选择设备语音包：",
+        "Làm mới": "刷新",
+        "Tốc độ đọc mặc định (Rate):": "默认语速 (Rate)：",
+        "Cao độ giọng (Pitch):": "音调高低 (Pitch)：",
+        "Xong": "完成",
+        "Lưu Key": "保存密钥",
+        "Vào chơi": "开始游戏",
+        "Chọn trò khác": "切换游戏",
+        "Vào phòng thi": "进入考场",
+        "Chuẩn thời gian thi": "标准考试计时",
+        "Tất cả cấp độ": "全部等级",
+        "Chế độ luyện tập (cho phép bỏ qua thời gian nghỉ khóa màn hình)": "练习模式（允许跳过强制中场休息锁屏）",
+        "Cấu hình GID Sheet đề thi": "配置试卷 Sheet GID",
+        "Tải đề từ Sheet": "从表格加载试卷",
+        "Đã đồng bộ trực tuyến": "已在线同步",
+        "Đang dùng bộ nhớ đệm": "正在使用本地缓存",
+        "Chưa gắn URL": "未配置服务器链接",
+        "✓ Đã thuộc": "✓ 已掌握",
+        "○ Đánh dấu thuộc": "○ 标记已掌握",
+        "🔄 Đổi mẫu": "🔄 换一例句",
+        "✨ Ví dụ gợi ý tự động": "✨ 智能语法例句",
+        "Mở danh sách từ vựng & câu ví dụ": "查看本级词汇表与配套例句",
+        "Mở danh sách đề thi mô phỏng": "查看本级全真模拟试卷"
+      },
+      ru: {
+        "Đăng nhập / Đăng ký": "Вход / Регистрация",
+        "HỌC VIÊN": "СТУДЕНТ",
+        "👑 QUẢN TRỊ VIÊN (ADMIN)": "👑 АДМИНИСТРАТОР (ADMIN)",
+        "Tất cả loại từ": "Все части речи",
+        "Toàn bộ từ trong cấp độ": "Все слова уровня",
+        "Trước": "Назад",
+        "Sau": "Вперёд",
+        "Trang trước": "Предыдущая",
+        "Trang sau": "Следующая",
+        "Tổng từ đã thuộc": "Выучено слов",
+        "Tổng điểm XP": "Всего очков XP",
+        "Danh hiệu hiện tại": "Текущий ранг",
+        "Xuất tiến độ (.CSV)": "Экспорт прогресса (.CSV)",
+        "Cài Đặt Giọng Đọc Tiếng Trung": "Настройки китайской озвучки",
+        "Chọn giọng đọc trên thiết bị:": "Выберите голос устройства:",
+        "Làm mới": "Обновить",
+        "Tốc độ đọc mặc định (Rate):": "Скорость речи:",
+        "Cao độ giọng (Pitch):": "Высота голоса:",
+        "Xong": "Готово",
+        "Lưu Key": "Сохранить ключ",
+        "Vào chơi": "Играть",
+        "Chọn trò khác": "Другая игра",
+        "Vào phòng thi": "Войти в зал",
+        "Chuẩn thời gian thi": "Официальный таймер",
+        "Tất cả cấp độ": "Все уровни",
+        "Chế độ luyện tập (cho phép bỏ qua thời gian nghỉ khóa màn hình)": "Режим тренировки (разрешить пропуск перерыва)",
+        "Cấu hình GID Sheet đề thi": "Настройка GID тестов",
+        "Tải đề từ Sheet": "Загрузить тесты",
+        "Đã đồng bộ trực tuyến": "Синхронизировано онлайн",
+        "Đang dùng bộ nhớ đệm": "Используется кэш",
+        "Chưa gắn URL": "URL не задан",
+        "✓ Đã thuộc": "✓ Выучено",
+        "○ Đánh dấu thuộc": "○ Отметить выученным",
+        "🔄 Đổi mẫu": "🔄 Другой пример",
+        "✨ Ví dụ gợi ý tự động": "✨ Авто-пример по грамматике",
+        "Mở danh sách từ vựng & câu ví dụ": "Открыть список слов и примеров",
+        "Mở danh sách đề thi mô phỏng": "Открыть пробные экзамены"
+      },
+      ja: {
+        lang_noop: "",
+        "Đăng nhập / Đăng ký": "ログイン / 新規登録",
+        "HỌC VIÊN": "受講生",
+        "👑 QUẢN TRỊ VIÊN (ADMIN)": "👑 管理者 (ADMIN)",
+        "Tất cả loại từ": "すべての品詞",
+        "Toàn bộ từ trong cấp độ": "この級の全単語",
+        "Trước": "前へ",
+        "Sau": "次へ",
+        "Trang trước": "前のページ",
+        "Trang sau": "次のページ",
+        "Tổng từ đã thuộc": "習得済み単語数",
+        "Tổng điểm XP": "累計獲得 XP",
+        "Danh hiệu hiện tại": "現在の称号",
+        "Xuất tiến độ (.CSV)": "進捗を出力 (.CSV)",
+        "Cài Đặt Giọng Đọc Tiếng Trung": "中国語音声読み上げ設定",
+        "Chọn giọng đọc trên thiết bị:": "端末の音声を選択：",
+        "Làm mới": "更新",
+        "Tốc độ đọc mặc định (Rate):": "デフォルト読み上げ速度：",
+        "Cao độ giọng (Pitch):": "声の高さ (Pitch)：",
+        "Xong": "完了",
+        "Lưu Key": "キーを保存",
+        "Vào chơi": "プレイする",
+        "Chọn trò khác": "他のゲームへ",
+        "Vào phòng thi": "試験室に入る",
+        "Chuẩn thời gian thi": "公式試験時間準拠",
+        "Tất cả cấp độ": "すべての級",
+        "Chế độ luyện tập (cho phép bỏ qua thời gian nghỉ khóa màn hình)": "練習モード（休憩時間の画面ロックをスキップ可能）",
+        "Cấu hình GID Sheet đề thi": "試験シートGID設定",
+        "Tải đề từ Sheet": "シートから問題読込",
+        "Đã đồng bộ trực tuyến": "オンライン同期完了",
+        "Đang dùng bộ nhớ đệm": "キャッシュを使用中",
+        "Chưa gắn URL": "URL未設定",
+        "✓ Đã thuộc": "✓ 習得済み",
+        "○ Đánh dấu thuộc": "○ 習得済みにする",
+        "🔄 Đổi mẫu": "🔄 例文変更",
+        "✨ Ví dụ gợi ý tự động": "✨ 自動生成された文法例文",
+        "Mở danh sách từ vựng & câu ví dụ": "単語リストと例文を開く",
+        "Mở danh sách đề thi mô phỏng": "模擬試験リストを開く"
+      },
+      fr: {
+        "Đăng nhập / Đăng ký": "Connexion / Inscription",
+        "HỌC VIÊN": "ÉTUDIANT",
+        "👑 QUẢN TRỊ VIÊN (ADMIN)": "👑 ADMINISTRATEUR (ADMIN)",
+        "Tất cả loại từ": "Toutes les catégories",
+        "Toàn bộ từ trong cấp độ": "Tous les mots du niveau",
+        "Trước": "Préc.",
+        "Sau": "Suiv.",
+        "Trang trước": "Page précédente",
+        "Trang sau": "Page suivante",
+        "Tổng từ đã thuộc": "Mots maîtrisés",
+        "Tổng điểm XP": "Total XP",
+        "Danh hiệu hiện tại": "Rang actuel",
+        "Xuất tiến độ (.CSV)": "Exporter les progrès (.CSV)",
+        "Cài Đặt Giọng Đọc Tiếng Trung": "Paramètres de Voix Chinoise",
+        "Chọn giọng đọc trên thiết bị:": "Choisir la voix de l'appareil :",
+        "Làm mới": "Actualiser",
+        "Tốc độ đọc mặc định (Rate):": "Vitesse de lecture :",
+        "Cao độ giọng (Pitch):": "Hauteur de la voix :",
+        "Xong": "Terminer",
+        "Lưu Key": "Enregistrer",
+        "Vào chơi": "Jouer",
+        "Chọn trò khác": "Autre jeu",
+        "Vào phòng thi": "Entrer en salle",
+        "Chuẩn thời gian thi": "Chronomètre officiel",
+        "Tất cả cấp độ": "Tous les niveaux",
+        "Chế độ luyện tập (cho phép bỏ qua thời gian nghỉ khóa màn hình)": "Mode entraînement (autoriser à passer la pause obligatoire)",
+        "Cấu hình GID Sheet đề thi": "Configurer GID des examens",
+        "Tải đề từ Sheet": "Charger les sujets",
+        "Đã đồng bộ trực tuyến": "Synchronisé en ligne",
+        "Đang dùng bộ nhớ đệm": "Cache hors ligne actif",
+        "Chưa gắn URL": "Aucune URL",
+        "✓ Đã thuộc": "✓ Maîtrisé",
+        "○ Đánh dấu thuộc": "○ Marquer appris",
+        "🔄 Đổi mẫu": "🔄 Autre exemple",
+        "✨ Ví dụ gợi ý tự động": "✨ Exemple généré automatiquement",
+        "Mở danh sách từ vựng & câu ví dụ": "Ouvrir la liste de vocabulaire et exemples",
+        "Mở danh sách đề thi mô phỏng": "Ouvrir les sujets d'examen blanc"
+      }
+    };
+
+    function applyDomTranslationTree(rootNode) {
+      if (!rootNode || currentAppLang === "vi") return;
+      const map = DYNAMIC_PHRASE_MAP[currentAppLang];
+      if (!map) return;
+
+      // Bảo vệ tuyệt đối: Không dịch nội dung học thuật tiếng Trung, từ vựng, bài tập, game và đề thi IBT
+      const PROTECTED_SELECTOR = "#exam-room-wrapper, #exam-break-overlay, #exam-utility-modal, #exam-result-wrapper, #vocab-grid, #practice-arena, #game-stage-body, .font-hanzi";
+      if (rootNode.matches && rootNode.matches(PROTECTED_SELECTOR)) return;
+      if (rootNode.closest && rootNode.closest(PROTECTED_SELECTOR)) return;
+
+      const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, null);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (!node.parentElement) continue;
+        if (node.parentElement.closest(PROTECTED_SELECTOR) || node.parentElement.closest("#lang-switcher-pills")) continue;
+        if (node.parentElement.tagName === "SCRIPT" || node.parentElement.tagName === "STYLE") continue;
+
+        const raw = node.nodeValue;
+        const trimmed = raw.trim();
+        if (!trimmed) continue;
+
+        if (map[trimmed]) {
+          node.nodeValue = raw.replace(trimmed, map[trimmed]);
+        } else {
+          for (const [viKey, transVal] of Object.entries(map)) {
+            if (viKey.length >= 6 && trimmed.includes(viKey)) {
+              node.nodeValue = raw.replace(viKey, transVal);
+              break;
+            }
+          }
+        }
+      }
+    }
+
+    let i18nObserver = null;
+    function ensureI18nObserver() {
+      if (i18nObserver || typeof MutationObserver === "undefined") return;
+      i18nObserver = new MutationObserver((mutations) => {
+        if (currentAppLang === "vi") return;
+        for (const m of mutations) {
+          m.addedNodes.forEach(n => {
+            if (n.nodeType === 1) applyDomTranslationTree(n);
+          });
+        }
+      });
+      i18nObserver.observe(document.body, { childList: true, subtree: true });
+    }
+
+    function setAppLanguage(lang, silent = false) {
+      if (!I18N_DICT[lang]) lang = "vi";
+      const prevLang = currentAppLang;
+      currentAppLang = lang;
+      try {
+        localStorage.setItem(APP_LANG_STORAGE_KEY, lang);
+      } catch (e) {}
+
+      // Cập nhật trạng thái nút chọn ngôn ngữ
+      document.querySelectorAll("[data-lang-btn]").forEach(btn => {
+        const isAct = btn.dataset.langBtn === lang;
+        btn.className = isAct
+          ? "px-2 py-0.5 rounded-lg font-extrabold text-[11px] transition bg-lanternRed text-white border border-amber-300/60 shadow-2xs"
+          : "px-2 py-0.5 rounded-lg font-bold text-[11px] transition bg-white/10 hover:bg-white/20 text-amber-100";
+      });
+
+      // Nếu quay lại tiếng Việt từ ngôn ngữ khác, tải lại để khôi phục 100% chuỗi gốc chuẩn xác
+      if (lang === "vi" && prevLang !== "vi" && !silent) {
+        location.reload();
+        return;
+      }
+
+      const dict = I18N_DICT[lang] || I18N_DICT.vi;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      const searchInp = document.getElementById("global-search");
+      if (searchInp && dict.search_placeholder) {
+        searchInp.placeholder = dict.search_placeholder;
+      }
+
+      if (lang !== "vi") {
+        ensureI18nObserver();
+        applyDomTranslationTree(document.body);
+      }
+
+      if (!silent) {
+        const langNames = {
+          vi: "Tiếng Việt",
+          en: "English",
+          zh: "中文（简体）",
+          ru: "Русский язык",
+          ja: "日本語",
+          fr: "Français"
+        };
+        showToast(`🌐 ${langNames[lang]}`, "lantern");
+      }
+    }
+
+    // Khởi chạy ngôn ngữ đã lưu ngay khi mở trang
+    setTimeout(() => {
+      setAppLanguage(currentAppLang, true);
+    }, 60);
 
   </script>
 </body>
