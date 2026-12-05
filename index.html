@@ -4830,6 +4830,36 @@
       return clusters;
     }
 
+    function getSpeakingDurationSeconds(qNo) {
+      const n = String(qNo || "").trim();
+      if (n === "88" || n === "89") return 30;
+      if (n === "90") return 120;
+      if (n === "91") return 180;
+      return 180;
+    }
+
+    function isSpeakingPromptAudioQuestion(qNo) {
+      const n = String(qNo || "").trim();
+      return n === "88" || n === "89" || n === "90" || n === "91";
+    }
+
+    function isSpeakingLockedQuestion(qNo) {
+      const n = String(qNo || "").trim();
+      return n === "88" || n === "89" || n === "90" || n === "91";
+    }
+
+    function hasCompletedSpeakingQuestion(qNo) {
+      if (!activeExamSession) return false;
+      activeExamSession.lockedSpeakDone = activeExamSession.lockedSpeakDone || {};
+      return Boolean(activeExamSession.lockedSpeakDone[String(qNo || "").trim()]);
+    }
+
+    function markSpeakingQuestionDone(qNo) {
+      if (!activeExamSession) return;
+      activeExamSession.lockedSpeakDone = activeExamSession.lockedSpeakDone || {};
+      activeExamSession.lockedSpeakDone[String(qNo || "").trim()] = true;
+    }
+
     function startExamSession(examId) {
       clearExamTimers();
       stopSpeakQuestionTimerAndRecorder();
@@ -4852,6 +4882,8 @@
         clusterIdx: 0,
         answers: {},
         audioRecordings: {},
+        lockedSpeakDone: {},
+        autoSpeakStarted: {},
         aiGrades: {},
         fontScaleIdx: 1,
         stageSecondsLeft: stages[0].minutes * 60,
@@ -4895,7 +4927,12 @@
           clearExamTimers();
           return;
         }
-        activeExamSession.stageSecondsLeft--;
+        const curSt = activeExamSession.stages[activeExamSession.stageIdx];
+        const curCl = curSt && curSt.clusters[activeExamSession.clusterIdx];
+        const isInTimedSpeakQ = curCl && curCl.questions && curCl.questions.some(qq => isSpeakingLockedQuestion(qq.Question_No));
+        if (!isInTimedSpeakQ) {
+          activeExamSession.stageSecondsLeft--;
+        }
         const timerEl = document.getElementById("exam-section-timer");
         const barEl = document.getElementById("exam-timer-bar");
         if (timerEl) timerEl.textContent = formatMMSS(activeExamSession.stageSecondsLeft);
@@ -4936,8 +4973,11 @@
             ${st.clusters.map((cl, cIdx) => {
               const activeCl = cIdx === s.clusterIdx;
               const allDone = cl.questions.every(q => (s.answers[q.Question_No] || "").trim().length > 0);
+              const clLockedDone = cl.questions.some(q => isSpeakingLockedQuestion(q.Question_No) && hasCompletedSpeakingQuestion(q.Question_No));
+              const curLockedActive = cluster.questions.some(q => isSpeakingLockedQuestion(q.Question_No) && !hasCompletedSpeakingQuestion(q.Question_No));
+              const disabledCl = (clLockedDone || (curLockedActive && cIdx < s.clusterIdx));
               return `
-                <button onclick="jumpToExamCluster(${cIdx})"
+                <button ${disabledCl ? "disabled" : ""} onclick="jumpToExamCluster(${cIdx})"
                   class="w-full px-2.5 py-1.5 rounded-lg text-left font-bold flex items-center justify-between transition ${
                     activeCl
                       ? "bg-lanternRed text-white shadow-2xs"
@@ -5083,24 +5123,23 @@
 
       const speakPromptBar = document.getElementById("exam-speak-prompt-audio-bar");
       const speakPromptPlayer = document.getElementById("exam-speak-prompt-player");
-      if (stage.skill === "Nói" && speakPromptBar && speakPromptPlayer) {
+      const hasPromptAudioQ = stage.skill === "Nói" && cluster.questions.some(qq => isSpeakingPromptAudioQuestion(qq.Question_No));
+      if (hasPromptAudioQ && speakPromptBar && speakPromptPlayer) {
         speakPromptBar.classList.remove("hidden");
-        const qNoList = cluster.questions.map(qq => qq.Question_No);
-        const primaryQNo = qNoList[0] || "";
         const rawSpeakMedia = (cluster.mediaUrl || "").trim();
         const speakCandidates = rawSpeakMedia
           ? [
               convertDriveShareToDirectAudio(rawSpeakMedia),
-              `audio/hsk79_sample01_speak_q${primaryQNo}.m4a`,
-              `audio/hsk79_sample01_speak_q${primaryQNo}.mp3`,
-              `audio/hsk79_sample01_speak.m4a`,
-              `audio/hsk79_sample01_speak.mp3`
+              "audio/hsk79_sample01_speak.m4a",
+              "hsk79_sample01_speak.m4a",
+              "audio/hsk79_sample01_speak.mp3",
+              "hsk79_sample01_speak.mp3"
             ]
           : [
-              `audio/hsk79_sample01_speak_q${primaryQNo}.m4a`,
-              `audio/hsk79_sample01_speak_q${primaryQNo}.mp3`,
-              `audio/hsk79_sample01_speak.m4a`,
-              `audio/hsk79_sample01_speak.mp3`
+              "audio/hsk79_sample01_speak.m4a",
+              "hsk79_sample01_speak.m4a",
+              "audio/hsk79_sample01_speak.mp3",
+              "hsk79_sample01_speak.mp3"
             ];
 
         bindLockedPromptAudio(speakPromptPlayer, speakCandidates, {
@@ -5258,24 +5297,36 @@
           `;
         } else if (q.Question_Type === "SPEAK") {
           const recMeta = (activeExamSession && activeExamSession.audioRecordings && activeExamSession.audioRecordings[qNo]) || null;
+          const totalSec = getSpeakingDurationSeconds(qNo);
+          const isLockedQ = isSpeakingLockedQuestion(qNo);
+          const ruleDesc = String(qNo).trim() === "88"
+            ? "口语第二部分 • 第88题：限时 30 秒作答，时间到自动跳转下一题（不可返回）"
+            : String(qNo).trim() === "89"
+              ? "口语第二部分 • 第89题：限时 30 秒作答，时间到自动跳转下一题（不可返回）"
+              : String(qNo).trim() === "90"
+                ? "口语第二部分 • 第90题：限时 2 分钟（02:00）作答，时间到自动跳转下一题（不可返回）"
+                : String(qNo).trim() === "91"
+                  ? "口语第三部分 • 第91题：限时 3 分钟（03:00）作答，时间到自动结束口试（不可返回）"
+                  : "录音作答（每题共3分钟：1分钟看题 + 2分钟录音，结束后自动跳转下一题）";
           inputControlHtml = `
             <div class="pt-2 space-y-2.5" id="speak-recorder-panel-${qNo}">
               <div class="p-3.5 rounded-2xl bg-paperWarm border border-imperialGold/70 flex flex-wrap items-center justify-between gap-2">
                 <div class="space-y-0.5">
-                  <div class="text-xs font-extrabold text-lanternDark">🎙️ 录音作答（每题共3分钟：1分钟看题 + 2分钟录音翻译，结束后自动跳转下一题）</div>
-                  <div id="speak-phase-label-${qNo}" class="text-[11px] font-bold text-lanternRed">阶段提示：准备作答（共 03:00）</div>
+                  <div class="text-xs font-extrabold text-lanternDark">🎙️ ${escapeHtml(ruleDesc)}</div>
+                  <div id="speak-phase-label-${qNo}" class="text-[11px] font-bold text-lanternRed">阶段提示：正在计时作答（共 ${formatMMSS(totalSec)}）</div>
                 </div>
-                <div class="font-mono text-lg font-black text-lanternRed bg-white px-3 py-1 rounded-xl border border-lanternRed/40" id="speak-countdown-${qNo}">03:00</div>
+                <div class="font-mono text-lg font-black text-lanternRed bg-white px-3 py-1 rounded-xl border border-lanternRed/40" id="speak-countdown-${qNo}">${formatMMSS(totalSec)}</div>
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <button id="speak-start-btn-${qNo}" onclick="startExamSpeakQuestionTimer('${qNo}')"
                   class="px-4 py-2 rounded-xl bg-lanternRed hover:bg-lanternDark text-white text-xs font-extrabold shadow">
-                  🎤 开始本阶段（1分钟看题 + 2分钟录音）
+                  🎤 重新开始计时录音
                 </button>
+                ${isLockedQ ? "" : `
                 <button id="speak-stop-btn-${qNo}" onclick="stopExamSpeakRecordingNow('${qNo}', true)"
                   class="px-3.5 py-2 rounded-xl bg-stone-700 hover:bg-stone-800 text-white text-xs font-bold">
                   ⏹ 结束并保存录音
-                </button>
+                </button>`}
                 <span id="speak-rec-status-${qNo}" class="text-xs font-bold text-emerald-700">
                   ${recMeta ? `✓ 已保存录音（${escapeHtml(recMeta.durationText || "")}）` : ""}
                 </span>
@@ -5303,12 +5354,47 @@
       qContainer.innerHTML = topContextHtml + questionsHtml;
       qContainer.scrollTop = 0;
 
+      const autoSpeakQ = cluster.questions.find(qq => qq.Question_Type === "SPEAK" && isSpeakingLockedQuestion(qq.Question_No));
+      if (autoSpeakQ) {
+        const qKey = String(autoSpeakQ.Question_No).trim();
+        if (!hasCompletedSpeakingQuestion(qKey)) {
+          const spAudio = document.getElementById("exam-speak-prompt-player");
+          const waitForPromptAudioThenStart = () => {
+            if (!activeExamSession || activeExamSession.finished) return;
+            const curStNow = activeExamSession.stages[activeExamSession.stageIdx];
+            const curClNow = curStNow && curStNow.clusters[activeExamSession.clusterIdx];
+            if (!curClNow || !curClNow.questions.some(qq => String(qq.Question_No).trim() === qKey)) return;
+
+            const audioStillPlaying = spAudio && spAudio.dataset.examEnded !== "1" && spAudio.dataset.noAudio !== "1" && !spAudio.ended;
+            if (audioStillPlaying) {
+              const phaseEl = document.getElementById(`speak-phase-label-${qKey}`);
+              if (phaseEl) {
+                phaseEl.textContent = `🎧 正在播放口试录音，听完后自动开始第${qKey}题计时（${formatMMSS(getSpeakingDurationSeconds(qKey))}）...`;
+              }
+              spAudio.addEventListener("ended", () => {
+                setTimeout(() => {
+                  if (activeExamSession && !activeExamSession.finished && !hasCompletedSpeakingQuestion(qKey)) {
+                    startExamSpeakQuestionTimer(qKey);
+                  }
+                }, 200);
+              }, { once: true });
+            } else {
+              startExamSpeakQuestionTimer(qKey);
+            }
+          };
+          setTimeout(waitForPromptAudioThenStart, 250);
+        }
+      }
+
       const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().length > 0).length;
       document.getElementById("exam-answered-counter").textContent =
         `已作答：${totalAnswered} / ${s.allQuestions.length} 题`;
 
       const prevBtn = document.getElementById("exam-prev-cluster-btn");
-      prevBtn.disabled = s.clusterIdx === 0;
+      const curHasLockedSpeak = cluster.questions.some(q => isSpeakingLockedQuestion(q.Question_No));
+      const prevCl = s.clusterIdx > 0 ? stage.clusters[s.clusterIdx - 1] : null;
+      const prevWasLockedDone = prevCl ? prevCl.questions.some(q => isSpeakingLockedQuestion(q.Question_No) && hasCompletedSpeakingQuestion(q.Question_No)) : false;
+      prevBtn.disabled = s.clusterIdx === 0 || curHasLockedSpeak || prevWasLockedDone;
 
       const isLastClusterInStage = s.clusterIdx >= stage.clusters.length - 1;
       const isLastStage = s.stageIdx >= s.stages.length - 1;
@@ -5327,9 +5413,14 @@
       }
     }
 
-    // Ghi âm câu dịch nói / khẩu ngữ: Tổng 180s (60s đọc đề -> 120s ghi âm), hết 180s tự động chuyển câu tiếp theo
+    // Ghi âm câu dịch nói / khẩu ngữ: Câu 88 (30s), Câu 89 (30s), Câu 90 (2p = 120s); hết giờ tự chuyển câu tiếp theo và khóa quay lại
     async function startExamSpeakQuestionTimer(qNo) {
       if (!activeExamSession) return;
+      const spAudio = document.getElementById("exam-speak-prompt-player");
+      if (spAudio && !spAudio.paused && !spAudio.ended && spAudio.dataset.examEnded !== "1") {
+        showToast("⏳ 请先听完口试录音，录音结束后将自动开始作答计时！", "gold");
+        return;
+      }
       stopSpeakQuestionTimerAndRecorder();
       activeRecordingQNo = qNo;
 
@@ -5337,7 +5428,9 @@
       const clockEl = document.getElementById(`speak-countdown-${qNo}`);
       const statusEl = document.getElementById(`speak-rec-status-${qNo}`);
 
-      let remainingSec = 180; // 3 phút tổng cộng: 60s đọc đề + 120s ghi âm dịch
+      const totalAllocated = getSpeakingDurationSeconds(qNo);
+      const isDirectSpeakTimed = isSpeakingLockedQuestion(qNo);
+      let remainingSec = totalAllocated;
       let recordingStarted = false;
 
       async function beginMicrophoneCapture() {
@@ -5371,7 +5464,9 @@
                 durationText: "录音已保存",
                 recordedAt: new Date().toISOString()
               };
-              setExamAnswer(qNo, `[录音文件: ${fileName}]`, true);
+              if (!(activeExamSession.answers[qNo] || "").trim()) {
+                setExamAnswer(qNo, `[录音文件: ${fileName}]`, true);
+              }
               const previewWrap = document.getElementById(`speak-preview-wrap-${qNo}`);
               const previewAudio = document.getElementById(`speak-preview-audio-${qNo}`);
               if (previewWrap && previewAudio && typeof base64Audio === "string") {
@@ -5383,7 +5478,7 @@
             reader.readAsDataURL(blob);
           };
           activeMediaRecorder.start();
-          if (statusEl) statusEl.textContent = "🔴 正在录音中（2分钟翻译时段）...";
+          if (statusEl) statusEl.textContent = "🔴 正在录音中...";
         } catch (err) {
           if (statusEl) statusEl.textContent = "⚠️ 未授权麦克风权限";
         }
@@ -5391,12 +5486,13 @@
 
       function updateSpeakHud() {
         if (clockEl) clockEl.textContent = formatMMSS(remainingSec);
-        if (remainingSec > 120) {
-          // Phút thứ 1 (180s -> 121s): 1 phút đọc đề
+        if (isDirectSpeakTimed) {
+          if (!recordingStarted) beginMicrophoneCapture();
+          if (phaseEl) phaseEl.textContent = `第${qNo}题作答计时中（剩余 ${formatMMSS(remainingSec)}，时间到自动跳转下一题）`;
+        } else if (remainingSec > 120) {
           const readLeft = remainingSec - 120;
           if (phaseEl) phaseEl.textContent = `阶段 1/2：读题准备中（剩余 ${readLeft} 秒后开始录音）`;
         } else {
-          // 2 phút tiếp theo (120s -> 0s): ghi âm dịch
           if (!recordingStarted) beginMicrophoneCapture();
           if (phaseEl) phaseEl.textContent = `阶段 2/2：正在录音翻译（剩余 ${formatMMSS(remainingSec)}）`;
         }
@@ -5407,10 +5503,22 @@
         remainingSec--;
         updateSpeakHud();
         if (remainingSec <= 0) {
+          markSpeakingQuestionDone(qNo);
+          if (!(activeExamSession.answers[qNo] || "").trim()) {
+            setExamAnswer(qNo, `[已完成第${qNo}题口语作答]`, true);
+          }
           stopSpeakQuestionTimerAndRecorder();
           setTimeout(() => {
-            navigateExamCluster(1);
-          }, 500);
+            if (!activeExamSession || activeExamSession.finished) return;
+            const st = activeExamSession.stages[activeExamSession.stageIdx];
+            const isLastCl = st && activeExamSession.clusterIdx >= st.clusters.length - 1;
+            const isLastSt = activeExamSession.stageIdx >= activeExamSession.stages.length - 1;
+            if (isLastCl && isLastSt) {
+              finalizeAndGradeExam();
+            } else {
+              navigateExamCluster(1);
+            }
+          }, 350);
         }
       }, 1000);
     }
@@ -5463,15 +5571,38 @@
 
     function jumpToExamCluster(cIdx) {
       if (!activeExamSession) return;
+      const stage = activeExamSession.stages[activeExamSession.stageIdx];
+      const curCluster = stage.clusters[activeExamSession.clusterIdx];
+      const targetCluster = stage.clusters[cIdx];
+      if (!targetCluster) return;
+      if (targetCluster.questions.some(q => isSpeakingLockedQuestion(q.Question_No) && hasCompletedSpeakingQuestion(q.Question_No))) {
+        return;
+      }
+      if (curCluster && curCluster.questions.some(q => isSpeakingLockedQuestion(q.Question_No) && !hasCompletedSpeakingQuestion(q.Question_No)) && cIdx < activeExamSession.clusterIdx) {
+        return;
+      }
       activeExamSession.clusterIdx = cIdx;
       renderExamRoom();
     }
 
     function navigateExamCluster(delta) {
       if (!activeExamSession) return;
-      stopSpeakQuestionTimerAndRecorder();
       const stage = activeExamSession.stages[activeExamSession.stageIdx];
+      const curCluster = stage.clusters[activeExamSession.clusterIdx];
+      if (delta < 0 && curCluster && curCluster.questions.some(q => isSpeakingLockedQuestion(q.Question_No))) {
+        return;
+      }
       const nextIdx = activeExamSession.clusterIdx + delta;
+      if (nextIdx < 0 && stage.clusters[0] && stage.clusters[0].questions.some(q => isSpeakingLockedQuestion(q.Question_No) && hasCompletedSpeakingQuestion(q.Question_No))) {
+        return;
+      }
+      if (nextIdx >= 0 && nextIdx < stage.clusters.length) {
+        const nextCl = stage.clusters[nextIdx];
+        if (delta < 0 && nextCl.questions.some(q => isSpeakingLockedQuestion(q.Question_No) && hasCompletedSpeakingQuestion(q.Question_No))) {
+          return;
+        }
+      }
+      stopSpeakQuestionTimerAndRecorder();
       if (nextIdx >= 0 && nextIdx < stage.clusters.length) {
         activeExamSession.clusterIdx = nextIdx;
         renderExamRoom();
@@ -5868,17 +5999,21 @@
       audioEl.dataset.loadedSrc = joinedKey;
       audioEl.dataset.maxReachedTime = "0";
       audioEl.dataset.examEnded = "";
+      audioEl.dataset.noAudio = "";
       audioEl.muted = false;
       audioEl.volume = 1.0;
       audioEl.playbackRate = 1.0;
 
       const tryAt = (idx) => {
         if (idx >= candidateSources.length) {
+          audioEl.dataset.noAudio = "1";
+          audioEl.dataset.examEnded = "1";
+          audioEl.dispatchEvent(new Event("ended"));
           if (statusBadge) {
             statusBadge.textContent = "未找到音频";
             statusBadge.className = "px-2 py-0.5 rounded bg-rose-700 text-white text-[10px] font-extrabold shrink-0";
           }
-          if (noteEl) noteEl.textContent = "未检测到音频文件";
+          if (noteEl) noteEl.textContent = "未检测到音频文件，直接进入作答计时";
           return;
         }
         const src = candidateSources[idx];
