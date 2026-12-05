@@ -4904,19 +4904,19 @@
     }
 
     function parseSingleLineHanziPinyin(lineStr) {
-      const s = String(lineStr || "").trim();
-      // Pattern 1: "Hanzi (Pinyin)" with parentheses
-      const mParen = s.match(/^(.+?[\u4e00-\u9fff][^()（）]*?)\s*[（(]\s*([A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ0-9\s.,!?;:'"\-]+?)\s*[）)]\s*$/);
+      const s = String(lineStr || "").replace(/\u00a0/g, " ").trim();
+      // Pattern 1: "Hanzi (Pinyin)" with parentheses — works for 1-char and multi-char Hanzi (e.g. "叫 (jiào)", "上午 (shàngwǔ)")
+      const mParen = s.match(/^(.*?[\u4e00-\u9fff][^()（）]*?)\s*[（(]\s*([A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ0-9\s.,!?;:'"\-]+?)\s*[）)]\s*$/);
       if (mParen && hasLatinPinyinChars(mParen[2]) && !hasChineseChars(mParen[2])) {
         return { hz: mParen[1].trim(), py: mParen[2].trim() };
       }
-      // Pattern 2: Same-line "Pinyin first   Hanzi second" (e.g. "A: Nǐ shuō shénme? Wǒ méi tīngjiàn. A：你说什么？我没听见。")
-      const mPyBeforeHz = s.match(/^([A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ0-9\s:：.,!?;:'"()（）\-]+?)\s+((?:[A-Za-z][:：]\s*)?[\u4e00-\u9fff].+)$/);
+      // Pattern 2: Same-line "Pinyin first   Hanzi second" (supports ASCII A-Z and fullwidth Ａ-Ｚ speaker labels, with or without space)
+      const mPyBeforeHz = s.match(/^([A-Za-zＡ-Ｚａ-ｚāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ0-9\s:：.,!?;:'"()（）\-]+?)\s*((?:[A-Za-zＡ-Ｚａ-ｚ]\s*[:：]\s*)?[\u4e00-\u9fff].+)$/);
       if (mPyBeforeHz && hasLatinPinyinChars(mPyBeforeHz[1]) && !hasChineseChars(mPyBeforeHz[1]) && hasChineseChars(mPyBeforeHz[2])) {
         return { hz: mPyBeforeHz[2].trim(), py: mPyBeforeHz[1].trim() };
       }
       // Pattern 3: Same-line "Hanzi first   Pinyin second" (without parentheses)
-      const mHzBeforePy = s.match(/^((?:[A-Za-z][:：]\s*)?[\u4e00-\u9fff][^A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ]*?[.!?。！？])\s+([A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ0-9\s:：.,!?;:'"()（）\-]+)$/);
+      const mHzBeforePy = s.match(/^((?:[A-Za-zＡ-Ｚａ-ｚ]\s*[:：]\s*)?[\u4e00-\u9fff][^A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ]*?[.!?。！？])\s*([A-Za-zＡ-Ｚａ-ｚāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ0-9\s:：.,!?;:'"()（）\-]+)$/);
       if (mHzBeforePy && hasChineseChars(mHzBeforePy[1]) && hasLatinPinyinChars(mHzBeforePy[2]) && !hasChineseChars(mHzBeforePy[2])) {
         return { hz: mHzBeforePy[1].trim(), py: mHzBeforePy[2].trim() };
       }
@@ -4924,7 +4924,7 @@
     }
 
     function formatHanziFirstHtml(rawText, extraCls = "") {
-      const txt = String(rawText || "").trim();
+      const txt = String(rawText || "").replace(/<br\s*\/?>/gi, "\n").replace(/\u00a0/g, " ").trim();
       if (!txt || isPlaceholderToken(txt)) return "";
 
       const lines = txt.split(/[\r\n\u2028\u2029]+/).map(l => l.trim()).filter(Boolean);
