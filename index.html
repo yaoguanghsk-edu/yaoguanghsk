@@ -4522,7 +4522,7 @@
     let allExamQuestions = [...EMBEDDED_HSK79_SAMPLE];
     let selectedExamLevelFilter = "ALL";
     let examConfig = {
-      examSheetGid: "476992470",
+      examSheetGid: "162403973",
       candidateName: "",
       candidateEmail: "",
       candidateGender: "",
@@ -4550,8 +4550,15 @@
     function loadExamConfig() {
       try {
         const raw = localStorage.getItem("yaoguang_exam_config_v2");
-        if (raw) examConfig = { ...examConfig, ...JSON.parse(raw) };
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (!parsed.examSheetGid || parsed.examSheetGid === "476992470") {
+            parsed.examSheetGid = "162403973";
+          }
+          examConfig = { ...examConfig, ...parsed };
+        }
       } catch (e) {}
+      if (!examConfig.examSheetGid) examConfig.examSheetGid = "162403973";
     }
 
     function saveExamConfig() {
@@ -4597,37 +4604,45 @@
       if (badge && isCurrentUserAdmin()) badge.textContent = "• Đang tải dữ liệu đề thi...";
       try {
         const basePub = BASE_PUBLISHED_CSV.replace("?output=csv", "");
-        const candidateUrls = [];
-        if (examConfig.examSheetGid && examConfig.examSheetGid.trim()) {
-          candidateUrls.push(`${basePub}?gid=${encodeURIComponent(examConfig.examSheetGid.trim())}&single=true&output=csv`);
-        }
-        candidateUrls.push(`${basePub}?sheet=DE_THI_HSK&output=csv`);
+        const activeGid = (examConfig.examSheetGid && examConfig.examSheetGid.trim()) || "162403973";
+        const gidsToCheck = Array.from(new Set([activeGid, "162403973", "476992470"]));
+        const collectedFromGids = [];
+        const seenExamIds = new Set();
 
-        for (const url of candidateUrls) {
-          const res = await fetch(url, { cache: "no-store" });
-          if (!res.ok) continue;
-          const text = await res.text();
-          const rows = parseCSVRows(text);
-          if (rows.length > 1) {
-            const hdr = rows[0].map(h => h.trim());
-            if (hdr.includes("Exam_ID") && hdr.includes("Question_No")) {
-              const parsed = [];
-              for (let r = 1; r < rows.length; r++) {
-                if (!rows[r] || rows[r].every(c => !c)) continue;
-                const obj = {};
-                hdr.forEach((h, idx) => { obj[h] = (rows[r][idx] || "").trim(); });
-                if (obj.Exam_ID && obj.Question_No) parsed.push(sanitizeExamQuestionRow(obj));
-              }
-              if (parsed.length > 0) {
-                allExamQuestions = parsed;
-                if (badge && isCurrentUserAdmin()) badge.textContent = `• Sẵn sàng ${parsed.length} câu hỏi đề thi`;
-                if (notify && isCurrentUserAdmin()) showToast(`✅ Đã tải ${parsed.length} câu hỏi đề thi từ Google Sheet!`, "lantern");
-                renderExamLobby();
-                renderExamIndexGrid();
-                return;
+        for (const gid of gidsToCheck) {
+          const url = `${basePub}?gid=${encodeURIComponent(gid)}&single=true&output=csv`;
+          try {
+            const res = await fetch(url, { cache: "no-store" });
+            if (!res.ok) continue;
+            const text = await res.text();
+            const rows = parseCSVRows(text);
+            if (rows.length > 1) {
+              const hdr = rows[0].map(h => h.trim());
+              if (hdr.includes("Exam_ID") && hdr.includes("Question_No")) {
+                for (let r = 1; r < rows.length; r++) {
+                  if (!rows[r] || rows[r].every(c => !c)) continue;
+                  const obj = {};
+                  hdr.forEach((h, idx) => { obj[h] = (rows[r][idx] || "").trim(); });
+                  if (!obj.Level && /^HSK1/i.test(String(obj.Exam_ID || ""))) obj.Level = "1";
+                  if (obj.Exam_ID && obj.Question_No) {
+                    const cleanQ = sanitizeExamQuestionRow(obj);
+                    collectedFromGids.push(cleanQ);
+                    seenExamIds.add(cleanQ.Exam_ID);
+                  }
+                }
               }
             }
-          }
+          } catch (innerErr) {}
+        }
+
+        if (collectedFromGids.length > 0) {
+          const fallbackOthers = EMBEDDED_HSK79_SAMPLE.filter(q => !seenExamIds.has(q.Exam_ID));
+          allExamQuestions = [...collectedFromGids, ...fallbackOthers];
+          if (badge && isCurrentUserAdmin()) badge.textContent = `• Sẵn sàng ${allExamQuestions.length} câu hỏi đề thi`;
+          if (notify && isCurrentUserAdmin()) showToast(`✅ Đã tải ${collectedFromGids.length} câu hỏi đề thi từ Google Sheet!`, "lantern");
+          renderExamLobby();
+          renderExamIndexGrid();
+          return;
         }
         throw new Error("Fallback to embedded sample");
       } catch (e) {
@@ -6080,7 +6095,7 @@
       examConfig.candidateEmail = document.getElementById("cfg-cand-email").value.trim();
       examConfig.candidateGender = document.getElementById("cfg-cand-gender").value.trim();
       examConfig.candidateCountry = document.getElementById("cfg-cand-country").value.trim();
-      examConfig.examSheetGid = document.getElementById("cfg-exam-gid").value.trim() || "476992470";
+      examConfig.examSheetGid = document.getElementById("cfg-exam-gid").value.trim() || "162403973";
       saveExamConfig();
       closeExamUtilityModal();
       syncExamSheetData(true);
