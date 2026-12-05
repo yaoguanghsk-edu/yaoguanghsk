@@ -4816,31 +4816,46 @@
       return result;
     }
 
+    function isExamExampleRow(q) {
+      if (!q) return false;
+      const t = String(q.Question_Type || "").trim().toUpperCase();
+      const no = String(q.Question_No || "").trim();
+      return t === "EXAMPLE" || no === "例如" || no.startsWith("例如");
+    }
+
     function groupQuestionsIntoClusters(qs) {
       const clusters = [];
       let current = null;
 
       qs.forEach((q, idx) => {
+        const isEx = isExamExampleRow(q);
         const qNo = parseInt(q.Question_No, 10) || (idx + 1);
         const hasNewPassage = (q.Passage || "").trim().length > 0;
 
         let startNew = false;
         if (!current) {
           startNew = true;
+        } else if (current.part !== (q.Part || q.Skill)) {
+          startNew = true;
+        } else if (isEx) {
+          // Example row starts a new cluster for that part
+          startNew = true;
         } else if (q.Skill === "Nghe") {
-          if ([6, 11, 17, 23, 29, 35].includes(qNo) || current.questions.length >= 6) startNew = true;
+          const realCount = current.questions.filter(x => !isExamExampleRow(x)).length;
+          if ([6, 11, 17, 23, 29, 35].includes(qNo) || realCount >= 6) startNew = true;
         } else if (q.Skill === "Đọc") {
-          if (hasNewPassage) startNew = true;
+          if (hasNewPassage && current.questions.some(x => !isExamExampleRow(x))) startNew = true;
         } else {
           startNew = true;
         }
 
         if (startNew) {
-          const firstNo = q.Question_No;
+          const realQs = isEx ? [] : [q];
+          const firstNo = realQs[0] ? realQs[0].Question_No : q.Question_No;
           current = {
-            id: `CL_${qNo}`,
+            id: `CL_${q.Part || q.Skill}_${qNo}_${idx}`,
             part: q.Part || q.Skill,
-            label: `第${firstNo}题`,
+            label: realQs.length > 0 ? `第${firstNo}题` : "例题",
             passage: q.Passage || "",
             mediaUrl: q.Media_URL || "",
             questions: [q]
@@ -4848,9 +4863,14 @@
           clusters.push(current);
         } else {
           current.questions.push(q);
+          if (!current.passage && q.Passage) current.passage = q.Passage;
           if (!current.mediaUrl && q.Media_URL) current.mediaUrl = q.Media_URL;
-          const firstNo = current.questions[0].Question_No;
-          current.label = `第${firstNo}–${q.Question_No}题`;
+          const realQs = current.questions.filter(x => !isExamExampleRow(x));
+          if (realQs.length > 0) {
+            const firstNo = realQs[0].Question_No;
+            const lastNo = realQs[realQs.length - 1].Question_No;
+            current.label = firstNo === lastNo ? `第${firstNo}题` : `第${firstNo}–${lastNo}题`;
+          }
         }
       });
 
@@ -5083,13 +5103,11 @@
       if (stage.skill === "Nghe") {
         audioBar.classList.remove("hidden");
         const rawMedia = (cluster.mediaUrl || s.globalAudioUrl || "").trim();
-        const candidateSources = rawMedia
+        const isHsk1Exam = String(s.level || "").trim() === "1" || /^HSK1/i.test(String(s.examId || "").trim());
+        const defaultAudioList = isHsk1Exam
           ? [
-              convertDriveShareToDirectAudio(rawMedia),
-              "audio/hsk79_sample01.m4a",
-              "hsk79_sample01.m4a",
-              "audio/hsk79_sample01.mp3",
-              "hsk79_sample01.mp3"
+              "audio/hsk1_sample01.mp3",
+              "hsk1_sample01.mp3"
             ]
           : [
               "audio/hsk79_sample01.m4a",
@@ -5097,6 +5115,12 @@
               "audio/hsk79_sample01.mp3",
               "hsk79_sample01.mp3"
             ];
+        const candidateSources = rawMedia
+          ? [
+              convertDriveShareToDirectAudio(rawMedia),
+              ...defaultAudioList
+            ]
+          : defaultAudioList;
 
         const joinedKey = candidateSources.join("|");
         if (audioPlayer.dataset.loadedSrc !== joinedKey) {
@@ -5311,7 +5335,7 @@
               <div class="text-[11px] font-extrabold text-lanternRed flex items-center justify-between">
                 <span>📜 考试材料（${escapeHtml(cluster.label)}）</span>
               </div>
-              <div class="${isTranslationVi ? 'font-sans' : 'font-hanzi'} ${fClass} text-inkCharcoal leading-relaxed whitespace-pre-line">${escapeHtml((cluster.passage || "").replace(/\s*【配图说明[^】]*】/g, ""))}</div>
+              <div class="${isTranslationVi ? 'font-sans' : 'font-hanzi'} ${fClass} text-inkCharcoal leading-relaxed whitespace-pre-line">${escapeHtml((cluster.passage || "").replace(/\s*【配图说明[^】]*】/g, "")).replace(/(https?:\/\/[^\s<]+\.(?:png|jpe?g|gif|webp)(?:\?[^\s<]*)?)/gi, (u) => `<div class="my-2 text-center"><img src="${u}" alt="题干图片" class="max-h-60 max-w-full rounded-xl border border-bambooLine object-contain mx-auto" loading="lazy" /></div>`)}</div>
             </div>
           `;
         }
@@ -5327,6 +5351,69 @@
       }
 
       const questionsHtml = cluster.questions.map(q => {
+        if (isExamExampleRow(q)) {
+          const exAns = String(q.Answer || "").trim().toUpperCase();
+          const exOpts = [
+            { key: "A", text: q.Option_A },
+            { key: "B", text: q.Option_B },
+            { key: "C", text: q.Option_C },
+            { key: "D", text: q.Option_D },
+            { key: "E", text: q.Option_E },
+            { key: "F", text: q.Option_F }
+          ].filter(o => (o.text || "").trim().length > 0);
+          const isImgU = (v) => /^https?:\/\//i.test(String(v || "").trim()) || /^data:image\//i.test(String(v || "").trim());
+          const allExImgs = exOpts.length > 0 && exOpts.every(o => isImgU(o.text));
+          const renderExOpt = (v) => {
+            const cl = String(v || "").trim();
+            return isImgU(cl)
+              ? `<img src="${escapeHtml(cl)}" alt="例题图片" class="max-h-32 max-w-full rounded-lg object-contain mx-auto my-1" loading="lazy" />`
+              : `<span class="font-hanzi">${escapeHtml(cl)}</span>`;
+          };
+          const exRawText = String(q.Question_Text || "").trim();
+          const exGridHtml = allExImgs
+            ? `<div class="grid grid-cols-3 gap-2.5 pt-1.5">
+                ${exOpts.map(o => {
+                  const isTick = o.key === exAns;
+                  return `
+                    <div class="p-2 rounded-xl border-2 text-center flex flex-col items-center justify-between gap-1 select-none ${
+                      isTick ? "bg-emerald-50 border-emerald-600 text-emerald-900 shadow-2xs" : "bg-white/80 border-bambooLine/80 text-stone-600"
+                    }">
+                      <div class="flex items-center gap-1 font-extrabold text-xs">
+                        <span>${o.key}</span>
+                        ${isTick ? `<span class="text-emerald-600 text-base font-black">✓</span>` : ""}
+                      </div>
+                      ${renderExOpt(o.text)}
+                    </div>`;
+                }).join("")}
+              </div>`
+            : `<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1.5">
+                ${exOpts.map(o => {
+                  const isTick = o.key === exAns;
+                  return `
+                    <div class="px-3 py-2 rounded-xl border-2 flex items-center justify-between gap-2 text-xs sm:text-sm select-none ${
+                      isTick ? "bg-emerald-50 border-emerald-600 text-emerald-900 font-extrabold" : "bg-white/80 border-bambooLine/80 text-stone-700"
+                    }">
+                      <div class="flex items-center gap-2">
+                        <span class="font-black">${o.key}</span>
+                        ${renderExOpt(o.text)}
+                      </div>
+                      ${isTick ? `<span class="text-emerald-600 text-base font-black">✓</span>` : ""}
+                    </div>`;
+                }).join("")}
+              </div>`;
+
+          return `
+            <div class="p-3.5 rounded-2xl border-2 border-dashed border-imperialGold bg-amber-50/75 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-imperialGold text-inkCharcoal font-black text-xs">例如：（例题示范 • 无需作答）</span>
+                ${exAns ? `<span class="text-xs font-extrabold text-emerald-700">标准答案：${escapeHtml(exAns)} ✓</span>` : ""}
+              </div>
+              ${exRawText ? `<div class="font-hanzi ${fClass} font-bold text-inkCharcoal whitespace-pre-line leading-snug">${escapeHtml(exRawText)}</div>` : ""}
+              ${exOpts.length > 0 ? exGridHtml : ""}
+            </div>
+          `;
+        }
+
         const qNo = q.Question_No;
         const savedVal = s.answers[qNo] || "";
         const rawQText = (q.Question_Text || "").replace(/^[（(]\s*听录音选择正确答案\s*[）)]$/g, "").trim();
@@ -5376,10 +5463,41 @@
             { key: "A", text: q.Option_A },
             { key: "B", text: q.Option_B },
             { key: "C", text: q.Option_C },
-            { key: "D", text: q.Option_D }
+            { key: "D", text: q.Option_D },
+            { key: "E", text: q.Option_E },
+            { key: "F", text: q.Option_F }
           ].filter(o => (o.text || "").trim().length > 0);
 
-          inputControlHtml = `
+          const isImgUrl = (val) => /^https?:\/\//i.test(String(val || "").trim()) || /^data:image\//i.test(String(val || "").trim());
+          const allImgs = opts.length > 0 && opts.every(o => isImgUrl(o.text));
+
+          const renderOptContent = (val) => {
+            const clean = String(val || "").trim();
+            if (isImgUrl(clean)) {
+              return `<img src="${escapeHtml(clean)}" alt="选项图片" class="max-h-36 max-w-full rounded-lg object-contain mx-auto my-1" loading="lazy" />`;
+            }
+            return `<span class="font-hanzi">${escapeHtml(clean)}</span>`;
+          };
+
+          inputControlHtml = allImgs
+            ? `
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-2">
+              ${opts.map(o => `
+                <button data-qno="${qNo}" data-qval="${o.key}" onclick="setExamAnswer('${qNo}', '${o.key}')"
+                  class="p-2.5 rounded-xl border-2 text-center ${fClass} font-semibold flex flex-col items-center justify-between gap-1.5 transition ${
+                    savedVal === o.key
+                      ? "bg-lanternRed text-white border-lanternRed shadow-xs"
+                      : "bg-white hover:bg-paperWarm text-inkCharcoal border-bambooLine"
+                  }">
+                  <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-black shrink-0 ${
+                    savedVal === o.key ? "bg-white text-lanternRed" : "bg-paperWarm text-lanternDark border border-bambooLine"
+                  }">${o.key}</span>
+                  ${renderOptContent(o.text)}
+                </button>
+              `).join("")}
+            </div>
+          `
+            : `
             <div class="space-y-2 pt-2">
               ${opts.map(o => `
                 <button data-qno="${qNo}" data-qval="${o.key}" onclick="setExamAnswer('${qNo}', '${o.key}')"
@@ -5391,7 +5509,7 @@
                   <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-black shrink-0 ${
                     savedVal === o.key ? "bg-white text-lanternRed" : "bg-paperWarm text-lanternDark border border-bambooLine"
                   }">${o.key}</span>
-                  <span class="font-hanzi">${escapeHtml(o.text)}</span>
+                  ${renderOptContent(o.text)}
                 </button>
               `).join("")}
             </div>
@@ -5904,7 +6022,7 @@
         <div class="space-y-3 font-hanzi">
           <p class="text-xs text-stone-600">点击题号可快速跳转至对应试题（红色为已答，白色为未答）：</p>
           <div class="grid grid-cols-5 sm:grid-cols-8 gap-2">
-            ${stage.clusters.map((cl, cIdx) => cl.questions.map(q => {
+            ${stage.clusters.map((cl, cIdx) => cl.questions.filter(q => !isExamExampleRow(q)).map(q => {
               const done = (activeExamSession.answers[q.Question_No] || "").trim().length > 0;
               return `
                 <button onclick="closeExamUtilityModal(); jumpToExamCluster(${cIdx})"
@@ -6004,7 +6122,7 @@
       let objCorrect = 0;
       const skillStats = {};
 
-      s.allQuestions.forEach(q => {
+      s.allQuestions.filter(q => !isExamExampleRow(q)).forEach(q => {
         const sk = q.Skill || "Khác";
         if (!skillStats[sk]) skillStats[sk] = { total: 0, correct: 0, isSubjective: false };
         const userAns = (s.answers[q.Question_No] || "").trim();
@@ -6063,7 +6181,7 @@
         <div class="scroll-card rounded-3xl p-5 space-y-4">
           <h3 class="font-extrabold text-base text-inkCharcoal">📖 Chi Tiết Đáp Án & File Ghi Âm (1 – ${s.allQuestions.length})</h3>
           <div class="space-y-3">
-            ${s.allQuestions.map(q => {
+            ${s.allQuestions.filter(q => !isExamExampleRow(q)).map(q => {
               const uAns = (s.answers[q.Question_No] || "").trim();
               const gAns = (q.Answer || "").trim();
               const recItem = recMap[q.Question_No];
