@@ -5206,6 +5206,78 @@
               </div>
             </div>
           `;
+        } else if (cluster.passage.includes("【任务背景】") && cluster.passage.includes("【注意事项】")) {
+          const cleanP = cluster.passage.replace(/\s*【配图说明[^】]*】/g, "").trim();
+          const introMatch = cleanP.match(/【任务背景】([\s\S]*?)(?=\n•|\n【)/);
+          const introLine = introMatch ? introMatch[1].trim() : "";
+
+          const schedBlockMatch = cleanP.match(/【任务背景】[\s\S]*?(?=【注意事项】)/);
+          const schedLines = schedBlockMatch
+            ? schedBlockMatch[0].split("\n").map(l => l.trim()).filter(l => l.startsWith("•"))
+            : [];
+          const schedRows = schedLines.map(line => {
+            const noBullet = line.replace(/^•\s*/, "");
+            const [leftPart, contentPart] = noBullet.split("：").length > 1
+              ? [noBullet.split("：")[0], noBullet.slice(noBullet.indexOf("：") + 1)]
+              : [noBullet, ""];
+            const [dateStr, locStr] = leftPart.split("|").map(x => x.trim());
+            return { date: dateStr || "", loc: locStr || "", work: (contentPart || "").trim() };
+          });
+
+          const noticeMatch = cleanP.match(/【注意事项】([\s\S]*?)(?=【补充说明】|$)/);
+          const noticeLines = noticeMatch
+            ? noticeMatch[1].split("\n").map(l => l.trim()).filter(Boolean)
+            : [];
+
+          const suppMatch = cleanP.match(/【补充说明】([\s\S]*)$/);
+          const suppLines = suppMatch
+            ? suppMatch[1].split("\n").map(l => l.trim()).filter(Boolean)
+            : [];
+
+          topContextHtml += `
+            <div class="p-4 sm:p-5 rounded-2xl bg-white border-2 border-bambooLine space-y-3.5 font-hanzi shadow-2xs">
+              <div class="text-xs font-extrabold text-lanternRed border-b border-bambooLine pb-2 flex items-center justify-between">
+                <span>第 87 题：应用读说</span>
+                <span class="text-[11px] font-bold text-stone-500">口语 • 第一部分</span>
+              </div>
+              <p class="${fClass} text-inkCharcoal leading-relaxed indent-7">${escapeHtml(introLine)}</p>
+              <div class="overflow-x-auto">
+                <table class="w-full border-collapse border border-stone-400 text-xs sm:text-sm text-inkCharcoal">
+                  <thead>
+                    <tr class="bg-paperWarm font-bold text-center">
+                      <th class="border border-stone-400 px-2.5 py-2 w-20">项目</th>
+                      <th class="border border-stone-400 px-2.5 py-2 w-32">日期</th>
+                      <th class="border border-stone-400 px-2.5 py-2 w-24">地点</th>
+                      <th class="border border-stone-400 px-2.5 py-2">工作内容</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${schedRows.map((row, rIdx) => `
+                      <tr>
+                        ${rIdx === 0 ? `<td rowspan="${schedRows.length}" class="border border-stone-400 px-2 py-2 text-center font-bold bg-paperWarm/50 align-middle leading-snug">行程<br>安排</td>` : ""}
+                        <td class="border border-stone-400 px-2.5 py-2 text-center whitespace-nowrap">${escapeHtml(row.date)}</td>
+                        <td class="border border-stone-400 px-2.5 py-2 text-center whitespace-nowrap">${escapeHtml(row.loc)}</td>
+                        <td class="border border-stone-400 px-2.5 py-2 leading-relaxed">${escapeHtml(row.work)}</td>
+                      </tr>
+                    `).join("")}
+                    <tr>
+                      <td class="border border-stone-400 px-2 py-2.5 text-center font-bold bg-paperWarm/50 align-middle leading-snug">注意<br>事项</td>
+                      <td colspan="3" class="border border-stone-400 px-3 py-2.5 space-y-1 leading-relaxed">
+                        ${noticeLines.map(nl => `<div>${escapeHtml(nl)}</div>`).join("")}
+                      </td>
+                    </tr>
+                    ${suppLines.length > 0 ? `
+                    <tr>
+                      <td class="border border-stone-400 px-2 py-2.5 text-center font-bold bg-paperWarm/50 align-middle leading-snug">补充<br>说明</td>
+                      <td colspan="3" class="border border-stone-400 px-3 py-2.5 space-y-1 leading-relaxed">
+                        ${suppLines.map(sl => `<div>${escapeHtml(sl)}</div>`).join("")}
+                      </td>
+                    </tr>` : ""}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
         } else {
           topContextHtml += `
             <div class="p-4 rounded-2xl bg-paperWarm/90 border border-bambooLine space-y-2">
