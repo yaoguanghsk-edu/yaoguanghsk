@@ -4911,7 +4911,7 @@
         return { hz: mParen[1].trim(), py: mParen[2].trim() };
       }
       // Pattern 2: Same-line "Pinyin first   Hanzi second" (e.g. "A: Nǐ shuō shénme? Wǒ méi tīngjiàn. A：你说什么？我没听见。")
-      const mPyBeforeHz = s.match(/^([A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ0-9\s:：.,!?;:'"()（）\-]+?[.!?。！？])\s+((?:[A-Za-z][:：]\s*)?[\u4e00-\u9fff].+)$/);
+      const mPyBeforeHz = s.match(/^([A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ0-9\s:：.,!?;:'"()（）\-]+?)\s+((?:[A-Za-z][:：]\s*)?[\u4e00-\u9fff].+)$/);
       if (mPyBeforeHz && hasLatinPinyinChars(mPyBeforeHz[1]) && !hasChineseChars(mPyBeforeHz[1]) && hasChineseChars(mPyBeforeHz[2])) {
         return { hz: mPyBeforeHz[2].trim(), py: mPyBeforeHz[1].trim() };
       }
