@@ -5347,13 +5347,12 @@
               <div class="flex flex-wrap items-center gap-2">
                 <button id="speak-start-btn-${qNo}" onclick="startExamSpeakQuestionTimer('${qNo}')"
                   class="px-4 py-2 rounded-xl bg-lanternRed hover:bg-lanternDark text-white text-xs font-extrabold shadow">
-                  🎤 重新开始计时录音
+                  🎤 开始/重新开始计时录音
                 </button>
-                ${isLockedQ ? "" : `
-                <button id="speak-stop-btn-${qNo}" onclick="stopExamSpeakRecordingNow('${qNo}', true)"
+                <button id="speak-stop-btn-${qNo}" onclick="finishSpeakQuestionEarly('${qNo}')"
                   class="px-3.5 py-2 rounded-xl bg-stone-700 hover:bg-stone-800 text-white text-xs font-bold">
-                  ⏹ 结束并保存录音
-                </button>`}
+                  ⏹ 结束录音并保存
+                </button>
                 <span id="speak-rec-status-${qNo}" class="text-xs font-bold text-emerald-700">
                   ${recMeta ? `✓ 已保存录音（${escapeHtml(recMeta.durationText || "")}）` : ""}
                 </span>
@@ -5406,7 +5405,7 @@
             if (audioStillPlaying) {
               const phaseEl = document.getElementById(`speak-phase-label-${qKey}`);
               if (phaseEl) {
-                phaseEl.textContent = `🎧 正在播放口试录音，听完后自动开始第${qKey}题计时（${formatMMSS(getSpeakingDurationSeconds(qKey))}）...`;
+                phaseEl.textContent = `🎧 正在播放录音（听完自动开始计时，也可随时点击下方“开始计时录音”立即作答）`;
               }
               spAudio.addEventListener("ended", () => {
                 setTimeout(() => {
@@ -5453,11 +5452,7 @@
     // Ghi âm câu dịch nói / khẩu ngữ: Câu 88 (30s), Câu 89 (30s), Câu 90 (2p = 120s); hết giờ tự chuyển câu tiếp theo và khóa quay lại
     async function startExamSpeakQuestionTimer(qNo) {
       if (!activeExamSession) return;
-      const spAudio = document.getElementById("exam-speak-prompt-player");
-      if (spAudio && !spAudio.paused && !spAudio.ended && spAudio.dataset.examEnded !== "1") {
-        showToast("⏳ 请先听完口试录音，录音结束后将自动开始作答计时！", "gold");
-        return;
-      }
+
       stopSpeakQuestionTimerAndRecorder();
       activeRecordingQNo = qNo;
 
@@ -5567,6 +5562,19 @@
         clearSpeakScratchpadForQuestion(qNo, true);
         setTimeout(() => navigateExamCluster(1), 400);
       }
+    }
+
+    function finishSpeakQuestionEarly(qNo) {
+      if (!activeExamSession) return;
+      const key = String(qNo || "").trim();
+      markSpeakingQuestionDone(key);
+      if (!(activeExamSession.answers[key] || "").trim()) {
+        setExamAnswer(key, `[已完成第${key}题口语作答]`, true);
+      }
+      stopSpeakQuestionTimerAndRecorder();
+      clearSpeakScratchpadForQuestion(key, true);
+      showToast(`✓ 已结束第${key}题录音，正在进入下一题...`, "lantern");
+      setTimeout(() => navigateExamCluster(1), 450);
     }
 
     function setExamAnswer(qNo, val, silent = false) {
