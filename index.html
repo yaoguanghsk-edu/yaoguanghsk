@@ -4923,17 +4923,69 @@
       return null;
     }
 
+    function cleanOptionLabelText(rawVal, optKey) {
+      const key = String(optKey || "").trim().toUpperCase();
+      const fwKey = key ? String.fromCharCode(key.charCodeAt(0) + 0xFEE0) : "";
+      const rawLines = String(rawVal || "")
+        .replace(/<br\s*\/?>/gi, "\n")
+        .replace(/\u00a0/g, " ")
+        .split(/[\r\n\u2028\u2029]+/)
+        .map(l => l.trim())
+        .filter(Boolean);
+
+      const cleanedLines = [];
+      for (const line of rawLines) {
+        if (key) {
+          const reOnlyKey = new RegExp(`^[${key}${fwKey}][\\.、:：)）]?$`, "i");
+          if (reOnlyKey.test(line)) continue;
+          const rePrefixKey = new RegExp(`^[${key}${fwKey}](?:[\\.、:：)）]\\s*|\\s+)(.+)$`, "i");
+          const m = line.match(rePrefixKey);
+          if (m) {
+            cleanedLines.push(m[1].trim());
+            continue;
+          }
+        }
+        cleanedLines.push(line);
+      }
+
+      // If e.g. ["元。", "2500"], join as "2500 元。" cleanly without stray option letter
+      if (cleanedLines.length === 2 && /^[0-9.,]+$/.test(cleanedLines[1]) && hasChineseChars(cleanedLines[0])) {
+        return `${cleanedLines[1]} ${cleanedLines[0]}`;
+      }
+      if (cleanedLines.length === 2 && /^[0-9.,]+$/.test(cleanedLines[0]) && hasChineseChars(cleanedLines[1])) {
+        return `${cleanedLines[0]} ${cleanedLines[1]}`;
+      }
+      return cleanedLines.join("\n");
+    }
+
     function formatHanziFirstHtml(rawText, extraCls = "") {
       const txt = String(rawText || "").replace(/<br\s*\/?>/gi, "\n").replace(/\u00a0/g, " ").trim();
       if (!txt || isPlaceholderToken(txt)) return "";
 
-      const lines = txt.split(/[\r\n\u2028\u2029]+/).map(l => l.trim()).filter(Boolean);
+      const rawLines = txt.split(/[\r\n\u2028\u2029]+/).map(l => l.trim()).filter(Boolean);
+
+      // Step 1: Merge standalone speaker labels (e.g. "A:", "B:", "A：", "B：") with their following line
+      const lines = [];
+      for (let idx = 0; idx < rawLines.length; idx++) {
+        const cur = rawLines[idx];
+        const nxt = rawLines[idx + 1];
+        if (nxt && /^[A-Za-zＡ-Ｚａ-ｚ男女人甲乙丙丁]\s*[:：]$/.test(cur)) {
+          const sep = /：$/.test(cur) ? "：" : ": ";
+          lines.push(`${cur.replace(/[:：]$/, "")}${sep}${nxt}`);
+          idx++;
+        } else {
+          lines.push(cur);
+        }
+      }
+
+      const isPyLine = (s) => Boolean(s) && hasLatinPinyinChars(s) && !hasChineseChars(s) && !/^https?:\/\//i.test(s) && !parseSingleLineHanziPinyin(s);
+      const isHzLine = (s) => Boolean(s) && hasChineseChars(s) && !parseSingleLineHanziPinyin(s);
+
       const blocks = [];
       let i = 0;
 
       while (i < lines.length) {
         const cur = lines[i];
-        const nxt = lines[i + 1];
 
         const selfInline = parseSingleLineHanziPinyin(cur);
         if (selfInline) {
@@ -4942,21 +4994,46 @@
           continue;
         }
 
-        const curIsPyOnly = hasLatinPinyinChars(cur) && !hasChineseChars(cur) && !/^https?:\/\//i.test(cur);
-        const nxtHasHz = nxt && hasChineseChars(nxt) && !parseSingleLineHanziPinyin(nxt);
+        // Case A: Block of N Pinyin-only lines followed by N Hanzi lines (e.g. Q35 dialogue A/B Pinyin then A/B Hanzi)
+        if (isPyLine(cur)) {
+          let pyRun = 0;
+          while (i + pyRun < lines.length && isPyLine(lines[i + pyRun])) pyRun++;
+          let hzRun = 0;
+          while (i + pyRun + hzRun < lines.length && isHzLine(lines[i + pyRun + hzRun])) hzRun++;
 
-        if (curIsPyOnly && nxtHasHz) {
-          blocks.push({ hz: nxt, py: cur });
-          i += 2;
-          continue;
+          if (pyRun >= 1 && hzRun === pyRun) {
+            for (let k = 0; k < pyRun; k++) {
+              blocks.push({ hz: lines[i + pyRun + k], py: lines[i + k] });
+            }
+            i += pyRun * 2;
+            continue;
+          }
+          if (pyRun === 1 && hzRun >= 1) {
+            blocks.push({ hz: lines[i + 1], py: cur });
+            i += 2;
+            continue;
+          }
         }
 
-        const curHasHz = hasChineseChars(cur);
-        const nxtIsPyOnly = nxt && hasLatinPinyinChars(nxt) && !hasChineseChars(nxt) && !/^https?:\/\//i.test(nxt);
-        if (curHasHz && nxtIsPyOnly) {
-          blocks.push({ hz: cur, py: nxt });
-          i += 2;
-          continue;
+        // Case B: Block of N Hanzi lines followed by N Pinyin-only lines
+        if (isHzLine(cur)) {
+          let hzRun = 0;
+          while (i + hzRun < lines.length && isHzLine(lines[i + hzRun])) hzRun++;
+          let pyRun = 0;
+          while (i + hzRun + pyRun < lines.length && isPyLine(lines[i + hzRun + pyRun])) pyRun++;
+
+          if (hzRun >= 1 && pyRun === hzRun) {
+            for (let k = 0; k < hzRun; k++) {
+              blocks.push({ hz: lines[i + k], py: lines[i + hzRun + k] });
+            }
+            i += hzRun * 2;
+            continue;
+          }
+          if (hzRun === 1 && pyRun >= 1) {
+            blocks.push({ hz: cur, py: lines[i + 1] });
+            i += 2;
+            continue;
+          }
         }
 
         blocks.push({ raw: cur });
@@ -4971,11 +5048,12 @@
         return `<span class="font-hanzi ${extraCls}">${escapeHtml(b.raw)}</span>`;
       }
 
-      return blocks.map(item => {
+      return blocks.map((item, idx) => {
+        const gapCls = idx < blocks.length - 1 ? "mb-1.5" : "";
         if (item.hz) {
-          return `<div class="leading-snug ${extraCls}"><div class="font-hanzi">${escapeHtml(item.hz)}</div><div class="text-[11px] sm:text-xs font-sans font-medium text-stone-500">${escapeHtml(item.py)}</div></div>`;
+          return `<div class="leading-snug ${gapCls} ${extraCls}"><div class="font-hanzi">${escapeHtml(item.hz)}</div><div class="text-[11px] sm:text-xs font-sans font-medium text-stone-500">${escapeHtml(item.py)}</div></div>`;
         }
-        return `<div class="font-hanzi leading-snug ${extraCls}">${escapeHtml(item.raw)}</div>`;
+        return `<div class="font-hanzi leading-snug ${gapCls} ${extraCls}">${escapeHtml(item.raw)}</div>`;
       }).join("");
     }
 
@@ -5670,8 +5748,8 @@
           ].filter(o => (o.text || "").trim().length > 0);
           const isImgU = (v) => isLikelyImageUrl(v);
           const allExImgs = exOpts.length > 0 && exOpts.every(o => isImgU(o.text));
-          const renderExOpt = (v) => {
-            const cl = String(v || "").trim();
+          const renderExOpt = (v, optKey = "") => {
+            const cl = cleanOptionLabelText(v, optKey);
             return isImgU(cl)
               ? renderSmartExamImage(cl, "例题图片", "max-h-32 max-w-full rounded-lg object-contain mx-auto my-1")
               : formatHanziFirstHtml(cl);
@@ -5692,7 +5770,7 @@
                         <span>${o.key}</span>
                         ${isTick ? `<span class="text-emerald-600 text-base font-black">✓</span>` : ""}
                       </div>
-                      ${renderExOpt(o.text)}
+                      ${renderExOpt(o.text, o.key)}
                     </div>`;
                 }).join("")}
               </div>`
@@ -5803,8 +5881,8 @@
             const isImgUrl = (val) => isLikelyImageUrl(val);
             const allImgs = opts.length > 0 && opts.every(o => isImgUrl(o.text));
 
-            const renderOptContent = (val) => {
-              const clean = String(val || "").trim();
+            const renderOptContent = (val, optKey = "") => {
+              const clean = cleanOptionLabelText(val, optKey);
               if (isImgUrl(clean)) {
                 return renderSmartExamImage(clean, "选项图片", "max-h-36 max-w-full rounded-lg object-contain mx-auto my-1");
               }
@@ -5828,7 +5906,7 @@
                     <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-black shrink-0 ${
                       savedVal === o.key ? "bg-white text-lanternRed" : "bg-paperWarm text-lanternDark border border-bambooLine"
                     }">${o.key}</span>
-                    ${renderOptContent(o.text)}
+                    ${renderOptContent(o.text, o.key)}
                   </button>
                 `).join("")}
               </div>
@@ -5845,7 +5923,7 @@
                     <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-black shrink-0 ${
                       savedVal === o.key ? "bg-white text-lanternRed" : "bg-paperWarm text-lanternDark border border-bambooLine"
                     }">${o.key}</span>
-                    ${renderOptContent(o.text)}
+                    ${renderOptContent(o.text, o.key)}
                   </button>
                 `).join("")}
               </div>
