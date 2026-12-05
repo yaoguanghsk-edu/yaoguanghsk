@@ -134,26 +134,14 @@
 </head>
 <body class="min-h-screen flex flex-col font-sans selection:bg-lanternRed selection:text-white">
 
-  <!-- ==================== GLOBAL MULTI-LANGUAGE BAR (VI / EN / ZH / RU / JA / FR) ==================== -->
-  <div id="global-lang-bar" class="bg-inkCharcoal text-amber-100 border-b border-imperialGold/40 px-3 sm:px-6 py-1.5 text-xs z-50">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-1.5 text-[11px] text-amber-200/85 font-semibold">
-        <span>🌐</span>
-        <span data-i18n="lang_bar_label">Ngôn ngữ giao diện:</span>
-      </div>
-      <div class="flex items-center gap-1 flex-wrap" id="lang-switcher-pills">
-        <button type="button" onclick="setAppLanguage('vi')" data-lang-btn="vi" class="px-2 py-0.5 rounded-lg font-extrabold text-[11px] transition bg-lanternRed text-white border border-amber-300/60">🇻🇳 Tiếng Việt</button>
-        <button type="button" onclick="setAppLanguage('en')" data-lang-btn="en" class="px-2 py-0.5 rounded-lg font-bold text-[11px] transition bg-white/10 hover:bg-white/20 text-amber-100">🇬🇧 English</button>
-        <button type="button" onclick="setAppLanguage('zh')" data-lang-btn="zh" class="px-2 py-0.5 rounded-lg font-bold text-[11px] transition bg-white/10 hover:bg-white/20 text-amber-100">🇨🇳 中文</button>
-        <button type="button" onclick="setAppLanguage('ru')" data-lang-btn="ru" class="px-2 py-0.5 rounded-lg font-bold text-[11px] transition bg-white/10 hover:bg-white/20 text-amber-100">🇷🇺 Русский</button>
-        <button type="button" onclick="setAppLanguage('ja')" data-lang-btn="ja" class="px-2 py-0.5 rounded-lg font-bold text-[11px] transition bg-white/10 hover:bg-white/20 text-amber-100">🇯🇵 日本語</button>
-        <button type="button" onclick="setAppLanguage('fr')" data-lang-btn="fr" class="px-2 py-0.5 rounded-lg font-bold text-[11px] transition bg-white/10 hover:bg-white/20 text-amber-100">🇫🇷 Français</button>
-      </div>
-    </div>
-  </div>
-
   <!-- ==================== TRANG CHỦ GIỚI THIỆU (HIỂN THỊ KHI CHƯA ĐĂNG NHẬP) ==================== -->
   <div id="home-landing-screen" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-6">
+    <div class="flex justify-end">
+      <div class="inline-flex items-center gap-1 bg-paperWarm border border-bambooLine p-1 rounded-xl shadow-xs">
+        <button type="button" onclick="setAppLanguage('vi')" data-lang-btn="vi" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition bg-lanternRed text-white">🇻🇳 Tiếng Việt</button>
+        <button type="button" onclick="setAppLanguage('zh')" data-lang-btn="zh" class="px-2.5 py-1 rounded-lg text-xs font-bold transition text-inkCharcoal hover:bg-white">🇨🇳 中文</button>
+      </div>
+    </div>
     <!-- Hero giới thiệu web -->
     <div class="rounded-3xl bg-gradient-to-r from-lanternDark via-lanternRed to-lanternDark text-paper p-6 sm:p-10 border-2 border-imperialGold shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
       <div class="space-y-3 max-w-2xl text-center md:text-left">
@@ -259,6 +247,11 @@
 
       <!-- Header Controls -->
       <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
+        <!-- Nút chuyển đổi Tiếng Việt / 中文 -->
+        <div class="inline-flex items-center bg-black/35 border border-amber-300/50 p-0.5 rounded-xl text-[11px]" title="Chuyển ngôn ngữ giao diện (Tiếng Việt / 中文)">
+          <button type="button" onclick="setAppLanguage('vi')" data-lang-btn="vi" class="px-2 py-1 rounded-lg font-extrabold transition bg-imperialGold text-inkCharcoal">🇻🇳 VI</button>
+          <button type="button" onclick="setAppLanguage('zh')" data-lang-btn="zh" class="px-2 py-1 rounded-lg font-bold transition text-amber-100 hover:bg-white/10">🇨🇳 中文</button>
+        </div>
         <!-- Tài khoản Người dùng / Đăng nhập - Đăng ký -->
         <button onclick="openAuthModal()" id="header-auth-btn"
           class="flex items-center gap-1.5 bg-black/35 hover:bg-black/55 border border-amber-300/60 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-extrabold text-amber-200 transition shadow-sm"
@@ -363,7 +356,7 @@
       <button onclick="switchMainTab('soon_club')" id="tab-btn-soon_club"
         class="main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1 transition text-stone-600 hover:bg-white/80">
         <span data-i18n="nav_speaking_club">🎙️ Luyện Nói</span>
-        <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-200/80 text-lanternDark font-extrabold">(sắp ra mắt)</span>
+        <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-200/80 text-lanternDark font-extrabold"><span data-i18n="coming_soon_tag">(sắp ra mắt)</span></span>
       </button>
     </div>
   </nav>
@@ -413,7 +406,7 @@
     <section id="view-coming-soon" class="hidden">
       <div class="scroll-card rounded-3xl p-8 sm:p-10 text-center space-y-4 max-w-xl mx-auto border-2 border-imperialGold">
         <div class="text-5xl">🏮</div>
-        <span class="inline-block px-3 py-1 rounded-full bg-amber-200 text-lanternDark text-xs font-extrabold">(sắp ra mắt)</span>
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-200 text-lanternDark text-xs font-extrabold"><span data-i18n="coming_soon_tag">(sắp ra mắt)</span></span>
         <h2 id="coming-soon-title" class="text-xl sm:text-2xl font-black text-inkCharcoal">Chuyên Mục Đang Hoàn Thiện</h2>
         <p id="coming-soon-desc" class="text-xs sm:text-sm text-stone-600 leading-relaxed">
           Tính năng này đang được hoàn thiện và sẽ mở chính thức trong bản cập nhật sắp tới của YaoguangHSK.
@@ -6751,598 +6744,265 @@
 
 
     // =========================================================================
-    // 13. HỆ THỐNG ĐA NGÔN NGỮ TOÀN TRANG (VI / EN / ZH / RU / JA / FR)
+    // 13. HỆ THỐNG CHUYỂN ĐỔI NGÔN NGỮ GIAO DIỆN (TIẾNG VIỆT ⇄ 中文)
     // =========================================================================
-    const APP_LANG_STORAGE_KEY = "yaoguang_app_lang_v1";
-    let currentAppLang = localStorage.getItem(APP_LANG_STORAGE_KEY) || "vi";
+    const APP_LANG_STORAGE_KEY = "yaoguang_app_lang_v2";
+    let currentAppLang = localStorage.getItem(APP_LANG_STORAGE_KEY) === "zh" ? "zh" : "vi";
 
-    const I18N_DICT = {
-      vi: {
-        lang_bar_label: "Ngôn ngữ giao diện:",
-        hero_badge: "YAOGUANGHSK • HỆ THỐNG HỌC & KHẢO THÍ HÁN NGỮ HSK 1–9",
-        hero_title: 'Chinh Phục <span class="text-amber-300">HSK 1 – HSK 7-9</span> Bài Bản & Chuẩn Xác',
-        hero_desc: "Nền tảng luyện từ vựng, 10 chế độ luyện tập, 8 trò chơi tương tác và phòng thi thử HSK mô phỏng chuẩn cấu trúc đề thi thực tế.",
-        hero_cta_login: "Đăng nhập / Đăng ký để vào học →",
-        hero_cta_about: "Tìm hiểu giáo viên & lớp học",
-        teacher_badge: "GIÁO VIÊN ĐỨNG ĐẦU (ADMIN)",
-        teacher_name: "YaoguangHSK • Giảng Viên Hán Ngữ",
-        teacher_bio: "Chuyên đào tạo HSK 1–6 & HSK 7-9 (IBT), luyện nghe–nói–dịch thực chiến.",
-        teacher_btn_login: "Đăng nhập / Đăng ký học viên",
-        classes_title: "🎓 Các Lớp Học Đã Tuyển & Đang Mở",
-        classes_sub: "Đăng nhập tài khoản để truy cập kho từ vựng, bài luyện tập và phòng thi thử.",
-        class_1_title: "Lớp Nền Tảng HSK 1 – HSK 3",
-        class_1_desc: "Xây dựng nền tảng chữ Hán, Pinyin, thanh điệu và giao tiếp cơ bản vững chắc.",
-        class_2_title: "Lớp Trung – Cao Cấp HSK 4 – HSK 6",
-        class_2_desc: "Mở rộng vốn từ, đọc hiểu văn bản dài, viết đoạn và tăng tốc độ xử lý đề thi.",
-        class_3_title: "Lớp Chuyên Sâu HSK 7–9 (IBT)",
-        class_3_desc: "Luyện đề chuẩn cấu trúc IBT: Nghe, Đọc, Viết, Dịch (viết/nói) và Nói.",
-        class_4_title: "Lớp Luyện Phản Xạ & Game Hán Ngữ",
-        class_4_desc: "Ghi nhớ từ vựng qua 10 chế độ luyện tập và 8 trò chơi tương tác sinh động.",
-        btn_sync_sheet: "Đồng bộ Sheet",
-        btn_voice: "Giọng đọc",
-        btn_admin: "Quản trị",
-        nav_learn: "Học HSK 1–9",
-        nav_exam: "Thi Thử HSK",
-        nav_practice_game: "Luyện & Game",
-        nav_progress: "Bảng Vàng",
-        nav_ai_grade: "✨ Chấm AI",
-        nav_speaking_club: "🎙️ Luyện Nói",
-        coming_soon_tag: "(sắp ra mắt)",
-        idx_hsk_title: "📚 Mục Lục Chương Trình Học HSK 1 – HSK 7-9",
-        idx_hsk_sub: "Chọn cấp độ bạn muốn học để mở danh sách từ vựng và bài học tương ứng.",
-        idx_exam_title: "📜 Mục Lục Phòng Thi Thử HSK",
-        idx_exam_sub: "Chọn cấp độ đề thi để xem danh sách đề và bắt đầu làm bài.",
-        idx_hub_title: "🎮 Mục Lục Luyện Tập & Trò Chơi Tương Tác",
-        idx_hub_sub: "Chọn chế độ luyện tập hoặc trò chơi bạn muốn vào ngay.",
-        hub_practice_title: "10 Chế Độ Luyện Tập Chuyên Sâu",
-        hub_games_title: "Đấu Trường 8 Trò Chơi Hán Ngữ",
-        btn_back_hsk_idx: "← Quay về Mục Lục Học HSK 1–9",
-        auth_title: "Cổng Thành Viên YaoguangHSK",
-        auth_sub: "Đồng bộ tiến độ học tập & kết quả thi IBT đa thiết bị",
-        auth_tab_reg: "Đăng ký tài khoản mới",
-        auth_email_lbl: "Email đăng nhập:",
-        auth_pass_lbl: "Mật khẩu:",
-        auth_btn_login: "🏮 Đăng nhập vào lớp học",
-        auth_btn_reg: "✨ Tạo tài khoản & Bắt đầu học",
-        auth_btn_sync: "☁️ Đồng bộ tiến độ lên máy chủ ngay",
-        auth_btn_logout: "🚪 Đăng xuất tài khoản",
-        admin_title: "Quản Trị Dữ Liệu & Tạo Ví Dụ Thông Minh",
-        admin_sub: "Cấu hình Google Sheets 7 cấp độ & Khóa AI Gemini (tùy chọn)",
-        admin_srv_title: "Máy Chủ Tài Khoản & Điểm Thi (Google Apps Script Web App URL)",
-        admin_btn_connect: "Kết nối Server",
-        admin_dash_title: "Bảng Quản Lý Thành Viên & Bảng Điểm Thi (Chủ Server)",
-        admin_btn_refresh: "🔄 Làm mới danh sách",
-        admin_sheet_status: "📊 Trạng thái 7 tab Google Sheet đã kết nối",
-        admin_btn_reload: "🔄 Tải lại ngay",
-        search_placeholder: "Tìm chữ Hán, Pinyin hoặc nghĩa..."
-      },
-      en: {
-        lang_bar_label: "Interface Language:",
-        hero_badge: "YAOGUANGHSK • CHINESE LEARNING & HSK 1–9 MOCK EXAM SYSTEM",
-        hero_title: 'Master <span class="text-amber-300">HSK 1 – HSK 7-9</span> Systematically & Accurately',
-        hero_desc: "A comprehensive platform for vocabulary mastery, 10 intensive practice modes, 8 interactive games, and authentic HSK IBT mock exams.",
-        hero_cta_login: "Sign In / Register to Start Learning →",
-        hero_cta_about: "Meet the Instructor & Courses",
-        teacher_badge: "LEAD INSTRUCTOR (ADMIN)",
-        teacher_name: "YaoguangHSK • Chinese Language Lecturer",
-        teacher_bio: "Specializing in HSK 1–6 & HSK 7-9 (IBT) preparation, practical listening, speaking, and translation.",
-        teacher_btn_login: "Student Sign In / Registration",
-        classes_title: "🎓 Enrolled & Open Courses",
-        classes_sub: "Sign in to access the vocabulary bank, practice drills, and IBT mock exam rooms.",
-        class_1_title: "Foundation Course HSK 1 – HSK 3",
-        class_1_desc: "Build a rock-solid foundation in Chinese characters, Pinyin, tones, and everyday communication.",
-        class_2_title: "Intermediate–Advanced HSK 4 – HSK 6",
-        class_2_desc: "Expand vocabulary, master long-passage reading, essay writing, and test-taking speed.",
-        class_3_title: "Intensive HSK 7–9 (IBT) Track",
-        class_3_desc: "Authentic IBT exam training: Listening, Reading, Writing, Translation (written/oral), and Speaking.",
-        class_4_title: "Reflex & Gamified Chinese Lab",
-        class_4_desc: "Retain vocabulary effortlessly through 10 training drills and 8 interactive arcade games.",
-        btn_sync_sheet: "Sync Sheets",
-        btn_voice: "Voice Settings",
-        btn_admin: "Admin Panel",
-        nav_learn: "Study HSK 1–9",
-        nav_exam: "HSK Mock Exam",
-        nav_practice_game: "Practice & Games",
-        nav_progress: "Leaderboard",
-        nav_ai_grade: "✨ AI Grader",
-        nav_speaking_club: "🎙️ Speaking Lab",
-        coming_soon_tag: "(coming soon)",
-        idx_hsk_title: "📚 HSK 1 – HSK 7-9 Curriculum Directory",
-        idx_hsk_sub: "Select your target proficiency level to open its vocabulary list and lessons.",
-        idx_exam_title: "📜 HSK Mock Exam Directory",
-        idx_exam_sub: "Select an exam level to view available papers and enter the IBT test room.",
-        idx_hub_title: "🎮 Practice Drills & Interactive Games Hub",
-        idx_hub_sub: "Choose a training mode or interactive game to launch immediately.",
-        hub_practice_title: "10 Intensive Practice Modes",
-        hub_games_title: "8 Interactive Chinese Arcade Games",
-        btn_back_hsk_idx: "← Back to HSK 1–9 Directory",
-        auth_title: "YaoguangHSK Member Portal",
-        auth_sub: "Sync learning progress & IBT exam records across devices",
-        auth_tab_reg: "Create New Account",
-        auth_email_lbl: "Login Email:",
-        auth_pass_lbl: "Password:",
-        auth_btn_login: "🏮 Sign In to Classroom",
-        auth_btn_reg: "✨ Create Account & Start Learning",
-        auth_btn_sync: "☁️ Sync Progress to Cloud Now",
-        auth_btn_logout: "🚪 Sign Out",
-        admin_title: "Data Management & Smart Example Generator",
-        admin_sub: "Configure 7-Level Google Sheets & Optional Gemini AI Key",
-        admin_srv_title: "Member & Exam Server (Google Apps Script Web App URL)",
-        admin_btn_connect: "Connect Server",
-        admin_dash_title: "Member & Exam Scoreboard Management (Admin)",
-        admin_btn_refresh: "🔄 Refresh List",
-        admin_sheet_status: "📊 Status of 7 Connected Google Sheet Tabs",
-        admin_btn_reload: "🔄 Reload Now",
-        search_placeholder: "Search Hanzi, Pinyin, or meaning..."
-      },
-      zh: {
-        lang_bar_label: "界面语言：",
-        hero_badge: "YAOGUANGHSK • 新HSK 1–9 汉语学习与模拟考试系统",
-        hero_title: '系统科学攻克 <span class="text-amber-300">HSK 1 – HSK 7-9</span>',
-        hero_desc: "集分级词汇库、10种深度训练模式、8款互动汉语言游戏及全真HSK机考（IBT）模拟考场于一体的综合学习平台。",
-        hero_cta_login: "登录 / 注册并开始学习 →",
-        hero_cta_about: "了解主讲教师与课程体系",
-        teacher_badge: "首席主讲教师（管理员）",
-        teacher_name: "YaoguangHSK • 国际中文教师",
-        teacher_bio: "专注 HSK 1–6 及 HSK 7-9（高等）机考培训，强化听说读写译实战能力。",
-        teacher_btn_login: "学员登录 / 注册入口",
-        classes_title: "🎓 已开设及招生班级",
-        classes_sub: "登录账号即可解锁完整分级词汇库、专项训练及全真模拟考场。",
-        class_1_title: "HSK 1 – HSK 3 基础夯实班",
-        class_1_desc: "扎实掌握汉字书写、拼音声调与日常基础交际表达。",
-        class_2_title: "HSK 4 – HSK 6 中高级进阶班",
-        class_2_desc: "系统扩充词汇量，提升长篇阅读理解、书面表达与应试速度。",
-        class_3_title: "HSK 7–9（高等）冲刺班",
-        class_3_desc: "严格对标高等机考标准：听力、阅读、写作、笔译、口译与口语全真演练。",
-        class_4_title: "汉语反应与趣味闯关班",
-        class_4_desc: "通过10种专项练习与8款互动游戏高效巩固记忆。",
-        btn_sync_sheet: "同步词库",
-        btn_voice: "语音设置",
-        btn_admin: "后台管理",
-        nav_learn: "学习 HSK 1–9",
-        nav_exam: "HSK 模拟考试",
-        nav_practice_game: "练习与游戏",
-        nav_progress: "学习进度榜",
-        nav_ai_grade: "✨ AI 智能批改",
-        nav_speaking_club: "🎙️ 口语陪练",
-        coming_soon_tag: "（即将上线）",
-        idx_hsk_title: "📚 HSK 1 – HSK 7-9 分级课程目录",
-        idx_hsk_sub: "请选择目标等级以浏览对应词汇表与例句解析。",
-        idx_exam_title: "📜 HSK 全真模拟考场目录",
-        idx_exam_sub: "请选择考试等级以查看试卷列表并进入模拟考场。",
-        idx_hub_title: "🎮 专项训练与互动游戏中心",
-        idx_hub_sub: "选择您想要体验的训练模式或互动游戏。",
-        hub_practice_title: "10 种深度专项训练模式",
-        hub_games_title: "8 款汉语言互动闯关游戏",
-        btn_back_hsk_idx: "← 返回 HSK 1–9 课程目录",
-        auth_title: "YaoguangHSK 学员与教师中心",
-        auth_sub: "多端实时同步学习进度与 IBT 模考成绩",
-        auth_tab_reg: "注册新账号",
-        auth_email_lbl: "登录邮箱：",
-        auth_pass_lbl: "登录密码：",
-        auth_btn_login: "🏮 登录进入课堂",
-        auth_btn_reg: "✨ 创建账号并开始学习",
-        auth_btn_sync: "☁️ 立即同步进度至云端",
-        auth_btn_logout: "🚪 退出当前账号",
-        admin_title: "数据管理与智能例句配置",
-        admin_sub: "管理 7 个等级 Google Sheets 词库及 Gemini API 密钥",
-        admin_srv_title: "学员账号与模考成绩服务器（Apps Script Web App URL）",
-        admin_btn_connect: "连接服务器",
-        admin_dash_title: "注册学员管理与模考成绩单（管理员）",
-        admin_btn_refresh: "🔄 刷新列表",
-        admin_sheet_status: "📊 已连接的 7 个 Google Sheet 词库状态",
-        admin_btn_reload: "🔄 立即重新同步",
-        search_placeholder: "搜索汉字、拼音或释义..."
-      },
-      ru: {
-        lang_bar_label: "Язык интерфейса:",
-        hero_badge: "YAOGUANGHSK • СИСТЕМА ИЗУЧЕНИЯ КИТАЙСКОГО ЯЗЫКА И ЭКЗАМЕНОВ HSK 1–9",
-        hero_title: 'Освойте <span class="text-amber-300">HSK 1 – HSK 7-9</span> Системно и Точно',
-        hero_desc: "Платформа для изучения лексики, 10 режимов интенсивных тренировок, 8 интерактивных игр и пробный экзамен HSK IBT в реальном формате.",
-        hero_cta_login: "Войти / Регистрация для обучения →",
-        hero_cta_about: "О преподавателе и курсах",
-        teacher_badge: "ВЕДУЩИЙ ПРЕПОДАВАТЕЛЬ (АДМИН)",
-        teacher_name: "YaoguangHSK • Преподаватель китайского языка",
-        teacher_bio: "Подготовка к HSK 1–6 и HSK 7-9 (IBT): аудирование, устная речь и перевод.",
-        teacher_btn_login: "Вход / Регистрация студента",
-        classes_title: "🎓 Открытые Курсы и Группы",
-        classes_sub: "Войдите в аккаунт, чтобы открыть словарь, тренажёры и экзаменационный зал.",
-        class_1_title: "Базовый курс HSK 1 – HSK 3",
-        class_1_desc: "Надёжная база иероглифики, пиньиня, тонов и повседневного общения.",
-        class_2_title: "Средний и продвинутый HSK 4 – HSK 6",
-        class_2_desc: "Расширение словарного запаса, чтение длинных текстов, письмо и скорость решения тестов.",
-        class_3_title: "Интенсив HSK 7–9 (IBT)",
-        class_3_desc: "Подготовка по стандарту IBT: аудирование, чтение, письмо, перевод (письменный/устный) и говорение.",
-        class_4_title: "Тренажёр реакции и языковые игры",
-        class_4_desc: "Эффективное запоминание слов через 10 режимов практики и 8 интерактивных игр.",
-        btn_sync_sheet: "Синхронизация",
-        btn_voice: "Озвучка",
-        btn_admin: "Админ-панель",
-        nav_learn: "Учить HSK 1–9",
-        nav_exam: "Пробный HSK",
-        nav_practice_game: "Практика и Игры",
-        nav_progress: "Достижения",
-        nav_ai_grade: "✨ ИИ-проверка",
-        nav_speaking_club: "🎙️ Разговорный клуб",
-        coming_soon_tag: "(скоро)",
-        idx_hsk_title: "📚 Каталог Программы HSK 1 – HSK 7-9",
-        idx_hsk_sub: "Выберите уровень, чтобы открыть список слов и примеры употребления.",
-        idx_exam_title: "📜 Каталог Пробных Экзаменов HSK",
-        idx_exam_sub: "Выберите уровень экзамена, чтобы просмотреть варианты и начать тест.",
-        idx_hub_title: "🎮 Центр Тренировок и Интерактивных Игр",
-        idx_hub_sub: "Выберите режим тренировки или игру для быстрого старта.",
-        hub_practice_title: "10 Режимов Глубокой Тренировки",
-        hub_games_title: "8 Интерактивных Игр на Китайском",
-        btn_back_hsk_idx: "← Назад к каталогу HSK 1–9",
-        auth_title: "Портал Участников YaoguangHSK",
-        auth_sub: "Синхронизация прогресса и результатов IBT на всех устройствах",
-        auth_tab_reg: "Регистрация нового аккаунта",
-        auth_email_lbl: "Электронная почта:",
-        auth_pass_lbl: "Пароль:",
-        auth_btn_login: "🏮 Войти в учебный класс",
-        auth_btn_reg: "✨ Создать аккаунт и начать",
-        auth_btn_sync: "☁️ Синхронизировать прогресс сейчас",
-        auth_btn_logout: "🚪 Выйти из аккаунта",
-        admin_title: "Управление Данными и Генератор Примеров",
-        admin_sub: "Настройка 7 вкладок Google Sheets и ключа Gemini AI",
-        admin_srv_title: "Сервер Аккаунтов и Экзаменов (Google Apps Script URL)",
-        admin_btn_connect: "Подключить",
-        admin_dash_title: "Управление Студентами и Журнал Экзаменов (Админ)",
-        admin_btn_refresh: "🔄 Обновить список",
-        admin_sheet_status: "📊 Статус 7 подключённых вкладок Google Sheet",
-        admin_btn_reload: "🔄 Перезагрузить",
-        search_placeholder: "Поиск иероглифов, пиньиня или значения..."
-      },
-      ja: {
-        lang_bar_label: "表示言語：",
-        hero_badge: "YAOGUANGHSK • 新HSK 1–9 中国語学習・模擬試験システム",
-        hero_title: '<span class="text-amber-300">HSK 1 – HSK 7-9</span> を体系的かつ正確に攻略',
-        hero_desc: "級別単語帳、10種類の集中トレーニング、8種類のインタラクティブゲーム、本番同様のHSKネット試験（IBT）模擬環境を搭載。",
-        hero_cta_login: "ログイン / 新規登録して学習を始める →",
-        hero_cta_about: "担当講師・開講クラスを見る",
-        teacher_badge: "主任講師（管理者）",
-        teacher_name: "YaoguangHSK • 中国語専任講師",
-        teacher_bio: "HSK 1–6 および HSK 7-9（上級IBT）対策、聴解・会話・翻訳の実戦指導を専門としています。",
-        teacher_btn_login: "受講生ログイン / 新規登録",
-        classes_title: "🎓 開講中・募集中のクラス一覧",
-        classes_sub: "ログインすると単語帳、各種トレーニング、模擬試験ルームをご利用いただけます。",
-        class_1_title: "基礎マスタークラス HSK 1 – HSK 3",
-        class_1_desc: "漢字、ピンイン、声調、日常会話の基礎をしっかりと固めます。",
-        class_2_title: "中上級ステップアップ HSK 4 – HSK 6",
-        class_2_desc: "語彙力を大幅に広げ、長文読解・作文・解答スピードを強化します。",
-        class_3_title: "上級集中クラス HSK 7–9（IBT）",
-        class_3_desc: "IBT形式完全準拠：聴解・読解・作文・翻訳（筆記/口頭）・口頭試験を徹底演習。",
-        class_4_title: "反射力＆中国語ゲーム演習クラス",
-        class_4_desc: "10種類の練習モードと8種類のゲームで楽しく確実に語彙を定着させます。",
-        btn_sync_sheet: "シート同期",
-        btn_voice: "音声設定",
-        btn_admin: "管理画面",
-        nav_learn: "HSK 1–9 学習",
-        nav_exam: "HSK 模擬試験",
-        nav_practice_game: "練習＆ゲーム",
-        nav_progress: "学習成績表",
-        nav_ai_grade: "✨ AI添削",
-        nav_speaking_club: "🎙️ 会話練習",
-        coming_soon_tag: "（近日公開）",
-        idx_hsk_title: "📚 HSK 1 – HSK 7-9 カリキュラム目次",
-        idx_hsk_sub: "学習したい級を選択すると、単語一覧と例文が表示されます。",
-        idx_exam_title: "📜 HSK 模擬試験ルーム目次",
-        idx_exam_sub: "受験する級を選択して模擬試験一覧を表示します。",
-        idx_hub_title: "🎮 集中トレーニング＆ゲームセンター",
-        idx_hub_sub: "挑戦したい練習モードまたはゲームを選択してください。",
-        hub_practice_title: "10種類の集中トレーニングモード",
-        hub_games_title: "8種類の中国語インタラクティブゲーム",
-        btn_back_hsk_idx: "← HSK 1–9 目次へ戻る",
-        auth_title: "YaoguangHSK 会員ポータル",
-        auth_sub: "学習進捗とIBT模擬試験結果をマルチデバイスで同期",
-        auth_tab_reg: "新規アカウント登録",
-        auth_email_lbl: "メールアドレス：",
-        auth_pass_lbl: "パスワード：",
-        auth_btn_login: "🏮 ログインして学習開始",
-        auth_btn_reg: "✨ アカウント作成・学習開始",
-        auth_btn_sync: "☁️ 今すぐクラウドへ進捗を同期",
-        auth_btn_logout: "🚪 ログアウト",
-        admin_title: "データ管理・スマート例文生成設定",
-        admin_sub: "7級分のGoogleシート連携およびGemini APIキー設定",
-        admin_srv_title: "会員・試験成績サーバー（Apps Script Web App URL）",
-        admin_btn_connect: "サーバー接続",
-        admin_dash_title: "受講生アカウント＆模擬試験成績管理（管理者）",
-        admin_btn_refresh: "🔄 一覧を更新",
-        admin_sheet_status: "📊 連携済みGoogleシート（7タブ）の状態",
-        admin_btn_reload: "🔄 今すぐ再読込",
-        search_placeholder: "漢字・ピンイン・意味を検索..."
-      },
-      fr: {
-        lang_bar_label: "Langue de l'interface :",
-        hero_badge: "YAOGUANGHSK • PLATEFORME D'APPRENTISSAGE ET D'EXAMENS BLANCS HSK 1–9",
-        hero_title: 'Maîtrisez le <span class="text-amber-300">HSK 1 – HSK 7-9</span> avec Méthode et Précision',
-        hero_desc: "Plateforme complète : vocabulaire classé par niveau, 10 modes d'entraînement, 8 jeux interactifs et salle d'examen blanc HSK IBT.",
-        hero_cta_login: "Se connecter / S'inscrire pour étudier →",
-        hero_cta_about: "Découvrir l'enseignant et les cours",
-        teacher_badge: "ENSEIGNANT PRINCIPAL (ADMIN)",
-        teacher_name: "YaoguangHSK • Professeur de Chinois",
-        teacher_bio: "Spécialisé dans la préparation aux examens HSK 1–6 et HSK 7-9 (IBT) : compréhension, expression orale et traduction.",
-        teacher_btn_login: "Connexion / Inscription Étudiant",
-        classes_title: "🎓 Cours Ouverts et Inscriptions",
-        classes_sub: "Connectez-vous pour accéder au lexique, aux exercices et aux examens blancs IBT.",
-        class_1_title: "Cours Fondamental HSK 1 – HSK 3",
-        class_1_desc: "Acquérir des bases solides en caractères chinois, pinyin, tons et communication courante.",
-        class_2_title: "Cours Intermédiaire–Avancé HSK 4 – HSK 6",
-        class_2_desc: "Enrichir son vocabulaire, maîtriser la lecture longue, la rédaction et la rapidité d'examen.",
-        class_3_title: "Cycle Intensif HSK 7–9 (IBT)",
-        class_3_desc: "Préparation officielle IBT : écoute, lecture, écriture, traduction (écrite/orale) et expression orale.",
-        class_4_title: "Atelier Réflexes & Jeux Linguistiques",
-        class_4_desc: "Mémorisez durablement le vocabulaire grâce à 10 modes d'entraînement et 8 jeux interactifs.",
-        btn_sync_sheet: "Synchroniser",
-        btn_voice: "Voix",
-        btn_admin: "Administration",
-        nav_learn: "Étudier HSK 1–9",
-        nav_exam: "Examen Blanc HSK",
-        nav_practice_game: "Exercices & Jeux",
-        nav_progress: "Tableau d'Honneur",
-        nav_ai_grade: "✨ Correction IA",
-        nav_speaking_club: "🎙️ Expression Orale",
-        coming_soon_tag: "(bientôt disponible)",
-        idx_hsk_title: "📚 Programme d'Étude HSK 1 – HSK 7-9",
-        idx_hsk_sub: "Sélectionnez votre niveau pour ouvrir la liste de vocabulaire et les exemples.",
-        idx_exam_title: "📜 Salle d'Examens Blancs HSK",
-        idx_exam_sub: "Choisissez un niveau d'examen pour afficher les sujets disponibles.",
-        idx_hub_title: "🎮 Centre d'Exercices et de Jeux Interactifs",
-        idx_hub_sub: "Choisissez un mode d'entraînement ou un jeu pour commencer immédiatement.",
-        hub_practice_title: "10 Modes d'Entraînement Approfondis",
-        hub_games_title: "8 Jeux Interactifs de Chinois",
-        btn_back_hsk_idx: "← Retour au programme HSK 1–9",
-        auth_title: "Portail Membre YaoguangHSK",
-        auth_sub: "Synchronisez vos progrès et résultats IBT sur tous vos appareils",
-        auth_tab_reg: "Créer un nouveau compte",
-        auth_email_lbl: "E-mail de connexion :",
-        auth_pass_lbl: "Mot de passe :",
-        auth_btn_login: "🏮 Entrer dans la classe",
-        auth_btn_reg: "✨ Créer un compte et commencer",
-        auth_btn_sync: "☁️ Synchroniser les progrès maintenant",
-        auth_btn_logout: "🚪 Se déconnecter",
-        admin_title: "Gestion des Données & Générateur d'Exemples",
-        admin_sub: "Configuration des 7 onglets Google Sheets et clé Gemini AI",
-        admin_srv_title: "Serveur Membres & Examens (Google Apps Script URL)",
-        admin_btn_connect: "Connecter",
-        admin_dash_title: "Gestion des Étudiants et Résultats d'Examens (Admin)",
-        admin_btn_refresh: "🔄 Actualiser la liste",
-        admin_sheet_status: "📊 État des 7 onglets Google Sheet connectés",
-        admin_btn_reload: "🔄 Recharger",
-        search_placeholder: "Rechercher un caractère, pinyin ou sens..."
-      }
+    const I18N_ZH = {
+      hero_badge: "YAOGUANGHSK • 新HSK 1–9 汉语学习与模拟考试系统",
+      hero_title: '系统科学攻克 <span class="text-amber-300">HSK 1 – HSK 7-9</span>',
+      hero_desc: "集分级词汇库、10种深度训练模式、8款互动汉语言游戏及全真HSK机考（IBT）模拟考场于一体的综合学习平台。",
+      hero_cta_login: "登录 / 注册并开始学习 →",
+      hero_cta_about: "了解主讲教师与课程体系",
+      teacher_badge: "首席主讲教师（管理员）",
+      teacher_name: "YaoguangHSK • 国际中文教师",
+      teacher_bio: "专注 HSK 1–6 及 HSK 7-9（高等）机考培训，强化听说读写译实战能力。",
+      teacher_btn_login: "学员登录 / 注册入口",
+      classes_title: "🎓 已开设及招生班级",
+      classes_sub: "登录账号即可解锁完整分级词汇库、专项训练及全真模拟考场。",
+      class_1_title: "HSK 1 – HSK 3 基础夯实班",
+      class_1_desc: "扎实掌握汉字书写、拼音声调与日常基础交际表达。",
+      class_2_title: "HSK 4 – HSK 6 中高级进阶班",
+      class_2_desc: "系统扩充词汇量，提升长篇阅读理解、书面表达与应试速度。",
+      class_3_title: "HSK 7–9（高等）冲刺班",
+      class_3_desc: "严格对标高等机考标准：听力、阅读、写作、笔译、口译与口语全真演练。",
+      class_4_title: "汉语反应与趣味闯关班",
+      class_4_desc: "通过10种专项练习与8款互动游戏高效巩固记忆。",
+      btn_sync_sheet: "同步词库",
+      btn_voice: "语音设置",
+      btn_admin: "后台管理",
+      nav_learn: "学习 HSK 1–9",
+      nav_exam: "HSK 模拟考试",
+      nav_practice_game: "练习与游戏",
+      nav_progress: "学习进度榜",
+      nav_ai_grade: "✨ AI 智能批改",
+      nav_speaking_club: "🎙️ 口语陪练",
+      coming_soon_tag: "（即将上线）",
+      idx_hsk_title: "📚 HSK 1 – HSK 7-9 分级课程目录",
+      idx_hsk_sub: "请选择目标等级以浏览对应词汇表与配套课程。",
+      idx_exam_title: "📜 HSK 全真模拟考场目录",
+      idx_exam_sub: "请选择考试等级以查看试卷列表并进入模拟考场。",
+      idx_hub_title: "🎮 专项训练与互动游戏中心",
+      idx_hub_sub: "选择您想要体验的训练模式或互动游戏。",
+      hub_practice_title: "10 种深度专项训练模式",
+      hub_games_title: "8 款汉语言互动闯关游戏",
+      btn_back_hsk_idx: "← 返回 HSK 1–9 课程目录",
+      auth_title: "YaoguangHSK 学员与教师中心",
+      auth_sub: "多端实时同步学习进度与 IBT 模考成绩",
+      auth_tab_reg: "注册新账号",
+      auth_email_lbl: "登录邮箱：",
+      auth_pass_lbl: "登录密码：",
+      auth_btn_login: "🏮 登录进入课堂",
+      auth_btn_reg: "✨ 创建账号并开始学习",
+      auth_btn_sync: "☁️ 立即同步进度至云端",
+      auth_btn_logout: "🚪 退出当前账号",
+      admin_title: "数据管理与智能例句配置",
+      admin_sub: "管理 7 个等级 Google Sheets 词库及 Gemini API 密钥",
+      admin_srv_title: "学员账号与模考成绩服务器（Apps Script Web App URL）",
+      admin_btn_connect: "连接服务器",
+      admin_dash_title: "注册学员管理与模考成绩单（管理员）",
+      admin_btn_refresh: "🔄 刷新列表",
+      admin_sheet_status: "📊 已连接的 7 个 Google Sheet 词库状态",
+      admin_btn_reload: "🔄 立即重新同步"
     };
 
-    // Bảng ánh xạ cụm từ động (cho cả giao diện học sinh & quản trị viên)
-    const DYNAMIC_PHRASE_MAP = {
-      en: {
-        "Đăng nhập / Đăng ký": "Sign In / Register",
-        "HỌC VIÊN": "STUDENT",
-        "👑 QUẢN TRỊ VIÊN (ADMIN)": "👑 ADMINISTRATOR (ADMIN)",
-        "Tất cả loại từ": "All parts of speech",
-        "Toàn bộ từ trong cấp độ": "All words in level",
-        "Trước": "Prev",
-        "Sau": "Next",
-        "Trang trước": "Previous Page",
-        "Trang sau": "Next Page",
-        "Tổng từ đã thuộc": "Total Mastered Words",
-        "Tổng điểm XP": "Total XP Earned",
-        "Danh hiệu hiện tại": "Current Rank",
-        "Xuất tiến độ (.CSV)": "Export Progress (.CSV)",
-        "Cài Đặt Giọng Đọc Tiếng Trung": "Chinese Voice Settings",
-        "Chọn giọng đọc trên thiết bị:": "Select device voice:",
-        "Làm mới": "Refresh",
-        "Tốc độ đọc mặc định (Rate):": "Default Speech Rate:",
-        "Cao độ giọng (Pitch):": "Voice Pitch:",
-        "Xong": "Done",
-        "Lưu Key": "Save Key",
-        "Vào chơi": "Play Now",
-        "Chọn trò khác": "Switch Game",
-        "Vào phòng thi": "Enter Exam Room",
-        "Chuẩn thời gian thi": "Official Exam Timing",
-        "Tất cả cấp độ": "All Levels",
-        "Chế độ luyện tập (cho phép bỏ qua thời gian nghỉ khóa màn hình)": "Practice Mode (allow skipping mandatory break screen locks)",
-        "Cấu hình GID Sheet đề thi": "Configure Exam Sheet GIDs",
-        "Tải đề từ Sheet": "Load Exams from Sheet",
-        "Đã đồng bộ trực tuyến": "Synced online",
-        "Đang dùng bộ nhớ đệm": "Using offline cache",
-        "Chưa gắn URL": "No URL set",
-        "✓ Đã thuộc": "✓ Mastered",
-        "○ Đánh dấu thuộc": "○ Mark Mastered",
-        "🔄 Đổi mẫu": "🔄 Next Example",
-        "✨ Ví dụ gợi ý tự động": "✨ Smart Auto-Generated Example",
-        "Mở danh sách từ vựng & câu ví dụ": "Open vocabulary list & example sentences",
-        "Mở danh sách đề thi mô phỏng": "Open mock exam papers"
-      },
-      zh: {
-        "Đăng nhập / Đăng ký": "登录 / 注册",
-        "HỌC VIÊN": "学员",
-        "👑 QUẢN TRỊ VIÊN (ADMIN)": "👑 管理员 (ADMIN)",
-        "Tất cả loại từ": "全部词性",
-        "Toàn bộ từ trong cấp độ": "本级别全部词汇",
-        "Trước": "上一页",
-        "Sau": "下一页",
-        "Trang trước": "上一页",
-        "Trang sau": "下一页",
-        "Tổng từ đã thuộc": "已掌握词汇总数",
-        "Tổng điểm XP": "累计经验值 XP",
-        "Danh hiệu hiện tại": "当前头衔",
-        "Xuất tiến độ (.CSV)": "导出学习进度 (.CSV)",
-        "Cài Đặt Giọng Đọc Tiếng Trung": "中文朗读语音设置",
-        "Chọn giọng đọc trên thiết bị:": "选择设备语音包：",
-        "Làm mới": "刷新",
-        "Tốc độ đọc mặc định (Rate):": "默认语速 (Rate)：",
-        "Cao độ giọng (Pitch):": "音调高低 (Pitch)：",
-        "Xong": "完成",
-        "Lưu Key": "保存密钥",
-        "Vào chơi": "开始游戏",
-        "Chọn trò khác": "切换游戏",
-        "Vào phòng thi": "进入考场",
-        "Chuẩn thời gian thi": "标准考试计时",
-        "Tất cả cấp độ": "全部等级",
-        "Chế độ luyện tập (cho phép bỏ qua thời gian nghỉ khóa màn hình)": "练习模式（允许跳过强制中场休息锁屏）",
-        "Cấu hình GID Sheet đề thi": "配置试卷 Sheet GID",
-        "Tải đề từ Sheet": "从表格加载试卷",
-        "Đã đồng bộ trực tuyến": "已在线同步",
-        "Đang dùng bộ nhớ đệm": "正在使用本地缓存",
-        "Chưa gắn URL": "未配置服务器链接",
-        "✓ Đã thuộc": "✓ 已掌握",
-        "○ Đánh dấu thuộc": "○ 标记已掌握",
-        "🔄 Đổi mẫu": "🔄 换一例句",
-        "✨ Ví dụ gợi ý tự động": "✨ 智能语法例句",
-        "Mở danh sách từ vựng & câu ví dụ": "查看本级词汇表与配套例句",
-        "Mở danh sách đề thi mô phỏng": "查看本级全真模拟试卷"
-      },
-      ru: {
-        "Đăng nhập / Đăng ký": "Вход / Регистрация",
-        "HỌC VIÊN": "СТУДЕНТ",
-        "👑 QUẢN TRỊ VIÊN (ADMIN)": "👑 АДМИНИСТРАТОР (ADMIN)",
-        "Tất cả loại từ": "Все части речи",
-        "Toàn bộ từ trong cấp độ": "Все слова уровня",
-        "Trước": "Назад",
-        "Sau": "Вперёд",
-        "Trang trước": "Предыдущая",
-        "Trang sau": "Следующая",
-        "Tổng từ đã thuộc": "Выучено слов",
-        "Tổng điểm XP": "Всего очков XP",
-        "Danh hiệu hiện tại": "Текущий ранг",
-        "Xuất tiến độ (.CSV)": "Экспорт прогресса (.CSV)",
-        "Cài Đặt Giọng Đọc Tiếng Trung": "Настройки китайской озвучки",
-        "Chọn giọng đọc trên thiết bị:": "Выберите голос устройства:",
-        "Làm mới": "Обновить",
-        "Tốc độ đọc mặc định (Rate):": "Скорость речи:",
-        "Cao độ giọng (Pitch):": "Высота голоса:",
-        "Xong": "Готово",
-        "Lưu Key": "Сохранить ключ",
-        "Vào chơi": "Играть",
-        "Chọn trò khác": "Другая игра",
-        "Vào phòng thi": "Войти в зал",
-        "Chuẩn thời gian thi": "Официальный таймер",
-        "Tất cả cấp độ": "Все уровни",
-        "Chế độ luyện tập (cho phép bỏ qua thời gian nghỉ khóa màn hình)": "Режим тренировки (разрешить пропуск перерыва)",
-        "Cấu hình GID Sheet đề thi": "Настройка GID тестов",
-        "Tải đề từ Sheet": "Загрузить тесты",
-        "Đã đồng bộ trực tuyến": "Синхронизировано онлайн",
-        "Đang dùng bộ nhớ đệm": "Используется кэш",
-        "Chưa gắn URL": "URL не задан",
-        "✓ Đã thuộc": "✓ Выучено",
-        "○ Đánh dấu thuộc": "○ Отметить выученным",
-        "🔄 Đổi mẫu": "🔄 Другой пример",
-        "✨ Ví dụ gợi ý tự động": "✨ Авто-пример по грамматике",
-        "Mở danh sách từ vựng & câu ví dụ": "Открыть список слов и примеров",
-        "Mở danh sách đề thi mô phỏng": "Открыть пробные экзамены"
-      },
-      ja: {
-        lang_noop: "",
-        "Đăng nhập / Đăng ký": "ログイン / 新規登録",
-        "HỌC VIÊN": "受講生",
-        "👑 QUẢN TRỊ VIÊN (ADMIN)": "👑 管理者 (ADMIN)",
-        "Tất cả loại từ": "すべての品詞",
-        "Toàn bộ từ trong cấp độ": "この級の全単語",
-        "Trước": "前へ",
-        "Sau": "次へ",
-        "Trang trước": "前のページ",
-        "Trang sau": "次のページ",
-        "Tổng từ đã thuộc": "習得済み単語数",
-        "Tổng điểm XP": "累計獲得 XP",
-        "Danh hiệu hiện tại": "現在の称号",
-        "Xuất tiến độ (.CSV)": "進捗を出力 (.CSV)",
-        "Cài Đặt Giọng Đọc Tiếng Trung": "中国語音声読み上げ設定",
-        "Chọn giọng đọc trên thiết bị:": "端末の音声を選択：",
-        "Làm mới": "更新",
-        "Tốc độ đọc mặc định (Rate):": "デフォルト読み上げ速度：",
-        "Cao độ giọng (Pitch):": "声の高さ (Pitch)：",
-        "Xong": "完了",
-        "Lưu Key": "キーを保存",
-        "Vào chơi": "プレイする",
-        "Chọn trò khác": "他のゲームへ",
-        "Vào phòng thi": "試験室に入る",
-        "Chuẩn thời gian thi": "公式試験時間準拠",
-        "Tất cả cấp độ": "すべての級",
-        "Chế độ luyện tập (cho phép bỏ qua thời gian nghỉ khóa màn hình)": "練習モード（休憩時間の画面ロックをスキップ可能）",
-        "Cấu hình GID Sheet đề thi": "試験シートGID設定",
-        "Tải đề từ Sheet": "シートから問題読込",
-        "Đã đồng bộ trực tuyến": "オンライン同期完了",
-        "Đang dùng bộ nhớ đệm": "キャッシュを使用中",
-        "Chưa gắn URL": "URL未設定",
-        "✓ Đã thuộc": "✓ 習得済み",
-        "○ Đánh dấu thuộc": "○ 習得済みにする",
-        "🔄 Đổi mẫu": "🔄 例文変更",
-        "✨ Ví dụ gợi ý tự động": "✨ 自動生成された文法例文",
-        "Mở danh sách từ vựng & câu ví dụ": "単語リストと例文を開く",
-        "Mở danh sách đề thi mô phỏng": "模擬試験リストを開く"
-      },
-      fr: {
-        "Đăng nhập / Đăng ký": "Connexion / Inscription",
-        "HỌC VIÊN": "ÉTUDIANT",
-        "👑 QUẢN TRỊ VIÊN (ADMIN)": "👑 ADMINISTRATEUR (ADMIN)",
-        "Tất cả loại từ": "Toutes les catégories",
-        "Toàn bộ từ trong cấp độ": "Tous les mots du niveau",
-        "Trước": "Préc.",
-        "Sau": "Suiv.",
-        "Trang trước": "Page précédente",
-        "Trang sau": "Page suivante",
-        "Tổng từ đã thuộc": "Mots maîtrisés",
-        "Tổng điểm XP": "Total XP",
-        "Danh hiệu hiện tại": "Rang actuel",
-        "Xuất tiến độ (.CSV)": "Exporter les progrès (.CSV)",
-        "Cài Đặt Giọng Đọc Tiếng Trung": "Paramètres de Voix Chinoise",
-        "Chọn giọng đọc trên thiết bị:": "Choisir la voix de l'appareil :",
-        "Làm mới": "Actualiser",
-        "Tốc độ đọc mặc định (Rate):": "Vitesse de lecture :",
-        "Cao độ giọng (Pitch):": "Hauteur de la voix :",
-        "Xong": "Terminer",
-        "Lưu Key": "Enregistrer",
-        "Vào chơi": "Jouer",
-        "Chọn trò khác": "Autre jeu",
-        "Vào phòng thi": "Entrer en salle",
-        "Chuẩn thời gian thi": "Chronomètre officiel",
-        "Tất cả cấp độ": "Tous les niveaux",
-        "Chế độ luyện tập (cho phép bỏ qua thời gian nghỉ khóa màn hình)": "Mode entraînement (autoriser à passer la pause obligatoire)",
-        "Cấu hình GID Sheet đề thi": "Configurer GID des examens",
-        "Tải đề từ Sheet": "Charger les sujets",
-        "Đã đồng bộ trực tuyến": "Synchronisé en ligne",
-        "Đang dùng bộ nhớ đệm": "Cache hors ligne actif",
-        "Chưa gắn URL": "Aucune URL",
-        "✓ Đã thuộc": "✓ Maîtrisé",
-        "○ Đánh dấu thuộc": "○ Marquer appris",
-        "🔄 Đổi mẫu": "🔄 Autre exemple",
-        "✨ Ví dụ gợi ý tự động": "✨ Exemple généré automatiquement",
-        "Mở danh sách từ vựng & câu ví dụ": "Ouvrir la liste de vocabulaire et exemples",
-        "Mở danh sách đề thi mô phỏng": "Ouvrir les sujets d'examen blanc"
-      }
-    };
+    // Các cặp thay thế chuỗi giao diện Tiếng Việt -> 中文 (dài trước, ngắn sau để tránh thay thế chồng chéo)
+    const UI_ZH_PAIRS = [
+      // Mục lục HSK 1-9 & Thi thử HSK
+      ["Chương Trình HSK 7-9", "HSK 7-9 课程"],
+      ["Chương Trình HSK 1", "HSK 1 课程"],
+      ["Chương Trình HSK 2", "HSK 2 课程"],
+      ["Chương Trình HSK 3", "HSK 3 课程"],
+      ["Chương Trình HSK 4", "HSK 4 课程"],
+      ["Chương Trình HSK 5", "HSK 5 课程"],
+      ["Chương Trình HSK 6", "HSK 6 课程"],
+      ["Phòng Thi HSK 7-9", "HSK 7-9 模拟考场"],
+      ["Phòng Thi HSK 1", "HSK 1 模拟考场"],
+      ["Phòng Thi HSK 2", "HSK 2 模拟考场"],
+      ["Phòng Thi HSK 3", "HSK 3 模拟考场"],
+      ["Phòng Thi HSK 4", "HSK 4 模拟考场"],
+      ["Phòng Thi HSK 5", "HSK 5 模拟考场"],
+      ["Phòng Thi HSK 6", "HSK 6 模拟考场"],
+      ["Mở danh sách đề thi mô phỏng HSK 7-9", "查看 HSK 7-9 全真模拟试卷"],
+      ["Mở danh sách đề thi mô phỏng HSK 1", "查看 HSK 1 全真模拟试卷"],
+      ["Mở danh sách đề thi mô phỏng HSK 2", "查看 HSK 2 全真模拟试卷"],
+      ["Mở danh sách đề thi mô phỏng HSK 3", "查看 HSK 3 全真模拟试卷"],
+      ["Mở danh sách đề thi mô phỏng HSK 4", "查看 HSK 4 全真模拟试卷"],
+      ["Mở danh sách đề thi mô phỏng HSK 5", "查看 HSK 5 全真模拟试卷"],
+      ["Mở danh sách đề thi mô phỏng HSK 6", "查看 HSK 6 全真模拟试卷"],
+      ["Mở danh sách từ vựng & câu ví dụ", "打开本级词汇表与配套例句"],
+      ["Đang cập nhật", "即将更新"],
+      ["bộ đề", "套试卷"],
+      ["đã thuộc", "已掌握"],
+      ["Tổng số:", "词汇总数："],
+      ["từ vựng", "词"],
 
-    function applyDomTranslationTree(rootNode) {
-      if (!rootNode || currentAppLang === "vi") return;
-      const map = DYNAMIC_PHRASE_MAP[currentAppLang];
-      if (!map) return;
+      // Hub Luyện tập & Game + 10 chế độ luyện tập
+      ["Flashcard 3D, Trắc nghiệm, Ghép cặp, Điền câu, Nghe chép chính tả, Thanh điệu, Dịch Việt–Trung, Từ loại, Sổ tay từ hay sai, Thi 60s.", "3D闪卡、选择题、配对练习、选词填空、听写训练、声调辨析、越译汉组句、词性判断、错题本复习、60秒极速挑战。"],
+      ["Chém hoa quả, Đập chuột, Bắn gà không gian, Đố đèn lồng thính âm, Trúc giản xếp câu, Mạt chược, Trấn thủ ải quan, Long môn.", "汉字切水果、打地鼠、太空射击、灯笼听音辨字、竹简排句、连连看麻将、镇守关隘、鱼跃龙门。"],
+      ["Chọn 1 trong 10 chế độ luyện tập toàn diện (Nghe · Nói · Đọc · Viết · Ngữ pháp)", "选择以下 10 种全维度专项训练模式（听 · 说 · 读 · 写 · 语法）"],
+      ["1. Flashcard 3D", "1. 3D 记忆闪卡"],
+      ["Lật thẻ & nghe phát âm", "翻转卡片与标准发音"],
+      ["2. Trắc Nghiệm", "2. 词义选择题"],
+      ["Hán ↔ Việt 4 lựa chọn", "汉越互译四选一"],
+      ["3. Ghép Cặp", "3. 汉越配对"],
+      ["Nối 6 cặp Hán - Việt", "快速匹配 6 组词义"],
+      ["4. Điền Từ Vào Câu", "4. 语境选词填空"],
+      ["Hoàn thiện câu ngữ cảnh", "根据句意选择正确词汇"],
+      ["5. Nghe Chép Chính Tả", "5. 听写训练"],
+      ["Nghe & gõ Hán tự/Pinyin", "听录音拼写汉字或拼音"],
+      ["6. Thanh Điệu & Pinyin", "6. 声调与拼音"],
+      ["Phân biệt thanh 1–2–3–4", "辨析一声至四声声调"],
+      ["7. Dịch Việt – Trung", "7. 越译汉组句"],
+      ["Lắp câu chủ động đầu ra", "按语法顺序组装汉语句子"],
+      ["8. Phân Biệt Từ Loại", "8. 词性辨析"],
+      ["Danh · Động · Tính · Thành ngữ", "名词 · 动词 · 形容词 · 成语"],
+      ["9. Sổ Tay Từ Hay Sai", "9. 错题本复习"],
+      ["Ôn ngắt quãng từ hay nhầm", "间隔重复强化易错词汇"],
+      ["10. Thi Thử 60 Giây", "10. 60秒极速挑战"],
+      ["Tổng hợp 4 kỹ năng tốc độ", "四项技能限时综合冲刺"],
+      ["Chạm vào thẻ để lật mặt sau", "点击卡片翻转查看释义与例句"],
+      ["Nghe phát âm", "听发音"],
+      ["Thẻ trước", "上一张"],
+      ["Thẻ tiếp", "下一张"],
+      ["Đánh dấu đã thuộc (+5 XP)", "标记已掌握 (+5 XP)"],
+      ["✓ Đã thuộc từ này", "✓ 已掌握该词"],
+      ["Thẻ ", "第 "],
 
-      // Bảo vệ tuyệt đối: Không dịch nội dung học thuật tiếng Trung, từ vựng, bài tập, game và đề thi IBT
-      const PROTECTED_SELECTOR = "#exam-room-wrapper, #exam-break-overlay, #exam-utility-modal, #exam-result-wrapper, #vocab-grid, #practice-arena, #game-stage-body, .font-hanzi";
+      // Đấu trường 8 trò chơi (Tiêu đề & mô tả khung game)
+      ["Đấu Trường Hán Ngữ Yaoguang (8 Trò Chơi Tương Tác)", "耀光汉语竞技场（8款互动学习游戏）"],
+      ["Dữ liệu trò chơi tự động lấy theo Cấp độ & Nhóm 50 từ bạn đang chọn ở thanh lọc phía trên!", "游戏词库将自动同步您在上方筛选栏中所选的等级与词汇范围！"],
+      ["Chém Hoa Quả Hán Tự", "汉字切水果"],
+      ["Phản xạ vuốt", "滑动反应"],
+      ["Vuốt chém hoa quả mang chữ Hán khớp với nghĩa tiếng Việt, tránh bom!", "滑动切开与释义对应的汉字水果，注意躲避炸弹！"],
+      ["Đập Chuột Hán Tự", "汉字打地鼠"],
+      ["Tốc độ 3×3", "3×3 极速"],
+      ["Gõ nhanh chú chuột đội cuộn giấy Hán tự đúng trước khi lặn mất.", "在时间结束前快速击中持有正确汉字卷轴的地鼠。"],
+      ["Bắn Gà Không Gian", "太空汉字射击"],
+      ["Chiến thuyền vàng", "黄金战舰"],
+      ["Lái chiến thuyền bắn hạ đèn lồng địch mang chữ Hán mục tiêu.", "驾驶战舰击落携带目标汉字的敌方灯笼。"],
+      ["Đố Đèn Lồng Thính Âm", "灯笼听音辨字"],
+      ["Luyện nghe", "听力训练"],
+      ["Nghe phát âm tiếng Trung và thắp sáng đúng chiếc đèn lồng trước khi nến tắt.", "聆听标准中文发音，在蜡烛熄灭前点亮对应的汉字灯笼。"],
+      ["Trúc Giản Xếp Câu", "竹简排句"],
+      ["Ngữ pháp câu", "句法重组"],
+      ["Sắp xếp các thẻ tre xáo trộn thành câu ví dụ Hán ngữ hoàn chỉnh.", "将打乱的竹简词卡重新排列成通顺完整的汉语句子。"],
+      ["Mạt Chược Liên Hoàn", "连连看麻将"],
+      ["Ghép siêu tốc", "极速配对"],
+      ["Xóa sạch 16 quân bài Hán - Việt với chuỗi Combo nhân điểm.", "快速消除 16 张汉越词牌，触发连击翻倍得分！"],
+      ["Trấn Thủ Ải Quan", "镇守耀光关"],
+      ["Gõ Pinyin", "拼音输入"],
+      ["Gõ nhanh Pinyin không dấu (hoặc chạm nghĩa) để bắn pháo bảo vệ cổng thành!", "快速输入无声调拼音（或点击释义）发射火炮保卫城门！"],
+      ["Long Môn Vượt Vũ Môn", "鱼跃龙门"],
+      ["9 Cửa Ải", "九重关卡"],
+      ["Vượt 9 bậc thi đình từ Đồng Sinh tới Trạng Nguyên Hán Ngữ trong 12s/ải.", "每关限时12秒，从童生一路闯关晋升至耀光状元！"],
+      ["Vào chơi", "开始游戏"],
+      ["Chọn trò khác", "切换游戏"],
+      ["Kỷ lục:", "最高纪录："],
+
+      // Chuyên mục Sắp ra mắt (Chấm AI & Luyện Nói)
+      ["✨ Chấm Chữa Tự Luận & Dịch AI (sắp ra mắt)", "✨ AI 作文与翻译智能批改（即将上线）"],
+      ["🎙️ Phòng Luyện Nói & Phản Xạ (sắp ra mắt)", "🎙️ 口语陪练与反应训练室（即将上线）"],
+      ["Tính năng chấm chữa chi tiết bài viết, bài dịch Việt–Trung và phân tích từ vựng nâng cao đang được hoàn thiện.", "作文精批、越汉互译智能点评及高级词汇解析功能正在紧张开发中，敬请期待。"],
+      ["Tính năng luyện nói theo chủ đề, chấm điểm phát âm và phản xạ giao tiếp trực tuyến đang được phát triển.", "分主题口语对练、发音智能评测及在线交际反应训练功能正在开发中，敬请期待。"],
+
+      // Thanh đồng bộ, bộ lọc, phân trang, phòng thi lobby & bảng vàng
+      ["Đã đồng bộ trực tuyến", "已在线同步"],
+      ["Đang dùng bộ nhớ đệm", "正在使用本地缓存"],
+      ["Đang đồng bộ 7 cấp độ (HSK 1 → HSK 7-9)...", "正在同步 7 个等级词库（HSK 1 → HSK 7-9）..."],
+      ["Toàn bộ nhóm", "本级全部词汇"],
+      ["Toàn bộ từ trong cấp độ", "本级全部词汇"],
+      ["Nhóm từ", "词组区间"],
+      ["Tất cả loại từ", "全部词性"],
+      ["Tất cả (", "全部 ("],
+      ["Kho từ sẵn sàng:", "当前可用词库："],
+      ["Nguồn từ:", "词库来源："],
+      ["Hiển thị ", "当前显示 "],
+      [" từ vựng", " 个词汇"],
+      ["(Các mục thiếu ví dụ gốc được tự động bổ sung câu mẫu theo loại từ)", "（未附原例句的词条已按词性自动匹配标准语法例句）"],
+      ["Trang trước", "上一页"],
+      ["Trang sau", "下一页"],
+      ["Trước", "上一页"],
+      ["Sau", "下一页"],
+      ["Trang ", "第 "],
+      ["✓ Đã thuộc", "✓ 已掌握"],
+      ["○ Đánh dấu thuộc", "○ 标记已掌握"],
+      ["✨ Ví dụ gợi ý tự động", "✨ 智能语法例句"],
+      ["🔄 Đổi mẫu", "🔄 换一例句"],
+
+      // Sảnh thi thử HSK
+      ["MÔ PHỎNG PHÒNG THI IBT THẬT", "全真 IBT 机考模拟系统"],
+      ["Sẵn sàng đề mẫu HSK 7–9 (91 câu)", "已就绪 HSK 7–9 样卷（共 91 题）"],
+      ["📜 Khảo Thí Hán Ngữ YaoguangHSK (HSK 1 – HSK 7-9)", "📜 耀光汉语水平考试模拟系统（HSK 1 – HSK 7-9）"],
+      ["Hệ thống phòng thi mô phỏng kỳ thi HSK trên máy tính (IBT) chuẩn xác theo từng cấp độ", "严格对标各等级官方汉语水平考试（IBT 机考）流程与计时规范"],
+      ["Cấu hình GID Sheet đề thi", "配置试卷 Sheet GID"],
+      ["Tải đề từ Sheet", "从表格加载试卷"],
+      ["Tất cả cấp độ", "全部等级"],
+      ["Chế độ luyện tập (cho phép bỏ qua thời gian nghỉ khóa màn hình)", "练习模式（允许跳过强制中场休息锁屏）"],
+      ["Chuẩn thời gian thi", "标准考试计时"],
+      ["Vào phòng thi", "进入考场"],
+      ["câu hỏi", "道题"],
+
+      // Bảng vàng & Modal
+      ["Tổng từ đã thuộc", "已掌握词汇总数"],
+      ["Tổng điểm XP", "累计经验值 XP"],
+      ["Danh hiệu hiện tại", "当前学习头衔"],
+      ["Xuất tiến độ (.CSV)", "导出学习进度 (.CSV)"],
+      ["Tiến Độ Chinh Phục Từng Cấp Độ (HSK 1 – HSK 7-9)", "各等级词汇掌握进度（HSK 1 – HSK 7-9）"],
+      ["Bảng Kỷ Lục 8 Trò Chơi Hán Ngữ", "8 款汉语言游戏最高分榜"],
+      ["Đăng nhập / Đăng ký", "登录 / 注册"],
+      ["HỌC VIÊN", "学员"],
+      ["👑 QUẢN TRỊ VIÊN (ADMIN)", "👑 管理员 (ADMIN)"],
+      ["Cài Đặt Giọng Đọc Tiếng Trung", "中文朗读语音设置"],
+      ["Chọn giọng đọc trên thiết bị:", "选择设备语音包："],
+      ["Làm mới", "刷新"],
+      ["Tốc độ đọc mặc định (Rate):", "默认语速 (Rate)："],
+      ["Cao độ giọng (Pitch):", "音调高低 (Pitch)："],
+      ["Xong", "完成"],
+      ["Lưu Key", "保存密钥"]
+    ];
+
+    // Bảo vệ tuyệt đối nội dung học thuật tiếng Trung, nghĩa Việt gốc của từ vựng trong thẻ từ, bài tập và đề thi IBT
+    const PROTECTED_SELECTOR = [
+      "#exam-room-wrapper",
+      "#exam-break-overlay",
+      "#exam-utility-modal",
+      "#exam-result-wrapper",
+      "#vocab-grid article p",
+      "#vocab-grid article .italic",
+      ".font-hanzi",
+      "#lang-switcher-pills"
+    ].join(", ");
+
+    function applyZhToTree(rootNode) {
+      if (!rootNode || currentAppLang !== "zh") return;
       if (rootNode.matches && rootNode.matches(PROTECTED_SELECTOR)) return;
       if (rootNode.closest && rootNode.closest(PROTECTED_SELECTOR)) return;
 
       const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, null);
       let node;
       while ((node = walker.nextNode())) {
-        if (!node.parentElement) continue;
-        if (node.parentElement.closest(PROTECTED_SELECTOR) || node.parentElement.closest("#lang-switcher-pills")) continue;
-        if (node.parentElement.tagName === "SCRIPT" || node.parentElement.tagName === "STYLE") continue;
+        const parent = node.parentElement;
+        if (!parent) continue;
+        if (parent.closest(PROTECTED_SELECTOR)) continue;
+        if (parent.tagName === "SCRIPT" || parent.tagName === "STYLE") continue;
 
-        const raw = node.nodeValue;
-        const trimmed = raw.trim();
-        if (!trimmed) continue;
+        let text = node.nodeValue;
+        if (!text || !text.trim()) continue;
 
-        if (map[trimmed]) {
-          node.nodeValue = raw.replace(trimmed, map[trimmed]);
-        } else {
-          for (const [viKey, transVal] of Object.entries(map)) {
-            if (viKey.length >= 6 && trimmed.includes(viKey)) {
-              node.nodeValue = raw.replace(viKey, transVal);
-              break;
-            }
+        // Dịch từng cụm từ giao diện
+        let updated = text;
+        for (const [viStr, zhStr] of UI_ZH_PAIRS) {
+          if (updated.includes(viStr)) {
+            updated = updated.split(viStr).join(zhStr);
           }
+        }
+        // Xử lý hậu tố đếm số từ "(11712 từ)" -> "(11712 词)" trên giao diện
+        updated = updated.replace(/\((\d[\d,\.]*)\s*từ\)/g, "($1 词)");
+
+        if (updated !== text) {
+          node.nodeValue = updated;
         }
       }
     }
@@ -7351,74 +7011,77 @@
     function ensureI18nObserver() {
       if (i18nObserver || typeof MutationObserver === "undefined") return;
       i18nObserver = new MutationObserver((mutations) => {
-        if (currentAppLang === "vi") return;
+        if (currentAppLang !== "zh") return;
         for (const m of mutations) {
           m.addedNodes.forEach(n => {
-            if (n.nodeType === 1) applyDomTranslationTree(n);
+            if (n.nodeType === 1) applyZhToTree(n);
+            else if (n.nodeType === 3 && n.parentElement) applyZhToTree(n.parentElement);
           });
         }
       });
-      i18nObserver.observe(document.body, { childList: true, subtree: true });
+      i18nObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+
+    function updateLangToggleButtons() {
+      document.querySelectorAll("[data-lang-btn]").forEach(btn => {
+        const isAct = btn.dataset.langBtn === currentAppLang;
+        if (btn.closest("header")) {
+          btn.className = isAct
+            ? "px-2 py-1 rounded-lg font-extrabold transition bg-imperialGold text-inkCharcoal shadow-2xs"
+            : "px-2 py-1 rounded-lg font-bold transition text-amber-100 hover:bg-white/10";
+        } else {
+          btn.className = isAct
+            ? "px-2.5 py-1 rounded-lg text-xs font-extrabold transition bg-lanternRed text-white"
+            : "px-2.5 py-1 rounded-lg text-xs font-bold transition text-inkCharcoal hover:bg-white";
+        }
+      });
     }
 
     function setAppLanguage(lang, silent = false) {
-      if (!I18N_DICT[lang]) lang = "vi";
+      const targetLang = lang === "zh" ? "zh" : "vi";
       const prevLang = currentAppLang;
-      currentAppLang = lang;
+      currentAppLang = targetLang;
       try {
-        localStorage.setItem(APP_LANG_STORAGE_KEY, lang);
+        localStorage.setItem(APP_LANG_STORAGE_KEY, targetLang);
+        // Xóa key cũ nếu từng lưu sang tiếng Nga/Anh
+        localStorage.removeItem("yaoguang_app_lang_v1");
       } catch (e) {}
 
-      // Cập nhật trạng thái nút chọn ngôn ngữ
-      document.querySelectorAll("[data-lang-btn]").forEach(btn => {
-        const isAct = btn.dataset.langBtn === lang;
-        btn.className = isAct
-          ? "px-2 py-0.5 rounded-lg font-extrabold text-[11px] transition bg-lanternRed text-white border border-amber-300/60 shadow-2xs"
-          : "px-2 py-0.5 rounded-lg font-bold text-[11px] transition bg-white/10 hover:bg-white/20 text-amber-100";
-      });
+      updateLangToggleButtons();
 
-      // Nếu quay lại tiếng Việt từ ngôn ngữ khác, tải lại để khôi phục 100% chuỗi gốc chuẩn xác
-      if (lang === "vi" && prevLang !== "vi" && !silent) {
+      // Khi chuyển từ tiếng Trung về lại tiếng Việt, tải lại trang để khôi phục 100% nguyên bản tiếng Việt
+      if (targetLang === "vi" && prevLang === "zh" && !silent) {
         location.reload();
         return;
       }
 
-      const dict = I18N_DICT[lang] || I18N_DICT.vi;
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) {
-          el.innerHTML = dict[key];
-        }
-      });
+      if (targetLang === "zh") {
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const key = el.getAttribute("data-i18n");
+          if (I18N_ZH[key]) {
+            el.innerHTML = I18N_ZH[key];
+          }
+        });
 
-      const searchInp = document.getElementById("global-search");
-      if (searchInp && dict.search_placeholder) {
-        searchInp.placeholder = dict.search_placeholder;
-      }
+        const searchInp = document.getElementById("global-search");
+        if (searchInp) searchInp.placeholder = "搜索汉字、拼音或释义...";
 
-      if (lang !== "vi") {
         ensureI18nObserver();
-        applyDomTranslationTree(document.body);
+        applyZhToTree(document.body);
       }
 
       if (!silent) {
-        const langNames = {
-          vi: "Tiếng Việt",
-          en: "English",
-          zh: "中文（简体）",
-          ru: "Русский язык",
-          ja: "日本語",
-          fr: "Français"
-        };
-        showToast(`🌐 ${langNames[lang]}`, "lantern");
+        showToast(targetLang === "zh" ? "🌐 界面已切换为简体中文" : "🌐 Đã chuyển sang Tiếng Việt", "lantern");
       }
     }
 
-    // Khởi chạy ngôn ngữ đã lưu ngay khi mở trang
+    // Khởi chạy trạng thái ngôn ngữ khi tải trang
     setTimeout(() => {
-      setAppLanguage(currentAppLang, true);
-    }, 60);
-
+      updateLangToggleButtons();
+      if (currentAppLang === "zh") {
+        setAppLanguage("zh", true);
+      }
+    }, 50);
   </script>
 </body>
 </html>
