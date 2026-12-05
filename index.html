@@ -385,8 +385,8 @@
         </button>
         <button onclick="switchMainTab('games')" class="scroll-card rounded-3xl p-6 text-left hover:scale-[1.01] transition space-y-2 border-2 border-imperialGold/70">
           <div class="text-3xl">🏮</div>
-          <div class="text-lg font-extrabold text-inkCharcoal"><span>Đấu Trường 8 Trò Chơi Hán Ngữ</span></div>
-          <p class="text-xs text-stone-600">Chém hoa quả, Đập chuột, Bắn gà không gian, Đố đèn lồng thính âm, Trúc giản xếp câu, Mạt chược, Trấn thủ ải quan, Long môn.</p>
+          <div class="text-lg font-extrabold text-inkCharcoal"><span>Đấu Trường 9 Trò Chơi Hán Ngữ</span></div>
+          <p class="text-xs text-stone-600">Chém hoa quả, Đập chuột, Bắn gà không gian, Đố đèn lồng thính âm, Trúc giản xếp câu, Mạt chược, Trấn thủ ải quan, Long môn, Tiểu Phu Cứu Công Chúa.</p>
         </button>
       </div>
     </section>
@@ -468,7 +468,7 @@
         <div class="bg-gradient-to-r from-lanternDark via-lanternRed to-lanternDark text-paper p-4 sm:p-5 rounded-3xl border-2 border-imperialGold/70 flex flex-wrap items-center justify-between gap-3 shadow-md">
           <div>
             <h2 class="text-base sm:text-lg font-extrabold text-amber-200 flex items-center gap-2">
-              <span>🏮</span> Đấu Trường Hán Ngữ Yaoguang (8 Trò Chơi Tương Tác)
+              <span>🏮</span> Đấu Trường Hán Ngữ Yaoguang (9 Trò Chơi Tương Tác)
             </h2>
             <p class="text-xs text-amber-100/90 mt-0.5">
               Dữ liệu trò chơi tự động lấy theo Cấp độ & Nhóm 50 từ bạn đang chọn ở thanh lọc phía trên!
@@ -782,7 +782,7 @@
 
       <div class="scroll-card rounded-3xl p-5 space-y-4">
         <h3 class="font-extrabold text-base text-inkCharcoal flex items-center gap-2">
-          <i class="fa-solid fa-trophy text-imperialGold"></i> Bảng Kỷ Lục 8 Trò Chơi Hán Ngữ
+          <i class="fa-solid fa-trophy text-imperialGold"></i> Bảng Kỷ Lục 9 Trò Chơi Hán Ngữ
         </h3>
         <div id="game-highscores-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <!-- Populated by JS -->
@@ -1469,6 +1469,7 @@
       highScores: {
         fruit: 0, mole: 0, space: 0, lantern: 0,
         bamboo: 0, mahjong: 0, tower: 0, dragon: 0,
+        woodcutter: 0,
         sprint: 0
       },
       voice: {
@@ -3155,14 +3156,20 @@
       { id: "bamboo",  icon: "🎋", title: "Trúc Giản Xếp Câu",    tag: "Ngữ pháp câu",     desc: "Sắp xếp các thẻ tre xáo trộn thành câu ví dụ Hán ngữ hoàn chỉnh." },
       { id: "mahjong", icon: "🀄", title: "Mạt Chược Liên Hoàn",  tag: "Ghép siêu tốc",    desc: "Xóa sạch 16 quân bài Hán - Việt với chuỗi Combo nhân điểm." },
       { id: "tower",   icon: "🏯", title: "Trấn Thủ Ải Quan",     tag: "Gõ Pinyin",        desc: "Gõ nhanh Pinyin không dấu (hoặc chạm nghĩa) để bắn pháo bảo vệ cổng thành!" },
-      { id: "dragon",  icon: "🐉", title: "Long Môn Vượt Vũ Môn", tag: "9 Cửa Ải",         desc: "Vượt 9 bậc thi đình từ Đồng Sinh tới Trạng Nguyên Hán Ngữ trong 12s/ải." }
+      { id: "dragon",     icon: "🐉", title: "Long Môn Vượt Vũ Môn",   tag: "9 Cửa Ải",         desc: "Vượt 9 bậc thi đình từ Đồng Sinh tới Trạng Nguyên Hán Ngữ trong 12s/ải." },
+      { id: "woodcutter", icon: "🪓", title: "Tiểu Phu Cứu Công Chúa", tag: "30 Ải Pixel Trap", desc: "Vượt 30 ải từ Xuân sang Đông, Ngày sang Đêm đầy bẫy troll; giải đố HSK 1–9 để hồi sinh!" }
     ];
 
     let activeGameId = null;
     let activeTimers = [];
     let activeAnimFrame = null;
 
+    let activeGameCleanup = null;
     function stopActiveGames() {
+      if (typeof activeGameCleanup === "function") {
+        try { activeGameCleanup(); } catch (e) {}
+        activeGameCleanup = null;
+      }
       activeTimers.forEach(t => { clearInterval(t); clearTimeout(t); });
       activeTimers = [];
       if (activeAnimFrame) {
@@ -3242,6 +3249,7 @@
       else if (gameId === "mahjong") startMahjongBlitzGame(stage, pool);
       else if (gameId === "tower") startTowerDefenseGame(stage, pool);
       else if (gameId === "dragon") startDragonGateGame(stage, pool);
+      else if (gameId === "woodcutter") startWoodcutterPrincessGame(stage, pool);
     }
 
     function startFruitNinjaGame(stage, pool) {
@@ -4263,6 +4271,811 @@
           </div>
         </div>
       `;
+    }
+
+
+    // =========================================================================
+    // TRÒ CHƠI 9: TIỂU PHU CỨU CÔNG CHÚA (30 ẢI PIXEL TROLL PLATFORMER + HSK 1-9)
+    // =========================================================================
+    function startWoodcutterPrincessGame(stage, pool) {
+      const STAGE_THEMES = [
+        // 1-8: Xuân (Ban ngày -> Hoàng hôn -> Đêm)
+        { name: "Ải 1 • Rừng Trúc Bình Minh",    season: "spring", time: "day",    sky: ["#7DD3FC", "#E0F2FE"], ground: "#4D7C0F", dirt: "#78350F", particle: "leaf_green",   birdColor: "#1E293B", clouds: true,  stars: false, moon: false },
+        { name: "Ải 2 • Suối Đào Hoa Nở",       season: "spring", time: "day",    sky: ["#93C5FD", "#FCE7F3"], ground: "#65A30D", dirt: "#713F12", particle: "petal_pink",   birdColor: "#334155", clouds: true,  stars: false, moon: false },
+        { name: "Ải 3 • Thung Lũng Sương Mai",  season: "spring", time: "day",    sky: ["#A5F3FC", "#ECFDF5"], ground: "#15803D", dirt: "#78350F", particle: "leaf_green",   birdColor: "#0F172A", clouds: true,  stars: false, moon: false },
+        { name: "Ải 4 • Đồi Cỏ Gió Xuân",       season: "spring", time: "day",    sky: ["#60A5FA", "#DBEAFE"], ground: "#4D7C0F", dirt: "#854D0E", particle: "petal_pink",   birdColor: "#1E293B", clouds: true,  stars: false, moon: false },
+        { name: "Ải 5 • Cầu Gỗ Hoàng Hôn",      season: "spring", time: "sunset", sky: ["#F97316", "#FDE68A"], ground: "#3F6212", dirt: "#7C2D12", particle: "petal_pink",   birdColor: "#451A03", clouds: true,  stars: false, moon: false },
+        { name: "Ải 6 • Rừng Đom Đóm Đêm Xuân", season: "spring", time: "night",  sky: ["#0F172A", "#1E3A8A"], ground: "#14532D", dirt: "#451A03", particle: "firefly",      birdColor: "#94A3B8", clouds: false, stars: true,  moon: true  },
+        { name: "Ải 7 • Vách Đá Nguyệt Hoa",    season: "spring", time: "night",  sky: ["#1E1B4B", "#312E81"], ground: "#166534", dirt: "#422006", particle: "petal_pink",   birdColor: "#CBD5E1", clouds: false, stars: true,  moon: true  },
+        { name: "Ải 8 • Trạm Gác Mùa Xuân",     season: "spring", time: "day",    sky: ["#38BDF8", "#FEF9C3"], ground: "#4D7C0F", dirt: "#78350F", particle: "leaf_green",   birdColor: "#1E293B", clouds: true,  stars: false, moon: false },
+        // 9-16: Hạ (Nắng rực -> Mưa rào -> Đêm sao)
+        { name: "Ải 9 • Rừng Tùng Nắng Hạ",     season: "summer", time: "day",    sky: ["#0284C7", "#BAE6FD"], ground: "#15803D", dirt: "#713F12", particle: "leaf_green",   birdColor: "#0F172A", clouds: true,  stars: false, moon: false },
+        { name: "Ải 10 • Bờ Hồ Sen Nở",         season: "summer", time: "day",    sky: ["#0EA5E9", "#E0F2FE"], ground: "#166534", dirt: "#78350F", particle: "petal_pink",   birdColor: "#1E293B", clouds: true,  stars: false, moon: false },
+        { name: "Ải 11 • Hẻm Núi Ve Sầu",       season: "summer", time: "day",    sky: ["#2563EB", "#93C5FD"], ground: "#14532D", dirt: "#7C2D12", particle: "leaf_green",   birdColor: "#0F172A", clouds: true,  stars: false, moon: false },
+        { name: "Ải 12 • Cơn Mưa Rào Bất Chợt", season: "summer", time: "rain",   sky: ["#334155", "#64748B"], ground: "#1E3A2F", dirt: "#451A03", particle: "rain",         birdColor: "#CBD5E1", clouds: true,  stars: false, moon: false },
+        { name: "Ải 13 • Ráng Chiều Biển Mây",  season: "summer", time: "sunset", sky: ["#DC2626", "#FDBA74"], ground: "#365314", dirt: "#7C2D12", particle: "leaf_green",   birdColor: "#450A0A", clouds: true,  stars: false, moon: false },
+        { name: "Ải 14 • Đêm Hè Ngân Hà",      season: "summer", time: "night",  sky: ["#020617", "#1E1B4B"], ground: "#064E3B", dirt: "#422006", particle: "firefly",      birdColor: "#E2E8F0", clouds: false, stars: true,  moon: true  },
+        { name: "Ải 15 • Hang Đá Thạch Nhũ",    season: "summer", time: "night",  sky: ["#090D16", "#1E293B"], ground: "#334155", dirt: "#1E293B", particle: "firefly",      birdColor: "#94A3B8", clouds: false, stars: true,  moon: false },
+        { name: "Ải 16 • Cổng Thành Mùa Hạ",    season: "summer", time: "day",    sky: ["#0284C7", "#FEF08A"], ground: "#15803D", dirt: "#78350F", particle: "leaf_green",   birdColor: "#0F172A", clouds: true,  stars: false, moon: false },
+        // 17-23: Thu (Lá phong vàng/đỏ -> Trăng thu)
+        { name: "Ải 17 • Rừng Phong Lá Đỏ",     season: "autumn", time: "day",    sky: ["#F59E0B", "#FEF3C7"], ground: "#B45309", dirt: "#78350F", particle: "maple_red",    birdColor: "#451A03", clouds: true,  stars: false, moon: false },
+        { name: "Ải 18 • Con Đường Lá Vàng",    season: "autumn", time: "day",    sky: ["#FBBF24", "#FFFBEB"], ground: "#D97706", dirt: "#7C2D12", particle: "maple_gold",   birdColor: "#451A03", clouds: true,  stars: false, moon: false },
+        { name: "Ải 19 • Gió Thu Thổi Mạnh",    season: "autumn", time: "sunset", sky: ["#EA580C", "#FDE68A"], ground: "#9A3412", dirt: "#451A03", particle: "maple_red",    birdColor: "#431407", clouds: true,  stars: false, moon: false },
+        { name: "Ải 20 • Đèo Sương Mù Thu",     season: "autumn", time: "day",    sky: ["#94A3B8", "#F1F5F9"], ground: "#92400E", dirt: "#451A03", particle: "maple_gold",   birdColor: "#334155", clouds: true,  stars: false, moon: false },
+        { name: "Ải 21 • Đêm Trăng Trung Thu",  season: "autumn", time: "night",  sky: ["#0F172A", "#312E81"], ground: "#78350F", dirt: "#451A03", particle: "maple_gold",   birdColor: "#FDE68A", clouds: false, stars: true,  moon: true  },
+        { name: "Ải 22 • Cổ Tự Rừng Thu",       season: "autumn", time: "sunset", sky: ["#B91C1C", "#FCD34D"], ground: "#7C2D12", dirt: "#451A03", particle: "maple_red",    birdColor: "#450A0A", clouds: true,  stars: false, moon: false },
+        { name: "Ải 23 • Ải Quan Cuối Thu",     season: "autumn", time: "night",  sky: ["#1E1B4B", "#4C1D95"], ground: "#78350F", dirt: "#422006", particle: "maple_red",    birdColor: "#E2E8F0", clouds: false, stars: true,  moon: true  },
+        // 24-30: Đông (Tuyết rơi -> Bão tuyết -> Cung điện Băng Tuyết cứu Công chúa)
+        { name: "Ải 24 • Tuyết Đầu Mùa Rơi",    season: "winter", time: "day",    sky: ["#CBD5E1", "#F8FAFC"], ground: "#E2E8F0", dirt: "#475569", particle: "snow",         birdColor: "#334155", clouds: true,  stars: false, moon: false },
+        { name: "Ải 25 • Hồ Băng Phản Chiếu",   season: "winter", time: "day",    sky: ["#93C5FD", "#F1F5F9"], ground: "#BAE6FD", dirt: "#334155", particle: "snow",         birdColor: "#1E293B", clouds: true,  stars: false, moon: false },
+        { name: "Ải 26 • Rừng Thông Phủ Tuyết", season: "winter", time: "day",    sky: ["#64748B", "#E2E8F0"], ground: "#F1F5F9", dirt: "#334155", particle: "snow",         birdColor: "#0F172A", clouds: true,  stars: false, moon: false },
+        { name: "Ải 27 • Bão Tuyết Hoàng Hôn",  season: "winter", time: "sunset", sky: ["#475569", "#FDBA74"], ground: "#E2E8F0", dirt: "#1E293B", particle: "blizzard",     birdColor: "#1E293B", clouds: true,  stars: false, moon: false },
+        { name: "Ải 28 • Đêm Đông Cực Quang",   season: "winter", time: "night",  sky: ["#020617", "#065F46"], ground: "#CBD5E1", dirt: "#1E293B", particle: "snow",         birdColor: "#A7F3D0", clouds: false, stars: true,  moon: true  },
+        { name: "Ải 29 • Hào Băng Cấm Địa",     season: "winter", time: "night",  sky: ["#090D16", "#1E3A8A"], ground: "#93C5FD", dirt: "#0F172A", particle: "blizzard",     birdColor: "#E0F2FE", clouds: false, stars: true,  moon: true  },
+        { name: "Ải 30 • Lâu Đài Tuyết Cứu Công Chúa", season: "winter", time: "night", sky: ["#1E1B4B", "#7F1D1D"], ground: "#FEF3C7", dirt: "#78350F", particle: "snow_gold", birdColor: "#FDE047", clouds: false, stars: true, moon: true }
+      ];
+
+      let stageIdx = 0; // 0..29 (30 stages)
+      let score = 0;
+      let deaths = 0;
+      let quizSolved = 0;
+      let isDead = false;
+      let isVictory = false;
+      let deathReason = "";
+      let keys = { left: false, right: false, jump: false };
+
+      stage.innerHTML = `
+        <div class="bg-paperWarm px-3 sm:px-4 py-2 border-b border-bambooLine flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-lg bg-lanternRed text-white font-black" id="wc-stage-badge">Ải 1 / 30</span>
+            <span class="font-extrabold text-inkCharcoal" id="wc-stage-name">${STAGE_THEMES[0].name}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="text-[11px] font-bold text-stone-600 flex items-center gap-1">
+              <span>Chọn nhanh ải:</span>
+              <select id="wc-stage-select" class="px-2 py-0.5 rounded-lg bg-white border border-bambooLine font-bold text-lanternDark">
+                ${STAGE_THEMES.map((t, idx) => `<option value="${idx}">${t.name}</option>`).join("")}
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="relative w-full h-[400px] sm:h-[430px] bg-slate-900 overflow-hidden select-none" id="wc-arena-box">
+          <canvas id="wc-canvas" class="w-full h-full block" style="image-rendering: pixelated;"></canvas>
+
+          <!-- Overlay Giải Đố HSK 1-9 Khi Chết Để Hồi Sinh -->
+          <div id="wc-revive-modal" class="hidden absolute inset-0 z-20 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+            <div class="bg-paper border-2 border-imperialGold rounded-2xl max-w-md w-full p-4 sm:p-5 shadow-2xl space-y-3 text-center animate-pop">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lanternRed text-white text-xs font-black">
+                <span>💀 TIỂU PHU GẶP NẠN!</span>
+              </div>
+              <div id="wc-death-msg" class="text-xs font-bold text-lanternDark">Bạn vừa dính bẫy ẩn!</div>
+              <div class="bg-paperWarm p-3 rounded-xl border border-bambooLine space-y-1">
+                <div class="text-[11px] font-extrabold text-goldDark uppercase">Giải đố HSK 1–9 để hồi sinh ngay tại ải này</div>
+                <div id="wc-quiz-prompt" class="font-hanzi text-2xl sm:text-3xl font-black text-inkCharcoal pt-1">学习</div>
+                <div id="wc-quiz-sub" class="text-xs font-bold text-lanternRed">xuéxí</div>
+              </div>
+              <div id="wc-quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-left"></div>
+              <div id="wc-quiz-feedback" class="text-xs font-extrabold text-lanternRed min-h-[18px]"></div>
+            </div>
+          </div>
+
+          <!-- Overlay Qua Ải / Phá Đảo 30 Ải -->
+          <div id="wc-clear-modal" class="hidden absolute inset-0 z-20 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+            <div class="bg-paper border-2 border-imperialGold rounded-3xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl animate-pop">
+              <div class="text-5xl" id="wc-clear-icon">👸</div>
+              <h3 class="text-xl sm:text-2xl font-black text-lanternRed" id="wc-clear-title">Vượt Ải Thành Công!</h3>
+              <p class="text-xs sm:text-sm text-stone-700" id="wc-clear-desc">Tiểu phu đã vượt qua bẫy rập tiến gần hơn tới Công chúa!</p>
+              <button id="wc-next-stage-btn" class="px-6 py-3 rounded-2xl bg-lanternRed hover:bg-lanternDark text-white font-extrabold text-xs sm:text-sm shadow-lg">
+                Tiếp tục ải tiếp theo →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thanh điều khiển bàn phím + nút cảm ứng Mobile -->
+        <div class="bg-paperWarm px-3 sm:px-4 py-2.5 border-t border-bambooLine flex flex-wrap items-center justify-between gap-2">
+          <div class="text-[11px] sm:text-xs text-stone-600 font-semibold">
+            ⌨️ Phím <b>A / D</b> hoặc <b>← / →</b> để chạy • <b>W / ↑ / Space</b> để nhảy (cẩn thận bẫy lừa!)
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="wc-btn-left" class="w-12 h-10 rounded-xl bg-white active:bg-amber-200 border-2 border-bambooLine font-black text-base text-inkCharcoal shadow-2xs">◀</button>
+            <button id="wc-btn-right" class="w-12 h-10 rounded-xl bg-white active:bg-amber-200 border-2 border-bambooLine font-black text-base text-inkCharcoal shadow-2xs">▶</button>
+            <button id="wc-btn-jump" class="px-4 h-10 rounded-xl bg-lanternRed active:bg-lanternDark text-white font-black text-xs shadow">NHẢY ▲</button>
+          </div>
+        </div>
+      `;
+
+      const canvas = document.getElementById("wc-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = Math.max(680, canvas.parentElement.clientWidth);
+      canvas.height = canvas.parentElement.clientHeight;
+
+      const W = canvas.width;
+      const H = canvas.height;
+      const GROUND_Y = H - 56;
+
+      // Ambient animated particles (leaves, petals, snow, rain, fireflies), clouds, birds
+      let particles = [];
+      let clouds = [];
+      let birds = [];
+      let stars = [];
+
+      function initAtmosphere(theme) {
+        particles = [];
+        clouds = [];
+        birds = [];
+        stars = [];
+
+        const pCount = theme.particle === "blizzard" ? 38 : theme.particle === "rain" ? 40 : 22;
+        for (let i = 0; i < pCount; i++) {
+          particles.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            vx: theme.particle === "blizzard" ? -3.2 - Math.random() * 2 : theme.particle === "rain" ? -1.2 : (Math.random() - 0.5) * 1.4,
+            vy: theme.particle === "rain" ? 6 + Math.random() * 3 : theme.particle === "firefly" ? (Math.random() - 0.5) * 0.6 : 0.7 + Math.random() * 1.3,
+            size: theme.particle === "rain" ? 2 : 3 + Math.floor(Math.random() * 3),
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+        if (theme.clouds) {
+          for (let i = 0; i < 4; i++) {
+            clouds.push({
+              x: (W / 4) * i + Math.random() * 80,
+              y: 35 + Math.random() * 75,
+              speed: 0.25 + Math.random() * 0.3,
+              scale: 0.8 + Math.random() * 0.5
+            });
+          }
+        }
+        for (let i = 0; i < 3; i++) {
+          birds.push({
+            x: Math.random() * W,
+            y: 55 + Math.random() * 95,
+            vx: (Math.random() < 0.5 ? 1 : -1) * (1.1 + Math.random() * 0.9),
+            flap: Math.random() * 10
+          });
+        }
+        if (theme.stars) {
+          for (let i = 0; i < 42; i++) {
+            stars.push({
+              x: Math.random() * W,
+              y: Math.random() * (GROUND_Y - 60),
+              r: Math.random() < 0.3 ? 2 : 1,
+              blink: Math.random() * Math.PI * 2
+            });
+          }
+        }
+      }
+
+      // Level entities: platforms, troll traps, goal
+      let player = {};
+      let platforms = [];
+      let traps = [];
+      let goal = {};
+      let frameTick = 0;
+
+      function buildStage(idx) {
+        const theme = STAGE_THEMES[idx];
+        initAtmosphere(theme);
+        isDead = false;
+        isVictory = false;
+        document.getElementById("wc-revive-modal").classList.add("hidden");
+        document.getElementById("wc-clear-modal").classList.add("hidden");
+        document.getElementById("wc-stage-badge").textContent = `Ải ${idx + 1} / 30`;
+        document.getElementById("wc-stage-name").textContent = theme.name;
+        document.getElementById("wc-stage-select").value = String(idx);
+        updateGameHUD(score, quizSolved, `💀 ${deaths}`);
+
+        player = {
+          x: 34,
+          y: GROUND_Y - 28,
+          w: 20,
+          h: 28,
+          vx: 0,
+          vy: 0,
+          onGround: false,
+          facing: 1,
+          walkFrame: 0
+        };
+
+        // Deterministic yet varied layout per stage (1..30) with randomized troll surprises!
+        const seed = idx + 1;
+        platforms = [];
+        traps = [];
+
+        // Base ground segments with 1 or 2 pits depending on stage
+        const pit1X = 185 + ((seed * 47) % 130);
+        const pit1W = 58 + (seed % 3) * 12;
+        const hasPit2 = idx >= 5;
+        const pit2X = 410 + ((seed * 31) % 110);
+        const pit2W = 56 + (seed % 2) * 14;
+
+        platforms.push({ x: 0, y: GROUND_Y, w: pit1X, h: 56, type: "solid" });
+        if (hasPit2) {
+          platforms.push({ x: pit1X + pit1W, y: GROUND_Y, w: Math.max(70, pit2X - (pit1X + pit1W)), h: 56, type: "solid" });
+          platforms.push({ x: pit2X + pit2W, y: GROUND_Y, w: W - (pit2X + pit2W), h: 56, type: "solid" });
+        } else {
+          platforms.push({ x: pit1X + pit1W, y: GROUND_Y, w: W - (pit1X + pit1W), h: 56, type: "solid" });
+        }
+
+        // Elevated stepping platforms (some are fake/crumbling!)
+        const step1X = pit1X - 25;
+        const step1Y = GROUND_Y - 68;
+        platforms.push({
+          x: step1X, y: step1Y, w: 76, h: 16,
+          type: (idx % 3 === 1) ? "crumble" : "solid",
+          crumbleTimer: 0, broken: false
+        });
+
+        const step2X = Math.min(W - 210, (hasPit2 ? pit2X - 20 : pit1X + pit1W + 65));
+        const step2Y = GROUND_Y - 82;
+        platforms.push({
+          x: step2X, y: step2Y, w: 82, h: 16,
+          type: (idx % 4 === 2) ? "crumble" : "solid",
+          crumbleTimer: 0, broken: false
+        });
+
+        // TROLL TRAP 1: Hidden pop-up floor spikes near the first landing
+        const spike1X = pit1X + pit1W + 28 + (Math.floor(Math.random() * 24));
+        traps.push({
+          kind: "popup_spike",
+          x: spike1X,
+          y: GROUND_Y,
+          w: 28,
+          h: 20,
+          triggerDist: 58,
+          triggered: false,
+          progress: 0,
+          msg: "Bẫy gai chông bất ngờ bật lên từ mặt đất!"
+        });
+
+        // TROLL TRAP 2: Invisible kaizo block right above the jump over pit 1 (blocks jump into pit!)
+        if (idx % 2 === 0 || idx >= 10) {
+          traps.push({
+            kind: "invisible_block",
+            x: pit1X + Math.floor(pit1W * 0.35),
+            y: GROUND_Y - 76,
+            w: 26,
+            h: 26,
+            revealed: false,
+            msg: "Khối gạch tàng hình chặn đầu khiến tiểu phu rơi xuống hố!"
+          });
+        }
+
+        // TROLL TRAP 3: Falling pine cone / icicle / rock from sky when player passes underneath
+        const fallX = (hasPit2 ? pit2X + pit2W + 25 : step2X + 95);
+        if (fallX < W - 110) {
+          traps.push({
+            kind: "falling_hazard",
+            x: fallX,
+            y: 18,
+            vy: 0,
+            w: 22,
+            h: 24,
+            triggered: false,
+            msg: theme.season === "winter" ? "Nhũ băng trên cao bất ngờ rơi trúng đầu!" : "Quả thông / đá tảng trên cây bất ngờ rơi xuống!"
+          });
+        }
+
+        // TROLL TRAP 4: Flying ambush projectile / angry owl or rolling log from right on higher stages
+        if (idx >= 3) {
+          traps.push({
+            kind: "dash_monster",
+            x: W - 120,
+            y: GROUND_Y - 22,
+            w: 24,
+            h: 22,
+            vx: -(3.2 + Math.min(2.5, idx * 0.08)),
+            triggered: false,
+            triggerX: W * 0.42,
+            msg: "Quái thú rừng sâu lao ra tập kích bất ngờ!"
+          });
+        }
+
+        // Goal: Cổng ải (hoặc Công chúa ở ải 30) — có bẫy "cổng lùi lại 1 lần" ở các ải chẵn!
+        goal = {
+          x: W - 64,
+          y: GROUND_Y - 46,
+          w: 32,
+          h: 46,
+          trollShifted: false,
+          canTrollShift: (idx % 2 === 1 && idx < 29)
+        };
+      }
+
+      function triggerPlayerDeath(reason) {
+        if (isDead || isVictory) return;
+        isDead = true;
+        deaths++;
+        deathReason = reason;
+        updateGameHUD(score, quizSolved, `💀 ${deaths}`);
+        openReviveQuizModal();
+      }
+
+      function openReviveQuizModal() {
+        const activePool = pool && pool.length >= 4 ? pool : allVocab;
+        const target = activePool[Math.floor(Math.random() * activePool.length)];
+        const distractors = shuffleArray(allVocab.filter(w => w.id !== target.id)).slice(0, 3);
+        const options = shuffleArray([target, ...distractors]);
+
+        // Randomly pick between Hanzi -> Meaning or Meaning -> Hanzi
+        const askHanziToMeaning = Math.random() < 0.6;
+
+        document.getElementById("wc-death-msg").textContent = `💥 ${deathReason}`;
+        document.getElementById("wc-quiz-prompt").textContent = askHanziToMeaning ? target.primaryHanzi : target.meaning;
+        document.getElementById("wc-quiz-sub").textContent = askHanziToMeaning ? `${target.pinyin} (${target.level})` : `Chọn chữ Hán đúng (${target.level})`;
+        document.getElementById("wc-quiz-feedback").textContent = "";
+
+        const optsBox = document.getElementById("wc-quiz-options");
+        optsBox.innerHTML = options.map(opt => `
+          <button data-ok="${opt.id === target.id}"
+            class="p-2.5 rounded-xl bg-white hover:bg-amber-50 border-2 border-bambooLine hover:border-lanternRed font-bold text-xs text-inkCharcoal transition">
+            ${askHanziToMeaning
+              ? escapeHtml(opt.meaning)
+              : `<span class="font-hanzi text-lg font-black">${escapeHtml(opt.primaryHanzi)}</span> <span class="text-[10px] text-stone-500">(${escapeHtml(opt.pinyin)})</span>`
+            }
+          </button>
+        `).join("");
+
+        if (askHanziToMeaning) speakChinese(target.primaryHanzi, 1);
+
+        optsBox.querySelectorAll("button").forEach(btn => {
+          btn.onclick = () => {
+            if (btn.dataset.ok === "true") {
+              quizSolved++;
+              score += 15;
+              addXP(8, "Giải đố hồi sinh Tiểu Phu");
+              showToast("✨ Hồi sinh thành công! Cẩn thận bẫy nhé!", "lantern");
+              buildStage(stageIdx);
+            } else {
+              recordWordMistake(target.id);
+              btn.classList.add("animate-shake", "border-lanternRed", "bg-rose-100");
+              document.getElementById("wc-quiz-feedback").textContent = `Chưa đúng! Đáp án: ${target.primaryHanzi} (${target.pinyin}) = ${target.meaning}. Hãy thử câu khác!`;
+              setTimeout(() => {
+                if (isDead && activeGameId === "woodcutter") openReviveQuizModal();
+              }, 1100);
+            }
+          };
+        });
+
+        document.getElementById("wc-revive-modal").classList.remove("hidden");
+      }
+
+      function handleStageClear() {
+        if (isVictory || isDead) return;
+        isVictory = true;
+        score += 50 + (stageIdx + 1) * 5;
+        recordGameHighScore("woodcutter", score);
+        addXP(20, `Vượt ${STAGE_THEMES[stageIdx].name}`);
+        updateGameHUD(score, quizSolved, `💀 ${deaths}`);
+
+        const modal = document.getElementById("wc-clear-modal");
+        const nextBtn = document.getElementById("wc-next-stage-btn");
+
+        if (stageIdx >= 29) {
+          document.getElementById("wc-clear-icon").textContent = "👑👸🪓";
+          document.getElementById("wc-clear-title").textContent = "CHÚC MỪNG! TIỂU PHU ĐÃ CỨU ĐƯỢC CÔNG CHÚA!";
+          document.getElementById("wc-clear-desc").textContent = `Bạn đã chinh phục trọn vẹn cả 30 ải từ Xuân sang Đông, Ngày sang Đêm với ${score} điểm!`;
+          nextBtn.textContent = "🔄 Chơi lại từ Ải 1";
+          nextBtn.onclick = () => {
+            stageIdx = 0;
+            buildStage(0);
+          };
+        } else {
+          document.getElementById("wc-clear-icon").textContent = "🚩🪓";
+          document.getElementById("wc-clear-title").textContent = `Vượt Qua ${STAGE_THEMES[stageIdx].name}!`;
+          document.getElementById("wc-clear-desc").textContent = `Còn ${29 - stageIdx} ải nữa là tới Lâu Đài Tuyết giải cứu Công chúa!`;
+          nextBtn.textContent = `Tiến vào Ải ${stageIdx + 2} / 30 →`;
+          nextBtn.onclick = () => {
+            stageIdx++;
+            buildStage(stageIdx);
+          };
+        }
+        modal.classList.remove("hidden");
+      }
+
+      // Keyboard & Touch bindings
+      function onKeyDown(e) {
+        if (activeGameId !== "woodcutter") return;
+        if (["ArrowLeft", "a", "A"].includes(e.key)) keys.left = true;
+        if (["ArrowRight", "d", "D"].includes(e.key)) keys.right = true;
+        if (["ArrowUp", "w", "W", " "].includes(e.key)) {
+          keys.jump = true;
+          e.preventDefault();
+        }
+      }
+      function onKeyUp(e) {
+        if (["ArrowLeft", "a", "A"].includes(e.key)) keys.left = false;
+        if (["ArrowRight", "d", "D"].includes(e.key)) keys.right = false;
+        if (["ArrowUp", "w", "W", " "].includes(e.key)) keys.jump = false;
+      }
+      window.addEventListener("keydown", onKeyDown);
+      window.addEventListener("keyup", onKeyUp);
+
+      const bindTouchBtn = (id, keyName) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("pointerdown", (e) => { e.preventDefault(); keys[keyName] = true; });
+        el.addEventListener("pointerup", () => { keys[keyName] = false; });
+        el.addEventListener("pointerleave", () => { keys[keyName] = false; });
+      };
+      bindTouchBtn("wc-btn-left", "left");
+      bindTouchBtn("wc-btn-right", "right");
+      bindTouchBtn("wc-btn-jump", "jump");
+
+      document.getElementById("wc-stage-select").onchange = (e) => {
+        stageIdx = parseInt(e.target.value, 10) || 0;
+        buildStage(stageIdx);
+      };
+
+      function rectsOverlap(a, b) {
+        return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+      }
+
+      // Pixel-art drawing helpers
+      function drawPixelWoodcutter(x, y, facing, walkFrame) {
+        const px = Math.round(x);
+        const py = Math.round(y);
+        // Conical straw/bamboo hat (nón tiểu phu)
+        ctx.fillStyle = "#FACC15";
+        ctx.fillRect(px + 2, py, 16, 4);
+        ctx.fillRect(px + 5, py - 3, 10, 3);
+        // Head
+        ctx.fillStyle = "#FED7AA";
+        ctx.fillRect(px + 5, py + 4, 10, 8);
+        // Eye
+        ctx.fillStyle = "#1E293B";
+        ctx.fillRect(facing === 1 ? px + 12 : px + 6, py + 6, 2, 2);
+        // Tunic (áo nâu đỏ)
+        ctx.fillStyle = "#B91C1C";
+        ctx.fillRect(px + 4, py + 12, 12, 10);
+        // Belt
+        ctx.fillStyle = "#F59E0B";
+        ctx.fillRect(px + 4, py + 17, 12, 2);
+        // Axe on back / hand
+        ctx.fillStyle = "#78350F";
+        ctx.fillRect(facing === 1 ? px + 16 : px + 2, py + 8, 2, 12);
+        ctx.fillStyle = "#CBD5E1";
+        ctx.fillRect(facing === 1 ? px + 15 : px, py + 7, 5, 4);
+        // Legs walking
+        ctx.fillStyle = "#1E293B";
+        const legOffset = Math.sin(walkFrame * 0.35) * 2;
+        ctx.fillRect(px + 5, py + 22, 4, 6 + (legOffset > 0 ? 0 : -1));
+        ctx.fillRect(px + 11, py + 22, 4, 6 + (legOffset < 0 ? 0 : -1));
+      }
+
+      function drawPixelPrincessOrGate(gx, gy, isFinalPrincess) {
+        const x = Math.round(gx);
+        const y = Math.round(gy);
+        if (isFinalPrincess) {
+          // Crown
+          ctx.fillStyle = "#FACC15";
+          ctx.fillRect(x + 8, y + 6, 14, 4);
+          // Hair
+          ctx.fillStyle = "#451A03";
+          ctx.fillRect(x + 7, y + 10, 16, 14);
+          // Face
+          ctx.fillStyle = "#FED7AA";
+          ctx.fillRect(x + 10, y + 11, 10, 8);
+          // Royal pink/gold dress
+          ctx.fillStyle = "#F43F5E";
+          ctx.fillRect(x + 6, y + 20, 18, 26);
+          ctx.fillStyle = "#FDE047";
+          ctx.fillRect(x + 11, y + 22, 8, 24);
+          // Floating heart
+          ctx.fillStyle = "#FB7185";
+          ctx.fillRect(x + 12, y - 4 + Math.sin(frameTick * 0.1) * 3, 6, 5);
+        } else {
+          // Pagoda checkpoint gate
+          ctx.fillStyle = "#991B1B";
+          ctx.fillRect(x + 4, y + 10, 4, 36);
+          ctx.fillRect(x + 24, y + 10, 4, 36);
+          ctx.fillStyle = "#DC2626";
+          ctx.fillRect(x, y + 4, 32, 7);
+          ctx.fillStyle = "#FACC15";
+          ctx.fillRect(x + 3, y, 26, 4);
+          // Lantern
+          ctx.fillStyle = "#F97316";
+          ctx.fillRect(x + 13, y + 13, 6, 8);
+        }
+      }
+
+      function drawAtmosphere(theme) {
+        // Sky gradient
+        const grad = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+        grad.addColorStop(0, theme.sky[0]);
+        grad.addColorStop(1, theme.sky[1]);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Stars & Moon at night
+        if (theme.stars) {
+          stars.forEach(s => {
+            const alpha = 0.45 + 0.55 * Math.abs(Math.sin(frameTick * 0.04 + s.blink));
+            ctx.fillStyle = `rgba(255, 251, 235, ${alpha})`;
+            ctx.fillRect(Math.round(s.x), Math.round(s.y), s.r * 2, s.r * 2);
+          });
+        }
+        if (theme.moon) {
+          ctx.fillStyle = "#FEF08A";
+          ctx.fillRect(W - 115, 34, 26, 26);
+          ctx.fillStyle = theme.sky[0];
+          ctx.fillRect(W - 107, 30, 20, 20);
+        } else if (theme.time === "day" || theme.time === "sunset") {
+          ctx.fillStyle = theme.time === "sunset" ? "#FB923C" : "#FDE047";
+          ctx.fillRect(W - 110, theme.time === "sunset" ? 95 : 36, 28, 28);
+        }
+
+        // Drifting pixel clouds
+        clouds.forEach(c => {
+          c.x += c.speed;
+          if (c.x > W + 60) c.x = -70;
+          ctx.fillStyle = theme.time === "rain" ? "rgba(203,213,225,0.55)" : "rgba(255,255,255,0.82)";
+          const cx = Math.round(c.x), cy = Math.round(c.y);
+          ctx.fillRect(cx, cy, 44, 12);
+          ctx.fillRect(cx + 8, cy - 8, 26, 10);
+        });
+
+        // Flying pixel birds
+        birds.forEach(b => {
+          b.x += b.vx;
+          b.flap += 0.22;
+          if (b.x > W + 30) b.x = -30;
+          if (b.x < -30) b.x = W + 30;
+          const bx = Math.round(b.x), by = Math.round(b.y);
+          const wingY = Math.sin(b.flap) > 0 ? -3 : 2;
+          ctx.fillStyle = theme.birdColor;
+          ctx.fillRect(bx, by, 6, 3);
+          ctx.fillRect(bx - 3, by + wingY, 4, 2);
+          ctx.fillRect(bx + 5, by + wingY, 4, 2);
+        });
+
+        // Seasonal falling/floating particles (leaves, sakura petals, snow, rain, fireflies)
+        particles.forEach(p => {
+          p.phase += 0.05;
+          p.x += p.vx + (p.particle === "rain" ? 0 : Math.sin(p.phase) * 0.45);
+          p.y += p.vy;
+          if (p.y > GROUND_Y) { p.y = -6; p.x = Math.random() * W; }
+          if (p.x < 0) p.x = W;
+          if (p.x > W) p.x = 0;
+
+          const px = Math.round(p.x), py = Math.round(p.y);
+          if (theme.particle === "leaf_green") {
+            ctx.fillStyle = "#22C55E";
+            ctx.fillRect(px, py, 5, 3);
+          } else if (theme.particle === "petal_pink") {
+            ctx.fillStyle = "#F472B6";
+            ctx.fillRect(px, py, 4, 4);
+          } else if (theme.particle === "maple_red") {
+            ctx.fillStyle = "#DC2626";
+            ctx.fillRect(px, py, 5, 4);
+          } else if (theme.particle === "maple_gold") {
+            ctx.fillStyle = "#F59E0B";
+            ctx.fillRect(px, py, 5, 4);
+          } else if (theme.particle === "snow" || theme.particle === "blizzard") {
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(px, py, p.size, p.size);
+          } else if (theme.particle === "snow_gold") {
+            ctx.fillStyle = Math.sin(p.phase) > 0 ? "#FFFFFF" : "#FDE047";
+            ctx.fillRect(px, py, 4, 4);
+          } else if (theme.particle === "rain") {
+            ctx.fillStyle = "rgba(186, 230, 253, 0.75)";
+            ctx.fillRect(px, py, 2, 9);
+          } else if (theme.particle === "firefly") {
+            ctx.fillStyle = `rgba(250, 204, 21, ${0.4 + 0.6 * Math.abs(Math.sin(p.phase))})`;
+            ctx.fillRect(px, py, 3, 3);
+          }
+        });
+      }
+
+      function updateAndRender() {
+        if (activeGameId !== "woodcutter") {
+          window.removeEventListener("keydown", onKeyDown);
+          window.removeEventListener("keyup", onKeyUp);
+          return;
+        }
+
+        if (isDead || isVictory) {
+          activeAnimFrame = requestAnimationFrame(updateAndRender);
+          return;
+        }
+        frameTick++;
+        const theme = STAGE_THEMES[stageIdx];
+
+        if (!isDead && !isVictory) {
+          // Horizontal movement
+          const moveSpeed = 3.6;
+          if (keys.left) {
+            player.vx = -moveSpeed;
+            player.facing = -1;
+            player.walkFrame++;
+          } else if (keys.right) {
+            player.vx = moveSpeed;
+            player.facing = 1;
+            player.walkFrame++;
+          } else {
+            player.vx = 0;
+          }
+
+          // Jump
+          if (keys.jump && player.onGround) {
+            player.vy = -10.8;
+            player.onGround = false;
+          }
+
+          // Gravity
+          player.vy += 0.52;
+          if (player.vy > 11) player.vy = 11;
+
+          // Move X & resolve solid blocks
+          player.x += player.vx;
+          if (player.x < 4) player.x = 4;
+          if (player.x + player.w > W - 4) player.x = W - 4 - player.w;
+
+          for (const plat of platforms) {
+            if (plat.broken) continue;
+            if (rectsOverlap(player, plat)) {
+              if (player.vx > 0) player.x = plat.x - player.w;
+              else if (player.vx < 0) player.x = plat.x + plat.w;
+            }
+          }
+
+          // Move Y & resolve platforms + invisible head-bonk blocks
+          player.y += player.vy;
+          player.onGround = false;
+
+          for (const plat of platforms) {
+            if (plat.broken) continue;
+            if (rectsOverlap(player, plat)) {
+              if (player.vy > 0) {
+                player.y = plat.y - player.h;
+                player.vy = 0;
+                player.onGround = true;
+                if (plat.type === "crumble") {
+                  plat.crumbleTimer++;
+                  if (plat.crumbleTimer > 18) plat.broken = true;
+                }
+              } else if (player.vy < 0) {
+                player.y = plat.y + plat.h;
+                player.vy = 0;
+              }
+            }
+          }
+
+          // Pitfall check
+          if (player.y > H + 10) {
+            triggerPlayerDeath("Tiểu phu rơi xuống vực sâu!");
+          }
+
+          // Update & check Troll Traps
+          for (const tr of traps) {
+            if (tr.kind === "popup_spike") {
+              if (!tr.triggered && Math.abs((player.x + player.w / 2) - (tr.x + tr.w / 2)) < tr.triggerDist) {
+                tr.triggered = true;
+              }
+              if (tr.triggered && tr.progress < 1) {
+                tr.progress = Math.min(1, tr.progress + 0.18);
+              }
+              if (tr.progress > 0.35) {
+                const curH = tr.h * tr.progress;
+                const hitbox = { x: tr.x + 3, y: tr.y - curH + 2, w: tr.w - 6, h: curH - 2 };
+                if (rectsOverlap(player, hitbox)) {
+                  triggerPlayerDeath(tr.msg);
+                }
+              }
+            } else if (tr.kind === "invisible_block") {
+              if (rectsOverlap(player, tr)) {
+                tr.revealed = true;
+                if (player.vy < 0) {
+                  player.y = tr.y + tr.h;
+                  player.vy = 2.5; // Bonk downward into pit!
+                } else if (player.vy > 0) {
+                  player.y = tr.y - player.h;
+                  player.vy = 0;
+                  player.onGround = true;
+                }
+              }
+            } else if (tr.kind === "falling_hazard") {
+              if (!tr.triggered && Math.abs(player.x - tr.x) < 48) {
+                tr.triggered = true;
+              }
+              if (tr.triggered) {
+                tr.vy += 0.45;
+                tr.y += tr.vy;
+                if (rectsOverlap(player, tr)) {
+                  triggerPlayerDeath(tr.msg);
+                }
+              }
+            } else if (tr.kind === "dash_monster") {
+              if (!tr.triggered && player.x > tr.triggerX) {
+                tr.triggered = true;
+              }
+              if (tr.triggered) {
+                tr.x += tr.vx;
+                if (rectsOverlap(player, tr)) {
+                  triggerPlayerDeath(tr.msg);
+                }
+              }
+            }
+          }
+
+          // Troll Goal Shift (cổng đích bất ngờ dịch chuyển 1 lần khi lại gần!)
+          if (goal.canTrollShift && !goal.trollShifted && Math.abs(player.x - goal.x) < 62) {
+            goal.trollShifted = true;
+            goal.x = Math.max(90, goal.x - 145);
+            showToast("😜 Cổng ải bất ngờ dịch chuyển vị trí!", "gold");
+          }
+
+          if (rectsOverlap(player, goal)) {
+            handleStageClear();
+          }
+        }
+
+        // RENDER SCENE
+        drawAtmosphere(theme);
+
+        // Platforms
+        for (const plat of platforms) {
+          if (plat.broken) continue;
+          const px = Math.round(plat.x), py = Math.round(plat.y);
+          ctx.fillStyle = theme.dirt;
+          ctx.fillRect(px, py + 8, plat.w, plat.h - 8);
+          ctx.fillStyle = plat.type === "crumble" ? "#F97316" : theme.ground;
+          ctx.fillRect(px, py, plat.w, 8);
+        }
+
+        // Traps
+        for (const tr of traps) {
+          if (tr.kind === "popup_spike" && tr.progress > 0) {
+            const curH = Math.round(tr.h * tr.progress);
+            ctx.fillStyle = "#E11D48";
+            for (let sx = 0; sx < tr.w; sx += 7) {
+              ctx.beginPath();
+              ctx.moveTo(tr.x + sx, tr.y);
+              ctx.lineTo(tr.x + sx + 3.5, tr.y - curH);
+              ctx.lineTo(tr.x + sx + 7, tr.y);
+              ctx.fill();
+            }
+          } else if (tr.kind === "invisible_block" && tr.revealed) {
+            ctx.fillStyle = "#F59E0B";
+            ctx.fillRect(tr.x, tr.y, tr.w, tr.h);
+            ctx.strokeStyle = "#78350F";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(tr.x, tr.y, tr.w, tr.h);
+            ctx.fillStyle = "#451A03";
+            ctx.font = "bold 14px monospace";
+            ctx.fillText("!", tr.x + 10, tr.y + 18);
+          } else if (tr.kind === "falling_hazard" && tr.triggered && tr.y < H) {
+            ctx.fillStyle = theme.season === "winter" ? "#38BDF8" : "#92400E";
+            ctx.beginPath();
+            ctx.moveTo(tr.x, tr.y);
+            ctx.lineTo(tr.x + tr.w, tr.y);
+            ctx.lineTo(tr.x + tr.w / 2, tr.y + tr.h);
+            ctx.fill();
+          } else if (tr.kind === "dash_monster" && tr.triggered && tr.x > -40) {
+            ctx.fillStyle = "#7F1D1D";
+            ctx.fillRect(Math.round(tr.x), Math.round(tr.y), tr.w, tr.h);
+            ctx.fillStyle = "#FACC15";
+            ctx.fillRect(Math.round(tr.x) + 4, Math.round(tr.y) + 6, 4, 4);
+          }
+        }
+
+        // Goal / Princess
+        drawPixelPrincessOrGate(goal.x, goal.y, stageIdx === 29);
+
+        // Player Woodcutter
+        drawPixelWoodcutter(player.x, player.y, player.facing, player.walkFrame);
+
+        activeAnimFrame = requestAnimationFrame(updateAndRender);
+      }
+
+      activeGameCleanup = () => {
+        window.removeEventListener("keydown", onKeyDown);
+        window.removeEventListener("keyup", onKeyUp);
+      };
+      buildStage(0);
+      updateAndRender();
     }
 
     // =========================================================================
