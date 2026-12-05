@@ -6807,9 +6807,17 @@
       admin_btn_reload: "🔄 立即重新同步"
     };
 
-    // Các cặp thay thế chuỗi giao diện Tiếng Việt -> 中文 (dài trước, ngắn sau để tránh thay thế chồng chéo)
+    // Từ điển chuyển đổi giao diện & nhãn từ loại Việt -> Trung chuẩn Hán ngữ (sắp xếp từ dài đến ngắn)
     const UI_ZH_PAIRS = [
-      // Mục lục HSK 1-9 & Thi thử HSK
+      // 1. Trang chủ giới thiệu (Landing)
+      ["Định hướng giảng dạy:", "教学理念："],
+      ["Chuẩn hóa phát âm, ngữ pháp, từ vựng và phản xạ làm bài thi HSK trên máy tính (IBT).", "规范语音、语法与词汇体系，全面提升 HSK 机考（IBT）实战反应能力。"],
+      ["Lộ trình toàn diện:", "系统化进阶路线："],
+      ["Từ nền tảng HSK 1–3, trung–cao cấp HSK 4–6 đến chuyên sâu HSK 7-9.", "涵盖 HSK 1–3 基础入门、HSK 4–6 中高级提升至 HSK 7-9 高等冲刺。"],
+      ["Mô phỏng phòng thi thực tế:", "全真考场模拟体验："],
+      ["Trải nghiệm bộ đề chuẩn có khóa thanh nghe, tính giờ từng phần và chấm điểm chi tiết.", "还原真实机考听力防快进锁屏、分阶段独立计时与多维成绩报告。"],
+
+      // 2. Mục lục HSK 1–9 & Phòng thi thử HSK
       ["Chương Trình HSK 7-9", "HSK 7-9 课程"],
       ["Chương Trình HSK 1", "HSK 1 课程"],
       ["Chương Trình HSK 2", "HSK 2 课程"],
@@ -6838,7 +6846,32 @@
       ["Tổng số:", "词汇总数："],
       ["từ vựng", "词"],
 
-      // Hub Luyện tập & Game + 10 chế độ luyện tập
+      // 3. Từ loại (Part of Speech - POS) trong dropdown lọc, thẻ từ vựng & bài luyện tập từ loại
+      ["Tất cả loại từ", "全部词性"],
+      ["Danh từ riêng", "专有名词"],
+      ["Danh từ phương vị", "方位名词"],
+      ["Danh từ thời gian", "时间名词"],
+      ["Động từ năng nguyện", "能愿动词"],
+      ["Động từ ly hợp", "离合词"],
+      ["Cụm thành ngữ", "成语短语"],
+      ["Cụm cố định", "固定短语"],
+      ["Danh từ", "名词"],
+      ["Động từ", "动词"],
+      ["Tính từ", "形容词"],
+      ["Phó từ", "副词"],
+      ["Đại từ", "代词"],
+      ["Số từ", "数词"],
+      ["Lượng từ", "量词"],
+      ["Giới từ", "介词"],
+      ["Liên từ", "连词"],
+      ["Trợ từ", "助词"],
+      ["Thán từ", "叹词"],
+      ["Tượng thanh", "拟声词"],
+      ["Thành ngữ", "成语"],
+      ["Từ vựng", "词汇"],
+      ["Loại từ:", "词性："],
+
+      // 4. Hub Luyện tập & Game + 10 chế độ luyện tập
       ["Flashcard 3D, Trắc nghiệm, Ghép cặp, Điền câu, Nghe chép chính tả, Thanh điệu, Dịch Việt–Trung, Từ loại, Sổ tay từ hay sai, Thi 60s.", "3D闪卡、选择题、配对练习、选词填空、听写训练、声调辨析、越译汉组句、词性判断、错题本复习、60秒极速挑战。"],
       ["Chém hoa quả, Đập chuột, Bắn gà không gian, Đố đèn lồng thính âm, Trúc giản xếp câu, Mạt chược, Trấn thủ ải quan, Long môn.", "汉字切水果、打地鼠、太空射击、灯笼听音辨字、竹简排句、连连看麻将、镇守关隘、鱼跃龙门。"],
       ["Chọn 1 trong 10 chế độ luyện tập toàn diện (Nghe · Nói · Đọc · Viết · Ngữ pháp)", "选择以下 10 种全维度专项训练模式（听 · 说 · 读 · 写 · 语法）"],
@@ -6868,9 +6901,57 @@
       ["Thẻ tiếp", "下一张"],
       ["Đánh dấu đã thuộc (+5 XP)", "标记已掌握 (+5 XP)"],
       ["✓ Đã thuộc từ này", "✓ 已掌握该词"],
+      ["Chọn chữ Hán đúng với nghĩa", "根据释义选择正确汉字"],
+      ["Chọn nghĩa tiếng Việt đúng", "选择正确的越南语释义"],
+      ["Chọn từ thích hợp điền vào chỗ trống", "选择最恰当的词语填入空中"],
+      ["Nghe Chép Chính Tả", "听写训练"],
+      ["Cả câu ví dụ", "整句听写"],
+      ["Từ vựng đơn", "单词听写"],
+      ["Chế độ:", "当前模式："],
+      ["Lắng nghe âm thanh và gõ lại Chữ Hán (hoặc Pinyin) bên dưới", "请仔细听录音，并在下方输入对应的汉字或拼音"],
+      ["Nghe chuẩn (1.0x)", "标准语速 (1.0x)"],
+      ["Đọc chậm (0.75x)", "慢速朗读 (0.75x)"],
+      ["Gợi ý nghĩa Việt", "显示释义提示"],
+      ["Nghĩa gợi ý:", "释义提示："],
+      ["Chấm chính tả", "提交核对"],
+      ["Câu khác →", "下一题 →"],
+      ["Chính xác hoàn hảo!", "完全正确！"],
+      ["Đối chiếu từng chữ Hán chuẩn:", "标准汉字逐字对照："],
+      ["Chọn Pinyin & Thanh Điệu chuẩn xác", "选择正确的拼音与声调"],
+      ["Thanh nhẹ", "轻声"],
+      ["Thanh 1", "第一声"],
+      ["Thanh 2", "第二声"],
+      ["Thanh 3", "第三声"],
+      ["Thanh 4", "第四声"],
+      ["Dịch câu tiếng Việt sau sang tiếng Trung", "请将下列越南语句子翻译组装为中文"],
+      ["Gợi ý từ khóa:", "核心词汇提示："],
+      ["Chạm chọn các thẻ từ bên dưới để lắp câu tiếng Trung (bỏ qua 2 thẻ nhiễu)...", "点击下方词卡按正确语序组句（请排除2个干扰词卡）..."],
+      ["Làm lại", "重新排列"],
+      ["Kiểm tra bản dịch", "检查答案"],
+      ["Xác Định Từ Loại Trong Ngữ Cảnh", "语境词性判断"],
+      ["thuộc từ loại nào sau đây?", "在句中属于以下哪种词性？"],
+      ["Sổ Tay Từ Hay Sai Đang Trống!", "错题本目前为空！"],
+      ["Tuyệt vời! Bạn chưa có từ vựng nào làm sai cần ôn lại. Bất kỳ từ nào bạn trả lời nhầm trong các bài luyện tập hoặc trò chơi sẽ tự động lưu vào đây để ôn lặp lại ngắt quãng.", "太棒了！您目前没有需要复习的错题。练习或游戏中答错的词汇会自动收录于此，通过间隔重复帮您彻底攻克。"],
+      ["Luyện trắc nghiệm ngay", "立即开始词义练习"],
+      ["Sổ Tay Từ Hay Sai:", "错题本复习："],
+      ["từ cần khắc phục", "个待攻克词汇"],
+      ["Cần đúng thêm", "还需连续答对"],
+      ["lần để tốt nghiệp", "次即可移出错题本"],
+      ["Thi Thử Tốc Độ 60 Giây (HSK Sprint)", "60秒极速综合挑战 (HSK Sprint)"],
+      ["Thử thách tổng hợp 4 kỹ năng liên hoàn trong 60 giây:", "60秒内连续挑战四大核心能力："],
+      ["Kỷ lục Sprint hiện tại:", "当前极速最高纪录："],
+      ["Bắt đầu đếm ngược 60 giây", "开始 60 秒倒计时"],
+      ["Điểm Sprint:", "当前得分："],
+      ["Thời gian:", "剩余时间："],
+      ["Tổng Kết Thi Thử 60 Giây!", "60秒极速挑战成绩单！"],
+      ["Tổng điểm đạt được:", "本次总得分："],
+      ["Thi lại vòng mới", "再来一轮"],
+      ["Chạm 1 ô Chữ Hán bên trái và 1 ô Nghĩa Việt tương ứng bên phải:", "请依次点击左侧汉字与右侧对应的释义进行配对："],
+      ["Đổi bộ từ", "换一组词"],
+      ["Nghe lại", "再听一遍"],
       ["Thẻ ", "第 "],
 
-      // Đấu trường 8 trò chơi (Tiêu đề & mô tả khung game)
+      // 5. Đấu trường 8 trò chơi
       ["Đấu Trường Hán Ngữ Yaoguang (8 Trò Chơi Tương Tác)", "耀光汉语竞技场（8款互动学习游戏）"],
       ["Dữ liệu trò chơi tự động lấy theo Cấp độ & Nhóm 50 từ bạn đang chọn ở thanh lọc phía trên!", "游戏词库将自动同步您在上方筛选栏中所选的等级与词汇范围！"],
       ["Chém Hoa Quả Hán Tự", "汉字切水果"],
@@ -6900,27 +6981,55 @@
       ["Vào chơi", "开始游戏"],
       ["Chọn trò khác", "切换游戏"],
       ["Kỷ lục:", "最高纪录："],
+      ["Điểm:", "得分："],
+      ["Chém từ mang nghĩa:", "切开对应释义的汉字："],
+      ["Đập chữ có nghĩa:", "击打对应释义的汉字："],
+      ["Bắn hạ mục tiêu:", "击落目标汉字："],
+      ["Chạm/Kéo trên màn hình để di chuyển & bắn", "点击或滑动屏幕移动战舰并射击"],
+      ["Ngọn nến thời gian", "倒计时烛火"],
+      ["Thắp sáng đúng đèn lồng phát ra âm thanh vừa nghe!", "点亮刚才所听发音对应的灯笼！"],
+      ["Bật gợi ý Pinyin", "显示拼音提示"],
+      ["Chậm", "慢速"],
+      ["Phục chế thẻ tre thành câu Hán ngữ chuẩn", "将竹简词卡排列为标准汉语句子"],
+      ["Từ trọng tâm:", "核心词汇："],
+      ["Chạm vào các thẻ tre bên dưới theo đúng trật tự ngữ pháp...", "请按正确语法顺序点击下方竹简词卡..."],
+      ["Xếp lại", "重置"],
+      ["Kiểm tra câu", "检查句子"],
+      ["Chạm ghép cặp quân bài ", "点击匹配对应的"],
+      [" với ", " 与 "],
+      [" tương ứng!", " 词牌！"],
+      ["Gõ Pinyin không dấu của quân tiên phong (vd: aihao) rồi nhấn Enter...", "输入最前方敌军的无声调拼音（如 aihao）并按回车键..."],
+      ["Khai hỏa", "开炮攻击"],
+      ["Hoặc chạm nhanh thẻ nghĩa tiếng Việt của quân tiên phong:", "或快速点击最前方敌军对应的释义卡牌："],
+      ["Cửa ải ", "第 "],
+      ["Nghe âm thanh & Chọn chữ Hán", "听录音并选择正确汉字"],
+      ["Chúc Mừng Tân Khoa Trạng Nguyên!", "恭喜荣登耀光新科状元！"],
+      ["Chinh phục lại", "再次挑战"],
+      ["Kết Thúc Lượt Đấu", "本局挑战结束"],
+      ["Điểm số đạt được:", "本局最终得分："],
+      ["Chơi lại ngay", "立即重玩"],
 
-      // Chuyên mục Sắp ra mắt (Chấm AI & Luyện Nói)
+      // 6. Chuyên mục Sắp ra mắt (Chấm AI & Luyện Nói)
       ["✨ Chấm Chữa Tự Luận & Dịch AI (sắp ra mắt)", "✨ AI 作文与翻译智能批改（即将上线）"],
       ["🎙️ Phòng Luyện Nói & Phản Xạ (sắp ra mắt)", "🎙️ 口语陪练与反应训练室（即将上线）"],
       ["Tính năng chấm chữa chi tiết bài viết, bài dịch Việt–Trung và phân tích từ vựng nâng cao đang được hoàn thiện.", "作文精批、越汉互译智能点评及高级词汇解析功能正在紧张开发中，敬请期待。"],
       ["Tính năng luyện nói theo chủ đề, chấm điểm phát âm và phản xạ giao tiếp trực tuyến đang được phát triển.", "分主题口语对练、发音智能评测及在线交际反应训练功能正在开发中，敬请期待。"],
 
-      // Thanh đồng bộ, bộ lọc, phân trang, phòng thi lobby & bảng vàng
+      // 7. Thanh đồng bộ, bộ lọc, phân trang & thẻ từ vựng
       ["Đã đồng bộ trực tuyến", "已在线同步"],
       ["Đang dùng bộ nhớ đệm", "正在使用本地缓存"],
       ["Đang đồng bộ 7 cấp độ (HSK 1 → HSK 7-9)...", "正在同步 7 个等级词库（HSK 1 → HSK 7-9）..."],
       ["Toàn bộ nhóm", "本级全部词汇"],
       ["Toàn bộ từ trong cấp độ", "本级全部词汇"],
       ["Nhóm từ", "词组区间"],
-      ["Tất cả loại từ", "全部词性"],
       ["Tất cả (", "全部 ("],
       ["Kho từ sẵn sàng:", "当前可用词库："],
       ["Nguồn từ:", "词库来源："],
       ["Hiển thị ", "当前显示 "],
       [" từ vựng", " 个词汇"],
       ["(Các mục thiếu ví dụ gốc được tự động bổ sung câu mẫu theo loại từ)", "（未附原例句的词条已按词性自动匹配标准语法例句）"],
+      ["Không tìm thấy từ vựng phù hợp bộ lọc", "未找到符合筛选条件的词汇"],
+      ["Hãy thử xóa từ khóa tìm kiếm hoặc chọn cấp độ khác.", "请尝试清空搜索关键词或切换其他 HSK 等级。"],
       ["Trang trước", "上一页"],
       ["Trang sau", "下一页"],
       ["Trước", "上一页"],
@@ -6931,7 +7040,7 @@
       ["✨ Ví dụ gợi ý tự động", "✨ 智能语法例句"],
       ["🔄 Đổi mẫu", "🔄 换一例句"],
 
-      // Sảnh thi thử HSK
+      // 8. Sảnh thi thử HSK (Lobby & thẻ đề)
       ["MÔ PHỎNG PHÒNG THI IBT THẬT", "全真 IBT 机考模拟系统"],
       ["Sẵn sàng đề mẫu HSK 7–9 (91 câu)", "已就绪 HSK 7–9 样卷（共 91 题）"],
       ["📜 Khảo Thí Hán Ngữ YaoguangHSK (HSK 1 – HSK 7-9)", "📜 耀光汉语水平考试模拟系统（HSK 1 – HSK 7-9）"],
@@ -6943,27 +7052,54 @@
       ["Chuẩn thời gian thi", "标准考试计时"],
       ["Vào phòng thi", "进入考场"],
       ["câu hỏi", "道题"],
+      ["Tổng thời gian:", "考试总时长："],
+      ["phút", "分钟"],
+      ["Chưa có đề thi cho cấp độ này", "该等级试卷正在整理更新中"],
 
-      // Bảng vàng & Modal
+      // 9. Bảng vàng, Tài khoản, Giọng đọc & Quản trị Modal
       ["Tổng từ đã thuộc", "已掌握词汇总数"],
       ["Tổng điểm XP", "累计经验值 XP"],
       ["Danh hiệu hiện tại", "当前学习头衔"],
       ["Xuất tiến độ (.CSV)", "导出学习进度 (.CSV)"],
       ["Tiến Độ Chinh Phục Từng Cấp Độ (HSK 1 – HSK 7-9)", "各等级词汇掌握进度（HSK 1 – HSK 7-9）"],
       ["Bảng Kỷ Lục 8 Trò Chơi Hán Ngữ", "8 款汉语言游戏最高分榜"],
+      ["Đồng Sinh", "童生"],
+      ["Tú Tài Hán Ngữ", "汉语秀才"],
+      ["Cử Nhân", "举人"],
+      ["Tiến Sĩ", "进士"],
+      ["Trạng Nguyên 耀光", "耀光状元"],
       ["Đăng nhập / Đăng ký", "登录 / 注册"],
+      ["Đăng nhập", "登录"],
       ["HỌC VIÊN", "学员"],
       ["👑 QUẢN TRỊ VIÊN (ADMIN)", "👑 管理员 (ADMIN)"],
+      ["Họ và tên (姓名 - hiển thị trên thẻ dự thi):", "姓名（显示在 IBT 准考证上）："],
+      ["Email đăng ký:", "注册邮箱："],
+      ["Giới tính (性别):", "性别："],
+      ["Quốc tịch (国籍):", "国籍："],
+      ["Mật khẩu (tối thiểu 6 ký tự):", "登录密码（至少 6 位）："],
+      ["Thông tin dự thi IBT:", "IBT 考生档案："],
+      ["Kinh nghiệm đám mây:", "云端累计经验："],
+      ["Mở Bảng Quản Trị Chủ Server (Thành viên & Điểm thi)", "打开服务器管理后台（学员名单与成绩）"],
       ["Cài Đặt Giọng Đọc Tiếng Trung", "中文朗读语音设置"],
       ["Chọn giọng đọc trên thiết bị:", "选择设备语音包："],
       ["Làm mới", "刷新"],
+      ["Tự động chọn giọng tiếng Trung tốt nhất", "自动选择最佳中文语音"],
+      ["Giọng tiếng Trung mặc định của trình duyệt", "浏览器默认中文语音"],
       ["Tốc độ đọc mặc định (Rate):", "默认语速 (Rate)："],
       ["Cao độ giọng (Pitch):", "音调高低 (Pitch)："],
+      ["Mẹo giọng tự nhiên nhất:", "最佳音质建议："],
+      ["Nghe thử:", "试听测试："],
       ["Xong", "完成"],
-      ["Lưu Key", "保存密钥"]
+      ["Chưa gắn URL", "未配置 URL"],
+      ["Đã kết nối", "已连接服务器"],
+      ["Khóa Gemini API (Tùy chọn — dùng cho nút "Tạo ví dụ AI chuyên sâu")", "Gemini API 密钥（可选 — 用于“AI 深度例句生成”）"],
+      ["Lưu Key", "保存密钥"],
+      ["Nạp bổ sung file CSV/JSON từ máy tính (Dự phòng ngoại tuyến)", "从本地导入 CSV/JSON 词库文件（离线备用）"],
+      ["Chọn tệp .CSV / .JSON", "选择 .CSV / .JSON 文件"],
+      ["Bấm "Làm mới danh sách" để tải danh sách tài khoản từ Google Sheet...", "点击“刷新列表”从 Google Sheet 加载注册学员名单..."]
     ];
 
-    // Bảo vệ tuyệt đối nội dung học thuật tiếng Trung, nghĩa Việt gốc của từ vựng trong thẻ từ, bài tập và đề thi IBT
+    // Bảo vệ tuyệt đối nội dung học thuật tiếng Trung, nghĩa Việt gốc của từ vựng trong thẻ từ, bài tập trắc nghiệm/ghép cặp và đề thi IBT
     const PROTECTED_SELECTOR = [
       "#exam-room-wrapper",
       "#exam-break-overlay",
@@ -6971,6 +7107,11 @@
       "#exam-result-wrapper",
       "#vocab-grid article p",
       "#vocab-grid article .italic",
+      "#quiz-options",
+      "#match-right-col",
+      "#srs-options",
+      "#td-meaning-buttons",
+      "#dg-options",
       ".font-hanzi",
       "#lang-switcher-pills"
     ].join(", ");
@@ -6991,15 +7132,14 @@
         let text = node.nodeValue;
         if (!text || !text.trim()) continue;
 
-        // Dịch từng cụm từ giao diện
         let updated = text;
         for (const [viStr, zhStr] of UI_ZH_PAIRS) {
           if (updated.includes(viStr)) {
             updated = updated.split(viStr).join(zhStr);
           }
         }
-        // Xử lý hậu tố đếm số từ "(11712 từ)" -> "(11712 词)" trên giao diện
         updated = updated.replace(/\((\d[\d,\.]*)\s*từ\)/g, "($1 词)");
+        updated = updated.replace(/(\d[\d,\.]*)\s*từ/g, "$1 词");
 
         if (updated !== text) {
           node.nodeValue = updated;
@@ -7043,13 +7183,11 @@
       currentAppLang = targetLang;
       try {
         localStorage.setItem(APP_LANG_STORAGE_KEY, targetLang);
-        // Xóa key cũ nếu từng lưu sang tiếng Nga/Anh
         localStorage.removeItem("yaoguang_app_lang_v1");
       } catch (e) {}
 
       updateLangToggleButtons();
 
-      // Khi chuyển từ tiếng Trung về lại tiếng Việt, tải lại trang để khôi phục 100% nguyên bản tiếng Việt
       if (targetLang === "vi" && prevLang === "zh" && !silent) {
         location.reload();
         return;
@@ -7075,7 +7213,6 @@
       }
     }
 
-    // Khởi chạy trạng thái ngôn ngữ khi tải trang
     setTimeout(() => {
       updateLangToggleButtons();
       if (currentAppLang === "zh") {
