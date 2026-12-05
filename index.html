@@ -4570,10 +4570,13 @@
       const copy = { ...q };
       if (copy.Question_Type === "ORDER") {
         if (copy.Passage) {
+          // Strip the entire 【排列顺序提示：...】 line/header even if it contains nested 【B】 brackets
           copy.Passage = copy.Passage
-            .replace(/【排列顺序提示[：:][^】]*】\s*/g, "")
+            .replace(/^\s*【排列顺序提示[：:][^\n]*\n*/g, "")
+            .replace(/【排列顺序提示[：:][\s\S]*?无需排序[。.]?\s*】\s*/g, "")
             .replace(/【B\s*[（(][^）)]*[）)]\s*】/g, "【B】")
-            .replace(/【E\s*[（(][^）)]*[）)]\s*】/g, "【E】");
+            .replace(/【E\s*[（(][^）)]*[）)]\s*】/g, "【E】")
+            .trim();
         }
         const qNoNum = parseInt(String(copy.Question_No || ""), 10);
         if (qNoNum >= 62 && qNoNum <= 66) {
@@ -5064,7 +5067,7 @@
         "TFN": "请根据听到的内容，判断下列句子是否符合原文。符合原文的请选“√”，不符合原文的请选“×”，原文没提到的请选“○”。",
         "MCQ": "请选出正确答案。",
         "FILL": "请填上正确答案（阅读第三部分答案请控制在十个字以内）。",
-        "ORDER": "请选择各段对应的字母。",
+        "ORDER": "下列语段的顺序已被打乱，请将它们重新排序，组成一篇逻辑连贯的文章。注意其中一个段落为干扰项，需排除；画线段落的位置已固定，无需排序。",
         "ESSAY": "请按题目要求在下方答题框内完成写作或翻译。",
         "SPEAK": "请按题目要求进行口头作答（每题共3分钟：1分钟读题，2分钟录音作答）。"
       };
