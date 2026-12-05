@@ -4905,9 +4905,20 @@
 
     function parseSingleLineHanziPinyin(lineStr) {
       const s = String(lineStr || "").trim();
-      const m = s.match(/^(.+?[\u4e00-\u9fff][^()（）]*?)\s*[（(]\s*([A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ0-9\s.,!?;:'"\-]+?)\s*[）)]\s*$/);
-      if (m && hasLatinPinyinChars(m[2]) && !hasChineseChars(m[2])) {
-        return { hz: m[1].trim(), py: m[2].trim() };
+      // Pattern 1: "Hanzi (Pinyin)" with parentheses
+      const mParen = s.match(/^(.+?[\u4e00-\u9fff][^()（）]*?)\s*[（(]\s*([A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ0-9\s.,!?;:'"\-]+?)\s*[）)]\s*$/);
+      if (mParen && hasLatinPinyinChars(mParen[2]) && !hasChineseChars(mParen[2])) {
+        return { hz: mParen[1].trim(), py: mParen[2].trim() };
+      }
+      // Pattern 2: Same-line "Pinyin first   Hanzi second" (e.g. "A: Nǐ shuō shénme? Wǒ méi tīngjiàn. A：你说什么？我没听见。")
+      const mPyBeforeHz = s.match(/^([A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ0-9\s:：.,!?;:'"()（）\-]+?[.!?。！？])\s+((?:[A-Za-z][:：]\s*)?[\u4e00-\u9fff].+)$/);
+      if (mPyBeforeHz && hasLatinPinyinChars(mPyBeforeHz[1]) && !hasChineseChars(mPyBeforeHz[1]) && hasChineseChars(mPyBeforeHz[2])) {
+        return { hz: mPyBeforeHz[2].trim(), py: mPyBeforeHz[1].trim() };
+      }
+      // Pattern 3: Same-line "Hanzi first   Pinyin second" (without parentheses)
+      const mHzBeforePy = s.match(/^((?:[A-Za-z][:：]\s*)?[\u4e00-\u9fff][^A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ]*?[.!?。！？])\s+([A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ0-9\s:：.,!?;:'"()（）\-]+)$/);
+      if (mHzBeforePy && hasChineseChars(mHzBeforePy[1]) && hasLatinPinyinChars(mHzBeforePy[2]) && !hasChineseChars(mHzBeforePy[2])) {
+        return { hz: mHzBeforePy[1].trim(), py: mHzBeforePy[2].trim() };
       }
       return null;
     }
@@ -4916,15 +4927,23 @@
       const txt = String(rawText || "").trim();
       if (!txt || isPlaceholderToken(txt)) return "";
 
-      const lines = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const lines = txt.split(/[\r\n\u2028\u2029]+/).map(l => l.trim()).filter(Boolean);
       const blocks = [];
       let i = 0;
 
       while (i < lines.length) {
         const cur = lines[i];
         const nxt = lines[i + 1];
+
+        const selfInline = parseSingleLineHanziPinyin(cur);
+        if (selfInline) {
+          blocks.push(selfInline);
+          i += 1;
+          continue;
+        }
+
         const curIsPyOnly = hasLatinPinyinChars(cur) && !hasChineseChars(cur) && !/^https?:\/\//i.test(cur);
-        const nxtHasHz = nxt && hasChineseChars(nxt);
+        const nxtHasHz = nxt && hasChineseChars(nxt) && !parseSingleLineHanziPinyin(nxt);
 
         if (curIsPyOnly && nxtHasHz) {
           blocks.push({ hz: nxt, py: cur });
@@ -4937,13 +4956,6 @@
         if (curHasHz && nxtIsPyOnly) {
           blocks.push({ hz: cur, py: nxt });
           i += 2;
-          continue;
-        }
-
-        const inlineParsed = parseSingleLineHanziPinyin(cur);
-        if (inlineParsed) {
-          blocks.push(inlineParsed);
-          i += 1;
           continue;
         }
 
@@ -5318,24 +5330,32 @@
       document.getElementById("exam-stage-banner").textContent = `${phaseZh} • ${stage.title}`;
       document.getElementById("exam-phase-pill").textContent = phaseZh;
 
+      const isAdminCheck = isCurrentUserAdmin();
       const treeEl = document.getElementById("exam-sidebar-tree");
-      treeEl.innerHTML = s.stages.map((st, stIdx) => {
+      treeEl.innerHTML = (isAdminCheck ? `
+        <div class="mb-2 px-2.5 py-1.5 rounded-xl bg-amber-100 border border-imperialGold text-[11px] font-extrabold text-lanternDark flex items-center justify-between">
+          <span>👑 管理员查卷特权</span>
+          <span class="text-[10px] text-emerald-700">全卷自由跳转</span>
+        </div>
+      ` : "") + s.stages.map((st, stIdx) => {
         const isCurrentStage = stIdx === s.stageIdx;
         const isDoneStage = stIdx < s.stageIdx;
         const breakNotice = st.breakAfterSeconds > 0
           ? `<div class="my-1.5 px-2.5 py-1 rounded-lg bg-amber-100/80 border border-amber-300 text-[10px] font-bold text-amber-900 text-center">⏸️ 中场休息 ${Math.round(st.breakAfterSeconds/60)} 分钟</div>`
           : "";
 
-        const clustersHtml = isCurrentStage ? `
+        const showClusters = isCurrentStage || isAdminCheck;
+        const clustersHtml = showClusters ? `
           <div class="pl-3 pr-1 py-1 space-y-1">
             ${st.clusters.map((cl, cIdx) => {
-              const activeCl = cIdx === s.clusterIdx;
-              const allDone = cl.questions.every(q => (s.answers[q.Question_No] || "").trim().length > 0);
-              const clLockedDone = cl.questions.some(q => isSpeakingLockedQuestion(q.Question_No) && hasCompletedSpeakingQuestion(q.Question_No));
-              const curLockedActive = cluster.questions.some(q => isSpeakingLockedQuestion(q.Question_No) && !hasCompletedSpeakingQuestion(q.Question_No));
-              const disabledCl = (clLockedDone || (curLockedActive && cIdx < s.clusterIdx));
+              const activeCl = isCurrentStage && cIdx === s.clusterIdx;
+              const realClQs = cl.questions.filter(x => !isExamExampleRow(x));
+              const allDone = realClQs.length > 0 && realClQs.every(q => (s.answers[q.Question_No] || "").trim().length > 0);
+              const clLockedDone = !isAdminCheck && cl.questions.some(q => isSpeakingLockedQuestion(q.Question_No) && hasCompletedSpeakingQuestion(q.Question_No));
+              const curLockedActive = !isAdminCheck && cluster.questions.some(q => isSpeakingLockedQuestion(q.Question_No) && !hasCompletedSpeakingQuestion(q.Question_No));
+              const disabledCl = !isAdminCheck && (clLockedDone || (curLockedActive && cIdx < s.clusterIdx));
               return `
-                <button ${disabledCl ? "disabled" : ""} onclick="jumpToExamCluster(${cIdx})"
+                <button ${disabledCl ? "disabled" : ""} onclick="adminOrStudentJumpTo(${stIdx}, ${cIdx})"
                   class="w-full px-2.5 py-1.5 rounded-lg text-left font-bold flex items-center justify-between transition ${
                     activeCl
                       ? "bg-lanternRed text-white shadow-2xs"
@@ -5344,7 +5364,7 @@
                         : "bg-white hover:bg-paperWarm text-inkCharcoal border border-bambooLine/60"
                   }">
                   <span>${activeCl ? "▶" : allDone ? "✓" : "○"} ${escapeHtml(cl.label)}</span>
-                  <span class="text-[10px] opacity-80">${cl.questions.filter(x => !isExamExampleRow(x)).length}题</span>
+                  <span class="text-[10px] opacity-80">${realClQs.length}题</span>
                 </button>
               `;
             }).join("")}
@@ -5353,15 +5373,16 @@
 
         return `
           <div>
-            <div class="px-3 py-2 rounded-xl font-extrabold flex items-center justify-between border ${
+            <div ${isAdminCheck ? `onclick="adminOrStudentJumpTo(${stIdx}, 0)"` : ""}
+              class="px-3 py-2 rounded-xl font-extrabold flex items-center justify-between border ${isAdminCheck ? 'cursor-pointer hover:border-lanternRed' : ''} ${
               isCurrentStage
                 ? "bg-lanternDark text-amber-200 border-imperialGold"
-                : isDoneStage
+                : (isDoneStage && !isAdminCheck)
                   ? "bg-stone-100 text-stone-500 border-stone-200"
                   : "bg-paperWarm/70 text-inkCharcoal border-bambooLine/70"
             }">
               <span class="truncate">${escapeHtml(st.title)}</span>
-              <span class="text-[10px] shrink-0 ml-1">${isCurrentStage ? "作答中" : isDoneStage ? "已锁定" : (st.phase === 1 ? "第一阶段" : "第二阶段")}</span>
+              <span class="text-[10px] shrink-0 ml-1">${isCurrentStage ? "作答中" : isAdminCheck ? "可查看" : isDoneStage ? "已锁定" : (st.phase === 1 ? "第一阶段" : "第二阶段")}</span>
             </div>
             ${clustersHtml}
             ${breakNotice}
@@ -5972,10 +5993,13 @@
         `已作答：${totalAnswered} / ${s.allQuestions.filter(q => !isExamExampleRow(q)).length} 题`;
 
       const prevBtn = document.getElementById("exam-prev-cluster-btn");
-      const curHasLockedSpeak = cluster.questions.some(q => isSpeakingLockedQuestion(q.Question_No));
+      const isAdminCheckNav = isCurrentUserAdmin();
+      const curHasLockedSpeak = !isAdminCheckNav && cluster.questions.some(q => isSpeakingLockedQuestion(q.Question_No));
       const prevCl = s.clusterIdx > 0 ? stage.clusters[s.clusterIdx - 1] : null;
-      const prevWasLockedDone = prevCl ? prevCl.questions.some(q => isSpeakingLockedQuestion(q.Question_No) && hasCompletedSpeakingQuestion(q.Question_No)) : false;
-      prevBtn.disabled = s.clusterIdx === 0 || curHasLockedSpeak || prevWasLockedDone;
+      const prevWasLockedDone = !isAdminCheckNav && prevCl ? prevCl.questions.some(q => isSpeakingLockedQuestion(q.Question_No) && hasCompletedSpeakingQuestion(q.Question_No)) : false;
+      prevBtn.disabled = isAdminCheckNav
+        ? (s.stageIdx === 0 && s.clusterIdx === 0)
+        : (s.clusterIdx === 0 || curHasLockedSpeak || prevWasLockedDone);
 
       const isLastClusterInStage = s.clusterIdx >= stage.clusters.length - 1;
       const isLastStage = s.stageIdx >= s.stages.length - 1;
@@ -6161,17 +6185,38 @@
       }
     }
 
+    function adminOrStudentJumpTo(stIdx, cIdx) {
+      if (!activeExamSession) return;
+      if (stIdx !== activeExamSession.stageIdx) {
+        if (!isCurrentUserAdmin()) return;
+        stopSpeakQuestionTimerAndRecorder();
+        const targetStage = activeExamSession.stages[stIdx];
+        if (!targetStage) return;
+        activeExamSession.stageIdx = stIdx;
+        activeExamSession.clusterIdx = Math.max(0, Math.min(cIdx, targetStage.clusters.length - 1));
+        activeExamSession.stageSecondsLeft = targetStage.minutes * 60;
+        activeExamSession.stageTotalSeconds = targetStage.minutes * 60;
+        startStageTimer();
+        renderExamRoom();
+        return;
+      }
+      jumpToExamCluster(cIdx);
+    }
+
     function jumpToExamCluster(cIdx) {
       if (!activeExamSession) return;
+      const isAdminCheck = isCurrentUserAdmin();
       const stage = activeExamSession.stages[activeExamSession.stageIdx];
       const curCluster = stage.clusters[activeExamSession.clusterIdx];
       const targetCluster = stage.clusters[cIdx];
       if (!targetCluster) return;
-      if (targetCluster.questions.some(q => isSpeakingLockedQuestion(q.Question_No) && hasCompletedSpeakingQuestion(q.Question_No))) {
-        return;
-      }
-      if (curCluster && curCluster.questions.some(q => isSpeakingLockedQuestion(q.Question_No) && !hasCompletedSpeakingQuestion(q.Question_No)) && cIdx < activeExamSession.clusterIdx) {
-        return;
+      if (!isAdminCheck) {
+        if (targetCluster.questions.some(q => isSpeakingLockedQuestion(q.Question_No) && hasCompletedSpeakingQuestion(q.Question_No))) {
+          return;
+        }
+        if (curCluster && curCluster.questions.some(q => isSpeakingLockedQuestion(q.Question_No) && !hasCompletedSpeakingQuestion(q.Question_No)) && cIdx < activeExamSession.clusterIdx) {
+          return;
+        }
       }
       activeExamSession.clusterIdx = cIdx;
       renderExamRoom();
@@ -6179,22 +6224,41 @@
 
     function navigateExamCluster(delta) {
       if (!activeExamSession) return;
+      const isAdminCheck = isCurrentUserAdmin();
       const stage = activeExamSession.stages[activeExamSession.stageIdx];
       const curCluster = stage.clusters[activeExamSession.clusterIdx];
-      if (delta < 0 && curCluster && curCluster.questions.some(q => isSpeakingLockedQuestion(q.Question_No))) {
-        return;
-      }
-      const nextIdx = activeExamSession.clusterIdx + delta;
-      if (nextIdx < 0 && stage.clusters[0] && stage.clusters[0].questions.some(q => isSpeakingLockedQuestion(q.Question_No) && hasCompletedSpeakingQuestion(q.Question_No))) {
-        return;
-      }
-      if (nextIdx >= 0 && nextIdx < stage.clusters.length) {
-        const nextCl = stage.clusters[nextIdx];
-        if (delta < 0 && nextCl.questions.some(q => isSpeakingLockedQuestion(q.Question_No) && hasCompletedSpeakingQuestion(q.Question_No))) {
+
+      if (!isAdminCheck) {
+        if (delta < 0 && curCluster && curCluster.questions.some(q => isSpeakingLockedQuestion(q.Question_No))) {
           return;
         }
+        const nextIdxCheck = activeExamSession.clusterIdx + delta;
+        if (nextIdxCheck < 0 && stage.clusters[0] && stage.clusters[0].questions.some(q => isSpeakingLockedQuestion(q.Question_No) && hasCompletedSpeakingQuestion(q.Question_No))) {
+          return;
+        }
+        if (nextIdxCheck >= 0 && nextIdxCheck < stage.clusters.length) {
+          const nextCl = stage.clusters[nextIdxCheck];
+          if (delta < 0 && nextCl.questions.some(q => isSpeakingLockedQuestion(q.Question_No) && hasCompletedSpeakingQuestion(q.Question_No))) {
+            return;
+          }
+        }
       }
+
       stopSpeakQuestionTimerAndRecorder();
+      const nextIdx = activeExamSession.clusterIdx + delta;
+      if (nextIdx < 0) {
+        if (isAdminCheck && activeExamSession.stageIdx > 0) {
+          const prevStageIdx = activeExamSession.stageIdx - 1;
+          const prevStage = activeExamSession.stages[prevStageIdx];
+          activeExamSession.stageIdx = prevStageIdx;
+          activeExamSession.clusterIdx = Math.max(0, prevStage.clusters.length - 1);
+          activeExamSession.stageSecondsLeft = prevStage.minutes * 60;
+          activeExamSession.stageTotalSeconds = prevStage.minutes * 60;
+          startStageTimer();
+          renderExamRoom();
+        }
+        return;
+      }
       if (nextIdx >= 0 && nextIdx < stage.clusters.length) {
         activeExamSession.clusterIdx = nextIdx;
         renderExamRoom();
@@ -6234,7 +6298,7 @@
         return;
       }
 
-      const bypassBreak = document.getElementById("exam-practice-bypass-lock")?.checked;
+      const bypassBreak = isCurrentUserAdmin() || document.getElementById("exam-practice-bypass-lock")?.checked;
       if (finishedStage.breakAfterSeconds > 0 && !bypassBreak) {
         triggerMandatoryBreak(finishedStage, nextStageIdx);
       } else {
@@ -6344,26 +6408,56 @@
 
     function openAnswerSheetModal() {
       if (!activeExamSession) return;
+      const isAdminCheck = isCurrentUserAdmin();
       const stage = activeExamSession.stages[activeExamSession.stageIdx];
-      document.getElementById("exam-util-title").textContent = `答题卡（${stage.title}）`;
-      document.getElementById("exam-util-body").innerHTML = `
-        <div class="space-y-3 font-hanzi">
-          <p class="text-xs text-stone-600">点击题号可快速跳转至对应试题（红色为已答，白色为未答）：</p>
-          <div class="grid grid-cols-5 sm:grid-cols-8 gap-2">
-            ${stage.clusters.map((cl, cIdx) => cl.questions.filter(q => !isExamExampleRow(q)).map(q => {
-              const done = (activeExamSession.answers[q.Question_No] || "").trim().length > 0;
-              return `
-                <button onclick="closeExamUtilityModal(); jumpToExamCluster(${cIdx})"
-                  class="py-2 rounded-xl font-extrabold text-xs border ${
-                    done ? "bg-lanternRed text-white border-lanternRed" : "bg-white text-inkCharcoal border-bambooLine"
-                  }">
-                  ${q.Question_No}
-                </button>
-              `;
-            }).join("")).join("")}
+      document.getElementById("exam-util-title").textContent = isAdminCheck
+        ? "👑 管理员全卷答题卡（点击任意阶段/题号自由跳转）"
+        : `答题卡（${stage.title}）`;
+
+      if (isAdminCheck) {
+        document.getElementById("exam-util-body").innerHTML = `
+          <div class="space-y-4 font-hanzi">
+            <p class="text-xs text-stone-600">管理员模式：可跨听力、阅读、写作、翻译、口语任意跳转回看：</p>
+            ${activeExamSession.stages.map((st, stIdx) => `
+              <div class="p-3 rounded-2xl bg-paperWarm/70 border border-bambooLine space-y-2">
+                <div class="font-extrabold text-xs text-lanternDark">${escapeHtml(st.title)}</div>
+                <div class="grid grid-cols-5 sm:grid-cols-8 gap-2">
+                  ${st.clusters.map((cl, cIdx) => cl.questions.filter(q => !isExamExampleRow(q)).map(q => {
+                    const done = (activeExamSession.answers[q.Question_No] || "").trim().length > 0;
+                    return `
+                      <button onclick="closeExamUtilityModal(); adminOrStudentJumpTo(${stIdx}, ${cIdx})"
+                        class="py-2 rounded-xl font-extrabold text-xs border ${
+                          done ? "bg-lanternRed text-white border-lanternRed" : "bg-white text-inkCharcoal border-bambooLine hover:border-lanternRed"
+                        }">
+                        ${q.Question_No}
+                      </button>
+                    `;
+                  }).join("")).join("")}
+                </div>
+              </div>
+            `).join("")}
           </div>
-        </div>
-      `;
+        `;
+      } else {
+        document.getElementById("exam-util-body").innerHTML = `
+          <div class="space-y-3 font-hanzi">
+            <p class="text-xs text-stone-600">点击题号可快速跳转至对应试题（红色为已答，白色为未答）：</p>
+            <div class="grid grid-cols-5 sm:grid-cols-8 gap-2">
+              ${stage.clusters.map((cl, cIdx) => cl.questions.filter(q => !isExamExampleRow(q)).map(q => {
+                const done = (activeExamSession.answers[q.Question_No] || "").trim().length > 0;
+                return `
+                  <button onclick="closeExamUtilityModal(); jumpToExamCluster(${cIdx})"
+                    class="py-2 rounded-xl font-extrabold text-xs border ${
+                      done ? "bg-lanternRed text-white border-lanternRed" : "bg-white text-inkCharcoal border-bambooLine"
+                    }">
+                    ${q.Question_No}
+                  </button>
+                `;
+              }).join("")).join("")}
+            </div>
+          </div>
+        `;
+      }
       document.getElementById("exam-utility-modal").classList.remove("hidden");
     }
 
