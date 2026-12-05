@@ -4910,9 +4910,15 @@
       if (mParen && hasLatinPinyinChars(mParen[2]) && !hasChineseChars(mParen[2])) {
         return { hz: mParen[1].trim(), py: mParen[2].trim() };
       }
-      // Pattern 2: Same-line "Pinyin first   Hanzi second" (supports ASCII A-Z and fullwidth Ａ-Ｚ speaker labels, with or without space)
+      // Pattern 2: Same-line "Pinyin first   Hanzi second" (must contain at least one 2+ letter Pinyin syllable, never a bare speaker label like "A:")
       const mPyBeforeHz = s.match(/^([A-Za-zＡ-Ｚａ-ｚāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ0-9\s:：.,!?;:'"()（）\-]+?)\s*((?:[A-Za-zＡ-Ｚａ-ｚ]\s*[:：]\s*)?[\u4e00-\u9fff].+)$/);
-      if (mPyBeforeHz && hasLatinPinyinChars(mPyBeforeHz[1]) && !hasChineseChars(mPyBeforeHz[1]) && hasChineseChars(mPyBeforeHz[2])) {
+      if (
+        mPyBeforeHz &&
+        /[a-zA-ZāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ]{2,}/.test(mPyBeforeHz[1]) &&
+        !/^[A-Za-zＡ-Ｚａ-ｚ男女人甲乙丙丁]\s*[:：]?$/.test(mPyBeforeHz[1].trim()) &&
+        !hasChineseChars(mPyBeforeHz[1]) &&
+        hasChineseChars(mPyBeforeHz[2])
+      ) {
         return { hz: mPyBeforeHz[2].trim(), py: mPyBeforeHz[1].trim() };
       }
       // Pattern 3: Same-line "Hanzi first   Pinyin second" (without parentheses)
@@ -4978,7 +4984,7 @@
         }
       }
 
-      const isPyLine = (s) => Boolean(s) && hasLatinPinyinChars(s) && !hasChineseChars(s) && !/^https?:\/\//i.test(s) && !parseSingleLineHanziPinyin(s);
+      const isPyLine = (s) => Boolean(s) && /[a-zA-ZāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ]{2,}/.test(s) && !/^[A-Za-zＡ-Ｚａ-ｚ男女人甲乙丙丁]\s*[:：]?$/.test(s.trim()) && !hasChineseChars(s) && !/^https?:\/\//i.test(s) && !parseSingleLineHanziPinyin(s);
       const isHzLine = (s) => Boolean(s) && hasChineseChars(s) && !parseSingleLineHanziPinyin(s);
 
       const blocks = [];
@@ -5783,7 +5789,7 @@
                     }">
                       <div class="flex items-center gap-2">
                         <span class="font-black">${o.key}</span>
-                        ${/^[A-F]$/i.test(String(o.text || "").trim()) ? "" : renderExOpt(o.text)}
+                        ${/^[A-F]$/i.test(String(o.text || "").trim()) ? "" : renderExOpt(o.text, o.key)}
                       </div>
                       ${isTick ? `<span class="text-emerald-600 text-base font-black">✓</span>` : ""}
                     </div>`;
