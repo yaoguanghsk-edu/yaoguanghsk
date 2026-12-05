@@ -4565,6 +4565,30 @@
       examTimers = [];
     }
 
+        function sanitizeExamQuestionRow(q) {
+      if (!q) return q;
+      const copy = { ...q };
+      if (copy.Question_Type === "ORDER") {
+        if (copy.Passage) {
+          copy.Passage = copy.Passage
+            .replace(/【排列顺序提示[：:][^】]*】\s*/g, "")
+            .replace(/【B\s*[（(][^）)]*[）)]\s*】/g, "【B】")
+            .replace(/【E\s*[（(][^）)]*[）)]\s*】/g, "【E】");
+        }
+        const qNoNum = parseInt(String(copy.Question_No || ""), 10);
+        if (qNoNum >= 62 && qNoNum <= 66) {
+          copy.Question_Text = "";
+          copy.Option_A = "A";
+          copy.Option_B = "C";
+          copy.Option_C = "D";
+          copy.Option_D = "E";
+          copy.Option_E = "F";
+          copy.Option_F = "G";
+        }
+      }
+      return copy;
+    }
+
     async function syncExamSheetData(notify = false) {
       const badge = document.getElementById("exam-sheet-sync-badge");
       if (badge && isCurrentUserAdmin()) badge.textContent = "• Đang tải dữ liệu đề thi...";
@@ -4589,7 +4613,7 @@
                 if (!rows[r] || rows[r].every(c => !c)) continue;
                 const obj = {};
                 hdr.forEach((h, idx) => { obj[h] = (rows[r][idx] || "").trim(); });
-                if (obj.Exam_ID && obj.Question_No) parsed.push(obj);
+                if (obj.Exam_ID && obj.Question_No) parsed.push(sanitizeExamQuestionRow(obj));
               }
               if (parsed.length > 0) {
                 allExamQuestions = parsed;
@@ -5040,7 +5064,7 @@
         "TFN": "请根据听到的内容，判断下列句子是否符合原文。符合原文的请选“√”，不符合原文的请选“×”，原文没提到的请选“○”。",
         "MCQ": "请选出正确答案。",
         "FILL": "请填上正确答案（阅读第三部分答案请控制在十个字以内）。",
-        "ORDER": "下列语段的顺序已被打乱，请将它们重新排序，组成一篇逻辑连贯的文章。注意其中一个段落为干扰项，需排除；画线段落的位置已固定，无需排序。",
+        "ORDER": "请选择各段对应的字母。",
         "ESSAY": "请按题目要求在下方答题框内完成写作或翻译。",
         "SPEAK": "请按题目要求进行口头作答（每题共3分钟：1分钟读题，2分钟录音作答）。"
       };
@@ -5329,7 +5353,7 @@
             </div>
           `;
         } else if (q.Question_Type === "ORDER") {
-          const orderChoices = ["A", "B", "C", "D", "F", "G"];
+          const orderChoices = ["A", "C", "D", "E", "F", "G"];
           inputControlHtml = `
             <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-2">
               ${orderChoices.map(letter => `
