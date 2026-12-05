@@ -4832,6 +4832,8 @@
 
     function getSpeakingDurationSeconds(qNo) {
       const n = String(qNo || "").trim();
+      if (n === "85" || n === "86") return 120;
+      if (n === "87") return 180;
       if (n === "88" || n === "89") return 30;
       if (n === "90") return 120;
       if (n === "91") return 180;
@@ -4840,12 +4842,12 @@
 
     function isSpeakingPromptAudioQuestion(qNo) {
       const n = String(qNo || "").trim();
-      return n === "88" || n === "89" || n === "90" || n === "91";
+      return ["85", "86", "87", "88", "89", "90", "91"].includes(n);
     }
 
     function isSpeakingLockedQuestion(qNo) {
       const n = String(qNo || "").trim();
-      return n === "88" || n === "89" || n === "90" || n === "91";
+      return ["85", "86", "87", "88", "89", "90", "91"].includes(n);
     }
 
     function hasCompletedSpeakingQuestion(qNo) {
@@ -4860,8 +4862,29 @@
       activeExamSession.lockedSpeakDone[String(qNo || "").trim()] = true;
     }
 
+    function isSpeakingScratchpadQuestion(q) {
+      const n = String((q && q.Question_No) || "").trim();
+      return ["85", "86", "87", "88", "89", "90", "91"].includes(n) || (q && q.Question_Type === "SPEAK");
+    }
+
+    function clearSpeakScratchpadForQuestion(qNo, reRenderTextarea = false) {
+      const key = String(qNo || "").trim();
+      if (!key) return;
+      if (activeExamSession) {
+        activeExamSession.speakDrafts = activeExamSession.speakDrafts || {};
+        delete activeExamSession.speakDrafts[key];
+      }
+      if (reRenderTextarea) {
+        const ta = document.getElementById(`speak-scratchpad-${key}`);
+        if (ta) ta.value = "";
+        const cnt = document.getElementById(`speak-draft-count-${key}`);
+        if (cnt) cnt.textContent = "0";
+      }
+    }
+
     function startExamSession(examId) {
       clearExamTimers();
+      clearCurrentClusterSpeakDrafts();
       stopSpeakQuestionTimerAndRecorder();
       loadExamConfig();
       const qs = allExamQuestions
@@ -4884,6 +4907,7 @@
         audioRecordings: {},
         lockedSpeakDone: {},
         autoSpeakStarted: {},
+        speakDrafts: {},
         aiGrades: {},
         fontScaleIdx: 1,
         stageSecondsLeft: stages[0].minutes * 60,
@@ -5123,7 +5147,7 @@
 
       const speakPromptBar = document.getElementById("exam-speak-prompt-audio-bar");
       const speakPromptPlayer = document.getElementById("exam-speak-prompt-player");
-      const hasPromptAudioQ = stage.skill === "Nói" && cluster.questions.some(qq => isSpeakingPromptAudioQuestion(qq.Question_No));
+      const hasPromptAudioQ = cluster.questions.some(qq => isSpeakingPromptAudioQuestion(qq.Question_No));
       if (hasPromptAudioQ && speakPromptBar && speakPromptPlayer) {
         speakPromptBar.classList.remove("hidden");
         const rawSpeakMedia = (cluster.mediaUrl || "").trim();
@@ -5299,15 +5323,18 @@
           const recMeta = (activeExamSession && activeExamSession.audioRecordings && activeExamSession.audioRecordings[qNo]) || null;
           const totalSec = getSpeakingDurationSeconds(qNo);
           const isLockedQ = isSpeakingLockedQuestion(qNo);
-          const ruleDesc = String(qNo).trim() === "88"
-            ? "口语第二部分 • 第88题：限时 30 秒作答，时间到自动跳转下一题（不可返回）"
-            : String(qNo).trim() === "89"
-              ? "口语第二部分 • 第89题：限时 30 秒作答，时间到自动跳转下一题（不可返回）"
-              : String(qNo).trim() === "90"
-                ? "口语第二部分 • 第90题：限时 2 分钟（02:00）作答，时间到自动跳转下一题（不可返回）"
-                : String(qNo).trim() === "91"
-                  ? "口语第三部分 • 第91题：限时 3 分钟（03:00）作答，时间到自动结束口试（不可返回）"
-                  : "录音作答（每题共3分钟：1分钟看题 + 2分钟录音，结束后自动跳转下一题）";
+          const nStr = String(qNo).trim();
+          const ruleDesc = (nStr === "85" || nStr === "86")
+            ? `翻译第二部分（口译）• 第${nStr}题：听完录音后限时 2 分钟（02:00）口译作答，时间到自动跳转下一题（不可返回）`
+            : nStr === "87"
+              ? "口语第一部分 • 第87题：听完录音后限时 3 分钟（03:00）作答，时间到自动跳转下一题（不可返回）"
+              : (nStr === "88" || nStr === "89")
+                ? `口语第二部分 • 第${nStr}题：听完录音后限时 30 秒作答，时间到自动跳转下一题（不可返回）`
+                : nStr === "90"
+                  ? "口语第二部分 • 第90题：听完录音后限时 2 分钟（02:00）作答，时间到自动跳转下一题（不可返回）"
+                  : nStr === "91"
+                    ? "口语第三部分 • 第91题：听完录音后限时 3 分钟（03:00）作答，时间到自动结束考试（不可返回）"
+                    : "录音作答（限时3分钟，结束后自动跳转下一题）";
           inputControlHtml = `
             <div class="pt-2 space-y-2.5" id="speak-recorder-panel-${qNo}">
               <div class="p-3.5 rounded-2xl bg-paperWarm border border-imperialGold/70 flex flex-wrap items-center justify-between gap-2">
@@ -5333,6 +5360,16 @@
               </div>
               <div id="speak-preview-wrap-${qNo}" class="${recMeta && recMeta.dataUrl ? '' : 'hidden'} pt-1">
                 <audio id="speak-preview-audio-${qNo}" controls src="${recMeta && recMeta.dataUrl ? recMeta.dataUrl : ''}" class="w-full h-9"></audio>
+              </div>
+              <div class="pt-1 space-y-1">
+                <div class="flex items-center justify-between text-[11px] font-bold text-stone-600">
+                  <span>✍️ 口语草稿/打草稿框（仅辅助构思，切题后自动清空刷新）</span>
+                  <span>字数：<b id="speak-draft-count-${qNo}">0</b></span>
+                </div>
+                <textarea id="speak-scratchpad-${qNo}" rows="3"
+                  oninput="setSpeakScratchpadDraft('${qNo}', this.value)"
+                  placeholder="在此快速记关键词、提纲或口译草稿（转入下一题时自动刷新清空）..."
+                  class="w-full p-2.5 rounded-xl bg-white border border-bambooLine focus:border-lanternRed font-hanzi text-sm text-inkCharcoal focus:outline-none"></textarea>
               </div>
             </div>
           `;
@@ -5507,6 +5544,7 @@
           if (!(activeExamSession.answers[qNo] || "").trim()) {
             setExamAnswer(qNo, `[已完成第${qNo}题口语作答]`, true);
           }
+          clearSpeakScratchpadForQuestion(qNo, true);
           stopSpeakQuestionTimerAndRecorder();
           setTimeout(() => {
             if (!activeExamSession || activeExamSession.finished) return;
@@ -5526,6 +5564,7 @@
     function stopExamSpeakRecordingNow(qNo, moveNext = false) {
       stopSpeakQuestionTimerAndRecorder();
       if (moveNext) {
+        clearSpeakScratchpadForQuestion(qNo, true);
         setTimeout(() => navigateExamCluster(1), 400);
       }
     }
@@ -5617,6 +5656,7 @@
 
     function submitOrAdvanceExamStage() {
       if (!activeExamSession) return;
+      clearCurrentClusterSpeakDrafts();
       stopSpeakQuestionTimerAndRecorder();
       const isLastStage = activeExamSession.stageIdx >= activeExamSession.stages.length - 1;
       if (isLastStage) {
@@ -5823,6 +5863,27 @@
 
     function closeExamUtilityModal() {
       document.getElementById("exam-utility-modal").classList.add("hidden");
+    }
+
+    function setSpeakScratchpadDraft(qNo, val) {
+      if (!activeExamSession) return;
+      activeExamSession.speakDrafts = activeExamSession.speakDrafts || {};
+      const txt = String(val ?? "");
+      activeExamSession.speakDrafts[String(qNo || "").trim()] = txt;
+      const cntEl = document.getElementById(`speak-draft-count-${qNo}`);
+      if (cntEl) cntEl.textContent = String(txt.replace(/\s+/g, "").length);
+    }
+
+    function clearCurrentClusterSpeakDrafts() {
+      if (!activeExamSession) return;
+      const st = activeExamSession.stages[activeExamSession.stageIdx];
+      const cl = st && st.clusters && st.clusters[activeExamSession.clusterIdx];
+      if (!cl || !Array.isArray(cl.questions)) return;
+      cl.questions.forEach(q => {
+        if (isSpeakingScratchpadQuestion(q)) {
+          clearSpeakScratchpadForQuestion(q.Question_No, true);
+        }
+      });
     }
 
     function finalizeAndGradeExam() {
