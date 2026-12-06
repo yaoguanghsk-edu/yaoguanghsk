@@ -6246,21 +6246,43 @@ const EMBEDDED_HSK2_SAMPLE = [{"Exam_ID": "HSK2_SAMPLE_01", "Level": "2", "Skill
       const formula = m[1].trim();
       const [py1, py2] = splitTwoSyllablePinyin(m[2]);
 
-      // Strip "[ 缺笔 ]" / "缺笔" / "□" cleanly while preserving character slots
+      // Normalize "[ 缺笔 ]" / "缺笔" -> "□"
       const normFormula = formula.replace(/\[\s*缺笔\s*\]/g, " □ ").replace(/缺笔/g, " □ ");
-      const tokens = normFormula.split(/\s+/).filter(Boolean);
 
+      // Split into two character slots (slot1, slot2) regardless of spaces around "+"
       let rawSlot1 = "", rawSlot2 = "";
-      if (tokens.length === 3 && tokens[1] === "□") {
-        // e.g. "亻 □ 么" -> char 1 has "亻", char 2 has "么"
-        rawSlot1 = tokens[0];
-        rawSlot2 = tokens[2];
-      } else if (tokens.length === 2) {
-        rawSlot1 = tokens[0];
-        rawSlot2 = tokens[1];
+      if (normFormula.includes("□")) {
+        const parts = normFormula.split("□");
+        const leftPart = parts[0].replace(/[+＋\s]+$/g, "").trim();
+        const rightPart = (parts[1] || "").replace(/^[+＋\s]+/g, "").trim();
+
+        if (leftPart && rightPart) {
+          // e.g. "亻" □ "么" or "门" □ "样"
+          rawSlot1 = `${leftPart}+□`;
+          rawSlot2 = rightPart;
+        } else if (leftPart && !rightPart) {
+          // e.g. "写 宀+" □ -> slot1 is "宀+□", slot2 is "字" (or remaining word token)
+          const leftTokens = leftPart.split(/\s+/).filter(Boolean);
+          const leadingWords = leftTokens.slice(0, -1).filter(t => t.length >= 2);
+          rawSlot1 = `${leftTokens[leftTokens.length - 1]}+□`;
+          rawSlot2 = leadingWords[0] || "";
+        } else if (!leftPart && rightPart) {
+          // e.g. □ "+殳 有" -> slot1 is "□+殳", slot2 is "有"
+          const rightTokens = rightPart.split(/\s+/).filter(Boolean);
+          rawSlot1 = `□+${rightTokens[0] || ""}`;
+          rawSlot2 = rightTokens[1] || "";
+        }
       } else {
-        return null;
+        const tokens = normFormula.split(/\s+/).filter(Boolean);
+        if (tokens.length >= 2) {
+          rawSlot1 = tokens[tokens.length - 2];
+          rawSlot2 = tokens[tokens.length - 1];
+        } else {
+          return null;
+        }
       }
+
+      if (!rawSlot1 || !rawSlot2) return null;
 
       const formatSlotHtml = (slotStr) => {
         const cleanChar = String(slotStr || "")
@@ -7214,7 +7236,7 @@ const EMBEDDED_HSK2_SAMPLE = [{"Exam_ID": "HSK2_SAMPLE_01", "Level": "2", "Skill
                 ${exAns ? `<span class="text-xs font-extrabold text-emerald-700">标准答案：${escapeHtml(exAns)} ✓</span>` : ""}
               </div>
               ${exOwnPassage ? `<div class="p-2.5 rounded-xl bg-white/80 border border-amber-300/70 space-y-1">${renderPassageContentWithImages(exOwnPassage, false, fClass)}</div>` : ""}
-              ${exRawText ? `<div class="${fClass} font-bold text-inkCharcoal space-y-1">${renderHsk2MissingStrokeCard(exRawText, true) || formatHanziFirstHtml(exRawText)}</div>` : ""}
+              ${exRawText ? `<div class="${fClass} font-bold text-inkCharcoal space-y-1">${renderHsk2MissingStrokeCard(exRawText, true) || formatHanziFirstHtml(cleanHsk2FillPinyinPrompt(exRawText))}</div>` : ""}
               ${exOpts.length > 0 ? exGridHtml : ""}
             </div>
           `;
