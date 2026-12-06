@@ -6246,14 +6246,14 @@ const EMBEDDED_HSK2_SAMPLE = [{"Exam_ID": "HSK2_SAMPLE_01", "Level": "2", "Skill
       const formula = m[1].trim();
       const [py1, py2] = splitTwoSyllablePinyin(m[2]);
 
-      // Normalize "[ 缺笔 ]" -> "□"
-      const normFormula = formula.replace(/\[\s*缺笔\s*\]/g, "□");
+      // Strip "[ 缺笔 ]" / "缺笔" / "□" cleanly while preserving character slots
+      const normFormula = formula.replace(/\[\s*缺笔\s*\]/g, " □ ").replace(/缺笔/g, " □ ");
       const tokens = normFormula.split(/\s+/).filter(Boolean);
 
       let rawSlot1 = "", rawSlot2 = "";
       if (tokens.length === 3 && tokens[1] === "□") {
-        // e.g. "亻 □ 么" -> char 1 has "亻 + □", char 2 has "么"
-        rawSlot1 = `${tokens[0]}+□`;
+        // e.g. "亻 □ 么" -> char 1 has "亻", char 2 has "么"
+        rawSlot1 = tokens[0];
         rawSlot2 = tokens[2];
       } else if (tokens.length === 2) {
         rawSlot1 = tokens[0];
@@ -6263,10 +6263,13 @@ const EMBEDDED_HSK2_SAMPLE = [{"Exam_ID": "HSK2_SAMPLE_01", "Level": "2", "Skill
       }
 
       const formatSlotHtml = (slotStr) => {
-        const cleanChar = slotStr
+        const cleanChar = String(slotStr || "")
+          .replace(/\[\s*缺笔\s*\]/g, "")
+          .replace(/缺笔/g, "")
+          .replace(/□/g, "")
           .split("+")
           .map(s => s.trim())
-          .filter(p => p && p !== "□")
+          .filter(Boolean)
           .join("");
         return `<span class="inline-flex items-center justify-center leading-none text-inkCharcoal">${escapeHtml(cleanChar)}</span>`;
       };
@@ -6311,8 +6314,8 @@ const EMBEDDED_HSK2_SAMPLE = [{"Exam_ID": "HSK2_SAMPLE_01", "Level": "2", "Skill
       const lines = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       if (lines.length >= 2 && hasChineseChars(lines[0]) && !hasChineseChars(lines[1])) {
         let cleanedHzLine = lines[0]
-          // Example prompt: "（ shi → 是 ）" -> "（ 是 ）"
-          .replace(/[（(]\s*[a-zA-ZāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ]+\s*(?:→|->|➡)\s*([\u4e00-\u9fff]+)\s*[）)]/g, "（ $1 ）")
+          // Example prompt: "（ shi → 是 ）" -> "（ 是 ）" (only the Hanzi character!)
+          .replace(/[（(][^）)]*?(?:→|->|➡)[^）)]*?([\u4e00-\u9fff]+)[^）)]*?[）)]/g, "（ $1 ）")
           // Question prompt: "（ de ）" -> "（　　）"
           .replace(/[（(]\s*[a-zA-ZāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ]+\s*[）)]/g, "（　　）");
         if (cleanedHzLine !== lines[0]) {
