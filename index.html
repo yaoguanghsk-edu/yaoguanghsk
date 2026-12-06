@@ -5658,7 +5658,15 @@
                   if (!rows[r] || rows[r].every(c => !c)) continue;
                   const obj = {};
                   hdr.forEach((h, idx) => { obj[h] = (rows[r][idx] || "").trim(); });
-                  if (!obj.Level && /^HSK1/i.test(String(obj.Exam_ID || ""))) obj.Level = "1";
+                  if (!obj.Level) {
+                    const eid = String(obj.Exam_ID || "");
+                    if (/^HSK1/i.test(eid)) obj.Level = "1";
+                    else if (/^HSK2/i.test(eid)) obj.Level = "2";
+                    else if (/^HSK3/i.test(eid)) obj.Level = "3";
+                    else if (/^HSK4/i.test(eid)) obj.Level = "4";
+                    else if (/^HSK5/i.test(eid)) obj.Level = "5";
+                    else if (/^HSK6/i.test(eid)) obj.Level = "6";
+                  }
                   if (obj.Exam_ID && obj.Question_No) {
                     obj._rowOrder = collectedFromGids.length;
                     const cleanQ = sanitizeExamQuestionRow(obj);
@@ -5864,13 +5872,21 @@
     }
 
     function buildExamStages(questions) {
+      const lvlStr = String((questions[0] && questions[0].Level) || "").trim();
+      const examIdStr = String((questions[0] && questions[0].Exam_ID) || "").trim();
       const isHSK79 = questions.some(q => (q.Level || "").includes("7-9") || q.Skill === "Dịch");
       if (!isHSK79) {
+        const isHsk1 = lvlStr === "1" || /^HSK1/i.test(examIdStr);
+        const isHsk2 = lvlStr === "2" || /^HSK2/i.test(examIdStr);
+        const ngheMin = isHsk1 ? 15 : isHsk2 ? 20 : 30;
+        const docMin  = isHsk1 ? 17 : isHsk2 ? 25 : 40;
+        const vietMin = isHsk2 ? 10 : 30;
+
         const stages = [];
         const skillConfigs = [
-          { id: "S_NGHE", phase: 1, title: "一、听力", skill: "Nghe", minutes: 30, filter: q => q.Skill === "Nghe" },
-          { id: "S_DOC",  phase: 1, title: "二、阅读", skill: "Đọc",  minutes: 40, filter: q => q.Skill === "Đọc" },
-          { id: "S_VIET", phase: 1, title: "三、书写", skill: "Viết", minutes: 30, filter: q => q.Skill === "Viết" }
+          { id: "S_NGHE", phase: 1, title: "一、听力", skill: "Nghe", minutes: ngheMin, filter: q => q.Skill === "Nghe" },
+          { id: "S_DOC",  phase: 1, title: "二、阅读", skill: "Đọc",  minutes: docMin,  filter: q => q.Skill === "Đọc" },
+          { id: "S_VIET", phase: 1, title: "三、书写", skill: "Viết", minutes: vietMin, filter: q => q.Skill === "Viết" }
         ];
         skillConfigs.forEach(sc => {
           const qs = questions.filter(sc.filter);
@@ -6124,12 +6140,14 @@
       if (!isTranslationVi) {
         const bankEntries = parseLetteredBankEntries(cleaned);
         if (bankEntries) {
+          const allShortTokens = bankEntries.every(ent => ent.val.length <= 4);
+          const bankGridCols = allShortTokens ? "grid-cols-3 sm:grid-cols-6" : "grid-cols-2 sm:grid-cols-3";
           return `
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1">
+            <div class="grid ${bankGridCols} gap-2.5 pt-1">
               ${bankEntries.map(ent => `
-                <div class="px-3 py-2 rounded-xl bg-white border border-bambooLine flex items-center gap-2.5 shadow-2xs">
+                <div class="px-3 py-2 rounded-xl bg-white border border-bambooLine flex items-center ${allShortTokens ? 'justify-center' : ''} gap-2 shadow-2xs">
                   <span class="w-6 h-6 rounded-full bg-lanternRed/10 text-lanternRed border border-lanternRed/30 flex items-center justify-center text-xs font-black shrink-0">${ent.key}</span>
-                  <div class="${fClass} font-bold text-inkCharcoal">${formatHanziFirstHtml(ent.val)}</div>
+                  <div class="${allShortTokens ? 'text-lg sm:text-xl font-black' : fClass + ' font-bold'} text-inkCharcoal">${formatHanziFirstHtml(ent.val)}</div>
                 </div>
               `).join("")}
             </div>
@@ -6219,8 +6237,12 @@
           return;
         }
 
-        const isHsk1Level = String(q.Level || "").trim() === "1" || /^HSK1/i.test(String(q.Exam_ID || ""));
-        const isShortSingleSentenceReadingPart = isHsk1Level && q.Skill === "Đọc" && partName.includes("第四部分");
+        const qLvl = String(q.Level || "").trim();
+        const qEid = String(q.Exam_ID || "").trim();
+        const isHsk1Level = qLvl === "1" || /^HSK1/i.test(qEid);
+        const isHsk2Level = qLvl === "2" || /^HSK2/i.test(qEid);
+        const isHsk1Or2 = isHsk1Level || isHsk2Level;
+        const isShortSingleSentenceReadingPart = (isHsk1Level || isHsk2Level) && q.Skill === "Đọc" && partName.includes("第四部分");
 
         let startNew = false;
         if (!current) {
@@ -6229,19 +6251,22 @@
           startNew = true;
         } else if (q.Skill === "Nghe") {
           const realCount = current.questions.filter(x => !isExamExampleRow(x)).length;
-          if (isHsk1Level) {
-            // Keep each HSK 1 listening part (1-5, 6-10, 11-15, 16-20) together in 1 cluster
+          if (isHsk1Or2) {
+            // Keep each HSK 1 / HSK 2 listening part together in 1 cluster (e.g. 1-5, 6-10, 11-15, 16-25)
             startNew = false;
           } else {
             if ([6, 11, 17, 23, 29, 35].includes(qNo) || realCount >= 6) startNew = true;
           }
         } else if (q.Skill === "Đọc") {
           if (isShortSingleSentenceReadingPart) {
-            // Keep HSK 1 Reading Part 4 (36-40) together in 1 cluster; each question renders its own short passage
+            // Keep HSK 1 / HSK 2 Reading Part 4 together in 1 cluster; each question renders its own short passage
             startNew = false;
           } else if (hasNewPassage && current.questions.some(x => !isExamExampleRow(x))) {
             startNew = true;
           }
+        } else if (q.Skill === "Viết" && isHsk2Level) {
+          // Keep HSK 2 Writing Part 1 (51-55) together in 1 cluster and Part 2 (56-60) together in 1 cluster
+          startNew = false;
         } else {
           startNew = true;
         }
@@ -6519,17 +6544,24 @@
         `;
       }).join("");
 
-      const firstQ = cluster.questions[0];
+      const realFirstQ = cluster.questions.find(x => !isExamExampleRow(x)) || cluster.questions[0];
+      const isHsk2Cur = String(s.level || "").trim() === "2" || /^HSK2/i.test(String(s.examId || ""));
       const partInstructionMap = {
         "TFN": "请根据听到的内容，判断下列句子是否符合原文。符合原文的请选“√”，不符合原文的请选“×”，原文没提到的请选“○”。",
         "MCQ": "请选出正确答案。",
-        "FILL": "请填上正确答案（阅读第三部分答案请控制在十个字以内）。",
+        "FILL": isHsk2Cur && cluster.part.includes("书写")
+          ? "请根据拼音和句子语境，在括号内填写正确的汉字。"
+          : "请填上正确答案（阅读第三部分答案请控制在十个字以内）。",
         "ORDER": "下列语段的顺序已被打乱，请将它们重新排序，组成一篇逻辑连贯的文章。注意其中一个段落为干扰项，需排除；画线段落的位置已固定，无需排序。",
         "ESSAY": "请按题目要求在下方答题框内完成写作或翻译。",
         "SPEAK": "请按题目要求进行口头作答（每题共3分钟：1分钟读题，2分钟录音作答）。"
       };
+      let customPartHint = partInstructionMap[realFirstQ.Question_Type] || "请完成以下试题。";
+      if (isHsk2Cur && cluster.part.includes("书写") && cluster.part.includes("第一部分")) {
+        customPartHint = "请选择正确的笔画或部件（A–F），补全词语中的缺笔汉字。";
+      }
       document.getElementById("exam-cluster-instruction").textContent =
-        `${cluster.part}：${partInstructionMap[firstQ.Question_Type] || "请完成以下试题。"}`;
+        `${cluster.part}：${customPartHint}`;
       document.getElementById("exam-cluster-label").textContent = cluster.label;
       document.getElementById("exam-section-timer").textContent = formatMMSS(s.stageSecondsLeft);
 
@@ -6540,18 +6572,28 @@
       if (stage.skill === "Nghe") {
         audioBar.classList.remove("hidden");
         const rawMedia = (cluster.mediaUrl || s.globalAudioUrl || "").trim();
-        const isHsk1Exam = String(s.level || "").trim() === "1" || /^HSK1/i.test(String(s.examId || "").trim());
+        const curExamLvl = String(s.level || "").trim();
+        const curExamId = String(s.examId || "").trim();
+        const isHsk1Exam = curExamLvl === "1" || /^HSK1/i.test(curExamId);
+        const isHsk2Exam = curExamLvl === "2" || /^HSK2/i.test(curExamId);
         const defaultAudioList = isHsk1Exam
           ? [
               "audio/hsk1_sample01.mp3",
               "hsk1_sample01.mp3"
             ]
-          : [
-              "audio/hsk79_sample01.m4a",
-              "hsk79_sample01.m4a",
-              "audio/hsk79_sample01.mp3",
-              "hsk79_sample01.mp3"
-            ];
+          : isHsk2Exam
+            ? [
+                "audio/hsk2_sample01.mp3",
+                "hsk2_sample01.mp3",
+                "audio/hsk2_sample01.m4a",
+                "hsk2_sample01.m4a"
+              ]
+            : [
+                "audio/hsk79_sample01.m4a",
+                "hsk79_sample01.m4a",
+                "audio/hsk79_sample01.mp3",
+                "hsk79_sample01.mp3"
+              ];
         const candidateSources = rawMedia
           ? [
               convertDriveShareToDirectAudio(rawMedia),
