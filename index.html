@@ -6249,8 +6249,9 @@ const EMBEDDED_HSK2_SAMPLE = [{"Exam_ID": "HSK2_SAMPLE_01", "Level": "2", "Skill
       // Normalize "[ 缺笔 ]" / "缺笔" -> "□"
       const normFormula = formula.replace(/\[\s*缺笔\s*\]/g, " □ ").replace(/缺笔/g, " □ ");
 
-      // Split into two character slots (slot1, slot2)
-      let rawSlot1 = "", rawSlot2 = "";
+      let charLeftHtml = "";
+      let charRightHtml = "";
+
       if (normFormula.includes("□")) {
         const parts = normFormula.split("□");
         const leftPart = parts[0].replace(/[+＋\s]+$/g, "").trim();
@@ -6258,47 +6259,48 @@ const EMBEDDED_HSK2_SAMPLE = [{"Exam_ID": "HSK2_SAMPLE_01", "Level": "2", "Skill
 
         if (leftPart && rightPart) {
           // e.g. "亻" □ "么" or "门" □ "样"
-          rawSlot1 = `${leftPart}+□`;
-          rawSlot2 = rightPart;
+          charLeftHtml = `<span class="inline-flex items-center justify-center leading-none text-inkCharcoal">${escapeHtml(leftPart.replace(/\+/g, ""))}</span>`;
+          charRightHtml = `<span class="inline-flex items-center justify-center leading-none text-inkCharcoal">${escapeHtml(rightPart.replace(/\+/g, ""))}</span>`;
         } else if (leftPart && !rightPart) {
-          // e.g. "写 宀+" □ or "房 门+" □ or "小 日+" □
+          // e.g. "写 宀+" □ -> left char is "写" (full hint char), right char is radical "宀" (missing stroke)
+          // e.g. "房 门+" □ -> left char is "房", right char is radical "门"
+          // e.g. "小 日+" □ -> left char is "小", right char is radical "日"
           const leftTokens = leftPart.split(/\s+/).filter(Boolean);
-          rawSlot1 = `${leftTokens[leftTokens.length - 1]}+□`;
-          // Take the hint/word token before the radical if present (e.g. "写" -> "字", "房" -> "间", "小" -> "时")
-          const prefixToken = leftTokens.length >= 2 ? leftTokens[0] : "";
-          const hintCharMap = { "写": "字", "房": "间", "小": "时" };
-          rawSlot2 = hintCharMap[prefixToken] || prefixToken || "";
+          const firstChar = leftTokens.length >= 2 ? leftTokens[0] : "";
+          const radicalPart = leftTokens[leftTokens.length - 1].replace(/\+/g, "").trim();
+
+          charLeftHtml = firstChar
+            ? `<span class="inline-flex items-center justify-center leading-none text-inkCharcoal">${escapeHtml(firstChar)}</span>`
+            : "";
+          charRightHtml = radicalPart
+            ? `<span class="inline-flex items-center justify-center leading-none text-stone-400">${escapeHtml(radicalPart)}</span>`
+            : "";
         } else if (!leftPart && rightPart) {
-          // e.g. □ "+殳 有"
+          // e.g. □ "+殳 有" -> left char is radical "殳" (missing stroke), right char is "有"
           const rightTokens = rightPart.split(/\s+/).filter(Boolean);
-          rawSlot1 = `□+${rightTokens[0] || ""}`;
-          rawSlot2 = rightTokens[1] || "";
+          const radicalPart = (rightTokens[0] || "").replace(/\+/g, "").trim();
+          const secondChar = rightTokens[1] || "";
+
+          charLeftHtml = radicalPart
+            ? `<span class="inline-flex items-center justify-center leading-none text-stone-400">${escapeHtml(radicalPart)}</span>`
+            : "";
+          charRightHtml = secondChar
+            ? `<span class="inline-flex items-center justify-center leading-none text-inkCharcoal">${escapeHtml(secondChar)}</span>`
+            : "";
         }
       } else {
         const tokens = normFormula.split(/\s+/).filter(Boolean);
         if (tokens.length >= 2) {
-          rawSlot1 = tokens[tokens.length - 2];
-          rawSlot2 = tokens[tokens.length - 1];
+          charLeftHtml = `<span class="inline-flex items-center justify-center leading-none text-inkCharcoal">${escapeHtml(tokens[tokens.length - 2])}</span>`;
+          charRightHtml = `<span class="inline-flex items-center justify-center leading-none text-inkCharcoal">${escapeHtml(tokens[tokens.length - 1])}</span>`;
         } else {
           return null;
         }
       }
 
-      if (!rawSlot1 || !rawSlot2) return null;
+      if (!charLeftHtml || !charRightHtml) return null;
 
-      const formatSlotHtml = (slotStr) => {
-        const cleanChar = String(slotStr || "")
-          .replace(/\[\s*缺笔\s*\]/g, "")
-          .replace(/缺笔/g, "")
-          .replace(/□/g, "")
-          .split("+")
-          .map(s => s.trim())
-          .filter(Boolean)
-          .join("");
-        return `<span class="inline-flex items-center justify-center leading-none text-inkCharcoal">${escapeHtml(cleanChar)}</span>`;
-      };
-
-      const renderTianzigeBox = (pyLeft, pyRight, charLeftHtml, charRightHtml) => `
+      const renderTianzigeBox = (pyLeft, pyRight, cLeft, cRight) => `
         <div class="inline-flex flex-col border-2 border-sky-600/75 bg-white rounded-lg overflow-hidden shadow-2xs select-none">
           <div class="grid grid-cols-2 border-b border-sky-400/70 bg-sky-50/70 text-[11px] sm:text-xs font-sans font-semibold text-stone-700 text-center">
             <div class="px-2 py-0.5 border-r border-dashed border-sky-400/70 min-w-[56px]">${escapeHtml(pyLeft)}</div>
@@ -6308,18 +6310,18 @@ const EMBEDDED_HSK2_SAMPLE = [{"Exam_ID": "HSK2_SAMPLE_01", "Level": "2", "Skill
             <div class="relative w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center border-r border-sky-400/70">
               <div class="pointer-events-none absolute inset-x-0 top-1/2 border-t border-dashed border-sky-300/60"></div>
               <div class="pointer-events-none absolute inset-y-0 left-1/2 border-l border-dashed border-sky-300/60"></div>
-              <span class="relative z-10">${charLeftHtml}</span>
+              <span class="relative z-10">${cLeft}</span>
             </div>
             <div class="relative w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center">
               <div class="pointer-events-none absolute inset-x-0 top-1/2 border-t border-dashed border-sky-300/60"></div>
               <div class="pointer-events-none absolute inset-y-0 left-1/2 border-l border-dashed border-sky-300/60"></div>
-              <span class="relative z-10">${charRightHtml}</span>
+              <span class="relative z-10">${cRight}</span>
             </div>
           </div>
         </div>
       `;
 
-      const leftBox = renderTianzigeBox(py1, py2, formatSlotHtml(rawSlot1), formatSlotHtml(rawSlot2));
+      const leftBox = renderTianzigeBox(py1, py2, charLeftHtml, charRightHtml);
       if (isExample) {
         const rightBox = renderTianzigeBox(py1, py2, "什", "么");
         return `
