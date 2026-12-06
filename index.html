@@ -6792,8 +6792,12 @@ const EMBEDDED_HSK2_SAMPLE = [{"Exam_ID": "HSK2_SAMPLE_01", "Level": "2", "Skill
             ? [
                 "audio/hsk2_sample01.mp3",
                 "hsk2_sample01.mp3",
+                "audio/hsk2sample01/hsk2_sample01.mp3",
+                "hsk2sample01/hsk2_sample01.mp3",
                 "audio/hsk2_sample01.m4a",
-                "hsk2_sample01.m4a"
+                "hsk2_sample01.m4a",
+                "audio/hsk2sample01/hsk2_sample01.m4a",
+                "hsk2sample01/hsk2_sample01.m4a"
               ]
             : [
                 "audio/hsk79_sample01.m4a",
@@ -8240,12 +8244,28 @@ const EMBEDDED_HSK2_SAMPLE = [{"Exam_ID": "HSK2_SAMPLE_01", "Level": "2", "Skill
           `https://docs.google.com/uc?export=view&id=${fileId}`
         ];
       }
-            try {
-        const enc = encodeURI(decodeURI(u));
-        return enc !== u ? [enc, u] : [u];
-      } catch (e) {
-        return [u];
+            const variants = [];
+      const addVar = (v) => {
+        if (!v) return;
+        const cleanV = String(v).trim();
+        if (!cleanV) return;
+        if (!variants.includes(cleanV)) variants.push(cleanV);
+        try {
+          const enc = encodeURI(decodeURI(cleanV));
+          if (enc && !variants.includes(enc)) variants.push(enc);
+        } catch (e) {}
+      };
+      addVar(u);
+      if (u.startsWith("/")) {
+        addVar(u.slice(1));
       }
+      // Also support if files were placed directly under hsk2sample01/<filename>
+      const mSub = u.match(/^(?:\.?\/)?pic\/hsk2sample01\/(.+)$/i);
+      if (mSub) {
+        addVar(`hsk2sample01/${mSub[1]}`);
+        addVar(`/hsk2sample01/${mSub[1]}`);
+      }
+      return variants;
     }
 
     function convertDriveShareToDirectImage(url) {
