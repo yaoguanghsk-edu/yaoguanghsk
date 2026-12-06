@@ -6239,7 +6239,7 @@ const EMBEDDED_HSK2_SAMPLE = [{"Exam_ID": "HSK2_SAMPLE_01", "Level": "2", "Skill
       const txt = String(rawText || "").replace(/\u00a0/g, " ").trim();
       if (!txt.includes("缺笔")) return null;
 
-      // Extract formula before parentheses and pinyin inside parentheses (ignoring any "• 写字" hint if present in Sheet!)
+      // Extract formula before parentheses and pinyin inside parentheses
       const m = txt.match(/^(.+?)\s*[（(]\s*([a-zA-ZāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ\s]+?)(?:\s*[•·,，/\-]\s*[^)）]*)?\s*[）)]$/);
       if (!m) return null;
 
@@ -6249,7 +6249,7 @@ const EMBEDDED_HSK2_SAMPLE = [{"Exam_ID": "HSK2_SAMPLE_01", "Level": "2", "Skill
       // Normalize "[ 缺笔 ]" / "缺笔" -> "□"
       const normFormula = formula.replace(/\[\s*缺笔\s*\]/g, " □ ").replace(/缺笔/g, " □ ");
 
-      // Split into two character slots (slot1, slot2) regardless of spaces around "+"
+      // Split into two character slots (slot1, slot2)
       let rawSlot1 = "", rawSlot2 = "";
       if (normFormula.includes("□")) {
         const parts = normFormula.split("□");
@@ -6261,13 +6261,15 @@ const EMBEDDED_HSK2_SAMPLE = [{"Exam_ID": "HSK2_SAMPLE_01", "Level": "2", "Skill
           rawSlot1 = `${leftPart}+□`;
           rawSlot2 = rightPart;
         } else if (leftPart && !rightPart) {
-          // e.g. "写 宀+" □ -> slot1 is "宀+□", slot2 is "字" (or remaining word token)
+          // e.g. "写 宀+" □ or "房 门+" □ or "小 日+" □
           const leftTokens = leftPart.split(/\s+/).filter(Boolean);
-          const leadingWords = leftTokens.slice(0, -1).filter(t => t.length >= 2);
           rawSlot1 = `${leftTokens[leftTokens.length - 1]}+□`;
-          rawSlot2 = leadingWords[0] || "";
+          // Take the hint/word token before the radical if present (e.g. "写" -> "字", "房" -> "间", "小" -> "时")
+          const prefixToken = leftTokens.length >= 2 ? leftTokens[0] : "";
+          const hintCharMap = { "写": "字", "房": "间", "小": "时" };
+          rawSlot2 = hintCharMap[prefixToken] || prefixToken || "";
         } else if (!leftPart && rightPart) {
-          // e.g. □ "+殳 有" -> slot1 is "□+殳", slot2 is "有"
+          // e.g. □ "+殳 有"
           const rightTokens = rightPart.split(/\s+/).filter(Boolean);
           rawSlot1 = `□+${rightTokens[0] || ""}`;
           rawSlot2 = rightTokens[1] || "";
