@@ -6258,13 +6258,9 @@ const EMBEDDED_HSK2_SAMPLE = [{"Exam_ID": "HSK2_SAMPLE_01", "Level": "2", "Skill
         const rightPart = (parts[1] || "").replace(/^[+＋\s]+/g, "").trim();
 
         if (leftPart && rightPart) {
-          // e.g. "亻" □ "么" or "门" □ "样"
           charLeftHtml = `<span class="inline-flex items-center justify-center leading-none text-inkCharcoal">${escapeHtml(leftPart.replace(/\+/g, ""))}</span>`;
           charRightHtml = `<span class="inline-flex items-center justify-center leading-none text-inkCharcoal">${escapeHtml(rightPart.replace(/\+/g, ""))}</span>`;
         } else if (leftPart && !rightPart) {
-          // e.g. "写 宀+" □ -> left char is "写" (full hint char), right char is radical "宀" (missing stroke)
-          // e.g. "房 门+" □ -> left char is "房", right char is radical "门"
-          // e.g. "小 日+" □ -> left char is "小", right char is radical "日"
           const leftTokens = leftPart.split(/\s+/).filter(Boolean);
           const firstChar = leftTokens.length >= 2 ? leftTokens[0] : "";
           const radicalPart = leftTokens[leftTokens.length - 1].replace(/\+/g, "").trim();
@@ -6273,16 +6269,15 @@ const EMBEDDED_HSK2_SAMPLE = [{"Exam_ID": "HSK2_SAMPLE_01", "Level": "2", "Skill
             ? `<span class="inline-flex items-center justify-center leading-none text-inkCharcoal">${escapeHtml(firstChar)}</span>`
             : "";
           charRightHtml = radicalPart
-            ? `<span class="inline-flex items-center justify-center leading-none text-stone-400">${escapeHtml(radicalPart)}</span>`
+            ? `<span class="inline-flex items-center justify-center leading-none text-inkCharcoal">${escapeHtml(radicalPart)}</span>`
             : "";
         } else if (!leftPart && rightPart) {
-          // e.g. □ "+殳 有" -> left char is radical "殳" (missing stroke), right char is "有"
           const rightTokens = rightPart.split(/\s+/).filter(Boolean);
           const radicalPart = (rightTokens[0] || "").replace(/\+/g, "").trim();
           const secondChar = rightTokens[1] || "";
 
           charLeftHtml = radicalPart
-            ? `<span class="inline-flex items-center justify-center leading-none text-stone-400">${escapeHtml(radicalPart)}</span>`
+            ? `<span class="inline-flex items-center justify-center leading-none text-inkCharcoal">${escapeHtml(radicalPart)}</span>`
             : "";
           charRightHtml = secondChar
             ? `<span class="inline-flex items-center justify-center leading-none text-inkCharcoal">${escapeHtml(secondChar)}</span>`
