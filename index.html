@@ -4289,7 +4289,7 @@
 
 
     // =========================================================================
-    // TRÒ CHƠI 9: TIỂU PHU CỨU CÔNG CHÚA (30 ẢI PIXEL RANDOM TROLL + HSK 1-9)
+    // TRÒ CHƠI 9: TIỂU PHU CỨU CÔNG CHÚA (30 ẢI PIXEL CHUẨN TỈ LỆ + ĐIỀN CÂU HSK 1-9)
     // =========================================================================
     function startWoodcutterPrincessGame(stage, pool) {
       const STAGE_THEMES = [
@@ -4326,25 +4326,30 @@
         { name: "Ải 27 • Bão Tuyết Hoàng Hôn",  season: "winter", time: "sunset", sky: ["#475569", "#FDBA74"], ground: "#E2E8F0", dirt: "#1E293B", particle: "blizzard",     birdColor: "#1E293B", clouds: true,  stars: false, moon: false },
         { name: "Ải 28 • Đêm Đông Cực Quang",   season: "winter", time: "night",  sky: ["#020617", "#065F46"], ground: "#CBD5E1", dirt: "#1E293B", particle: "snow",         birdColor: "#A7F3D0", clouds: false, stars: true,  moon: true  },
         { name: "Ải 29 • Hào Băng Cấm Địa",     season: "winter", time: "night",  sky: ["#090D16", "#1E3A8A"], ground: "#93C5FD", dirt: "#0F172A", particle: "blizzard",     birdColor: "#E0F2FE", clouds: false, stars: true,  moon: true  },
-        { name: "Ải 30 • Lâu Đài Tuyết Cứu Công Chúa", season: "winter", time: "night", sky: ["#1E1B4B", "#7F1D1D"], ground: "#FEF3C7", dirt: "#78350F", particle: "snow_gold", birdColor: "#FDE047", clouds: false, stars: true, moon: true }
+        { name: "Ải 30 • Lâu Đài Tuyết Cứu Công Chúa", season: "winter", time: "night", sky: ["#1E1B4B", "#7F1D1D"], ground: "#FEF3C7", dirt: "#78350F", particle: "snow_gold", birdColor: "#FDE047", clouds: false, stars: true,  moon: true }
       ];
 
       let stageIdx = 0;
       let score = 0;
       let deaths = 0;
       let quizSolved = 0;
-      let runCounter = 0; // Mỗi lần hồi sinh / tải lại màn đều đổi mẫu bẫy & vị trí ngẫu nhiên!
+      let runCounter = 0;
+      let lastLayoutSignature = "";
       let isDead = false;
       let isVictory = false;
       let deathReason = "";
       let keys = { left: false, right: false, jump: false };
+
+      // Debuff trạng thái tạm thời (trúng nấm/độc/băng/gió ngược/đảo phím)
+      let activeDebuff = null; // { type, label, icon, color, expiresAt }
 
       stage.innerHTML = `
         <div class="bg-paperWarm px-3 sm:px-4 py-2 border-b border-bambooLine flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-2 flex-wrap">
             <span class="px-2.5 py-0.5 rounded-lg bg-lanternRed text-white font-black" id="wc-stage-badge">Ải 1 / 30</span>
             <span class="font-extrabold text-inkCharcoal" id="wc-stage-name">${STAGE_THEMES[0].name}</span>
-            <span class="px-2 py-0.5 rounded-md bg-amber-200/80 text-lanternDark font-extrabold text-[10px]" id="wc-pattern-tag">🎲 Mẫu bẫy #1</span>
+            <span class="px-2 py-0.5 rounded-md bg-amber-200/80 text-lanternDark font-extrabold text-[10px]" id="wc-pattern-tag">🎲 Địa hình #1</span>
+            <span id="wc-debuff-pill" class="hidden px-2.5 py-0.5 rounded-full bg-purple-700 text-white font-extrabold text-[11px] animate-pulse"></span>
           </div>
           <div class="flex items-center gap-2">
             <label class="text-[11px] font-bold text-stone-600 flex items-center gap-1">
@@ -4357,21 +4362,21 @@
         </div>
 
         <div class="relative w-full h-[400px] sm:h-[430px] bg-slate-900 overflow-hidden select-none" id="wc-arena-box">
-          <canvas id="wc-canvas" class="w-full h-full block" style="image-rendering: pixelated;"></canvas>
+          <canvas id="wc-canvas" class="block w-full h-full" style="image-rendering: pixelated;"></canvas>
 
-          <!-- Overlay Giải Đố HSK 1-9 Khi Chết Để Hồi Sinh -->
+          <!-- Overlay Giải Đố Điền Từ Vào Câu HSK 1-9 Khi Chết Để Hồi Sinh -->
           <div id="wc-revive-modal" class="hidden absolute inset-0 z-20 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
-            <div class="bg-paper border-2 border-imperialGold rounded-2xl max-w-md w-full p-4 sm:p-5 shadow-2xl space-y-3 text-center animate-pop">
+            <div class="bg-paper border-2 border-imperialGold rounded-2xl max-w-lg w-full p-4 sm:p-5 shadow-2xl space-y-3 text-center animate-pop">
               <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lanternRed text-white text-xs font-black">
                 <span>💀 TIỂU PHU GẶP NẠN!</span>
               </div>
-              <div id="wc-death-msg" class="text-xs font-bold text-lanternDark">Bạn vừa dính bẫy ẩn!</div>
-              <div class="bg-paperWarm p-3 rounded-xl border border-bambooLine space-y-1">
-                <div class="text-[11px] font-extrabold text-goldDark uppercase">Giải đố HSK 1–9 để hồi sinh (bẫy sẽ đổi ngẫu nhiên!)</div>
-                <div id="wc-quiz-prompt" class="font-hanzi text-2xl sm:text-3xl font-black text-inkCharcoal pt-1">学习</div>
-                <div id="wc-quiz-sub" class="text-xs font-bold text-lanternRed">xuéxí</div>
+              <div id="wc-death-msg" class="text-xs font-bold text-lanternDark">Bạn vừa dính bẫy!</div>
+              <div class="bg-paperWarm p-3.5 rounded-xl border border-bambooLine space-y-1.5">
+                <div class="text-[11px] font-extrabold text-goldDark uppercase">Chọn từ đúng điền vào câu ngữ cảnh HSK 1–9 để hồi sinh</div>
+                <div id="wc-quiz-prompt" class="font-hanzi text-lg sm:text-xl font-black text-inkCharcoal leading-relaxed pt-1">我们需要认真学习 [ ____ ]。</div>
+                <div id="wc-quiz-sub" class="text-xs italic text-stone-600">Dịch nghĩa câu ví dụ</div>
               </div>
-              <div id="wc-quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-left"></div>
+              <div id="wc-quiz-options" class="grid grid-cols-2 gap-2 text-center"></div>
               <div id="wc-quiz-feedback" class="text-xs font-extrabold text-lanternRed min-h-[18px]"></div>
             </div>
           </div>
@@ -4391,7 +4396,7 @@
 
         <div class="bg-paperWarm px-3 sm:px-4 py-2.5 border-t border-bambooLine flex flex-wrap items-center justify-between gap-2">
           <div class="text-[11px] sm:text-xs text-stone-600 font-semibold">
-            ⌨️ Phím <b>A / D</b> hoặc <b>← / →</b> chạy • <b>W / ↑ / Space</b> nhảy • Mỗi lần chết hồi sinh sẽ <b>xáo trộn lại bẫy</b>!
+            ⌨️ Phím <b>A / D</b> hoặc <b>← / →</b> chạy • <b>W / ↑ / Space</b> nhảy • Cẩn thận <b>lưỡi cưa xoay</b>, <b>bẫy debuff</b> & <b>cổng bay né</b>!
           </div>
           <div class="flex items-center gap-2">
             <button id="wc-btn-left" class="w-12 h-10 rounded-xl bg-white active:bg-amber-200 border-2 border-bambooLine font-black text-base text-inkCharcoal shadow-2xs">◀</button>
@@ -4403,12 +4408,27 @@
 
       const canvas = document.getElementById("wc-canvas");
       const ctx = canvas.getContext("2d");
-      canvas.width = Math.max(680, canvas.parentElement.clientWidth);
-      canvas.height = canvas.parentElement.clientHeight;
 
-      const W = canvas.width;
-      const H = canvas.height;
-      const GROUND_Y = H - 56;
+      // Giữ tỷ lệ khung hình 1:1 với kích thước hiển thị thực tế để nhân vật/bẫy KHÔNG BAO GIỜ bị kéo dãn thành hình chữ nhật!
+      let W = 800;
+      let H = 415;
+      let GROUND_Y = H - 56;
+
+      function syncCanvasDimensions() {
+        const box = document.getElementById("wc-arena-box");
+        if (!box) return;
+        const rect = box.getBoundingClientRect();
+        const realW = Math.max(360, Math.round(rect.width));
+        const realH = Math.max(360, Math.round(rect.height));
+        if (canvas.width !== realW || canvas.height !== realH) {
+          canvas.width = realW;
+          canvas.height = realH;
+          W = realW;
+          H = realH;
+          GROUND_Y = H - 56;
+        }
+      }
+      syncCanvasDimensions();
 
       let particles = [];
       let clouds = [];
@@ -4470,9 +4490,35 @@
       const randRange = (min, max) => min + Math.random() * (max - min);
       const randInt = (min, max) => Math.floor(randRange(min, max + 1));
 
+      function applyDebuff(type) {
+        const now = performance.now();
+        const catalog = {
+          reverse: { type: "reverse", label: "🌀 Đảo ngược phím A/D (4s)", duration: 4000, color: "#9333EA" },
+          slow:    { type: "slow",    label: "🧊 Đóng băng chậm rì (4s)",   duration: 4000, color: "#0284C7" },
+          heavy:   { type: "heavy",   label: "🪨 Trọng lực nặng (4s)",     duration: 4000, color: "#B45309" },
+          wind:    { type: "wind",    label: "🌪️ Gió lốc thổi lùi (3.5s)", duration: 3500, color: "#059669" }
+        };
+        const chosen = catalog[type] || catalog.reverse;
+        activeDebuff = { ...chosen, expiresAt: now + chosen.duration };
+        const pill = document.getElementById("wc-debuff-pill");
+        if (pill) {
+          pill.textContent = chosen.label;
+          pill.classList.remove("hidden");
+        }
+        showToast(`⚠️ Dính bẫy Debuff: ${chosen.label}!`, "gold");
+      }
+
+      function clearDebuff() {
+        activeDebuff = null;
+        const pill = document.getElementById("wc-debuff-pill");
+        if (pill) pill.classList.add("hidden");
+      }
+
       function buildStage(idx, isRespawn = false) {
+        syncCanvasDimensions();
         if (!isRespawn) runCounter = 0;
         runCounter++;
+        clearDebuff();
 
         const theme = STAGE_THEMES[idx];
         initAtmosphere(theme);
@@ -4482,15 +4528,15 @@
         document.getElementById("wc-clear-modal").classList.add("hidden");
         document.getElementById("wc-stage-badge").textContent = `Ải ${idx + 1} / 30`;
         document.getElementById("wc-stage-name").textContent = theme.name;
-        document.getElementById("wc-pattern-tag").textContent = `🎲 Mẫu bẫy #${runCounter}`;
+        document.getElementById("wc-pattern-tag").textContent = `🎲 Địa hình #${runCounter}`;
         document.getElementById("wc-stage-select").value = String(idx);
         updateGameHUD(score, quizSolved, `💀 ${deaths}`);
 
         player = {
-          x: 32,
-          y: GROUND_Y - 28,
-          w: 20,
-          h: 28,
+          x: 28,
+          y: GROUND_Y - 30,
+          w: 22,
+          h: 30,
           vx: 0,
           vy: 0,
           onGround: false,
@@ -4498,19 +4544,28 @@
           walkFrame: 0
         };
 
-        // Độ khó tăng dần theo ải (1..30) và XÁO TRỘN HOÀN TOÀN NGẪU NHIÊN mỗi lần vào/hồi sinh!
+        // Sinh kiến trúc địa hình hoàn toàn khác biệt mỗi lần hồi sinh (không bao giờ lặp lại vị trí cũ!)
         const difficulty = Math.min(1, idx / 29);
-        const pitCount = idx >= 12 && Math.random() < 0.65 ? 2 : 1;
+        const archetypePool = ["twin_pits", "island_hops", "saw_gauntlet", "high_bridge"];
+        let archetype = archetypePool[Math.floor(Math.random() * archetypePool.length)];
+        let sig = "";
+        let pit1X = 0, pit1W = 0, pit2X = 0, pit2W = 0;
 
-        const pit1X = randInt(165, 295);
-        const pit1W = randInt(64, 92 + Math.round(difficulty * 22));
-        const pit2X = randInt(pit1X + pit1W + 105, Math.min(W - 175, pit1X + pit1W + 195));
-        const pit2W = randInt(60, 88 + Math.round(difficulty * 20));
+        for (let attempt = 0; attempt < 8; attempt++) {
+          archetype = archetypePool[Math.floor(Math.random() * archetypePool.length)];
+          pit1X = randInt(Math.round(W * 0.21), Math.round(W * 0.36));
+          pit1W = randInt(66, 94 + Math.round(difficulty * 18));
+          pit2X = randInt(pit1X + pit1W + 95, Math.min(W - 180, pit1X + pit1W + 195));
+          pit2W = randInt(62, 88 + Math.round(difficulty * 16));
+          sig = `${archetype}_${Math.round(pit1X / 25)}_${Math.round(pit2X / 25)}`;
+          if (sig !== lastLayoutSignature) break;
+        }
+        lastLayoutSignature = sig;
 
         platforms = [];
         traps = [];
 
-        if (pitCount === 2 && pit2X + pit2W < W - 95) {
+        if ((archetype === "twin_pits" || archetype === "island_hops") && pit2X + pit2W < W - 105) {
           platforms.push({ x: 0, y: GROUND_Y, w: pit1X, h: 56, type: "solid" });
           platforms.push({ x: pit1X + pit1W, y: GROUND_Y, w: pit2X - (pit1X + pit1W), h: 56, type: "solid" });
           platforms.push({ x: pit2X + pit2W, y: GROUND_Y, w: W - (pit2X + pit2W), h: 56, type: "solid" });
@@ -4519,107 +4574,129 @@
           platforms.push({ x: pit1X + pit1W, y: GROUND_Y, w: W - (pit1X + pit1W), h: 56, type: "solid" });
         }
 
-        // Bệ nhảy có thể là bệ mục sập nhanh hoặc bệ di chuyển ngang
-        const step1TypeRoll = Math.random();
-        platforms.push({
-          x: pit1X + randInt(-32, 12),
-          y: GROUND_Y - randInt(62, 82),
-          w: randInt(66, 84),
-          h: 16,
-          type: step1TypeRoll < 0.48 ? "crumble" : "solid",
-          crumbleTimer: 0,
-          broken: false
-        });
+        // Các bệ nhảy trên không (bệ mục sập hoặc bệ trượt qua lại)
+        const platCount = randInt(2, 3);
+        for (let p = 0; p < platCount; p++) {
+          const basePx = p === 0
+            ? pit1X + randInt(-28, 16)
+            : p === 1
+              ? Math.min(W - 220, pit1X + pit1W + randInt(45, 130))
+              : Math.min(W - 150, pit2X + randInt(-20, 40));
+          const py = GROUND_Y - randInt(60, 96);
+          const isMoving = Math.random() < 0.42;
+          platforms.push({
+            x: basePx,
+            baseX: basePx,
+            y: py,
+            w: randInt(64, 86),
+            h: 16,
+            type: isMoving ? "moving" : (Math.random() < 0.52 ? "crumble" : "solid"),
+            moveAmp: randInt(24, 48),
+            moveSpeed: randRange(0.025, 0.045),
+            movePhase: Math.random() * Math.PI * 2,
+            crumbleTimer: 0,
+            broken: false
+          });
+        }
 
-        const step2X = Math.min(W - 210, pit1X + pit1W + randInt(55, 130));
-        platforms.push({
-          x: step2X,
-          y: GROUND_Y - randInt(68, 92),
-          w: randInt(66, 84),
-          h: 16,
-          type: Math.random() < 0.5 ? "crumble" : "solid",
-          crumbleTimer: 0,
-          broken: false
-        });
+        // 1. LƯỠI CƯA XOAY (Sawblade): có thể tuần tra ngang trên mặt đất hoặc đu đưa trên không!
+        const sawCount = (idx >= 6 && Math.random() < 0.6) ? 2 : 1;
+        for (let sw = 0; sw < sawCount; sw++) {
+          const isAerial = sw === 1 || Math.random() < 0.45;
+          const sawCenterX = sw === 0
+            ? randInt(pit1X + pit1W + 45, Math.min(W - 145, pit1X + pit1W + 165))
+            : randInt(Math.max(150, Math.round(W * 0.45)), W - 125);
+          traps.push({
+            kind: "sawblade",
+            x: sawCenterX,
+            baseX: sawCenterX,
+            y: isAerial ? GROUND_Y - randInt(52, 82) : GROUND_Y - 14,
+            baseY: isAerial ? GROUND_Y - randInt(52, 82) : GROUND_Y - 14,
+            r: randInt(13, 17),
+            angle: Math.random() * Math.PI * 2,
+            patrolAmp: randInt(28, 65),
+            patrolSpeed: randRange(0.03, 0.055) + difficulty * 0.015,
+            vertical: isAerial && Math.random() < 0.5,
+            msg: "Tiểu phu chạm phải lưỡi cưa xoay tốc độ cao!"
+          });
+        }
 
-        // BẪY NGẪU NHIÊN 1: Gai chông bật lên (có thể 1 hoặc 2 cụm ở vị trí ngẫu nhiên, vùng kích hoạt thay đổi)
-        const spikeCount = (idx >= 8 && Math.random() < 0.55) ? 2 : 1;
-        for (let s = 0; s < spikeCount; s++) {
-          const sx = s === 0
-            ? randInt(pit1X + pit1W + 22, Math.min(W - 140, pit1X + pit1W + 130))
-            : randInt(Math.max(120, W * 0.52), W - 115);
+        // 2. BẪY DEBUFF (Quả cầu ma thuật / nấm độc / bùa băng): chạm vào không chết ngay mà dính hiệu ứng xấu 3.5–4 giây!
+        const debuffTypes = ["reverse", "slow", "heavy", "wind"];
+        const debuffCount = randInt(1, 2);
+        for (let db = 0; db < debuffCount; db++) {
+          const chosenType = debuffTypes[Math.floor(Math.random() * debuffTypes.length)];
+          traps.push({
+            kind: "debuff_orb",
+            debuffType: chosenType,
+            x: randInt(115, W - 125),
+            y: Math.random() < 0.55 ? GROUND_Y - 22 : GROUND_Y - randInt(55, 85),
+            r: 12,
+            bobPhase: Math.random() * Math.PI * 2,
+            consumed: false
+          });
+        }
+
+        // 3. GAI CHÔNG NGẦM BẬT LÊN (Đổi vị trí, độ trễ và chiều cao gai mỗi lượt)
+        if (Math.random() < 0.85) {
           traps.push({
             kind: "popup_spike",
-            x: sx,
+            x: randInt(pit1X + pit1W + 18, Math.min(W - 135, pit1X + pit1W + 145)),
             y: GROUND_Y,
             w: randInt(26, 36),
             h: randInt(20, 26),
-            triggerDist: randInt(42, 82),
+            triggerDist: randInt(40, 78),
             popSpeed: randRange(0.16, 0.28),
             triggered: false,
             progress: 0,
-            msg: "Gai chông ngẫu nhiên bật lên đúng lúc tiểu phu chạy qua!"
+            msg: "Gai chông ngầm bất ngờ bật lên dưới chân tiểu phu!"
           });
         }
 
-        // BẪY NGẪU NHIÊN 2: Gạch tàng hình (đổi vị trí & độ cao mỗi lần hồi sinh; có thể rơi xuống hoặc chặn đầu)
-        if (Math.random() < 0.78) {
+        // 4. GẠCH TÀNG HÌNH HOẶC VẬT RƠI TỪ TRÊN CAO
+        if (Math.random() < 0.72) {
           traps.push({
             kind: "invisible_block",
-            x: pit1X + randInt(-10, pit1W + 15),
-            y: GROUND_Y - randInt(66, 94),
+            x: pit1X + randInt(-12, pit1W + 16),
+            y: GROUND_Y - randInt(68, 95),
             w: 26,
             h: 26,
             revealed: false,
-            dropOnHit: Math.random() < 0.4,
-            vy: 0,
-            msg: "Khối gạch tàng hình bất ngờ xuất hiện chặn đứng bước nhảy!"
+            dropOnHit: Math.random() < 0.45,
+            vy: 0
           });
         }
-
-        // BẪY NGẪU NHIÊN 3: Vật rơi từ trên cao (quả thông, nhũ băng, đá tảng) — đổi tọa độ rơi mỗi lần
-        const fallCount = (idx >= 15 && Math.random() < 0.5) ? 2 : 1;
-        for (let f = 0; f < fallCount; f++) {
+        if (Math.random() < 0.75) {
           traps.push({
             kind: "falling_hazard",
-            x: randInt(Math.max(130, pit1X + 20), W - 105),
-            y: randInt(12, 34),
+            x: randInt(Math.max(135, pit1X + 20), W - 105),
+            y: randInt(14, 34),
             vy: 0,
-            accel: randRange(0.42, 0.65),
+            accel: randRange(0.45, 0.68),
             w: 22,
             h: 24,
-            triggerDist: randInt(36, 72),
+            triggerDist: randInt(38, 72),
             triggered: false,
-            msg: theme.season === "winter" ? "Nhũ băng sắc nhọn bất ngờ rơi thẳng xuống!" : "Vật nặng trên cao bất ngờ rơi trúng tiểu phu!"
+            msg: theme.season === "winter" ? "Nhũ băng nhọn bất ngờ rơi thẳng xuống!" : "Đá tảng trên cao bất ngờ rơi trúng đầu tiểu phu!"
           });
         }
 
-        // BẪY NGẪU NHIÊN 4: Quái thú / quạ / yêu quái lao tới (đổi tốc độ, độ cao & điểm kích hoạt mỗi lần)
-        if (idx >= 2 || Math.random() < 0.5) {
-          const flyHigh = Math.random() < 0.45;
-          traps.push({
-            kind: "dash_monster",
-            x: W - randInt(40, 130),
-            y: flyHigh ? GROUND_Y - randInt(46, 74) : GROUND_Y - 22,
-            w: 24,
-            h: 22,
-            vx: -(3.6 + difficulty * 2.8 + randRange(0, 1.4)),
-            triggered: false,
-            triggerX: randInt(Math.round(W * 0.25), Math.round(W * 0.62)),
-            msg: "Yêu quái phục kích bất ngờ với tốc độ đổi khác!"
-          });
-        }
-
-        // Cổng ải / Công chúa: đổi vị trí lùi lại ngẫu nhiên hoặc giả lừa 1 lần
-        const shiftRoll = Math.random();
+        // 5. CỔNG ẢI / CÔNG CHÚA: Không lạm dụng lùi lại nữa — thay vào đó ở các ải khó cổng sẽ DI CHUYỂN LÊN XUỐNG / QUA LẠI nhịp nhàng (kèm bệ đỡ) để người chơi phải căn nhịp nhảy chuẩn!
+        const gateMoves = idx >= 3 && Math.random() < 0.68;
+        const baseGoalX = W - randInt(58, 76);
+        const baseGoalY = gateMoves ? GROUND_Y - randInt(68, 96) : GROUND_Y - 46;
         goal = {
-          x: W - randInt(54, 78),
-          y: GROUND_Y - 46,
+          x: baseGoalX,
+          baseX: baseGoalX,
+          y: baseGoalY,
+          baseY: baseGoalY,
           w: 32,
           h: 46,
-          trollShifted: false,
-          canTrollShift: idx < 29 && shiftRoll < 0.65,
-          shiftOffset: randInt(115, 210)
+          moving: gateMoves,
+          moveAxis: Math.random() < 0.55 ? "vertical" : "horizontal",
+          moveAmp: gateMoves ? randInt(26, 48) : 0,
+          moveSpeed: randRange(0.03, 0.055) + difficulty * 0.015,
+          movePhase: Math.random() * Math.PI * 2
         };
       }
 
@@ -4628,51 +4705,58 @@
         isDead = true;
         deaths++;
         deathReason = reason;
+        clearDebuff();
         updateGameHUD(score, quizSolved, `💀 ${deaths}`);
         openReviveQuizModal();
       }
 
+      // GIẢI ĐỐ ĐIỀN TỪ VÀO CÂU NGỮ CẢNH HSK 1–9 ĐỂ HỒI SINH
       function openReviveQuizModal() {
         const activePool = pool && pool.length >= 4 ? pool : allVocab;
-        const target = activePool[Math.floor(Math.random() * activePool.length)];
-        const distractors = shuffleArray(allVocab.filter(w => w.id !== target.id)).slice(0, 3);
+        const validSentencePool = activePool.filter(w =>
+          w.example && w.primaryHanzi && w.example.includes(w.primaryHanzi) && w.example.length > w.primaryHanzi.length + 1
+        );
+        const fallbackSentencePool = allVocab.filter(w =>
+          w.example && w.primaryHanzi && w.example.includes(w.primaryHanzi) && w.example.length > w.primaryHanzi.length + 1
+        );
+        const source = validSentencePool.length > 0 ? validSentencePool : fallbackSentencePool;
+        const target = source[Math.floor(Math.random() * source.length)] || activePool[0];
+
+        const blankedSentence = (target.example || `我们需要认真学习${target.primaryHanzi}。`).replace(target.primaryHanzi, " [ ____ ] ");
+        const distractors = shuffleArray(allVocab.filter(w => w.id !== target.id && w.primaryHanzi !== target.primaryHanzi)).slice(0, 3);
         const options = shuffleArray([target, ...distractors]);
 
-        const askHanziToMeaning = Math.random() < 0.6;
-
         document.getElementById("wc-death-msg").textContent = `💥 ${deathReason}`;
-        document.getElementById("wc-quiz-prompt").textContent = askHanziToMeaning ? target.primaryHanzi : target.meaning;
-        document.getElementById("wc-quiz-sub").textContent = askHanziToMeaning ? `${target.pinyin} (${target.level})` : `Chọn chữ Hán đúng (${target.level})`;
+        document.getElementById("wc-quiz-prompt").textContent = blankedSentence;
+        document.getElementById("wc-quiz-sub").textContent = `(${target.level}) Nghĩa câu: "${target.exampleMeaning || target.meaning}"`;
         document.getElementById("wc-quiz-feedback").textContent = "";
 
         const optsBox = document.getElementById("wc-quiz-options");
         optsBox.innerHTML = options.map(opt => `
           <button data-ok="${opt.id === target.id}"
-            class="p-2.5 rounded-xl bg-white hover:bg-amber-50 border-2 border-bambooLine hover:border-lanternRed font-bold text-xs text-inkCharcoal transition">
-            ${askHanziToMeaning
-              ? escapeHtml(opt.meaning)
-              : `<span class="font-hanzi text-lg font-black">${escapeHtml(opt.primaryHanzi)}</span> <span class="text-[10px] text-stone-500">(${escapeHtml(opt.pinyin)})</span>`
-            }
+            class="p-2.5 rounded-xl bg-white hover:bg-amber-50 border-2 border-bambooLine hover:border-lanternRed transition flex flex-col items-center justify-center">
+            <span class="font-hanzi text-lg sm:text-xl font-black text-inkCharcoal">${escapeHtml(opt.primaryHanzi)}</span>
+            <span class="text-[11px] font-bold text-lanternRed">${escapeHtml(opt.pinyin)}</span>
           </button>
         `).join("");
-
-        if (askHanziToMeaning) speakChinese(target.primaryHanzi, 1);
 
         optsBox.querySelectorAll("button").forEach(btn => {
           btn.onclick = () => {
             if (btn.dataset.ok === "true") {
               quizSolved++;
               score += 15;
-              addXP(8, "Giải đố hồi sinh Tiểu Phu");
-              showToast(`✨ Hồi sinh! Mẫu bẫy #${runCounter + 1} đã được xáo trộn ngẫu nhiên!`, "lantern");
+              speakChinese(target.example, 1);
+              addXP(10, "Điền câu HSK hồi sinh Tiểu Phu");
+              showToast(`✨ Chính xác! Địa hình & bẫy mới (#${runCounter + 1}) đã được tạo!`, "lantern");
               buildStage(stageIdx, true);
             } else {
               recordWordMistake(target.id);
               btn.classList.add("animate-shake", "border-lanternRed", "bg-rose-100");
-              document.getElementById("wc-quiz-feedback").textContent = `Chưa đúng! Đáp án: ${target.primaryHanzi} (${target.pinyin}) = ${target.meaning}. Hãy thử câu khác!`;
+              document.getElementById("wc-quiz-feedback").textContent =
+                `Chưa đúng! Câu chuẩn: ${target.example} (${target.primaryHanzi} = ${target.meaning}). Đang đổi câu khác...`;
               setTimeout(() => {
                 if (isDead && activeGameId === "woodcutter") openReviveQuizModal();
-              }, 1100);
+              }, 1500);
             }
           };
         });
@@ -4683,6 +4767,7 @@
       function handleStageClear() {
         if (isVictory || isDead) return;
         isVictory = true;
+        clearDebuff();
         score += 50 + (stageIdx + 1) * 5;
         recordGameHighScore("woodcutter", score);
         addXP(20, `Vượt ${STAGE_THEMES[stageIdx].name}`);
@@ -4750,33 +4835,116 @@
         return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
       }
 
+      function circleRectOverlap(cx, cy, cr, rect) {
+        const closestX = Math.max(rect.x, Math.min(cx, rect.x + rect.w));
+        const closestY = Math.max(rect.y, Math.min(cy, rect.y + rect.h));
+        const dx = cx - closestX;
+        const dy = cy - closestY;
+        return (dx * dx + dy * dy) < (cr * cr);
+      }
+
       function drawPixelWoodcutter(x, y, facing, walkFrame) {
         const px = Math.round(x);
         const py = Math.round(y);
+        // Vòng hào quang debuff nếu đang bị dính trạng thái
+        if (activeDebuff) {
+          ctx.strokeStyle = activeDebuff.color;
+          ctx.lineWidth = 2;
+          ctx.strokeRect(px - 3, py - 5, 28, 36);
+        }
+        // Nón lá vàng pixel
         ctx.fillStyle = "#FACC15";
-        ctx.fillRect(px + 2, py, 16, 4);
-        ctx.fillRect(px + 5, py - 3, 10, 3);
+        ctx.fillRect(px + 2, py, 18, 4);
+        ctx.fillRect(px + 6, py - 3, 10, 3);
+        // Khuôn mặt & mắt
         ctx.fillStyle = "#FED7AA";
-        ctx.fillRect(px + 5, py + 4, 10, 8);
+        ctx.fillRect(px + 6, py + 4, 10, 9);
         ctx.fillStyle = "#1E293B";
-        ctx.fillRect(facing === 1 ? px + 12 : px + 6, py + 6, 2, 2);
+        ctx.fillRect(facing === 1 ? px + 13 : px + 7, py + 7, 2, 2);
+        // Áo đỏ tiểu phu + đai vàng
         ctx.fillStyle = "#B91C1C";
-        ctx.fillRect(px + 4, py + 12, 12, 10);
+        ctx.fillRect(px + 5, py + 13, 12, 10);
         ctx.fillStyle = "#F59E0B";
-        ctx.fillRect(px + 4, py + 17, 12, 2);
+        ctx.fillRect(px + 5, py + 18, 12, 2);
+        // Cán rìu + lưỡi rìu bạc
         ctx.fillStyle = "#78350F";
-        ctx.fillRect(facing === 1 ? px + 16 : px + 2, py + 8, 2, 12);
-        ctx.fillStyle = "#CBD5E1";
-        ctx.fillRect(facing === 1 ? px + 15 : px, py + 7, 5, 4);
+        ctx.fillRect(facing === 1 ? px + 17 : px + 3, py + 9, 2, 13);
+        ctx.fillStyle = "#E2E8F0";
+        ctx.fillRect(facing === 1 ? px + 16 : px, py + 8, 6, 4);
+        // Hai chân bước chạy cân đối
         ctx.fillStyle = "#1E293B";
         const legOffset = Math.sin(walkFrame * 0.35) * 2;
-        ctx.fillRect(px + 5, py + 22, 4, 6 + (legOffset > 0 ? 0 : -1));
-        ctx.fillRect(px + 11, py + 22, 4, 6 + (legOffset < 0 ? 0 : -1));
+        ctx.fillRect(px + 6, py + 23, 4, 7 + (legOffset > 0 ? 0 : -1));
+        ctx.fillRect(px + 12, py + 23, 4, 7 + (legOffset < 0 ? 0 : -1));
       }
 
-      function drawPixelPrincessOrGate(gx, gy, isFinalPrincess) {
+      function drawPixelSawblade(cx, cy, r, angle) {
+        ctx.save();
+        ctx.translate(Math.round(cx), Math.round(cy));
+        ctx.rotate(angle);
+        // Răng cưa kim loại
+        ctx.fillStyle = "#CBD5E1";
+        const teeth = 8;
+        for (let i = 0; i < teeth; i++) {
+          ctx.rotate((Math.PI * 2) / teeth);
+          ctx.beginPath();
+          ctx.moveTo(-3, -r + 2);
+          ctx.lineTo(0, -r - 5);
+          ctx.lineTo(3, -r + 2);
+          ctx.closePath();
+          ctx.fill();
+        }
+        // Đĩa cưa tròn
+        ctx.beginPath();
+        ctx.arc(0, 0, r - 1, 0, Math.PI * 2);
+        ctx.fillStyle = "#64748B";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#F8FAFC";
+        ctx.stroke();
+        // Tâm đỏ cảnh báo
+        ctx.beginPath();
+        ctx.arc(0, 0, 4, 0, Math.PI * 2);
+        ctx.fillStyle = "#DC2626";
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawPixelDebuffOrb(tr) {
+        const yOff = Math.sin(tr.bobPhase) * 4;
+        const cx = Math.round(tr.x);
+        const cy = Math.round(tr.y + yOff);
+        const colors = {
+          reverse: "#9333EA",
+          slow:    "#0284C7",
+          heavy:   "#D97706",
+          wind:    "#059669"
+        };
+        const icons = { reverse: "?", slow: "❄", heavy: "▼", wind: "≋" };
+        ctx.beginPath();
+        ctx.arc(cx, cy, tr.r, 0, Math.PI * 2);
+        ctx.fillStyle = colors[tr.debuffType] || "#9333EA";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#FEF08A";
+        ctx.stroke();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "bold 12px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(icons[tr.debuffType] || "!", cx, cy + 1);
+      }
+
+      function drawPixelPrincessOrGate(gx, gy, isFinalPrincess, isMoving) {
         const x = Math.round(gx);
         const y = Math.round(gy);
+        // Nếu cổng lơ lửng di chuyển, vẽ thêm bệ mây/gỗ đỡ bên dưới
+        if (isMoving) {
+          ctx.fillStyle = "#F59E0B";
+          ctx.fillRect(x - 4, y + 46, 40, 6);
+          ctx.fillStyle = "#78350F";
+          ctx.fillRect(x - 2, y + 52, 36, 4);
+        }
         if (isFinalPrincess) {
           ctx.fillStyle = "#FACC15";
           ctx.fillRect(x + 8, y + 6, 14, 4);
@@ -4897,136 +5065,182 @@
           activeAnimFrame = requestAnimationFrame(updateAndRender);
           return;
         }
+
         frameTick++;
         const theme = STAGE_THEMES[stageIdx];
 
-        if (!isDead && !isVictory) {
-          const moveSpeed = 3.7;
-          if (keys.left) {
-            player.vx = -moveSpeed;
-            player.facing = -1;
-            player.walkFrame++;
-          } else if (keys.right) {
-            player.vx = moveSpeed;
-            player.facing = 1;
-            player.walkFrame++;
+        // Kiểm tra hết hạn Debuff
+        if (activeDebuff && performance.now() > activeDebuff.expiresAt) {
+          clearDebuff();
+        }
+
+        // Cập nhật bệ di chuyển ngang
+        for (const plat of platforms) {
+          if (plat.type === "moving" && !plat.broken) {
+            plat.movePhase += plat.moveSpeed;
+            const prevX = plat.x;
+            plat.x = plat.baseX + Math.sin(plat.movePhase) * plat.moveAmp;
+            plat.dx = plat.x - prevX;
           } else {
-            player.vx = 0;
-          }
-
-          if (keys.jump && player.onGround) {
-            player.vy = -10.8;
-            player.onGround = false;
-          }
-
-          player.vy += 0.52;
-          if (player.vy > 11) player.vy = 11;
-
-          player.x += player.vx;
-          if (player.x < 4) player.x = 4;
-          if (player.x + player.w > W - 4) player.x = W - 4 - player.w;
-
-          for (const plat of platforms) {
-            if (plat.broken) continue;
-            if (rectsOverlap(player, plat)) {
-              if (player.vx > 0) player.x = plat.x - player.w;
-              else if (player.vx < 0) player.x = plat.x + plat.w;
-            }
-          }
-
-          player.y += player.vy;
-          player.onGround = false;
-
-          for (const plat of platforms) {
-            if (plat.broken) continue;
-            if (rectsOverlap(player, plat)) {
-              if (player.vy > 0) {
-                player.y = plat.y - player.h;
-                player.vy = 0;
-                player.onGround = true;
-                if (plat.type === "crumble") {
-                  plat.crumbleTimer++;
-                  if (plat.crumbleTimer > 14) plat.broken = true;
-                }
-              } else if (player.vy < 0) {
-                player.y = plat.y + plat.h;
-                player.vy = 0;
-              }
-            }
-          }
-
-          if (player.y > H + 10) {
-            triggerPlayerDeath("Tiểu phu rơi xuống vực sâu!");
-          }
-
-          for (const tr of traps) {
-            if (tr.kind === "popup_spike") {
-              if (!tr.triggered && Math.abs((player.x + player.w / 2) - (tr.x + tr.w / 2)) < tr.triggerDist) {
-                tr.triggered = true;
-              }
-              if (tr.triggered && tr.progress < 1) {
-                tr.progress = Math.min(1, tr.progress + tr.popSpeed);
-              }
-              if (tr.progress > 0.35) {
-                const curH = tr.h * tr.progress;
-                const hitbox = { x: tr.x + 3, y: tr.y - curH + 2, w: tr.w - 6, h: curH - 2 };
-                if (rectsOverlap(player, hitbox)) {
-                  triggerPlayerDeath(tr.msg);
-                }
-              }
-            } else if (tr.kind === "invisible_block") {
-              if (tr.dropOnHit && tr.revealed) {
-                tr.vy += 0.48;
-                tr.y += tr.vy;
-                if (rectsOverlap(player, tr) && tr.y < GROUND_Y) {
-                  triggerPlayerDeath("Khối gạch tàng hình rơi ngược đè trúng tiểu phu!");
-                }
-              } else if (rectsOverlap(player, tr)) {
-                tr.revealed = true;
-                if (player.vy < 0) {
-                  player.y = tr.y + tr.h;
-                  player.vy = 2.6;
-                } else if (player.vy > 0) {
-                  player.y = tr.y - player.h;
-                  player.vy = 0;
-                  player.onGround = true;
-                }
-              }
-            } else if (tr.kind === "falling_hazard") {
-              if (!tr.triggered && Math.abs(player.x - tr.x) < tr.triggerDist) {
-                tr.triggered = true;
-              }
-              if (tr.triggered) {
-                tr.vy += tr.accel;
-                tr.y += tr.vy;
-                if (rectsOverlap(player, tr)) {
-                  triggerPlayerDeath(tr.msg);
-                }
-              }
-            } else if (tr.kind === "dash_monster") {
-              if (!tr.triggered && player.x > tr.triggerX) {
-                tr.triggered = true;
-              }
-              if (tr.triggered) {
-                tr.x += tr.vx;
-                if (rectsOverlap(player, tr)) {
-                  triggerPlayerDeath(tr.msg);
-                }
-              }
-            }
-          }
-
-          if (goal.canTrollShift && !goal.trollShifted && Math.abs(player.x - goal.x) < 65) {
-            goal.trollShifted = true;
-            goal.x = Math.max(95, goal.x - goal.shiftOffset);
-            showToast("😜 Cổng ải bất ngờ lùi lại lừa bạn!", "gold");
-          }
-
-          if (rectsOverlap(player, goal)) {
-            handleStageClear();
+            plat.dx = 0;
           }
         }
 
+        // Tính vận tốc nhân vật có xét Debuff
+        const isReversed = activeDebuff && activeDebuff.type === "reverse";
+        const isSlowed = activeDebuff && activeDebuff.type === "slow";
+        const isHeavy = activeDebuff && activeDebuff.type === "heavy";
+        const isWind = activeDebuff && activeDebuff.type === "wind";
+
+        const moveLeft = isReversed ? keys.right : keys.left;
+        const moveRight = isReversed ? keys.left : keys.right;
+        const moveSpeed = isSlowed ? 1.85 : 3.7;
+        const jumpPower = isHeavy ? -7.8 : -11.0;
+
+        if (moveLeft) {
+          player.vx = -moveSpeed;
+          player.facing = -1;
+          player.walkFrame++;
+        } else if (moveRight) {
+          player.vx = moveSpeed;
+          player.facing = 1;
+          player.walkFrame++;
+        } else {
+          player.vx = 0;
+        }
+
+        if (isWind) {
+          player.vx -= 1.35;
+        }
+
+        if (keys.jump && player.onGround) {
+          player.vy = jumpPower;
+          player.onGround = false;
+        }
+
+        player.vy += isHeavy ? 0.68 : 0.52;
+        if (player.vy > 11.5) player.vy = 11.5;
+
+        player.x += player.vx;
+        if (player.x < 4) player.x = 4;
+        if (player.x + player.w > W - 4) player.x = W - 4 - player.w;
+
+        for (const plat of platforms) {
+          if (plat.broken) continue;
+          if (rectsOverlap(player, plat)) {
+            if (player.vx > 0) player.x = plat.x - player.w;
+            else if (player.vx < 0) player.x = plat.x + plat.w;
+          }
+        }
+
+        player.y += player.vy;
+        player.onGround = false;
+
+        for (const plat of platforms) {
+          if (plat.broken) continue;
+          if (rectsOverlap(player, plat)) {
+            if (player.vy > 0) {
+              player.y = plat.y - player.h;
+              player.vy = 0;
+              player.onGround = true;
+              if (plat.type === "moving") {
+                player.x += plat.dx;
+              }
+              if (plat.type === "crumble") {
+                plat.crumbleTimer++;
+                if (plat.crumbleTimer > 14) plat.broken = true;
+              }
+            } else if (player.vy < 0) {
+              player.y = plat.y + plat.h;
+              player.vy = 0;
+            }
+          }
+        }
+
+        if (player.y > H + 10) {
+          triggerPlayerDeath("Tiểu phu rơi xuống vực sâu!");
+        }
+
+        // Cập nhật và kiểm tra va chạm các loại bẫy
+        for (const tr of traps) {
+          if (tr.kind === "sawblade") {
+            tr.angle += 0.22;
+            const offset = Math.sin(frameTick * tr.patrolSpeed) * tr.patrolAmp;
+            if (tr.vertical) {
+              tr.y = tr.baseY + offset * 0.65;
+            } else {
+              tr.x = tr.baseX + offset;
+            }
+            if (circleRectOverlap(tr.x, tr.y, tr.r - 2, player)) {
+              triggerPlayerDeath(tr.msg);
+            }
+          } else if (tr.kind === "debuff_orb" && !tr.consumed) {
+            tr.bobPhase += 0.08;
+            if (circleRectOverlap(tr.x, tr.y, tr.r, player)) {
+              tr.consumed = true;
+              applyDebuff(tr.debuffType);
+            }
+          } else if (tr.kind === "popup_spike") {
+            if (!tr.triggered && Math.abs((player.x + player.w / 2) - (tr.x + tr.w / 2)) < tr.triggerDist) {
+              tr.triggered = true;
+            }
+            if (tr.triggered && tr.progress < 1) {
+              tr.progress = Math.min(1, tr.progress + tr.popSpeed);
+            }
+            if (tr.progress > 0.35) {
+              const curH = tr.h * tr.progress;
+              const hitbox = { x: tr.x + 3, y: tr.y - curH + 2, w: tr.w - 6, h: curH - 2 };
+              if (rectsOverlap(player, hitbox)) {
+                triggerPlayerDeath(tr.msg);
+              }
+            }
+          } else if (tr.kind === "invisible_block") {
+            if (tr.dropOnHit && tr.revealed) {
+              tr.vy += 0.48;
+              tr.y += tr.vy;
+              if (rectsOverlap(player, tr) && tr.y < GROUND_Y) {
+                triggerPlayerDeath("Khối gạch tàng hình rơi ngược đè trúng tiểu phu!");
+              }
+            } else if (rectsOverlap(player, tr)) {
+              tr.revealed = true;
+              if (player.vy < 0) {
+                player.y = tr.y + tr.h;
+                player.vy = 2.6;
+              } else if (player.vy > 0) {
+                player.y = tr.y - player.h;
+                player.vy = 0;
+                player.onGround = true;
+              }
+            }
+          } else if (tr.kind === "falling_hazard") {
+            if (!tr.triggered && Math.abs(player.x - tr.x) < tr.triggerDist) {
+              tr.triggered = true;
+            }
+            if (tr.triggered) {
+              tr.vy += tr.accel;
+              tr.y += tr.vy;
+              if (rectsOverlap(player, tr)) {
+                triggerPlayerDeath(tr.msg);
+              }
+            }
+          }
+        }
+
+        // Cổng ải / Công chúa di chuyển nhịp nhàng (lên xuống hoặc qua lại)
+        if (goal.moving) {
+          goal.movePhase += goal.moveSpeed;
+          if (goal.moveAxis === "vertical") {
+            goal.y = goal.baseY + Math.sin(goal.movePhase) * goal.moveAmp;
+          } else {
+            goal.x = goal.baseX + Math.sin(goal.movePhase) * (goal.moveAmp * 0.65);
+          }
+        }
+
+        if (rectsOverlap(player, goal)) {
+          handleStageClear();
+        }
+
+        // Vẽ khung cảnh & nhân vật
         drawAtmosphere(theme);
 
         for (const plat of platforms) {
@@ -5034,12 +5248,16 @@
           const px = Math.round(plat.x), py = Math.round(plat.y);
           ctx.fillStyle = theme.dirt;
           ctx.fillRect(px, py + 8, plat.w, plat.h - 8);
-          ctx.fillStyle = plat.type === "crumble" ? "#F97316" : theme.ground;
+          ctx.fillStyle = plat.type === "crumble" ? "#F97316" : plat.type === "moving" ? "#EAB308" : theme.ground;
           ctx.fillRect(px, py, plat.w, 8);
         }
 
         for (const tr of traps) {
-          if (tr.kind === "popup_spike" && tr.progress > 0) {
+          if (tr.kind === "sawblade") {
+            drawPixelSawblade(tr.x, tr.y, tr.r, tr.angle);
+          } else if (tr.kind === "debuff_orb" && !tr.consumed) {
+            drawPixelDebuffOrb(tr);
+          } else if (tr.kind === "popup_spike" && tr.progress > 0) {
             const curH = Math.round(tr.h * tr.progress);
             ctx.fillStyle = "#E11D48";
             for (let sx = 0; sx < tr.w; sx += 7) {
@@ -5065,15 +5283,10 @@
             ctx.lineTo(tr.x + tr.w, tr.y);
             ctx.lineTo(tr.x + tr.w / 2, tr.y + tr.h);
             ctx.fill();
-          } else if (tr.kind === "dash_monster" && tr.triggered && tr.x > -40) {
-            ctx.fillStyle = "#7F1D1D";
-            ctx.fillRect(Math.round(tr.x), Math.round(tr.y), tr.w, tr.h);
-            ctx.fillStyle = "#FACC15";
-            ctx.fillRect(Math.round(tr.x) + 4, Math.round(tr.y) + 6, 4, 4);
           }
         }
 
-        drawPixelPrincessOrGate(goal.x, goal.y, stageIdx === 29);
+        drawPixelPrincessOrGate(goal.x, goal.y, stageIdx === 29, goal.moving);
         drawPixelWoodcutter(player.x, player.y, player.facing, player.walkFrame);
 
         activeAnimFrame = requestAnimationFrame(updateAndRender);
