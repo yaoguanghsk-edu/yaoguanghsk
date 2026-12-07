@@ -6336,7 +6336,38 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
       return `<div class="flex justify-center py-0.5">${leftBox}</div>`;
     }
 
-    function cleanHsk2FillPinyinPrompt(rawText) {
+    function cleanExamExamplePrompt(rawText, exAns) {
+      let txt = String(rawText || "").trim();
+      const lines = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (lines.length > 1 && exAns && lines[lines.length - 1].toUpperCase() === exAns.toUpperCase()) {
+        lines.pop();
+        txt = lines.join("\n");
+      }
+      // For HSK 3 Writing Part 1 example: "咱们一会儿（ dǎ → 打 ）车回家吧。"
+      // Keep only the Hanzi character inside parentheses and show pinyin directly above it!
+      const mArrow = txt.match(/^(.*?)[（(]\s*([a-zA-ZāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ]+)\s*(?:→|->|➡)\s*([\u4e00-\u9fff]+)\s*[）)](.*)$/);
+      if (mArrow) {
+        const prefix = mArrow[1];
+        const py = mArrow[2];
+        const hz = mArrow[3];
+        const suffix = mArrow[4];
+        return `<span class="font-hanzi inline-flex flex-wrap items-end leading-normal">${escapeHtml(prefix)}<span class="inline-flex flex-col items-center mx-0.5 align-bottom"><span class="text-[11px] sm:text-xs font-sans font-bold text-lanternRed leading-none mb-0.5">${escapeHtml(py)}</span><span class="px-1.5 py-0.2 rounded bg-emerald-100/80 border border-emerald-400 text-emerald-900 font-black leading-snug">（ ${escapeHtml(hz)} ）</span></span>${escapeHtml(suffix)}</span>`;
+      }
+      return cleanHsk2FillPinyinPrompt(txt);
+    }
+
+    function renderHsk3FillRubyPrompt(rawText, savedVal = "") {
+      const txt = String(rawText || "").trim();
+      const m = txt.match(/^(.*?)[（(]\s*([a-zA-ZāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ]+)\s*[）)](.*)$/);
+      if (!m) return null;
+      const prefix = m[1];
+      const py = m[2];
+      const suffix = m[3];
+      const previewChar = (savedVal || "").trim();
+      return `<span class="font-hanzi inline-flex flex-wrap items-end leading-normal">${escapeHtml(prefix)}<span class="inline-flex flex-col items-center mx-1 align-bottom"><span class="text-[11px] sm:text-xs font-sans font-extrabold text-lanternRed leading-none mb-0.5">${escapeHtml(py)}</span><span class="px-2 py-0.2 rounded-md border-2 border-dashed border-lanternRed/60 bg-white text-lanternDark font-black min-w-[44px] text-center leading-snug">${previewChar ? escapeHtml(previewChar) : "（　）"}</span></span>${escapeHtml(suffix)}</span>`;
+    }
+
+        function cleanHsk2FillPinyinPrompt(rawText) {
       const txt = String(rawText || "").trim();
       const lines = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       if (lines.length >= 2 && hasChineseChars(lines[0]) && !hasChineseChars(lines[1])) {
@@ -6480,16 +6511,16 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
           const allShortTokens = bankEntries.every(ent => ent.val.length <= 6);
           const hasLongSentences = bankEntries.some(ent => ent.val.length >= 16);
           const bankGridCols = allShortTokens
-            ? "grid-cols-3 sm:grid-cols-6"
+            ? "grid-cols-2 sm:grid-cols-3"
             : hasLongSentences
               ? "grid-cols-1"
               : "grid-cols-2 sm:grid-cols-3";
           return `
             <div class="grid ${bankGridCols} gap-2.5 pt-1">
               ${bankEntries.map(ent => `
-                <div class="px-3 py-2 rounded-xl bg-white border border-bambooLine flex items-center ${allShortTokens ? 'justify-center' : ''} gap-2 shadow-2xs">
+                <div class="px-3.5 py-2.5 rounded-xl bg-white border border-bambooLine flex items-center ${allShortTokens ? 'justify-center' : ''} gap-2.5 shadow-2xs min-w-0">
                   <span class="w-6 h-6 rounded-full bg-lanternRed/10 text-lanternRed border border-lanternRed/30 flex items-center justify-center text-xs font-black shrink-0">${ent.key}</span>
-                  <div class="${allShortTokens ? 'text-lg sm:text-xl font-black' : fClass + ' font-bold'} text-inkCharcoal">${formatHanziFirstHtml(ent.val)}</div>
+                  <div class="${allShortTokens ? 'text-base sm:text-lg font-black whitespace-nowrap' : fClass + ' font-bold'} text-inkCharcoal">${formatHanziFirstHtml(ent.val)}</div>
                 </div>
               `).join("")}
             </div>
@@ -6590,7 +6621,9 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
         const isHsk2Level = qLvl === "2" || /^HSK2/i.test(qEid);
         const isHsk3Level = qLvl === "3" || /^HSK3/i.test(qEid);
         const isHsk1Or2 = isHsk1Level || isHsk2Level;
-        const isShortSingleSentenceReadingPart = (isHsk1Level || isHsk2Level) && q.Skill === "Đọc" && partName.includes("第四部分");
+        const isHsk3ReadingPart3Single = isHsk3Level && q.Skill === "Đọc" && partName.includes("第三部分") && !partName.includes("57") && !partName.includes("59") && qNo >= 51 && qNo <= 56;
+        const isHsk3WritingPart2All = isHsk3Level && q.Skill === "Viết" && partName.includes("第二部分");
+        const isPerQuestionPassage = ((isHsk1Level || isHsk2Level) && q.Skill === "Đọc" && partName.includes("第四部分")) || isHsk3ReadingPart3Single || isHsk3WritingPart2All;
 
         let startNew = false;
         if (!current) {
@@ -6611,15 +6644,15 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
             if ([6, 11, 17, 23, 29, 35].includes(qNo) || realCount >= 6) startNew = true;
           }
         } else if (q.Skill === "Đọc") {
-          if (isShortSingleSentenceReadingPart) {
+          if (isPerQuestionPassage) {
             startNew = false;
           } else if (hasNewPassage && current.questions.some(x => !isExamExampleRow(x))) {
             startNew = true;
           }
-        } else if (q.Skill === "Viết" && (isHsk2Level || (isHsk3Level && partName.includes("第一部分")))) {
+        } else if (q.Skill === "Viết" && (isHsk2Level || isHsk3Level)) {
           startNew = false;
         } else if (q.Skill === "Nói" && isHsk3Level && partName.includes("第一部分")) {
-          // Keep HSK 3 Speaking Part 1 (口语第1~8题: 听后重复) together in 1 cluster so the audio plays smoothly
+          // Keep HSK 3 Speaking Part 1 (71-78: 听后重复) together in 1 cluster
           startNew = false;
         } else {
           startNew = true;
@@ -6627,10 +6660,10 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
 
         if (startNew) {
           const clusterQs = [];
-          let inheritedPassage = isShortSingleSentenceReadingPart ? "" : cleanPassage;
+          let inheritedPassage = isPerQuestionPassage ? "" : cleanPassage;
           let inheritedMedia = cleanMedia;
           if (pendingPartExample) {
-            if (!isShortSingleSentenceReadingPart && !inheritedPassage && pendingPartExample.Passage) {
+            if (!isPerQuestionPassage && !inheritedPassage && pendingPartExample.Passage) {
               inheritedPassage = pendingPartExample.Passage;
             }
             if (!inheritedMedia && pendingPartExample.Media_URL) {
@@ -6639,20 +6672,20 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
             clusterQs.push(pendingPartExample);
             pendingPartExample = null;
           }
-          clusterQs.push({ ...q, _ownPassage: isShortSingleSentenceReadingPart ? cleanPassage : "" });
+          clusterQs.push({ ...q, _ownPassage: isPerQuestionPassage ? cleanPassage : "" });
           current = {
             id: `CL_${partName}_${qNo}_${idx}`,
             part: partName,
             label: `第${q.Question_No}题`,
             passage: inheritedPassage,
             mediaUrl: inheritedMedia,
-            isPerQuestionPassage: isShortSingleSentenceReadingPart,
+            isPerQuestionPassage: isPerQuestionPassage,
             questions: clusterQs
           };
           clusters.push(current);
         } else {
-          current.questions.push({ ...q, _ownPassage: isShortSingleSentenceReadingPart ? cleanPassage : "" });
-          if (!isShortSingleSentenceReadingPart && !current.passage && cleanPassage) current.passage = cleanPassage;
+          current.questions.push({ ...q, _ownPassage: isPerQuestionPassage ? cleanPassage : "" });
+          if (!isPerQuestionPassage && !current.passage && cleanPassage) current.passage = cleanPassage;
           if (!current.mediaUrl && cleanMedia) current.mediaUrl = cleanMedia;
           const realQs = current.questions.filter(x => !isExamExampleRow(x));
           if (realQs.length > 0) {
@@ -6666,14 +6699,17 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
       return clusters;
     }
 
+    function isCurrentExamHsk3() {
+      return Boolean(activeExamSession && (String(activeExamSession.level || "").trim() === "3" || /^HSK3/i.test(String(activeExamSession.examId || ""))));
+    }
+
     function getSpeakingDurationSeconds(qNo) {
       const n = String(qNo || "").trim();
-      const isHsk3 = activeExamSession && (String(activeExamSession.level || "").trim() === "3" || /^HSK3/i.test(String(activeExamSession.examId || "")));
-      if (isHsk3) {
+      if (isCurrentExamHsk3()) {
         const num = parseInt(n, 10);
-        if (num >= 71 && num <= 78) return 10;
-        if (num >= 79 && num <= 83) return 15;
-        if (num === 84 || num === 85) return 270; // 3分钟准备 + 1.5分钟回答
+        if (num >= 71 && num <= 78) return 80;  // 8 câu nghe lặp lại (mỗi câu 10s = 80s tổng cụm 71-78)
+        if (num >= 79 && num <= 83) return 15;  // Nhìn hình nói (15s / câu)
+        if (num === 84 || num === 85) return 270; // Trả lời câu hỏi (3 phút chuẩn bị + 1.5 phút trả lời = 270s)
       }
       if (n === "85" || n === "86") return 120;
       if (n === "87") return 180;
@@ -6685,11 +6721,19 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
 
     function isSpeakingPromptAudioQuestion(qNo) {
       const n = String(qNo || "").trim();
+      if (isCurrentExamHsk3()) {
+        const num = parseInt(n, 10);
+        return num >= 71 && num <= 78;
+      }
       return ["85", "86", "87", "88", "89", "90", "91"].includes(n);
     }
 
     function isSpeakingLockedQuestion(qNo) {
       const n = String(qNo || "").trim();
+      if (isCurrentExamHsk3()) {
+        const num = parseInt(n, 10);
+        return num >= 71 && num <= 85;
+      }
       return ["85", "86", "87", "88", "89", "90", "91"].includes(n);
     }
 
@@ -7268,7 +7312,7 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
                 ${exAns ? `<span class="text-xs font-extrabold text-emerald-700">标准答案：${escapeHtml(exAns)} ✓</span>` : ""}
               </div>
               ${exOwnPassage ? `<div class="p-2.5 rounded-xl bg-white/80 border border-amber-300/70 space-y-1">${renderPassageContentWithImages(exOwnPassage, false, fClass)}</div>` : ""}
-              ${exRawText ? `<div class="${fClass} font-bold text-inkCharcoal space-y-1">${renderHsk2MissingStrokeCard(exRawText, true) || formatHanziFirstHtml(cleanHsk2FillPinyinPrompt(exRawText))}</div>` : ""}
+              ${exRawText ? `<div class="${fClass} font-bold text-inkCharcoal space-y-1">${renderHsk2MissingStrokeCard(exRawText, true) || formatHanziFirstHtml(cleanExamExamplePrompt(exRawText, exAns))}</div>` : ""}
               ${exOpts.length > 0 ? exGridHtml : ""}
             </div>
           `;
@@ -7428,6 +7472,14 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
           const isLockedQ = isSpeakingLockedQuestion(qNo);
           const nStr = String(qNo).trim();
           const isHsk3Q = String(s.level || "").trim() === "3" || /^HSK3/i.test(String(s.examId || ""));
+          const qNumInt = parseInt(nStr, 10);
+          if (isHsk3Q && qNumInt >= 72 && qNumInt <= 78) {
+            inputControlHtml = `
+              <div class="text-xs font-bold text-stone-600 bg-paperWarm/70 px-3 py-2 rounded-xl border border-bambooLine">
+                🎧 听录音后逐句重复作答（本部分第71–78题统一连续录音，完成后自动进入第二部分看图说话）
+              </div>
+            `;
+          } else
           const ruleDesc = isHsk3Q
             ? (q.Question_Text || "口语作答")
             : (nStr === "85" || nStr === "86")
@@ -7490,7 +7542,7 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-3">
                 <span class="px-2.5 py-1 rounded-lg bg-lanternRed text-white font-extrabold text-xs shrink-0">${qNo}</span>
-                ${(rawQText && !isPlaceholderToken(rawQText)) ? `<div class="${fClass} font-bold text-inkCharcoal space-y-1 flex-1">${renderHsk2MissingStrokeCard(rawQText, false) || formatHanziFirstHtml(q.Question_Type === "FILL" ? cleanHsk2FillPinyinPrompt(rawQText) : rawQText)}</div>` : ""}
+                ${(rawQText && !isPlaceholderToken(rawQText)) ? `<div id="q-prompt-box-${qNo}" data-raw-qtext="${escapeHtml(rawQText)}" class="${fClass} font-bold text-inkCharcoal space-y-1 flex-1">${renderHsk2MissingStrokeCard(rawQText, false) || (q.Question_Type === "FILL" && renderHsk3FillRubyPrompt(rawQText, savedVal)) || formatHanziFirstHtml(q.Question_Type === "FILL" ? cleanHsk2FillPinyinPrompt(rawQText) : rawQText)}</div>` : ""}
               </div>
             </div>
             ${inputControlHtml}
@@ -7637,9 +7689,18 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
         }
       }
 
+      const isHsk3EssaySpeak = isCurrentExamHsk3() && (String(qNo).trim() === "84" || String(qNo).trim() === "85");
       function updateSpeakHud() {
         if (clockEl) clockEl.textContent = formatMMSS(remainingSec);
-        if (isDirectSpeakTimed) {
+        if (isHsk3EssaySpeak) {
+          if (remainingSec > 90) {
+            const prepLeft = remainingSec - 90;
+            if (phaseEl) phaseEl.textContent = `阶段 1/2：准备构思中（可在下方草稿框打草稿，剩余 ${formatMMSS(prepLeft)} 后自动开始录音）`;
+          } else {
+            if (!recordingStarted) beginMicrophoneCapture();
+            if (phaseEl) phaseEl.textContent = `阶段 2/2：正在录音作答（剩余 ${formatMMSS(remainingSec)}，时间到自动跳转下一题）`;
+          }
+        } else if (isDirectSpeakTimed) {
           if (!recordingStarted) beginMicrophoneCapture();
           if (phaseEl) phaseEl.textContent = `第${qNo}题作答计时中（剩余 ${formatMMSS(remainingSec)}，时间到自动跳转下一题）`;
         } else if (remainingSec > 120) {
@@ -7656,7 +7717,11 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
         remainingSec--;
         updateSpeakHud();
         if (remainingSec <= 0) {
-          markSpeakingQuestionDone(qNo);
+          if (isCurrentExamHsk3() && String(qNo).trim() === "71") {
+            for (let k = 71; k <= 78; k++) markSpeakingQuestionDone(String(k));
+          } else {
+            markSpeakingQuestionDone(qNo);
+          }
           if (!(activeExamSession.answers[qNo] || "").trim()) {
             setExamAnswer(qNo, `[已完成第${qNo}题口语作答]`, true);
           }
@@ -7688,7 +7753,11 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
     function finishSpeakQuestionEarly(qNo) {
       if (!activeExamSession) return;
       const key = String(qNo || "").trim();
-      markSpeakingQuestionDone(key);
+      if (isCurrentExamHsk3() && key === "71") {
+        for (let k = 71; k <= 78; k++) markSpeakingQuestionDone(String(k));
+      } else {
+        markSpeakingQuestionDone(key);
+      }
       if (!(activeExamSession.answers[key] || "").trim()) {
         setExamAnswer(key, `[已完成第${key}题口语作答]`, true);
       }
@@ -7705,6 +7774,11 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
 
       const counterEl = document.getElementById(`char-count-${qNo}`);
       if (counterEl) counterEl.textContent = strVal.replace(/\s+/g, "").length;
+      const promptBox = document.getElementById(`q-prompt-box-${qNo}`);
+      if (promptBox && promptBox.dataset.rawQtext) {
+        const rubyHtml = renderHsk3FillRubyPrompt(promptBox.dataset.rawQtext, strVal);
+        if (rubyHtml) promptBox.innerHTML = rubyHtml;
+      }
 
       const totalAnswered = Object.values(activeExamSession.answers).filter(v => (v || "").trim().length > 0).length;
       const globalCounter = document.getElementById("exam-answered-counter");
