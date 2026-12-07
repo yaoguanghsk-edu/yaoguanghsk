@@ -5763,7 +5763,7 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
     let allExamQuestions = [...EMBEDDED_HSK2_SAMPLE.map(normalizeExamRowAssets), ...EMBEDDED_HSK3_SAMPLE.map(normalizeExamRowAssets), ...EMBEDDED_HSK79_SAMPLE];
     let selectedExamLevelFilter = "ALL";
     let examConfig = {
-      examSheetGid: "714802146",
+      examSheetGid: "944313443",
       candidateName: "",
       candidateEmail: "",
       candidateGender: "",
@@ -5793,13 +5793,13 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
         const raw = localStorage.getItem("yaoguang_exam_config_v2");
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (!parsed.examSheetGid || parsed.examSheetGid === "476992470") {
-            parsed.examSheetGid = "714802146";
+          if (!parsed.examSheetGid || parsed.examSheetGid === "476992470" || parsed.examSheetGid === "714802146") {
+            parsed.examSheetGid = "944313443";
           }
           examConfig = { ...examConfig, ...parsed };
         }
       } catch (e) {}
-      if (!examConfig.examSheetGid) examConfig.examSheetGid = "714802146";
+      if (!examConfig.examSheetGid) examConfig.examSheetGid = "944313443";
     }
 
     function saveExamConfig() {
@@ -5845,8 +5845,8 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
       if (badge && isCurrentUserAdmin()) badge.textContent = "• Đang tải dữ liệu đề thi...";
       try {
         const basePub = BASE_PUBLISHED_CSV.replace("?output=csv", "");
-        const activeGid = (examConfig.examSheetGid && examConfig.examSheetGid.trim()) || "714802146";
-        const gidsToCheck = Array.from(new Set([activeGid, "714802146", "162403973", "944313443", "476992470"]));
+        const activeGid = (examConfig.examSheetGid && examConfig.examSheetGid.trim()) || "944313443";
+        const gidsToCheck = Array.from(new Set([activeGid, "944313443", "714802146", "162403973", "476992470"]));
         const collectedFromGids = [];
         const seenExamIds = new Set();
 
@@ -7479,7 +7479,7 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
                 🎧 听录音后逐句重复作答（本部分第71–78题统一连续录音，完成后自动进入第二部分看图说话）
               </div>
             `;
-          } else
+          } else {
           const ruleDesc = isHsk3Q
             ? (q.Question_Text || "口语作答")
             : (nStr === "85" || nStr === "86")
@@ -7530,6 +7530,7 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
               </div>
             </div>
           `;
+          }
         }
 
         return `
@@ -8128,7 +8129,7 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
       examConfig.candidateEmail = document.getElementById("cfg-cand-email").value.trim();
       examConfig.candidateGender = document.getElementById("cfg-cand-gender").value.trim();
       examConfig.candidateCountry = document.getElementById("cfg-cand-country").value.trim();
-      examConfig.examSheetGid = document.getElementById("cfg-exam-gid").value.trim() || "162403973";
+      examConfig.examSheetGid = document.getElementById("cfg-exam-gid").value.trim() || "944313443";
       saveExamConfig();
       closeExamUtilityModal();
       syncExamSheetData(true);
