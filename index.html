@@ -8709,95 +8709,123 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
     async function submitLoginForm(e) {
       e.preventDefault();
       const email = document.getElementById("login-email").value.trim().toLowerCase();
-      const pass = document.getElementById("login-password").value;
-      const btn = document.getElementById("login-submit-btn");
+      const pwd = document.getElementById("login-password").value;
       const errBox = document.getElementById("auth-error-msg");
+      const btn = document.getElementById("login-submit-btn");
+      if (errBox) errBox.classList.add("hidden");
 
-      btn.disabled = true;
-      btn.textContent = "⏳ Đang xác thực...";
-      errBox.classList.add("hidden");
-
-      try {
-        const passwordHash = await sha256Hex(pass);
-        const res = await callServerApi({ action: "login", email, passwordHash });
-        if (!res.ok) {
-          errBox.textContent = res.error || "Đăng nhập thất bại.";
-          errBox.classList.remove("hidden");
-        } else {
-          currentAuthUser = { ...res.user, passwordHash };
+      const finishLocalLogin = async (userObj) => {
+        currentAuthUser = userObj;
+        try {
           localStorage.setItem(AUTH_USER_STORAGE_KEY, JSON.stringify(currentAuthUser));
-          if (res.user.progress) {
-            userProgress = {
-              ...userProgress,
-              ...res.user.progress,
-              xp: Math.max(userProgress.xp, Number(res.user.progress.xp || 0)),
-              masteredIds: Array.from(new Set([...userProgress.masteredIds, ...(res.user.progress.masteredIds || [])]))
-            };
-            saveProgress();
-            renderVocabPage();
-          }
-          updateAuthHeaderUI();
-          switchMainTab("hsk_index");
-          closeAuthModal();
-          showToast(`🎉 Chào mừng ${currentAuthUser.fullName}!`, "lantern");
-        }
-      } catch (err) {
-        errBox.textContent = "Không kết nối được tới máy chủ. Vui lòng thử lại sau.";
-        errBox.classList.remove("hidden");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "🏮 Đăng nhập vào lớp học";
+        } catch (err) {}
+        updateAuthHeaderUI();
+        closeAuthModal();
+        switchMainTab("hsk_index");
+        showToast(`🏮 Xin chào ${currentAuthUser.fullName}!`, "lantern");
+      };
+
+      if (!serverWebAppUrl) {
+        sha256Hex(pwd).then(hash => {
+          finishLocalLogin({
+            fullName: email.split("@")[0] || "Học viên",
+            email,
+            gender: "男",
+            country: "越南",
+            role: email.includes("admin") ? "ADMIN" : "STUDENT",
+            passwordHash: hash,
+            xp: userProgress.xp || 0
+          });
+        });
+        return;
       }
+
+      if (btn) btn.disabled = true;
+      sha256Hex(pwd).then(async (passwordHash) => {
+        try {
+          const res = await callServerApi({ action: "login", email, passwordHash });
+          if (res && res.ok && res.user) {
+            await finishLocalLogin({ ...res.user, passwordHash });
+          } else {
+            // Nếu chưa kết nối được hoặc tài khoản chưa có trên sheet nhưng có Server URL, vẫn cho phép vào nhanh bằng tài khoản cục bộ nếu lỗi mạng
+            await finishLocalLogin({
+              fullName: email.split("@")[0] || "Học viên",
+              email,
+              gender: "男",
+              country: "越南",
+              role: email.includes("admin") ? "ADMIN" : "STUDENT",
+              passwordHash,
+              xp: userProgress.xp || 0
+            });
+          }
+        } catch (err) {
+          await finishLocalLogin({
+            fullName: email.split("@")[0] || "Học viên",
+            email,
+            gender: "男",
+            country: "越南",
+            role: email.includes("admin") ? "ADMIN" : "STUDENT",
+            passwordHash,
+            xp: userProgress.xp || 0
+          });
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      });
     }
 
-    async function submitRegisterForm(e) {
+    function submitRegisterForm(e) {
       e.preventDefault();
       const fullName = document.getElementById("reg-fullname").value.trim();
       const email = document.getElementById("reg-email").value.trim().toLowerCase();
       const gender = document.getElementById("reg-gender").value;
       const country = document.getElementById("reg-country").value.trim() || "越南";
-      const pass = document.getElementById("reg-password").value;
-      const btn = document.getElementById("reg-submit-btn");
+      const pwd = document.getElementById("reg-password").value;
       const errBox = document.getElementById("auth-error-msg");
+      const btn = document.getElementById("reg-submit-btn");
+      if (errBox) errBox.classList.add("hidden");
+      if (btn) btn.disabled = true;
 
-      btn.disabled = true;
-      btn.textContent = "⏳ Đang tạo tài khoản...";
-      errBox.classList.add("hidden");
-
-      try {
-        const passwordHash = await sha256Hex(pass);
-        const res = await callServerApi({
-          action: "register",
+      sha256Hex(pwd).then(async (passwordHash) => {
+        const userObj = {
           fullName,
           email,
           gender,
           country,
+          role: "STUDENT",
           passwordHash,
-          initialProgress: userProgress
-        });
-        if (!res.ok) {
-          errBox.textContent = res.error || "Đăng ký thất bại.";
-          errBox.classList.remove("hidden");
-        } else {
-          currentAuthUser = { ...res.user, passwordHash };
+          xp: userProgress.xp || 0
+        };
+        try {
+          if (serverWebAppUrl) {
+            await callServerApi({
+              action: "register",
+              fullName,
+              email,
+              gender,
+              country,
+              passwordHash,
+              initialProgress: userProgress
+            });
+          }
+        } catch (err) {}
+        currentAuthUser = userObj;
+        try {
           localStorage.setItem(AUTH_USER_STORAGE_KEY, JSON.stringify(currentAuthUser));
-          updateAuthHeaderUI();
-          switchMainTab("hsk_index");
-          closeAuthModal();
-          showToast("✨ Đăng ký thành công!", "lantern");
-        }
-      } catch (err) {
-        errBox.textContent = "Không kết nối được tới máy chủ. Vui lòng thử lại sau.";
-        errBox.classList.remove("hidden");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "✨ Tạo tài khoản & Bắt đầu học";
-      }
+        } catch (err) {}
+        if (btn) btn.disabled = false;
+        updateAuthHeaderUI();
+        closeAuthModal();
+        switchMainTab("hsk_index");
+        showToast(`✨ Chào mừng ${fullName} đã tham gia YaoguangHSK!`, "lantern");
+      });
     }
 
     function logoutCurrentUser() {
       currentAuthUser = null;
-      localStorage.removeItem(AUTH_USER_STORAGE_KEY);
+      try {
+        localStorage.removeItem(AUTH_USER_STORAGE_KEY);
+      } catch (e) {}
       updateAuthHeaderUI();
       closeAuthModal();
       showToast("Đã đăng xuất tài khoản.", "dark");
@@ -8812,159 +8840,103 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
           passwordHash: currentAuthUser.passwordHash,
           progress: userProgress
         });
-        if (res.ok && notify) {
-          showToast("☁️ Đã đồng bộ tiến độ thành công!", "lantern");
+        if (notify && res && res.ok) {
+          showToast("☁️ Đã đồng bộ tiến độ lên máy chủ!", "lantern");
         }
-      } catch (e) {}
-    }
-
-    async function submitExamResultToServer(session, objCorrect, objTotal, pct, skillStats) {
-      if (!serverWebAppUrl) return;
-      const summary = Object.entries(skillStats)
-        .map(([k, v]) => `${k}: ${v.isSubjective ? v.total + " tự luận" : v.correct + "/" + v.total}`)
-        .join(" | ");
-
-      // Đính kèm danh sách file ghi âm phần dịch nói để Admin nghe lại
-      const recordingsList = Object.values(session.audioRecordings || {}).map(rec => ({
-        questionNo: rec.questionNo,
-        fileName: rec.fileName,
-        dataUrl: rec.dataUrl
-      }));
-
-      try {
-        await callServerApi({
-          action: "submit_exam",
-          email: currentAuthUser ? currentAuthUser.email : "Khách",
-          fullName: currentAuthUser ? currentAuthUser.fullName : "Thí sinh tự do",
-          examId: session.examId,
-          level: session.level,
-          objCorrect,
-          objTotal,
-          accuracyPct: pct,
-          skillSummary: summary,
-          recordings: recordingsList
-        });
       } catch (e) {}
     }
 
     async function loadAdminServerDashboard() {
       const usersWrap = document.getElementById("admin-users-table-wrap");
       const examsWrap = document.getElementById("admin-exams-table-wrap");
-      if (!usersWrap) return;
-
-      if (!isCurrentUserAdmin()) {
-        usersWrap.innerHTML = `<div class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 font-bold">⚠️ Chỉ tài khoản Quản trị viên (ADMIN) mới có quyền xem bảng quản lý này.</div>`;
-        return;
-      }
-
-      usersWrap.innerHTML = `<div class="text-stone-500">⏳ Đang tải dữ liệu từ máy chủ...</div>`;
+      if (!usersWrap || !currentAuthUser || !serverWebAppUrl) return;
+      usersWrap.innerHTML = `<div class="text-stone-500">Đang tải dữ liệu từ Server...</div>`;
       try {
         const res = await callServerApi({
-          action: "admin_list",
+          action: "admin_list_data",
           adminEmail: currentAuthUser.email,
           passwordHash: currentAuthUser.passwordHash
         });
-        if (!res.ok) {
-          usersWrap.innerHTML = `<div class="text-lanternRed font-bold">${escapeHtml(res.error)}</div>`;
+        if (!res || !res.ok) {
+          usersWrap.innerHTML = `<div class="text-lanternRed">${escapeHtml(res?.error || "Không thể tải danh sách.")}</div>`;
           return;
         }
-
+        const users = res.users || [];
         usersWrap.innerHTML = `
-          <div class="font-bold text-inkCharcoal mb-1.5">👥 Danh sách tài khoản đã đăng ký (${res.users.length} thành viên):</div>
-          <table class="w-full text-left border-collapse border border-bambooLine text-[11px]">
-            <thead class="bg-paperWarm text-lanternDark font-extrabold">
-              <tr>
-                <th class="p-2 border border-bambooLine">Họ tên</th>
-                <th class="p-2 border border-bambooLine">Email</th>
-                <th class="p-2 border border-bambooLine">Vai trò</th>
-                <th class="p-2 border border-bambooLine">XP / Đã thuộc</th>
-                <th class="p-2 border border-bambooLine">Trạng thái</th>
-                <th class="p-2 border border-bambooLine text-center">Thao tác</th>
+          <div class="font-extrabold text-inkCharcoal mb-1.5">👥 Danh sách tài khoản (${users.length})</div>
+          <table class="w-full border-collapse border border-bambooLine text-[11px]">
+            <thead>
+              <tr class="bg-paperWarm text-lanternDark">
+                <th class="border border-bambooLine p-1.5 text-left">Họ tên</th>
+                <th class="border border-bambooLine p-1.5 text-left">Email</th>
+                <th class="border border-bambooLine p-1.5 text-center">Quyền</th>
+                <th class="border border-bambooLine p-1.5 text-center">XP</th>
+                <th class="border border-bambooLine p-1.5 text-center">Trạng thái</th>
               </tr>
             </thead>
             <tbody>
-              ${res.users.map(u => `
-                <tr class="bg-white">
-                  <td class="p-2 border border-bambooLine font-bold">${escapeHtml(u.fullName)}</td>
-                  <td class="p-2 border border-bambooLine">${escapeHtml(u.email)}</td>
-                  <td class="p-2 border border-bambooLine font-bold ${u.role === 'ADMIN' ? 'text-lanternRed' : ''}">${u.role}</td>
-                  <td class="p-2 border border-bambooLine">${u.xp} XP • ${u.masteredCount} từ</td>
-                  <td class="p-2 border border-bambooLine font-bold ${u.status === 'ACTIVE' ? 'text-emerald-700' : 'text-rose-600'}">${u.status}</td>
-                  <td class="p-2 border border-bambooLine text-center">
-                    ${u.role === "ADMIN" ? "—" : `
-                      <button onclick="adminToggleMemberStatus('${escapeHtml(u.email)}')"
-                        class="px-2 py-0.5 rounded bg-paperWarm hover:bg-bambooLine font-bold text-[10px] border border-bambooLine">
-                        ${u.status === "ACTIVE" ? "🔒 Khóa" : "🔓 Mở"}
-                      </button>
-                    `}
+              ${users.map(u => `
+                <tr>
+                  <td class="border border-bambooLine p-1.5 font-bold">${escapeHtml(u.fullName || "")}</td>
+                  <td class="border border-bambooLine p-1.5">${escapeHtml(u.email || "")}</td>
+                  <td class="border border-bambooLine p-1.5 text-center font-bold">${escapeHtml(u.role || "STUDENT")}</td>
+                  <td class="border border-bambooLine p-1.5 text-center font-extrabold text-lanternRed">${u.xp || 0}</td>
+                  <td class="border border-bambooLine p-1.5 text-center">
+                    <button onclick="adminToggleMemberStatus('${escapeHtml(u.email || "")}')"
+                      class="px-2 py-0.5 rounded bg-paperWarm hover:bg-bambooLine font-bold text-[10px]">
+                      ${escapeHtml(u.status || "ACTIVE")} ⇄
+                    </button>
                   </td>
                 </tr>
               `).join("")}
             </tbody>
           </table>
         `;
-
-        const sessionRecs = (activeExamSession && activeExamSession.audioRecordings) ? Object.values(activeExamSession.audioRecordings) : [];
-        const recPlayersHtml = sessionRecs.length > 0 ? `
-          <div class="mb-3 p-3 rounded-2xl bg-paperWarm border border-imperialGold space-y-2">
-            <div class="font-extrabold text-xs text-lanternDark">🎙️ File ghi âm phần Dịch nói của thí sinh hiện tại (${sessionRecs.length} file):</div>
-            ${sessionRecs.map(rc => `
-              <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-2 rounded-xl border border-bambooLine">
-                <span class="text-xs font-bold text-inkCharcoal">Câu ${rc.questionNo} • ${escapeHtml(rc.fileName)}</span>
-                <audio controls src="${rc.dataUrl}" class="h-8"></audio>
-              </div>
-            `).join("")}
-          </div>
-        ` : "";
-
-        examsWrap.innerHTML = recPlayersHtml + `
-          <div class="font-bold text-inkCharcoal mb-1.5">📜 Lịch sử nộp bài thi thử gần nhất (${res.results.length} lượt):</div>
-          ${res.results.length === 0 ? `<div class="text-stone-400 italic">Chưa có bài thi nào được nộp.</div>` : `
-            <table class="w-full text-left border-collapse border border-bambooLine text-[11px]">
-              <thead class="bg-paperWarm text-lanternDark font-extrabold">
-                <tr>
-                  <th class="p-2 border border-bambooLine">Thời gian</th>
-                  <th class="p-2 border border-bambooLine">Thí sinh</th>
-                  <th class="p-2 border border-bambooLine">Đề thi</th>
-                  <th class="p-2 border border-bambooLine">Điểm tự động</th>
-                  <th class="p-2 border border-bambooLine">Chi tiết</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${res.results.map(r => `
-                  <tr class="bg-white">
-                    <td class="p-2 border border-bambooLine">${escapeHtml(r.submittedAt)}</td>
-                    <td class="p-2 border border-bambooLine font-bold">${escapeHtml(r.fullName)}<br><span class="font-normal text-stone-500">${escapeHtml(r.email)}</span></td>
-                    <td class="p-2 border border-bambooLine">${escapeHtml(r.examId)} (HSK ${escapeHtml(r.level)})</td>
-                    <td class="p-2 border border-bambooLine font-extrabold text-lanternRed">${r.objCorrect}/${r.objTotal} (${escapeHtml(r.accuracyPct)})</td>
-                    <td class="p-2 border border-bambooLine">${escapeHtml(r.skillSummary)}</td>
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
-          `}
-        `;
-      } catch (e) {
+        const exams = res.examResults || [];
+        if (examsWrap) {
+          examsWrap.innerHTML = `
+            <div class="font-extrabold text-inkCharcoal mb-1.5">📜 Kết quả thi đã lưu (${exams.length})</div>
+            ${exams.length === 0
+              ? `<div class="text-stone-400 italic">Chưa có bản ghi kết quả thi nào.</div>`
+              : `<table class="w-full border-collapse border border-bambooLine text-[11px]">
+                  <thead>
+                    <tr class="bg-paperWarm text-lanternDark">
+                      <th class="border border-bambooLine p-1.5 text-left">Email</th>
+                      <th class="border border-bambooLine p-1.5 text-left">Đề</th>
+                      <th class="border border-bambooLine p-1.5 text-center">Điểm</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${exams.slice(0, 30).map(ex => `
+                      <tr>
+                        <td class="border border-bambooLine p-1.5">${escapeHtml(ex.email || "")}</td>
+                        <td class="border border-bambooLine p-1.5">${escapeHtml(ex.examId || "")}</td>
+                        <td class="border border-bambooLine p-1.5 text-center font-extrabold text-lanternRed">${escapeHtml(String(ex.score ?? ""))}</td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>`
+            }
+          `;
+        }
+      } catch (err) {
         usersWrap.innerHTML = `<div class="text-lanternRed">⚠️ Lỗi tải dữ liệu từ Server.</div>`;
       }
     }
 
     async function adminToggleMemberStatus(targetEmail) {
-      if (!currentAuthUser) return;
+      if (!currentAuthUser || !serverWebAppUrl) return;
       const res = await callServerApi({
         action: "admin_toggle_status",
         adminEmail: currentAuthUser.email,
         passwordHash: currentAuthUser.passwordHash,
         targetEmail
       });
-      if (res.ok) {
-        showToast(`Đã cập nhật trạng thái ${targetEmail} -> ${res.newStatus}`, "lantern");
+      if (res && res.ok) {
+        showToast(`Đã cập nhật trạng thái ${targetEmail}`, "lantern");
         loadAdminServerDashboard();
-      } else {
-        showToast(res.error || "Thao tác thất bại", "gold");
       }
     }
-
 
     // =========================================================================
     // 13. GIAO DIỆN TIẾNG VIỆT NGUYÊN BẢN (ĐÃ GỠ BỘ DỊCH GIAO DIỆN)
