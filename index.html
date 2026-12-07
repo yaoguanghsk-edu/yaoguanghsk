@@ -7327,7 +7327,8 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
 
         const qNo = q.Question_No;
         const savedVal = s.answers[qNo] || "";
-        const rawQText = (q.Question_Text || "").replace(/^[（(]\s*(?:听录音选择正确答案|听录音选择对应的图片\s*[A-F][–\-~][A-F])\s*[）)]$/g, "").trim();
+        const _isHsk3RepeatRaw = (String(s.level || "").trim() === "3" || /^HSK3/i.test(String(s.examId || ""))) && q.Skill === "Nói" && parseInt(String(q.Question_No || "").trim(), 10) >= 71 && parseInt(String(q.Question_No || "").trim(), 10) <= 78;
+        const rawQText = _isHsk3RepeatRaw ? "" : (q.Question_Text || "").replace(/^[（(]\s*(?:听录音选择正确答案|听录音选择对应的图片\s*[A-F][–\-~][A-F])\s*[）)]$/g, "").trim();
         let inputControlHtml = "";
 
         if (q.Question_Type === "TFN") {
@@ -7482,9 +7483,7 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
           const qNumInt = parseInt(nStr, 10);
           {
           const isHsk3RepeatQ = isHsk3Q && qNumInt >= 71 && qNumInt <= 78;
-          const ruleDesc = isHsk3RepeatQ
-            ? `口语第一部分 • 第${nStr}题：听录音后在 10 秒（00:10）内重复句子`
-            : isHsk3Q
+          const ruleDesc = isHsk3Q
             ? (q.Question_Text || "口语作答")
             : (nStr === "85" || nStr === "86")
             ? `翻译第二部分（口译）• 第${nStr}题：听完录音后限时 2 分钟（02:00）口译作答，时间到自动跳转下一题（不可返回）`
@@ -7498,7 +7497,13 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
                     ? "口语第三部分 • 第91题：听完录音后限时 3 分钟（03:00）作答，时间到自动结束考试（不可返回）"
                     : "录音作答（限时3分钟，结束后自动跳转下一题）";
           inputControlHtml = `
-            <div class="pt-2 space-y-2.5" id="speak-recorder-panel-${qNo}">
+            <div class="pt-1 space-y-2.5" id="speak-recorder-panel-${qNo}">
+              ${isHsk3RepeatQ ? `
+              <div class="flex items-center justify-between gap-2">
+                <span id="speak-phase-label-${qNo}" class="text-xs font-extrabold text-lanternDark">🎙️ 录音作答（${formatMMSS(totalSec)}）</span>
+                <div class="font-mono text-base font-black text-lanternRed bg-paperWarm px-3 py-1 rounded-xl border border-lanternRed/40" id="speak-countdown-${qNo}">${formatMMSS(totalSec)}</div>
+              </div>
+              ` : `
               <div class="p-3.5 rounded-2xl bg-paperWarm border border-imperialGold/70 flex flex-wrap items-center justify-between gap-2">
                 <div class="space-y-0.5">
                   <div class="text-xs font-extrabold text-lanternDark">🎙️ ${escapeHtml(ruleDesc)}</div>
@@ -7506,6 +7511,7 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
                 </div>
                 <div class="font-mono text-lg font-black text-lanternRed bg-white px-3 py-1 rounded-xl border border-lanternRed/40" id="speak-countdown-${qNo}">${formatMMSS(totalSec)}</div>
               </div>
+              `}
               <div class="flex flex-wrap items-center gap-2">
                 <button id="speak-start-btn-${qNo}" onclick="startExamSpeakQuestionTimer('${qNo}')"
                   class="px-4 py-2 rounded-xl bg-lanternRed hover:bg-lanternDark text-white text-xs font-extrabold shadow">
@@ -7709,7 +7715,8 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
           }
         } else if (isDirectSpeakTimed) {
           if (!recordingStarted) beginMicrophoneCapture();
-          if (phaseEl) phaseEl.textContent = `第${qNo}题作答计时中（剩余 ${formatMMSS(remainingSec)}，时间到自动跳转下一题）`;
+          const _isHsk3Rep = isCurrentExamHsk3() && parseInt(String(qNo).trim(), 10) >= 71 && parseInt(String(qNo).trim(), 10) <= 78;
+          if (phaseEl) phaseEl.textContent = _isHsk3Rep ? `🎙️ 正在录音（${formatMMSS(remainingSec)}）` : `第${qNo}题作答计时中（剩余 ${formatMMSS(remainingSec)}，时间到自动跳转下一题）`;
         } else if (remainingSec > 120) {
           const readLeft = remainingSec - 120;
           if (phaseEl) phaseEl.textContent = `阶段 1/2：读题准备中（剩余 ${readLeft} 秒后开始录音）`;
