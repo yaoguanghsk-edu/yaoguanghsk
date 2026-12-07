@@ -8480,16 +8480,13 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
       imgEl.style.display = "none";
       const fb = imgEl.nextElementSibling;
       if (fb && fb.classList && fb.classList.contains("img-fallback-note")) {
-        fb.classList.remove("hidden");
-        const pathSpan = fb.querySelector(".fb-actual-path");
-        if (pathSpan) pathSpan.textContent = imgEl.dataset.rawPath || cands[0] || "";
+        fb.classList.add("hidden");
       }
     }
 
     function renderSmartExamImage(rawUrl, altText, clsName) {
       const cands = getImageCandidateUrls(rawUrl);
       if (cands.length === 0) return "";
-      // Prefer relative path without leading slash first so GitHub Pages subpath (/repo/pic/...) works immediately
       const ordered = [...cands].sort((a, b) => (a.startsWith("/") ? 1 : 0) - (b.startsWith("/") ? 1 : 0));
       const joined = escapeHtml(ordered.join("||"));
       const firstSrc = escapeHtml(ordered[0]);
@@ -8500,9 +8497,6 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
         <img src="${firstSrc}" data-raw-path="${safeRaw}" data-fb-list="${joined}" data-fb-step="0"
           alt="${safeAlt}" class="${safeCls}" loading="lazy"
           onerror="handleExamImgError(this)" />
-        <div class="img-fallback-note hidden text-[11px] text-amber-800 bg-amber-100/80 border border-amber-300 rounded-lg px-2 py-1 mt-1 break-all">
-          ⚠️ 无法加载：<code class="fb-actual-path font-mono font-bold">${safeRaw}</code>
-        </div>
       `;
     }
 
