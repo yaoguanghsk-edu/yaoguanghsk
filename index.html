@@ -6638,11 +6638,7 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
           return;
         }
 
-        const qLvl = String(q.Level || "").trim();
-        const qEid = String(q.Exam_ID || "").trim();
-        const isHsk1Level = qLvl === "1" || /^HSK1/i.test(qEid);
-        const isHsk2Level = qLvl === "2" || /^HSK2/i.test(qEid);
-        const isHsk3Level = qLvl === "3" || /^HSK3/i.test(qEid);
+
         const isHsk1Or2 = isHsk1Level || isHsk2Level;
         const isHsk3ReadingPart3Single = isHsk3Level && q.Skill === "Đọc" && partName.includes("第三部分") && !partName.includes("57") && !partName.includes("59") && qNo >= 51 && qNo <= 56;
         const isHsk3WritingPart2All = isHsk3Level && q.Skill === "Viết" && partName.includes("第二部分");
