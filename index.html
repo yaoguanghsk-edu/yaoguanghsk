@@ -6597,17 +6597,34 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
       let current = null;
       let pendingPartExample = null;
       let pendingPartName = "";
+      let pendingPartSkill = "";
 
       qs.forEach((q, idx) => {
-        const partName = String(q.Part || q.Skill || "").trim();
-        if (partName !== pendingPartName) {
-          pendingPartExample = null;
-          pendingPartName = partName;
+        const qLvl = String(q.Level || "").trim();
+        const qEid = String(q.Exam_ID || "").trim();
+        const isHsk1Level = qLvl === "1" || /^HSK1/i.test(qEid);
+        const isHsk2Level = qLvl === "2" || /^HSK2/i.test(qEid);
+        const isHsk3Level = qLvl === "3" || /^HSK3/i.test(qEid);
+        const qNo = parseInt(q.Question_No, 10) || (idx + 1);
+
+        let partName = String(q.Part || "").trim();
+        if (isHsk3Level && q.Skill === "Nói") {
+          if (qNo >= 71 && qNo <= 78) partName = "口语 - 第一部分（听后重复）";
+          else if (qNo >= 79 && qNo <= 83) partName = "口语 - 第二部分（看图说话）";
+          else if (qNo === 84 || qNo === 85) partName = "口语 - 第三部分（回答问题）";
+          else if (!partName) partName = "口语";
+        } else if (!partName) {
+          partName = String(q.Skill || "").trim();
         }
 
-        const isEx = isExamExampleRow(q);
-        const qNo = parseInt(q.Question_No, 10) || (idx + 1);
-        const cleanPassage = cleanExamField(q.Passage);
+        const qSkill = String(q.Skill || "").trim();
+        if (partName !== pendingPartName || qSkill !== pendingPartSkill) {
+          pendingPartExample = null;
+          pendingPartName = partName;
+          pendingPartSkill = qSkill;
+        }
+
+        const isEx = isExamExampleRow(q);ge = cleanExamField(q.Passage);
         const cleanMedia = cleanExamField(q.Media_URL);
         const hasNewPassage = cleanPassage.length > 0;
 
@@ -6969,8 +6986,15 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
         "SPEAK": "请按题目要求进行口头作答（每题共3分钟：1分钟读题，2分钟录音作答）。"
       };
       let customPartHint = partInstructionMap[realFirstQ.Question_Type] || "请完成以下试题。";
+      const isHsk3Cur = String(s.level || "").trim() === "3" || /^HSK3/i.test(String(s.examId || ""));
       if (isHsk2Cur && cluster.part.includes("书写") && cluster.part.includes("第一部分")) {
         customPartHint = "请选择正确的笔画或部件（A–F），补全词语中的缺笔汉字。";
+      } else if (isHsk3Cur && stage.skill === "Nói") {
+        const firstQNum = parseInt(String(realFirstQ.Question_No || ""), 10);
+        if (firstQNum >= 71 && firstQNum <= 78) customPartHint = "请听录音并重复句子（每题10秒）。";
+        else if (firstQNum >= 79 && firstQNum <= 83) customPartHint = "请根据图片内容说一两句话（每题15秒）。";
+        else if (firstQNum === 84 || firstQNum === 85) customPartHint = "请按题目要求准备并口头作答（准备3分钟，回答1.5分钟）。";
+        else customPartHint = "请按题目要求进行口头作答。";
       }
       document.getElementById("exam-cluster-instruction").textContent =
         `${cluster.part}：${customPartHint}`;
