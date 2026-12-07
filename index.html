@@ -6624,7 +6624,8 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
           pendingPartSkill = qSkill;
         }
 
-        const isEx = isExamExampleRow(q);ge = cleanExamField(q.Passage);
+        const isEx = isExamExampleRow(q);
+        const cleanPassage = cleanExamField(q.Passage);
         const cleanMedia = cleanExamField(q.Media_URL);
         const hasNewPassage = cleanPassage.length > 0;
 
