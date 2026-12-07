@@ -6336,22 +6336,28 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
       return `<div class="flex justify-center py-0.5">${leftBox}</div>`;
     }
 
-    function cleanExamExamplePrompt(rawText, exAns) {
+    function renderHsk3ExampleRubyHtml(rawText, exAns) {
       let txt = String(rawText || "").trim();
       const lines = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       if (lines.length > 1 && exAns && lines[lines.length - 1].toUpperCase() === exAns.toUpperCase()) {
         lines.pop();
         txt = lines.join("\n");
       }
-      // For HSK 3 Writing Part 1 example: "咱们一会儿（ dǎ → 打 ）车回家吧。"
-      // Keep only the Hanzi character inside parentheses and show pinyin directly above it!
       const mArrow = txt.match(/^(.*?)[（(]\s*([a-zA-ZāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüÜ]+)\s*(?:→|->|➡)\s*([\u4e00-\u9fff]+)\s*[）)](.*)$/);
-      if (mArrow) {
-        const prefix = mArrow[1];
-        const py = mArrow[2];
-        const hz = mArrow[3];
-        const suffix = mArrow[4];
-        return `<span class="font-hanzi inline-flex flex-wrap items-end leading-normal">${escapeHtml(prefix)}<span class="inline-flex flex-col items-center mx-0.5 align-bottom"><span class="text-[11px] sm:text-xs font-sans font-bold text-lanternRed leading-none mb-0.5">${escapeHtml(py)}</span><span class="px-1.5 py-0.2 rounded bg-emerald-100/80 border border-emerald-400 text-emerald-900 font-black leading-snug">（ ${escapeHtml(hz)} ）</span></span>${escapeHtml(suffix)}</span>`;
+      if (!mArrow) return null;
+      const prefix = mArrow[1];
+      const py = mArrow[2];
+      const hz = mArrow[3];
+      const suffix = mArrow[4];
+      return `<span class="font-hanzi inline-flex flex-wrap items-end leading-normal text-inkCharcoal">${escapeHtml(prefix)}<span class="inline-flex flex-col items-center mx-0.5 align-bottom"><span class="text-[11px] sm:text-xs font-sans font-semibold text-stone-500 leading-none mb-0.5">${escapeHtml(py)}</span><span class="font-bold text-inkCharcoal leading-snug">（ ${escapeHtml(hz)} ）</span></span>${escapeHtml(suffix)}</span>`;
+    }
+
+    function cleanExamExamplePrompt(rawText, exAns) {
+      let txt = String(rawText || "").trim();
+      const lines = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (lines.length > 1 && exAns && lines[lines.length - 1].toUpperCase() === exAns.toUpperCase()) {
+        lines.pop();
+        txt = lines.join("\n");
       }
       return cleanHsk2FillPinyinPrompt(txt);
     }
@@ -6364,7 +6370,7 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
       const py = m[2];
       const suffix = m[3];
       const previewChar = (savedVal || "").trim();
-      return `<span class="font-hanzi inline-flex flex-wrap items-end leading-normal">${escapeHtml(prefix)}<span class="inline-flex flex-col items-center mx-1 align-bottom"><span class="text-[11px] sm:text-xs font-sans font-extrabold text-lanternRed leading-none mb-0.5">${escapeHtml(py)}</span><span class="px-2 py-0.2 rounded-md border-2 border-dashed border-lanternRed/60 bg-white text-lanternDark font-black min-w-[44px] text-center leading-snug">${previewChar ? escapeHtml(previewChar) : "（　）"}</span></span>${escapeHtml(suffix)}</span>`;
+      return `<span class="font-hanzi inline-flex flex-wrap items-end leading-normal text-inkCharcoal">${escapeHtml(prefix)}<span class="inline-flex flex-col items-center mx-0.5 align-bottom"><span class="text-[11px] sm:text-xs font-sans font-semibold text-stone-500 leading-none mb-0.5">${escapeHtml(py)}</span><span class="font-bold text-inkCharcoal text-center leading-snug">（${previewChar ? escapeHtml(previewChar) : "　"}）</span></span>${escapeHtml(suffix)}</span>`;
     }
 
         function cleanHsk2FillPinyinPrompt(rawText) {
@@ -6623,7 +6629,8 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
         const isHsk1Or2 = isHsk1Level || isHsk2Level;
         const isHsk3ReadingPart3Single = isHsk3Level && q.Skill === "Đọc" && partName.includes("第三部分") && !partName.includes("57") && !partName.includes("59") && qNo >= 51 && qNo <= 56;
         const isHsk3WritingPart2All = isHsk3Level && q.Skill === "Viết" && partName.includes("第二部分");
-        const isPerQuestionPassage = ((isHsk1Level || isHsk2Level) && q.Skill === "Đọc" && partName.includes("第四部分")) || isHsk3ReadingPart3Single || isHsk3WritingPart2All;
+        const isHsk3SpeakingPart2All = isHsk3Level && q.Skill === "Nói" && (partName.includes("第二部分") || (qNo >= 79 && qNo <= 83));
+        const isPerQuestionPassage = ((isHsk1Level || isHsk2Level) && q.Skill === "Đọc" && partName.includes("第四部分")) || isHsk3ReadingPart3Single || isHsk3WritingPart2All || isHsk3SpeakingPart2All;
 
         let startNew = false;
         if (!current) {
@@ -6651,8 +6658,8 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
           }
         } else if (q.Skill === "Viết" && (isHsk2Level || isHsk3Level)) {
           startNew = false;
-        } else if (q.Skill === "Nói" && isHsk3Level && partName.includes("第一部分")) {
-          // Keep HSK 3 Speaking Part 1 (71-78: 听后重复) together in 1 cluster
+        } else if (q.Skill === "Nói" && isHsk3Level && (partName.includes("第一部分") || isHsk3SpeakingPart2All)) {
+          // Keep HSK 3 Speaking Part 1 (71-78) in 1 cluster, and Part 2 (79-83: 看图说话) together in 1 scrollable frame
           startNew = false;
         } else {
           startNew = true;
@@ -6707,7 +6714,7 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
       const n = String(qNo || "").trim();
       if (isCurrentExamHsk3()) {
         const num = parseInt(n, 10);
-        if (num >= 71 && num <= 78) return 80;  // 8 câu nghe lặp lại (mỗi câu 10s = 80s tổng cụm 71-78)
+        if (num >= 71 && num <= 78) return 10;  // 8 câu nghe lặp lại (mỗi câu 10s)
         if (num >= 79 && num <= 83) return 15;  // Nhìn hình nói (15s / câu)
         if (num === 84 || num === 85) return 270; // Trả lời câu hỏi (3 phút chuẩn bị + 1.5 phút trả lời = 270s)
       }
@@ -7312,7 +7319,7 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
                 ${exAns ? `<span class="text-xs font-extrabold text-emerald-700">标准答案：${escapeHtml(exAns)} ✓</span>` : ""}
               </div>
               ${exOwnPassage ? `<div class="p-2.5 rounded-xl bg-white/80 border border-amber-300/70 space-y-1">${renderPassageContentWithImages(exOwnPassage, false, fClass)}</div>` : ""}
-              ${exRawText ? `<div class="${fClass} font-bold text-inkCharcoal space-y-1">${renderHsk2MissingStrokeCard(exRawText, true) || formatHanziFirstHtml(cleanExamExamplePrompt(exRawText, exAns))}</div>` : ""}
+              ${exRawText ? `<div class="${fClass} font-bold text-inkCharcoal space-y-1">${renderHsk2MissingStrokeCard(exRawText, true) || renderHsk3ExampleRubyHtml(exRawText, exAns) || formatHanziFirstHtml(cleanExamExamplePrompt(exRawText, exAns))}</div>` : ""}
               ${exOpts.length > 0 ? exGridHtml : ""}
             </div>
           `;
@@ -7473,14 +7480,11 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
           const nStr = String(qNo).trim();
           const isHsk3Q = String(s.level || "").trim() === "3" || /^HSK3/i.test(String(s.examId || ""));
           const qNumInt = parseInt(nStr, 10);
-          if (isHsk3Q && qNumInt >= 72 && qNumInt <= 78) {
-            inputControlHtml = `
-              <div class="text-xs font-bold text-stone-600 bg-paperWarm/70 px-3 py-2 rounded-xl border border-bambooLine">
-                🎧 听录音后逐句重复作答（本部分第71–78题统一连续录音，完成后自动进入第二部分看图说话）
-              </div>
-            `;
-          } else {
-          const ruleDesc = isHsk3Q
+          {
+          const isHsk3RepeatQ = isHsk3Q && qNumInt >= 71 && qNumInt <= 78;
+          const ruleDesc = isHsk3RepeatQ
+            ? `口语第一部分 • 第${nStr}题：听录音后在 10 秒（00:10）内重复句子`
+            : isHsk3Q
             ? (q.Question_Text || "口语作答")
             : (nStr === "85" || nStr === "86")
             ? `翻译第二部分（口译）• 第${nStr}题：听完录音后限时 2 分钟（02:00）口译作答，时间到自动跳转下一题（不可返回）`
@@ -7518,6 +7522,7 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
               <div id="speak-preview-wrap-${qNo}" class="${recMeta && recMeta.dataUrl ? '' : 'hidden'} pt-1">
                 <audio id="speak-preview-audio-${qNo}" controls src="${recMeta && recMeta.dataUrl ? recMeta.dataUrl : ''}" class="w-full h-9"></audio>
               </div>
+              ${isHsk3RepeatQ ? "" : `
               <div class="pt-1 space-y-1">
                 <div class="flex items-center justify-between text-[11px] font-bold text-stone-600">
                   <span>✍️ 口语草稿/打草稿框（仅辅助构思，切题后自动清空刷新）</span>
@@ -7528,6 +7533,7 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
                   placeholder="在此快速记关键词、提纲或口译草稿（转入下一题时自动刷新清空）..."
                   class="w-full p-2.5 rounded-xl bg-white border border-bambooLine focus:border-lanternRed font-hanzi text-sm text-inkCharcoal focus:outline-none"></textarea>
               </div>
+              `}
             </div>
           `;
           }
