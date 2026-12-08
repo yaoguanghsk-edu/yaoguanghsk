@@ -7646,7 +7646,8 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
       `;
       qContainer.scrollTop = 0;
 
-      const autoSpeakQ = cluster.questions.find(qq => qq.Question_Type === "SPEAK" && isSpeakingLockedQuestion(qq.Question_No));
+      const autoSpeakQ = cluster.questions.find(qq => qq.Question_Type === "SPEAK" && isSpeakingLockedQuestion(qq.Question_No) && !hasCompletedSpeakingQuestion(qq.Question_No))
+        || cluster.questions.find(qq => qq.Question_Type === "SPEAK" && isSpeakingLockedQuestion(qq.Question_No));
       if (autoSpeakQ) {
         const qKey = String(autoSpeakQ.Question_No).trim();
         if (!hasCompletedSpeakingQuestion(qKey)) {
@@ -7804,19 +7805,28 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
         remainingSec--;
         updateSpeakHud();
         if (remainingSec <= 0) {
-          if (isCurrentExamHsk3() && String(qNo).trim() === "71") {
-            for (let k = 71; k <= 78; k++) markSpeakingQuestionDone(String(k));
-          } else {
-            markSpeakingQuestionDone(qNo);
+          const curKey = String(qNo).trim();
+          markSpeakingQuestionDone(curKey);
+          if (!(activeExamSession.answers[curKey] || "").trim()) {
+            setExamAnswer(curKey, `[已完成第${curKey}题口语作答]`, true);
           }
-          if (!(activeExamSession.answers[qNo] || "").trim()) {
-            setExamAnswer(qNo, `[已完成第${qNo}题口语作答]`, true);
-          }
-          clearSpeakScratchpadForQuestion(qNo, true);
+          clearSpeakScratchpadForQuestion(curKey, true);
           stopSpeakQuestionTimerAndRecorder();
           setTimeout(() => {
             if (!activeExamSession || activeExamSession.finished) return;
             const st = activeExamSession.stages[activeExamSession.stageIdx];
+            const curCl = st && st.clusters[activeExamSession.clusterIdx];
+            const nextInCluster = curCl && curCl.questions.find(qq => qq.Question_Type === "SPEAK" && isSpeakingLockedQuestion(qq.Question_No) && !hasCompletedSpeakingQuestion(qq.Question_No));
+            if (nextInCluster) {
+              const nextNo = String(nextInCluster.Question_No).trim();
+              const nextPanel = document.getElementById(`speak-recorder-panel-${nextNo}`);
+              if (nextPanel && nextPanel.parentElement) {
+                nextPanel.parentElement.scrollIntoView({ behavior: "smooth", block: "center" });
+              }
+              showToast(`✓ 已完成第${curKey}题，继续第${nextNo}题...`, "lantern");
+              startExamSpeakQuestionTimer(nextNo);
+              return;
+            }
             const isLastCl = st && activeExamSession.clusterIdx >= st.clusters.length - 1;
             const isLastSt = activeExamSession.stageIdx >= activeExamSession.stages.length - 1;
             if (isLastCl && isLastSt) {
@@ -7840,18 +7850,31 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
     function finishSpeakQuestionEarly(qNo) {
       if (!activeExamSession) return;
       const key = String(qNo || "").trim();
-      if (isCurrentExamHsk3() && key === "71") {
-        for (let k = 71; k <= 78; k++) markSpeakingQuestionDone(String(k));
-      } else {
-        markSpeakingQuestionDone(key);
-      }
+      markSpeakingQuestionDone(key);
       if (!(activeExamSession.answers[key] || "").trim()) {
         setExamAnswer(key, `[已完成第${key}题口语作答]`, true);
       }
       stopSpeakQuestionTimerAndRecorder();
       clearSpeakScratchpadForQuestion(key, true);
-      showToast(`✓ 已结束第${key}题录音，正在进入下一题...`, "lantern");
-      setTimeout(() => navigateExamCluster(1), 450);
+      const st = activeExamSession.stages[activeExamSession.stageIdx];
+      const curCl = st && st.clusters[activeExamSession.clusterIdx];
+      const nextInCluster = curCl && curCl.questions.find(qq => qq.Question_Type === "SPEAK" && isSpeakingLockedQuestion(qq.Question_No) && !hasCompletedSpeakingQuestion(qq.Question_No));
+      if (nextInCluster) {
+        const nextNo = String(nextInCluster.Question_No).trim();
+        showToast(`✓ 已结束第${key}题录音，自动进入第${nextNo}题...`, "lantern");
+        const nextPanel = document.getElementById(`speak-recorder-panel-${nextNo}`);
+        if (nextPanel && nextPanel.parentElement) {
+          nextPanel.parentElement.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        setTimeout(() => {
+          if (activeExamSession && !activeExamSession.finished && !hasCompletedSpeakingQuestion(nextNo)) {
+            startExamSpeakQuestionTimer(nextNo);
+          }
+        }, 450);
+      } else {
+        showToast(`✓ 已结束第${key}题录音，正在进入下一部分...`, "lantern");
+        setTimeout(() => navigateExamCluster(1), 450);
+      }
     }
 
     function setExamAnswer(qNo, val, silent = false) {
@@ -7954,6 +7977,15 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
           if (delta < 0 && nextCl.questions.some(q => isSpeakingLockedQuestion(q.Question_No) && hasCompletedSpeakingQuestion(q.Question_No))) {
             return;
           }
+        }
+      }
+
+      if (!isAdminCheck && delta > 0 && curCluster) {
+        const nextUnfinishedInCluster = curCluster.questions.find(qq => qq.Question_Type === "SPEAK" && isSpeakingLockedQuestion(qq.Question_No) && !hasCompletedSpeakingQuestion(qq.Question_No));
+        if (nextUnfinishedInCluster) {
+          const curActiveKey = String(activeRecordingQNo || nextUnfinishedInCluster.Question_No).trim();
+          finishSpeakQuestionEarly(curActiveKey);
+          return;
         }
       }
 
