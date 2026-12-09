@@ -399,7 +399,7 @@
         </button>
         <button onclick="switchMainTab('games')" class="scroll-card rounded-3xl p-6 text-left hover:scale-[1.01] transition space-y-2 border-2 border-imperialGold/70">
           <div class="text-3xl">🏮</div>
-          <div class="text-lg font-extrabold text-inkCharcoal"><span>Đấu Trường 9 Trò Chơi Hán Ngữ</span></div>
+          <div class="text-lg font-extrabold text-inkCharcoal"><span>Đấu Trường 10 Trò Chơi Hán Ngữ</span></div>
           <p class="text-xs text-stone-600">Chém hoa quả, Đập chuột, Bắn gà không gian, Đố đèn lồng thính âm, Trúc giản xếp câu, Mạt chược, Trấn thủ ải quan, Long môn, Tiểu Phu Cứu Công Chúa.</p>
         </button>
       </div>
@@ -482,7 +482,7 @@
         <div class="bg-gradient-to-r from-lanternDark via-lanternRed to-lanternDark text-paper p-4 sm:p-5 rounded-3xl border-2 border-imperialGold/70 flex flex-wrap items-center justify-between gap-3 shadow-md">
           <div>
             <h2 class="text-base sm:text-lg font-extrabold text-amber-200 flex items-center gap-2">
-              <span>🏮</span> Đấu Trường Hán Ngữ Yaoguang (9 Trò Chơi Tương Tác)
+              <span>🏮</span> Đấu Trường Hán Ngữ Yaoguang (10 Trò Chơi Tương Tác)
             </h2>
             <p class="text-xs text-amber-100/90 mt-0.5">
               Dữ liệu trò chơi tự động lấy theo Cấp độ & Nhóm 50 từ bạn đang chọn ở thanh lọc phía trên!
@@ -796,7 +796,7 @@
 
       <div class="scroll-card rounded-3xl p-5 space-y-4">
         <h3 class="font-extrabold text-base text-inkCharcoal flex items-center gap-2">
-          <i class="fa-solid fa-trophy text-imperialGold"></i> Bảng Kỷ Lục 9 Trò Chơi Hán Ngữ
+          <i class="fa-solid fa-trophy text-imperialGold"></i> Bảng Kỷ Lục 10 Trò Chơi Hán Ngữ
         </h3>
         <div id="game-highscores-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <!-- Populated by JS -->
@@ -1310,24 +1310,1762 @@
     }
 
     const FALLBACK_VOCAB = [
-      { id: "HSK 1_1", level: "HSK 1", stt: "1", hanzi: "爱", pinyin: "ài", pos: "Động từ", meaning: "Yêu, thích", example: "妈妈，我爱你。", examplePinyin: "Māma, wǒ ài nǐ.", exampleMeaning: "Mẹ ơi, con yêu mẹ." },
-      { id: "HSK 1_2", level: "HSK 1", stt: "2", hanzi: "爱好", pinyin: "àihào", pos: "Danh từ", meaning: "Sở thích", example: "我的爱好是看书。", examplePinyin: "Wǒ de àihào shì kàn shū.", exampleMeaning: "Sở thích của tôi là đọc sách." },
-      { id: "HSK 1_3", level: "HSK 1", stt: "3", hanzi: "爸爸", pinyin: "bàba", pos: "Danh từ", meaning: "Bố, cha", example: "我爸爸是医生。", examplePinyin: "Wǒ bàba shì yīshēng.", exampleMeaning: "Bố tôi là bác sĩ." },
-      { id: "HSK 1_4", level: "HSK 1", stt: "4", hanzi: "杯子", pinyin: "bēizi", pos: "Danh từ", meaning: "Cái cốc, cái ly", example: "桌子上有三个杯子。", examplePinyin: "Zhuōzi shàng yǒu sān gè bēizi.", exampleMeaning: "Trên bàn có ba cái cốc." },
-      { id: "HSK 1_5", level: "HSK 1", stt: "5", hanzi: "北京", pinyin: "Běijīng", pos: "Danh từ", meaning: "Thủ đô Bắc Kinh", example: "我明年想去北京旅游。", examplePinyin: "Wǒ míngnián xiǎng qù Běijīng lǚyóu.", exampleMeaning: "Năm sau tôi muốn đi Bắc Kinh du lịch." },
-      { id: "HSK 1_6", level: "HSK 1", stt: "6", hanzi: "茶", pinyin: "chá", pos: "Danh từ", meaning: "Trà, chè", example: "中国人很喜欢喝茶。", examplePinyin: "Zhōngguó rén hěn xǐhuan hē chá.", exampleMeaning: "Người Trung Quốc rất thích uống trà." },
-      { id: "HSK 1_7", level: "HSK 1", stt: "7", hanzi: "电脑", pinyin: "diànnǎo", pos: "Danh từ", meaning: "Máy vi tính", example: "哥哥买了一台新电脑。", examplePinyin: "Gēge mǎi le yì tái xīn diànnǎo.", exampleMeaning: "Anh trai đã mua một chiếc máy tính mới." },
-      { id: "HSK 1_8", level: "HSK 1", stt: "8", hanzi: "高兴", pinyin: "gāoxìng", pos: "Tính từ", meaning: "Vui mừng, phấn khởi", example: "认识你我很高兴。", examplePinyin: "Rènshi nǐ wǒ hěn gāoxìng.", exampleMeaning: "Quen biết bạn tôi rất vui." },
-      { id: "HSK 1_9", level: "HSK 1", stt: "9", hanzi: "汉语", pinyin: "Hànyǔ", pos: "Danh từ", meaning: "Tiếng Hán, tiếng Trung", example: "我觉得学习汉语很有意思。", examplePinyin: "Wǒ juéde xuéxí Hànyǔ hěn yǒu yìsi.", exampleMeaning: "Tôi cảm thấy học tiếng Hán rất thú vị." },
-      { id: "HSK 1_10", level: "HSK 1", stt: "10", hanzi: "朋友", pinyin: "péngyou", pos: "Danh từ", meaning: "Bạn bè", example: "她是我最好的朋友。", examplePinyin: "Tā shì wǒ zuì hǎo de péngyou.", exampleMeaning: "Cô ấy là người bạn tốt nhất của tôi." },
-      { id: "HSK 2_1", level: "HSK 2", stt: "1", hanzi: "帮助", pinyin: "bāngzhù", pos: "Động từ", meaning: "Giúp đỡ, tương trợ", example: "老师经常帮助我们学习。", examplePinyin: "Lǎoshī jīngcháng bāngzhù wǒmen xuéxí.", exampleMeaning: "Thầy giáo thường xuyên giúp đỡ chúng tôi học tập." },
-      { id: "HSK 2_2", level: "HSK 2", stt: "2", hanzi: "准备", pinyin: "zhǔnbèi", pos: "Động từ", meaning: "Chuẩn bị", example: "我正在准备明天的考试。", examplePinyin: "Wǒ zhèngzài zhǔnbèi míngtiān de kǎoshì.", exampleMeaning: "Tôi đang chuẩn bị cho kỳ thi ngày mai." },
-      { id: "HSK 3_1", level: "HSK 3", stt: "1", hanzi: "环境", pinyin: "huánjìng", pos: "Danh từ", meaning: "Môi trường, hoàn cảnh", example: "我们应该保护自然环境。", examplePinyin: "Wǒmen yīnggāi bǎohù zìrán huánjìng.", exampleMeaning: "Chúng ta nên bảo vệ môi trường tự nhiên." },
-      { id: "HSK 7-9_1", level: "HSK 7-9", stt: "1", hanzi: "战略", pinyin: "zhànlüè", pos: "Danh từ", meaning: "Chiến lược", example: "", examplePinyin: "", exampleMeaning: "" },
-      { id: "HSK 7-9_2", level: "HSK 7-9", stt: "2", hanzi: "协调", pinyin: "xiétiáo", pos: "Động từ", meaning: "Điều phối, phối hợp nhịp nhàng", example: "", examplePinyin: "", exampleMeaning: "" },
-      { id: "HSK 7-9_3", level: "HSK 7-9", stt: "3", hanzi: "实事求是", pinyin: "shíshì-qiúshì", pos: "Thành ngữ", meaning: "Thực sự cầu thị, tôn trọng sự thật", example: "", examplePinyin: "", exampleMeaning: "" },
-      { id: "HSK 7-9_4", level: "HSK 7-9", stt: "4", hanzi: "严谨", pinyin: "yánjǐn", pos: "Tính từ", meaning: "Nghiêm ngặt, chặt chẽ, cẩn trọng", example: "", examplePinyin: "", exampleMeaning: "" }
-    ].map(w => ensureCompleteExample({ ...w, primaryHanzi: w.hanzi.split("|")[0].trim() }));
+      {
+            "id": "HSK 1_1",
+            "level": "HSK 1",
+            "stt": "1",
+            "hanzi": "爱",
+            "primaryHanzi": "爱",
+            "pinyin": "ài",
+            "pos": "Động từ",
+            "meaning": "Yêu, thích",
+            "example": "妈妈，我爱你。",
+            "examplePinyin": "Māma, wǒ ài nǐ.",
+            "exampleMeaning": "Mẹ ơi, con yêu mẹ.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_2",
+            "level": "HSK 1",
+            "stt": "2",
+            "hanzi": "爱好",
+            "primaryHanzi": "爱好",
+            "pinyin": "àihào",
+            "pos": "Danh từ",
+            "meaning": "Sở thích",
+            "example": "我的爱好是看书。",
+            "examplePinyin": "Wǒ de àihào shì kàn shū.",
+            "exampleMeaning": "Sở thích của tôi là đọc sách.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_3",
+            "level": "HSK 1",
+            "stt": "3",
+            "hanzi": "爸爸",
+            "primaryHanzi": "爸爸",
+            "pinyin": "bàba",
+            "pos": "Danh từ",
+            "meaning": "Bố, cha",
+            "example": "我爸爸是医生。",
+            "examplePinyin": "Wǒ bàba shì yīshēng.",
+            "exampleMeaning": "Bố tôi là bác sĩ.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_4",
+            "level": "HSK 1",
+            "stt": "4",
+            "hanzi": "杯子",
+            "primaryHanzi": "杯子",
+            "pinyin": "bēizi",
+            "pos": "Danh từ",
+            "meaning": "Cái cốc, cái ly",
+            "example": "桌子上有三个杯子。",
+            "examplePinyin": "Zhuōzi shàng yǒu sān gè bēizi.",
+            "exampleMeaning": "Trên bàn có ba cái cốc.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_5",
+            "level": "HSK 1",
+            "stt": "5",
+            "hanzi": "北京",
+            "primaryHanzi": "北京",
+            "pinyin": "Běijīng",
+            "pos": "Danh từ",
+            "meaning": "Thủ đô Bắc Kinh",
+            "example": "我明年想去北京旅游。",
+            "examplePinyin": "Wǒ míngnián xiǎng qù Běijīng lǚyóu.",
+            "exampleMeaning": "Năm sau tôi muốn đi Bắc Kinh du lịch.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_6",
+            "level": "HSK 1",
+            "stt": "6",
+            "hanzi": "本",
+            "primaryHanzi": "本",
+            "pinyin": "běn",
+            "pos": "Lượng từ",
+            "meaning": "Quyển, cuốn",
+            "example": "这本书很有意思。",
+            "examplePinyin": "Zhè běn shū hěn yǒu yìsi.",
+            "exampleMeaning": "Quyển sách này rất thú vị.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_7",
+            "level": "HSK 1",
+            "stt": "7",
+            "hanzi": "不客气",
+            "primaryHanzi": "不客气",
+            "pinyin": "bú kèqi",
+            "pos": "Cụm từ",
+            "meaning": "Đừng khách sáo",
+            "example": "“谢谢你。”“不客气。”",
+            "examplePinyin": "“Xièxie nǐ.” “Bú kèqi.”",
+            "exampleMeaning": "“Cảm ơn bạn.” “Đừng khách sáo.”",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_8",
+            "level": "HSK 1",
+            "stt": "8",
+            "hanzi": "菜",
+            "primaryHanzi": "菜",
+            "pinyin": "cài",
+            "pos": "Danh từ",
+            "meaning": "Món ăn, rau",
+            "example": "今天的菜很好吃。",
+            "examplePinyin": "Jīntiān de cài hěn hǎochī.",
+            "exampleMeaning": "Món ăn hôm nay rất ngon.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_9",
+            "level": "HSK 1",
+            "stt": "9",
+            "hanzi": "茶",
+            "primaryHanzi": "茶",
+            "pinyin": "chá",
+            "pos": "Danh từ",
+            "meaning": "Trà, chè",
+            "example": "中国人很喜欢喝茶。",
+            "examplePinyin": "Zhōngguó rén hěn xǐhuan hē chá.",
+            "exampleMeaning": "Người Trung Quốc rất thích uống trà.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_10",
+            "level": "HSK 1",
+            "stt": "10",
+            "hanzi": "吃",
+            "primaryHanzi": "吃",
+            "pinyin": "chī",
+            "pos": "Động từ",
+            "meaning": "Ăn",
+            "example": "你晚上想吃什么？",
+            "examplePinyin": "Nǐ wǎnshang xiǎng chī shénme?",
+            "exampleMeaning": "Tối nay bạn muốn ăn gì?",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_11",
+            "level": "HSK 1",
+            "stt": "11",
+            "hanzi": "出租车",
+            "primaryHanzi": "出租车",
+            "pinyin": "chūzūchē",
+            "pos": "Danh từ",
+            "meaning": "Xe taxi",
+            "example": "我们坐出租车去火车站。",
+            "examplePinyin": "Wǒmen zuò chūzūchē qù huǒchēzhàn.",
+            "exampleMeaning": "Chúng ta đi taxi ra ga tàu hỏa.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_12",
+            "level": "HSK 1",
+            "stt": "12",
+            "hanzi": "打电话",
+            "primaryHanzi": "打电话",
+            "pinyin": "dǎ diànhuà",
+            "pos": "Động từ",
+            "meaning": "Gọi điện thoại",
+            "example": "他正在给朋友打电话。",
+            "examplePinyin": "Tā zhèngzài gěi péngyou dǎ diànhuà.",
+            "exampleMeaning": "Anh ấy đang gọi điện cho bạn.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_13",
+            "level": "HSK 1",
+            "stt": "13",
+            "hanzi": "大",
+            "primaryHanzi": "大",
+            "pinyin": "dà",
+            "pos": "Tính từ",
+            "meaning": "To, lớn",
+            "example": "这个房间很大。",
+            "examplePinyin": "Zhège fángjiān hěn dà.",
+            "exampleMeaning": "Căn phòng này rất rộng lớn.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_14",
+            "level": "HSK 1",
+            "stt": "14",
+            "hanzi": "电脑",
+            "primaryHanzi": "电脑",
+            "pinyin": "diànnǎo",
+            "pos": "Danh từ",
+            "meaning": "Máy vi tính",
+            "example": "哥哥买了一台新电脑。",
+            "examplePinyin": "Gēge mǎi le yì tái xīn diànnǎo.",
+            "exampleMeaning": "Anh trai đã mua một chiếc máy tính mới.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_15",
+            "level": "HSK 1",
+            "stt": "15",
+            "hanzi": "电视",
+            "primaryHanzi": "电视",
+            "pinyin": "diànshì",
+            "pos": "Danh từ",
+            "meaning": "Ti vi",
+            "example": "爸爸喜欢看电视新闻。",
+            "examplePinyin": "Bàba xǐhuan kàn diànshì xīnwén.",
+            "exampleMeaning": "Bố thích xem bản tin ti vi.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_16",
+            "level": "HSK 1",
+            "stt": "16",
+            "hanzi": "电影",
+            "primaryHanzi": "电影",
+            "pinyin": "diànyǐng",
+            "pos": "Danh từ",
+            "meaning": "Phim, điện ảnh",
+            "example": "我们周末一起去看电影。",
+            "examplePinyin": "Wǒmen zhōumò yìqǐ qù kàn diànyǐng.",
+            "exampleMeaning": "Cuối tuần chúng ta cùng đi xem phim.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_17",
+            "level": "HSK 1",
+            "stt": "17",
+            "hanzi": "东西",
+            "primaryHanzi": "东西",
+            "pinyin": "dōngxi",
+            "pos": "Danh từ",
+            "meaning": "Đồ đạc, thứ",
+            "example": "你买了什么东西？",
+            "examplePinyin": "Nǐ mǎi le shénme dōngxi?",
+            "exampleMeaning": "Bạn đã mua đồ gì thế?",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_18",
+            "level": "HSK 1",
+            "stt": "18",
+            "hanzi": "高兴",
+            "primaryHanzi": "高兴",
+            "pinyin": "gāoxìng",
+            "pos": "Tính từ",
+            "meaning": "Vui mừng, phấn khởi",
+            "example": "认识你我很高兴。",
+            "examplePinyin": "Rènshi nǐ wǒ hěn gāoxìng.",
+            "exampleMeaning": "Quen biết bạn tôi rất vui.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_19",
+            "level": "HSK 1",
+            "stt": "19",
+            "hanzi": "工作",
+            "primaryHanzi": "工作",
+            "pinyin": "gōngzuò",
+            "pos": "Danh từ / Động từ",
+            "meaning": "Công việc, làm việc",
+            "example": "我的工作很忙。",
+            "examplePinyin": "Wǒ de gōngzuò hěn máng.",
+            "exampleMeaning": "Công việc của tôi rất bận.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_20",
+            "level": "HSK 1",
+            "stt": "20",
+            "hanzi": "汉语",
+            "primaryHanzi": "汉语",
+            "pinyin": "Hànyǔ",
+            "pos": "Danh từ",
+            "meaning": "Tiếng Hán, tiếng Trung",
+            "example": "我觉得学习汉语很有意思。",
+            "examplePinyin": "Wǒ juéde xuéxí Hànyǔ hěn yǒu yìsi.",
+            "exampleMeaning": "Tôi cảm thấy học tiếng Hán rất thú vị.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_21",
+            "level": "HSK 1",
+            "stt": "21",
+            "hanzi": "喝",
+            "primaryHanzi": "喝",
+            "pinyin": "hē",
+            "pos": "Động từ",
+            "meaning": "Uống",
+            "example": "你想喝水还是喝茶？",
+            "examplePinyin": "Nǐ xiǎng hē shuǐ háishi hē chá?",
+            "exampleMeaning": "Bạn muốn uống nước hay uống trà?",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_22",
+            "level": "HSK 1",
+            "stt": "22",
+            "hanzi": "后面",
+            "primaryHanzi": "后面",
+            "pinyin": "hòumian",
+            "pos": "Danh từ",
+            "meaning": "Phía sau",
+            "example": "学校在医院的后面。",
+            "examplePinyin": "Xuéxiào zài yīyuàn de hòumian.",
+            "exampleMeaning": "Trường học ở phía sau bệnh viện.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_23",
+            "level": "HSK 1",
+            "stt": "23",
+            "hanzi": "回",
+            "primaryHanzi": "回",
+            "pinyin": "huí",
+            "pos": "Động từ",
+            "meaning": "Quay về, trở lại",
+            "example": "我今天下午五点回家。",
+            "examplePinyin": "Wǒ jīntiān xiàwǔ wǔ diǎn huí jiā.",
+            "exampleMeaning": "Chiều nay 5 giờ tôi về nhà.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_24",
+            "level": "HSK 1",
+            "stt": "24",
+            "hanzi": "会",
+            "primaryHanzi": "会",
+            "pinyin": "huì",
+            "pos": "Động từ năng nguyện",
+            "meaning": "Biết, có thể",
+            "example": "你会说中文吗？",
+            "examplePinyin": "Nǐ huì shuō Zhōngwén ma?",
+            "exampleMeaning": "Bạn có biết nói tiếng Trung không?",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_25",
+            "level": "HSK 1",
+            "stt": "25",
+            "hanzi": "家",
+            "primaryHanzi": "家",
+            "pinyin": "jiā",
+            "pos": "Danh từ",
+            "meaning": "Nhà, gia đình",
+            "example": "我家在上海。",
+            "examplePinyin": "Wǒ jiā zài Shànghǎi.",
+            "exampleMeaning": "Nhà tôi ở Thượng Hải.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_26",
+            "level": "HSK 1",
+            "stt": "26",
+            "hanzi": "叫",
+            "primaryHanzi": "叫",
+            "pinyin": "jiào",
+            "pos": "Động từ",
+            "meaning": "Gọi là, tên là",
+            "example": "请问，你叫什么名字？",
+            "examplePinyin": "Qǐngwèn, nǐ jiào shénme míngzi?",
+            "exampleMeaning": "Xin hỏi, bạn tên là gì?",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_27",
+            "level": "HSK 1",
+            "stt": "27",
+            "hanzi": "今天",
+            "primaryHanzi": "今天",
+            "pinyin": "jīntiān",
+            "pos": "Danh từ",
+            "meaning": "Hôm nay",
+            "example": "今天天气很好。",
+            "examplePinyin": "Jīntiān tiānqì hěn hǎo.",
+            "exampleMeaning": "Hôm nay thời tiết rất đẹp.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_28",
+            "level": "HSK 1",
+            "stt": "28",
+            "hanzi": "开",
+            "primaryHanzi": "开",
+            "pinyin": "kāi",
+            "pos": "Động từ",
+            "meaning": "Mở, lái xe",
+            "example": "请开一下门。",
+            "examplePinyin": "Qǐng kāi yíxià mén.",
+            "exampleMeaning": "Làm ơn mở cửa giúp.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_29",
+            "level": "HSK 1",
+            "stt": "29",
+            "hanzi": "看",
+            "primaryHanzi": "看",
+            "pinyin": "kàn",
+            "pos": "Động từ",
+            "meaning": "Nhìn, xem, đọc",
+            "example": "我在看一本新书。",
+            "examplePinyin": "Wǒ zài kàn yì běn xīn shū.",
+            "exampleMeaning": "Tôi đang đọc một cuốn sách mới.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_30",
+            "level": "HSK 1",
+            "stt": "30",
+            "hanzi": "老师",
+            "primaryHanzi": "老师",
+            "pinyin": "lǎoshī",
+            "pos": "Danh từ",
+            "meaning": "Thầy cô giáo",
+            "example": "王老师对我们很好。",
+            "examplePinyin": "Wáng lǎoshī duì wǒmen hěn hǎo.",
+            "exampleMeaning": "Thầy Vương đối xử với chúng tôi rất tốt.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_31",
+            "level": "HSK 1",
+            "stt": "31",
+            "hanzi": "冷",
+            "primaryHanzi": "冷",
+            "pinyin": "lěng",
+            "pos": "Tính từ",
+            "meaning": "Lạnh",
+            "example": "冬天北京很冷。",
+            "examplePinyin": "Dōngtiān Běijīng hěn lěng.",
+            "exampleMeaning": "Mùa đông Bắc Kinh rất lạnh.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_32",
+            "level": "HSK 1",
+            "stt": "32",
+            "hanzi": "里",
+            "primaryHanzi": "里",
+            "pinyin": "lǐ",
+            "pos": "Danh từ",
+            "meaning": "Bên trong",
+            "example": "书包里有很多书。",
+            "examplePinyin": "Shūbāo lǐ yǒu hěn duō shū.",
+            "exampleMeaning": "Trong cặp sách có rất nhiều sách.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_33",
+            "level": "HSK 1",
+            "stt": "33",
+            "hanzi": "买",
+            "primaryHanzi": "买",
+            "pinyin": "mǎi",
+            "pos": "Động từ",
+            "meaning": "Mua",
+            "example": "我想买一件新衣服。",
+            "examplePinyin": "Wǒ xiǎng mǎi yí jiàn xīn yīfu.",
+            "exampleMeaning": "Tôi muốn mua một bộ quần áo mới.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_34",
+            "level": "HSK 1",
+            "stt": "34",
+            "hanzi": "米饭",
+            "primaryHanzi": "米饭",
+            "pinyin": "mǐfàn",
+            "pos": "Danh từ",
+            "meaning": "Cơm trắng",
+            "example": "我喜欢吃米饭和炒菜。",
+            "examplePinyin": "Wǒ xǐhuan chī mǐfàn hé chǎocài.",
+            "exampleMeaning": "Tôi thích ăn cơm trắng và món xào.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_35",
+            "level": "HSK 1",
+            "stt": "35",
+            "hanzi": "名字",
+            "primaryHanzi": "名字",
+            "pinyin": "míngzi",
+            "pos": "Danh từ",
+            "meaning": "Tên gọi",
+            "example": "你的中文名字是什么？",
+            "examplePinyin": "Nǐ de Zhōngwén míngzi shì shénme?",
+            "exampleMeaning": "Tên tiếng Trung của bạn là gì?",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_36",
+            "level": "HSK 1",
+            "stt": "36",
+            "hanzi": "明天",
+            "primaryHanzi": "明天",
+            "pinyin": "míngtiān",
+            "pos": "Danh từ",
+            "meaning": "Ngày mai",
+            "example": "明天我们有汉语课。",
+            "examplePinyin": "Míngtiān wǒmen yǒu Hànyǔ kè.",
+            "exampleMeaning": "Ngày mai chúng ta có tiết tiếng Hán.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_37",
+            "level": "HSK 1",
+            "stt": "37",
+            "hanzi": "哪",
+            "primaryHanzi": "哪",
+            "pinyin": "nǎ",
+            "pos": "Đại từ",
+            "meaning": "Nào, đâu",
+            "example": "你是哪国人？",
+            "examplePinyin": "Nǐ shì nǎ guó rén?",
+            "exampleMeaning": "Bạn là người nước nào?",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_38",
+            "level": "HSK 1",
+            "stt": "38",
+            "hanzi": "那",
+            "primaryHanzi": "那",
+            "pinyin": "nà",
+            "pos": "Đại từ",
+            "meaning": "Kia, đó",
+            "example": "那是我的图书馆。",
+            "examplePinyin": "Nà shì wǒ de túshūguǎn.",
+            "exampleMeaning": "Đó là thư viện của tôi.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_39",
+            "level": "HSK 1",
+            "stt": "39",
+            "hanzi": "漂亮",
+            "primaryHanzi": "漂亮",
+            "pinyin": "piàoliang",
+            "pos": "Tính từ",
+            "meaning": "Đẹp, xinh đẹp",
+            "example": "这里的风景很漂亮。",
+            "examplePinyin": "Zhèlǐ de fēngjǐng hěn piàoliang.",
+            "exampleMeaning": "Phong cảnh ở đây rất đẹp.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_40",
+            "level": "HSK 1",
+            "stt": "40",
+            "hanzi": "苹果",
+            "primaryHanzi": "苹果",
+            "pinyin": "píngguǒ",
+            "pos": "Danh từ",
+            "meaning": "Quả táo",
+            "example": "我买了两个红苹果。",
+            "examplePinyin": "Wǒ mǎi le liǎng gè hóng píngguǒ.",
+            "exampleMeaning": "Tôi đã mua hai quả táo đỏ.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_41",
+            "level": "HSK 1",
+            "stt": "41",
+            "hanzi": "钱",
+            "primaryHanzi": "钱",
+            "pinyin": "qián",
+            "pos": "Danh từ",
+            "meaning": "Tiền",
+            "example": "这件东西多少钱？",
+            "examplePinyin": "Zhè jiàn dōngxi duōshao qián?",
+            "exampleMeaning": "Món đồ này bao nhiêu tiền?",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_42",
+            "level": "HSK 1",
+            "stt": "42",
+            "hanzi": "去",
+            "primaryHanzi": "去",
+            "pinyin": "qù",
+            "pos": "Động từ",
+            "meaning": "Đi",
+            "example": "我们一起去图书馆吧。",
+            "examplePinyin": "Wǒmen yìqǐ qù túshūguǎn ba.",
+            "exampleMeaning": "Chúng ta cùng đi thư viện nhé.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_43",
+            "level": "HSK 1",
+            "stt": "43",
+            "hanzi": "热",
+            "primaryHanzi": "热",
+            "pinyin": "rè",
+            "pos": "Tính từ",
+            "meaning": "Nóng",
+            "example": "今天天气太热了。",
+            "examplePinyin": "Jīntiān tiānqì tài rè le.",
+            "exampleMeaning": "Hôm nay thời tiết nóng quá.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_44",
+            "level": "HSK 1",
+            "stt": "44",
+            "hanzi": "认识",
+            "primaryHanzi": "认识",
+            "pinyin": "rènshi",
+            "pos": "Động từ",
+            "meaning": "Quen biết, nhận biết",
+            "example": "很高兴认识你。",
+            "examplePinyin": "Hěn gāoxìng rènshi nǐ.",
+            "exampleMeaning": "Rất vui được làm quen với bạn.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_45",
+            "level": "HSK 1",
+            "stt": "45",
+            "hanzi": "商店",
+            "primaryHanzi": "商店",
+            "pinyin": "shāngdiàn",
+            "pos": "Danh từ",
+            "meaning": "Cửa hàng",
+            "example": "学校旁边有一家商店。",
+            "examplePinyin": "Xuéxiào pángbiān yǒu yì jiā shāngdiàn.",
+            "exampleMeaning": "Bên cạnh trường có một cửa hàng.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_46",
+            "level": "HSK 1",
+            "stt": "46",
+            "hanzi": "睡觉",
+            "primaryHanzi": "睡觉",
+            "pinyin": "shuìjiào",
+            "pos": "Động từ",
+            "meaning": "Ngủ",
+            "example": "晚上不要太晚睡觉。",
+            "examplePinyin": "Wǎnshang bú yào tài wǎn shuìjiào.",
+            "exampleMeaning": "Buổi tối đừng đi ngủ muộn quá.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_47",
+            "level": "HSK 1",
+            "stt": "47",
+            "hanzi": "说话",
+            "primaryHanzi": "说话",
+            "pinyin": "shuōhuà",
+            "pos": "Động từ",
+            "meaning": "Nói chuyện",
+            "example": "上课的时候不要说话。",
+            "examplePinyin": "Shàngkè de shíhou bú yào shuōhuà.",
+            "exampleMeaning": "Khi đang lên lớp không được nói chuyện.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_48",
+            "level": "HSK 1",
+            "stt": "48",
+            "hanzi": "水果",
+            "primaryHanzi": "水果",
+            "pinyin": "shuǐguǒ",
+            "pos": "Danh từ",
+            "meaning": "Hoa quả, trái cây",
+            "example": "我每天都吃水果。",
+            "examplePinyin": "Wǒ měitiān dōu chī shuǐguǒ.",
+            "exampleMeaning": "Mỗi ngày tôi đều ăn trái cây.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_49",
+            "level": "HSK 1",
+            "stt": "49",
+            "hanzi": "同学",
+            "primaryHanzi": "同学",
+            "pinyin": "tóngxué",
+            "pos": "Danh từ",
+            "meaning": "Bạn học",
+            "example": "他是我的大学同学。",
+            "examplePinyin": "Tā shì wǒ de dàxué tóngxué.",
+            "exampleMeaning": "Anh ấy là bạn học đại học của tôi.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_50",
+            "level": "HSK 1",
+            "stt": "50",
+            "hanzi": "喜欢",
+            "primaryHanzi": "喜欢",
+            "pinyin": "xǐhuan",
+            "pos": "Động từ",
+            "meaning": "Thích",
+            "example": "你喜欢喝咖啡吗？",
+            "examplePinyin": "Nǐ xǐhuan hē kāfēi ma?",
+            "exampleMeaning": "Bạn có thích uống cà phê không?",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_51",
+            "level": "HSK 1",
+            "stt": "51",
+            "hanzi": "学校",
+            "primaryHanzi": "学校",
+            "pinyin": "xuéxiào",
+            "pos": "Danh từ",
+            "meaning": "Trường học",
+            "example": "我们学校很大。",
+            "examplePinyin": "Wǒmen xuéxiào hěn dà.",
+            "exampleMeaning": "Trường chúng tôi rất lớn.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_52",
+            "level": "HSK 1",
+            "stt": "52",
+            "hanzi": "医生",
+            "primaryHanzi": "医生",
+            "pinyin": "yīshēng",
+            "pos": "Danh từ",
+            "meaning": "Bác sĩ",
+            "example": "我姐姐是一名医生。",
+            "examplePinyin": "Wǒ jiějie shì yì míng yīshēng.",
+            "exampleMeaning": "Chị gái tôi là một bác sĩ.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_53",
+            "level": "HSK 1",
+            "stt": "53",
+            "hanzi": "椅子",
+            "primaryHanzi": "椅子",
+            "pinyin": "yǐzi",
+            "pos": "Danh từ",
+            "meaning": "Cái ghế",
+            "example": "请坐在这把椅子上。",
+            "examplePinyin": "Qǐng zuò zài zhè bǎ yǐzi shàng.",
+            "exampleMeaning": "Xin mời ngồi lên chiếc ghế này.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 1_54",
+            "level": "HSK 1",
+            "stt": "54",
+            "hanzi": "做",
+            "primaryHanzi": "做",
+            "pinyin": "zuò",
+            "pos": "Động từ",
+            "meaning": "Làm, chế tạo",
+            "example": "你周末一般做什么？",
+            "examplePinyin": "Nǐ zhōumò yìbān zuò shénme?",
+            "exampleMeaning": "Cuối tuần bạn thường làm gì?",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 2_1",
+            "level": "HSK 2",
+            "stt": "1",
+            "hanzi": "帮助",
+            "primaryHanzi": "帮助",
+            "pinyin": "bāngzhù",
+            "pos": "Động từ",
+            "meaning": "Giúp đỡ, tương trợ",
+            "example": "老师经常帮助我们学习。",
+            "examplePinyin": "Lǎoshī jīngcháng bāngzhù wǒmen xuéxí.",
+            "exampleMeaning": "Thầy giáo thường xuyên giúp đỡ chúng tôi học tập.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 2_2",
+            "level": "HSK 2",
+            "stt": "2",
+            "hanzi": "准备",
+            "primaryHanzi": "准备",
+            "pinyin": "zhǔnbèi",
+            "pos": "Động từ",
+            "meaning": "Chuẩn bị",
+            "example": "我正在准备明天的考试。",
+            "examplePinyin": "Wǒ zhèngzài zhǔnbèi míngtiān de kǎoshì.",
+            "exampleMeaning": "Tôi đang chuẩn bị cho kỳ thi ngày mai.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 2_3",
+            "level": "HSK 2",
+            "stt": "3",
+            "hanzi": "旅游",
+            "primaryHanzi": "旅游",
+            "pinyin": "lǚyóu",
+            "pos": "Động từ / Danh từ",
+            "meaning": "Du lịch",
+            "example": "我们暑假去云南旅游了。",
+            "examplePinyin": "Wǒmen shǔjià qù Yúnnán lǚyóu le.",
+            "exampleMeaning": "Kỳ nghỉ hè chúng tôi đã đi du lịch Vân Nam.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 2_4",
+            "level": "HSK 2",
+            "stt": "4",
+            "hanzi": "运动",
+            "primaryHanzi": "运动",
+            "pinyin": "yùndòng",
+            "pos": "Động từ / Danh từ",
+            "meaning": "Vận động, thể thao",
+            "example": "每天运动对身体有好处。",
+            "examplePinyin": "Měitiān yùndòng duì shēntǐ yǒu hǎochù.",
+            "exampleMeaning": "Vận động mỗi ngày có lợi cho sức khỏe.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 2_5",
+            "level": "HSK 2",
+            "stt": "5",
+            "hanzi": "时间",
+            "primaryHanzi": "时间",
+            "pinyin": "shíjiān",
+            "pos": "Danh từ",
+            "meaning": "Thời gian",
+            "example": "现在还有多少时间？",
+            "examplePinyin": "Xiànzài hái yǒu duōshao shíjiān?",
+            "exampleMeaning": "Bây giờ còn bao nhiêu thời gian?",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 2_6",
+            "level": "HSK 2",
+            "stt": "6",
+            "hanzi": "问题",
+            "primaryHanzi": "问题",
+            "pinyin": "wèntí",
+            "pos": "Danh từ",
+            "meaning": "Vấn đề, câu hỏi",
+            "example": "这个问题不太难。",
+            "examplePinyin": "Zhège wèntí bú tài nán.",
+            "exampleMeaning": "Câu hỏi này không khó lắm.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 2_7",
+            "level": "HSK 2",
+            "stt": "7",
+            "hanzi": "希望",
+            "primaryHanzi": "希望",
+            "pinyin": "xīwàng",
+            "pos": "Động từ / Danh từ",
+            "meaning": "Hy vọng",
+            "example": "我希望明年能去中国留学。",
+            "examplePinyin": "Wǒ xīwàng míngnián néng qù Zhōngguó liúxué.",
+            "exampleMeaning": "Tôi hy vọng năm sau có thể đi du học Trung Quốc.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 2_8",
+            "level": "HSK 2",
+            "stt": "8",
+            "hanzi": "休息",
+            "primaryHanzi": "休息",
+            "pinyin": "xiūxi",
+            "pos": "Động từ",
+            "meaning": "Nghỉ ngơi",
+            "example": "走累了，我们休息一会儿吧。",
+            "examplePinyin": "Zǒu lèi le, wǒmen xiūxi yíhuìr ba.",
+            "exampleMeaning": "Đi bộ mệt rồi, chúng ta nghỉ ngơi một lát nhé.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 2_9",
+            "level": "HSK 2",
+            "stt": "9",
+            "hanzi": "新鲜",
+            "primaryHanzi": "新鲜",
+            "pinyin": "xīnxiān",
+            "pos": "Tính từ",
+            "meaning": "Tươi mới",
+            "example": "早上的空气很新鲜。",
+            "examplePinyin": "Zǎoshang de kōngqì hěn xīnxiān.",
+            "exampleMeaning": "Không khí buổi sáng rất trong lành tươi mới.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 2_10",
+            "level": "HSK 2",
+            "stt": "10",
+            "hanzi": "介绍",
+            "primaryHanzi": "介绍",
+            "pinyin": "jièshào",
+            "pos": "Động từ",
+            "meaning": "Giới thiệu",
+            "example": "请向大家介绍一下你自己。",
+            "examplePinyin": "Qǐng xiàng dàjiā jièshào yíxià nǐ zìjǐ.",
+            "exampleMeaning": "Xin hãy giới thiệu bản thân với mọi người.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 2_11",
+            "level": "HSK 2",
+            "stt": "11",
+            "hanzi": "结婚",
+            "primaryHanzi": "结婚",
+            "pinyin": "jiéhūn",
+            "pos": "Động từ",
+            "meaning": "Kết hôn",
+            "example": "他们去年十月结婚了。",
+            "examplePinyin": "Tāmen qùnián shíyuè jiéhūn le.",
+            "exampleMeaning": "Họ đã kết hôn vào tháng 10 năm ngoái.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 2_12",
+            "level": "HSK 2",
+            "stt": "12",
+            "hanzi": "快乐",
+            "primaryHanzi": "快乐",
+            "pinyin": "kuàilè",
+            "pos": "Tính từ",
+            "meaning": "Vui vẻ, hạnh phúc",
+            "example": "祝你生日快乐！",
+            "examplePinyin": "Zhù nǐ shēngrì kuàilè!",
+            "exampleMeaning": "Chúc bạn sinh nhật vui vẻ!",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 2_13",
+            "level": "HSK 2",
+            "stt": "13",
+            "hanzi": "便宜",
+            "primaryHanzi": "便宜",
+            "pinyin": "piányi",
+            "pos": "Tính từ",
+            "meaning": "Rẻ",
+            "example": "这件毛衣又好看又便宜。",
+            "examplePinyin": "Zhè jiàn máoyī yòu hǎokàn yòu piányi.",
+            "exampleMeaning": "Chiếc áo len này vừa đẹp vừa rẻ.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 2_14",
+            "level": "HSK 2",
+            "stt": "14",
+            "hanzi": "跑步",
+            "primaryHanzi": "跑步",
+            "pinyin": "pǎobù",
+            "pos": "Động từ",
+            "meaning": "Chạy bộ",
+            "example": "他每天早上都去操场跑步。",
+            "examplePinyin": "Tā měitiān zǎoshang dōu qù cāochǎng pǎobù.",
+            "exampleMeaning": "Sáng nào anh ấy cũng ra sân chạy bộ.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 2_15",
+            "level": "HSK 2",
+            "stt": "15",
+            "hanzi": "起床",
+            "primaryHanzi": "起床",
+            "pinyin": "qǐchuáng",
+            "pos": "Động từ",
+            "meaning": "Thức dậy",
+            "example": "我每天七点起床。",
+            "examplePinyin": "Wǒ měitiān qī diǎn qǐchuáng.",
+            "exampleMeaning": "Mỗi ngày tôi thức dậy lúc 7 giờ.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 2_16",
+            "level": "HSK 2",
+            "stt": "16",
+            "hanzi": "生病",
+            "primaryHanzi": "生病",
+            "pinyin": "shēngbìng",
+            "pos": "Động từ",
+            "meaning": "Bị ốm, đổ bệnh",
+            "example": "天气变化大，小心生病。",
+            "examplePinyin": "Tiānqì biànhuà dà, xiǎoxīn shēngbìng.",
+            "exampleMeaning": "Thời tiết thay đổi lớn, cẩn thận bị ốm.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 2_17",
+            "level": "HSK 2",
+            "stt": "17",
+            "hanzi": "身体",
+            "primaryHanzi": "身体",
+            "pinyin": "shēntǐ",
+            "pos": "Danh từ",
+            "meaning": "Sức khỏe, cơ thể",
+            "example": "祝你身体健康！",
+            "examplePinyin": "Zhù nǐ shēntǐ jiànkāng!",
+            "exampleMeaning": "Chúc bạn sức khỏe dồi dào!",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 2_18",
+            "level": "HSK 2",
+            "stt": "18",
+            "hanzi": "题",
+            "primaryHanzi": "题",
+            "pinyin": "tí",
+            "pos": "Danh từ",
+            "meaning": "Đề bài, câu hỏi",
+            "example": "这道题你会做吗？",
+            "examplePinyin": "Zhè dào tí nǐ huì zuò ma?",
+            "exampleMeaning": "Câu hỏi này bạn biết làm không?",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 2_19",
+            "level": "HSK 2",
+            "stt": "19",
+            "hanzi": "玩",
+            "primaryHanzi": "玩",
+            "pinyin": "wán",
+            "pos": "Động từ",
+            "meaning": "Chơi, vui chơi",
+            "example": "孩子们在院子里玩。",
+            "examplePinyin": "Háizimen zài yuànzi lǐ wán.",
+            "exampleMeaning": "Bọn trẻ đang chơi trong sân.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 2_20",
+            "level": "HSK 2",
+            "stt": "20",
+            "hanzi": "眼睛",
+            "primaryHanzi": "眼睛",
+            "pinyin": "yǎnjing",
+            "pos": "Danh từ",
+            "meaning": "Đôi mắt",
+            "example": "她的眼睛很大很亮。",
+            "examplePinyin": "Tā de yǎnjing hěn dà hěn liàng.",
+            "exampleMeaning": "Đôi mắt cô ấy rất to và sáng.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 3_1",
+            "level": "HSK 3",
+            "stt": "1",
+            "hanzi": "环境",
+            "primaryHanzi": "环境",
+            "pinyin": "huánjìng",
+            "pos": "Danh từ",
+            "meaning": "Môi trường, hoàn cảnh",
+            "example": "我们应该保护自然环境。",
+            "examplePinyin": "Wǒmen yīnggāi bǎohù zìrán huánjìng.",
+            "exampleMeaning": "Chúng ta nên bảo vệ môi trường tự nhiên.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 3_2",
+            "level": "HSK 3",
+            "stt": "2",
+            "hanzi": "决定",
+            "primaryHanzi": "决定",
+            "pinyin": "juédìng",
+            "pos": "Động từ / Danh từ",
+            "meaning": "Quyết định",
+            "example": "我们决定周末去爬山。",
+            "examplePinyin": "Wǒmen juédìng zhōumò qù páshān.",
+            "exampleMeaning": "Chúng ta quyết định cuối tuần đi leo núi.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 3_3",
+            "level": "HSK 3",
+            "stt": "3",
+            "hanzi": "影响",
+            "primaryHanzi": "影响",
+            "pinyin": "yǐngxiǎng",
+            "pos": "Động từ / Danh từ",
+            "meaning": "Ảnh hưởng",
+            "example": "睡眠质量会影响白天的工作。",
+            "examplePinyin": "Shuìmián zhìliàng huì yǐngxiǎng báitiān de gōngzuò.",
+            "exampleMeaning": "Chất lượng giấc ngủ sẽ ảnh hưởng tới công việc ban ngày.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 3_4",
+            "level": "HSK 3",
+            "stt": "4",
+            "hanzi": "选择",
+            "primaryHanzi": "选择",
+            "pinyin": "xuǎnzé",
+            "pos": "Động từ / Danh từ",
+            "meaning": "Lựa chọn",
+            "example": "这是一个很好的选择。",
+            "examplePinyin": "Zhè shì yí gè hěn hǎo de xuǎnzé.",
+            "exampleMeaning": "Đây là một lựa chọn rất tốt.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 3_5",
+            "level": "HSK 3",
+            "stt": "5",
+            "hanzi": "习惯",
+            "primaryHanzi": "习惯",
+            "pinyin": "xíguàn",
+            "pos": "Danh từ / Động từ",
+            "meaning": "Thói quen, quen với",
+            "example": "养成早起的好习惯很重要。",
+            "examplePinyin": "Yǎngchéng zǎoqǐ de hǎo xíguàn hěn zhòngyào.",
+            "exampleMeaning": "Hình thành thói quen dậy sớm rất quan trọng.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 3_6",
+            "level": "HSK 3",
+            "stt": "6",
+            "hanzi": "变化",
+            "primaryHanzi": "变化",
+            "pinyin": "biànhuà",
+            "pos": "Danh từ / Động từ",
+            "meaning": "Thay đổi, biến hóa",
+            "example": "近十年来城市发生了很大变化。",
+            "examplePinyin": "Jìn shí nián lái chéngshì fāshēng le hěn dà biànhuà.",
+            "exampleMeaning": "Gần mười năm qua thành phố đã có nhiều thay đổi lớn.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 3_7",
+            "level": "HSK 3",
+            "stt": "7",
+            "hanzi": "参加",
+            "primaryHanzi": "参加",
+            "pinyin": "cānjiā",
+            "pos": "Động từ",
+            "meaning": "Tham gia",
+            "example": "很多同学参加了这次比赛。",
+            "examplePinyin": "Hěn duō tóngxué cānjiā le zhè cì bǐsài.",
+            "exampleMeaning": "Nhiều bạn học đã tham gia cuộc thi lần này.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 3_8",
+            "level": "HSK 3",
+            "stt": "8",
+            "hanzi": "城市",
+            "primaryHanzi": "城市",
+            "pinyin": "chéngshì",
+            "pos": "Danh từ",
+            "meaning": "Thành phố",
+            "example": "上海是一座现代化城市。",
+            "examplePinyin": "Shànghǎi shì yí zuò xiàndàihuà chéngshì.",
+            "exampleMeaning": "Thượng Hải là một thành phố hiện đại hóa.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 3_9",
+            "level": "HSK 3",
+            "stt": "9",
+            "hanzi": "出发",
+            "primaryHanzi": "出发",
+            "pinyin": "chūfā",
+            "pos": "Động từ",
+            "meaning": "Khởi hành, xuất phát",
+            "example": "我们明天早上八点出发。",
+            "examplePinyin": "Wǒmen míngtiān zǎoshang bā diǎn chūfā.",
+            "exampleMeaning": "8 giờ sáng mai chúng ta khởi hành.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 3_10",
+            "level": "HSK 3",
+            "stt": "10",
+            "hanzi": "方便",
+            "primaryHanzi": "方便",
+            "pinyin": "fāngbiàn",
+            "pos": "Tính từ",
+            "meaning": "Thuận tiện, tiện lợi",
+            "example": "坐地铁去那里很方便。",
+            "examplePinyin": "Zuò dìtiě qù nàlǐ hěn fāngbiàn.",
+            "exampleMeaning": "Đi tàu điện ngầm tới đó rất thuận tiện.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 3_11",
+            "level": "HSK 3",
+            "stt": "11",
+            "hanzi": "复习",
+            "primaryHanzi": "复习",
+            "pinyin": "fùxí",
+            "pos": "Động từ",
+            "meaning": "Ôn tập",
+            "example": "考试前要认真复习。",
+            "examplePinyin": "Kǎoshì qián yào rènzhēn fùxí.",
+            "exampleMeaning": "Trước kỳ thi phải ôn tập nghiêm túc.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 3_12",
+            "level": "HSK 3",
+            "stt": "12",
+            "hanzi": "关心",
+            "primaryHanzi": "关心",
+            "pinyin": "guānxīn",
+            "pos": "Động từ",
+            "meaning": "Quan tâm",
+            "example": "老师非常关心我们的学习。",
+            "examplePinyin": "Lǎoshī fēicháng guānxīn wǒmen de xuéxí.",
+            "exampleMeaning": "Thầy cô rất quan tâm tới việc học của chúng tôi.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 3_13",
+            "level": "HSK 3",
+            "stt": "13",
+            "hanzi": "经过",
+            "primaryHanzi": "经过",
+            "pinyin": "jīngguò",
+            "pos": "Giới từ / Động từ",
+            "meaning": "Trải qua, đi qua",
+            "example": "经过努力，他终于成功了。",
+            "examplePinyin": "Jīngguò nǔlì, tā zhōngyú chénggōng le.",
+            "exampleMeaning": "Trải qua nỗ lực, cuối cùng anh ấy đã thành công.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 3_14",
+            "level": "HSK 3",
+            "stt": "14",
+            "hanzi": "结束",
+            "primaryHanzi": "结束",
+            "pinyin": "jiéshù",
+            "pos": "Động từ",
+            "meaning": "Kết thúc",
+            "example": "会议在下午四点结束。",
+            "examplePinyin": "Huìyì zài xiàwǔ sì diǎn jiéshù.",
+            "exampleMeaning": "Cuộc họp kết thúc vào lúc 4 giờ chiều.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 3_15",
+            "level": "HSK 3",
+            "stt": "15",
+            "hanzi": "健康",
+            "primaryHanzi": "健康",
+            "pinyin": "jiànkāng",
+            "pos": "Tính từ",
+            "meaning": "Khỏe mạnh, lành mạnh",
+            "example": "饮食健康对人非常重要。",
+            "examplePinyin": "Yǐnshí jiànkāng duì rén fēicháng zhòngyào.",
+            "exampleMeaning": "Ăn uống lành mạnh rất quan trọng đối với con người.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 4_1",
+            "level": "HSK 4",
+            "stt": "1",
+            "hanzi": "交流",
+            "primaryHanzi": "交流",
+            "pinyin": "jiāoliú",
+            "pos": "Động từ / Danh từ",
+            "meaning": "Giao lưu, trao đổi",
+            "example": "跨文化交流能增进相互理解。",
+            "examplePinyin": "Kuàwénhuà jiāoliú néng zēngjìn xiānghù lǐjiě.",
+            "exampleMeaning": "Giao lưu liên văn hóa giúp tăng cường hiểu biết lẫn nhau.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 4_2",
+            "level": "HSK 4",
+            "stt": "2",
+            "hanzi": "丰富",
+            "primaryHanzi": "丰富",
+            "pinyin": "fēngfù",
+            "pos": "Tính từ / Động từ",
+            "meaning": "Phong phú, làm phong phú",
+            "example": "阅读可以丰富我们的知识。",
+            "examplePinyin": "Yuèdú kěyǐ fēngfù wǒmen de zhīshi.",
+            "exampleMeaning": "Đọc sách có thể làm phong phú thêm tri thức của chúng ta.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 4_3",
+            "level": "HSK 4",
+            "stt": "3",
+            "hanzi": "负责",
+            "primaryHanzi": "负责",
+            "pinyin": "fùzé",
+            "pos": "Động từ",
+            "meaning": "Phụ trách, có trách nhiệm",
+            "example": "这个项目由他负责。",
+            "examplePinyin": "Zhège xiàngmù yóu tā fùzé.",
+            "exampleMeaning": "Dự án này do anh ấy phụ trách.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 4_4",
+            "level": "HSK 4",
+            "stt": "4",
+            "hanzi": "竞争",
+            "primaryHanzi": "竞争",
+            "pinyin": "jìngzhēng",
+            "pos": "Động từ / Danh từ",
+            "meaning": "Cạnh tranh",
+            "example": "现在的市场竞争非常激烈。",
+            "examplePinyin": "Xiànzài de shìchǎng jìngzhēng fēicháng jīliè.",
+            "exampleMeaning": "Cạnh tranh thị trường hiện nay vô cùng khốc liệt.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 4_5",
+            "level": "HSK 4",
+            "stt": "5",
+            "hanzi": "态度",
+            "primaryHanzi": "态度",
+            "pinyin": "tàidu",
+            "pos": "Danh từ",
+            "meaning": "Thái độ",
+            "example": "做事要有认真的态度。",
+            "examplePinyin": "Zuòshì yào yǒu rènzhēn de tàidu.",
+            "exampleMeaning": "Làm việc cần có thái độ nghiêm túc.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 4_6",
+            "level": "HSK 4",
+            "stt": "6",
+            "hanzi": "提高",
+            "primaryHanzi": "提高",
+            "pinyin": "tígāo",
+            "pos": "Động từ",
+            "meaning": "Nâng cao, đề cao",
+            "example": "我们要不断提高汉语水平。",
+            "examplePinyin": "Wǒmen yào búduàn tígāo Hànyǔ shuǐpíng.",
+            "exampleMeaning": "Chúng ta phải không ngừng nâng cao trình độ tiếng Hán.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 4_7",
+            "level": "HSK 4",
+            "stt": "7",
+            "hanzi": "保护",
+            "primaryHanzi": "保护",
+            "pinyin": "bǎohù",
+            "pos": "Động từ",
+            "meaning": "Bảo vệ",
+            "example": "大家一起保护文化遗产。",
+            "examplePinyin": "Dàjiā yìqǐ bǎohù wénhuà yíchǎn.",
+            "exampleMeaning": "Mọi người cùng nhau bảo vệ di sản văn hóa.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 4_8",
+            "level": "HSK 4",
+            "stt": "8",
+            "hanzi": "表达",
+            "primaryHanzi": "表达",
+            "pinyin": "biǎodá",
+            "pos": "Động từ",
+            "meaning": "Biểu đạt, diễn đạt",
+            "example": "他用流利的中文表达了想法。",
+            "examplePinyin": "Tā yòng liúlì de Zhōngwén biǎodá le xiǎngfǎ.",
+            "exampleMeaning": "Anh ấy dùng tiếng Trung lưu loát để biểu đạt suy nghĩ.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 4_9",
+            "level": "HSK 4",
+            "stt": "9",
+            "hanzi": "成功",
+            "primaryHanzi": "成功",
+            "pinyin": "chénggōng",
+            "pos": "Động từ / Tính từ",
+            "meaning": "Thành công",
+            "example": "坚持不懈才能取得成功。",
+            "examplePinyin": "Jiānchí búxiè cáinéng qǔdé chénggōng.",
+            "exampleMeaning": "Kiên trì không ngừng mới giành được thành công.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 4_10",
+            "level": "HSK 4",
+            "stt": "10",
+            "hanzi": "经验",
+            "primaryHanzi": "经验",
+            "pinyin": "jīngyàn",
+            "pos": "Danh từ",
+            "meaning": "Kinh nghiệm",
+            "example": "他有丰富的教学经验。",
+            "examplePinyin": "Tā yǒu fēngfù de jiàoxué jīngyàn.",
+            "exampleMeaning": "Anh ấy có kinh nghiệm giảng dạy phong phú.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 5_1",
+            "level": "HSK 5",
+            "stt": "1",
+            "hanzi": "传统",
+            "primaryHanzi": "传统",
+            "pinyin": "chuántǒng",
+            "pos": "Danh từ / Tính từ",
+            "meaning": "Truyền thống",
+            "example": "春节是中国最重要的传统节日。",
+            "examplePinyin": "Chūnjié shì Zhōngguó zuì zhòngyào de chuántǒng jiérì.",
+            "exampleMeaning": "Tết Nguyên Đán là lễ hội truyền thống quan trọng nhất của Trung Quốc.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 5_2",
+            "level": "HSK 5",
+            "stt": "2",
+            "hanzi": "客观",
+            "primaryHanzi": "客观",
+            "pinyin": "kèguān",
+            "pos": "Tính từ",
+            "meaning": "Khách quan",
+            "example": "我们要用客观的态度看待问题。",
+            "examplePinyin": "Wǒmen yào yòng kèguān de tàidù kàndài wèntí.",
+            "exampleMeaning": "Chúng ta cần nhìn nhận vấn đề bằng thái độ khách quan.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 5_3",
+            "level": "HSK 5",
+            "stt": "3",
+            "hanzi": "促进",
+            "primaryHanzi": "促进",
+            "pinyin": "cùjìn",
+            "pos": "Động từ",
+            "meaning": "Thúc đẩy, xúc tiến",
+            "example": "合作能够促进共同发展。",
+            "examplePinyin": "Hézuò nénggòu cùjìn gòngtóng fāzhǎn.",
+            "exampleMeaning": "Hợp tác có thể thúc đẩy sự phát triển chung.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 5_4",
+            "level": "HSK 5",
+            "stt": "4",
+            "hanzi": "重视",
+            "primaryHanzi": "重视",
+            "pinyin": "zhòngshì",
+            "pos": "Động từ",
+            "meaning": "Coi trọng, chú trọng",
+            "example": "学校非常重视培养学生的实践能力。",
+            "examplePinyin": "Xuéxiào fēicháng zhòngshì péiyǎng xuésheng de shíjiàn nénglì.",
+            "exampleMeaning": "Nhà trường rất coi trọng bồi dưỡng năng lực thực hành của sinh viên.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 5_5",
+            "level": "HSK 5",
+            "stt": "5",
+            "hanzi": "适应",
+            "primaryHanzi": "适应",
+            "pinyin": "shìyìng",
+            "pos": "Động từ",
+            "meaning": "Thích ứng",
+            "example": "出国留学需要尽快适应新环境。",
+            "examplePinyin": "Chūguó liúxué xūyào jǐnkuài shìyìng xīn huánjìng.",
+            "exampleMeaning": "Du học nước ngoài cần nhanh chóng thích ứng môi trường mới.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 5_6",
+            "level": "HSK 5",
+            "stt": "6",
+            "hanzi": "规律",
+            "primaryHanzi": "规律",
+            "pinyin": "guīlǜ",
+            "pos": "Danh từ",
+            "meaning": "Quy luật",
+            "example": "学习语言也有自己的规律。",
+            "examplePinyin": "Xuéxí yǔyán yě yǒu zìjǐ de guīlǜ.",
+            "exampleMeaning": "Học ngôn ngữ cũng có quy luật riêng của nó.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 6_1",
+            "level": "HSK 6",
+            "stt": "1",
+            "hanzi": "精湛",
+            "primaryHanzi": "精湛",
+            "pinyin": "jīngzhàn",
+            "pos": "Tính từ",
+            "meaning": "Tinh xảo, điêu luyện",
+            "example": "她的戏曲唱腔十分精湛。",
+            "examplePinyin": "Tā de xìqǔ chàngqiāng shífēn jīngzhàn.",
+            "exampleMeaning": "Giọng hát hí khúc của cô ấy vô cùng điêu luyện.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 6_2",
+            "level": "HSK 6",
+            "stt": "2",
+            "hanzi": "借鉴",
+            "primaryHanzi": "借鉴",
+            "pinyin": "jièjiàn",
+            "pos": "Động từ",
+            "meaning": "Tham khảo, học hỏi kinh nghiệm",
+            "example": "我们可以借鉴先进的教学理念。",
+            "examplePinyin": "Wǒmen kěyǐ jièjiàn xiānjìn de jiàoxué lǐniàn.",
+            "exampleMeaning": "Chúng ta có thể tham khảo những quan niệm giảng dạy tiên tiến.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 6_3",
+            "level": "HSK 6",
+            "stt": "3",
+            "hanzi": "蕴含",
+            "primaryHanzi": "蕴含",
+            "pinyin": "yùnhán",
+            "pos": "Động từ",
+            "meaning": "Chứa đựng, hàm chứa",
+            "example": "古诗词中蕴含着丰富的哲理。",
+            "examplePinyin": "Gǔ shīcí zhōng yùnhán zhe fēngfù de zhélǐ.",
+            "exampleMeaning": "Thơ cổ chứa đựng nhiều triết lý sâu sắc.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 6_4",
+            "level": "HSK 6",
+            "stt": "4",
+            "hanzi": "洞察",
+            "primaryHanzi": "洞察",
+            "pinyin": "dòngchá",
+            "pos": "Động từ",
+            "meaning": "Nhìn thấu, thấu suốt",
+            "example": "他敏锐地洞察到了行业趋势。",
+            "examplePinyin": "Tā mǐnruì de dòngchádào le hángyè qūshì.",
+            "exampleMeaning": "Anh ấy nhìn thấu một cách nhạy bén xu hướng của ngành.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 7-9_1",
+            "level": "HSK 7-9",
+            "stt": "1",
+            "hanzi": "战略",
+            "primaryHanzi": "战略",
+            "pinyin": "zhànlüè",
+            "pos": "Danh từ",
+            "meaning": "Chiến lược",
+            "example": "这项战略对未来发展具有重要意义。",
+            "examplePinyin": "Zhè xiàng zhànlüè duì wèilái fāzhǎn jùyǒu zhòngyào yìyì.",
+            "exampleMeaning": "Chiến lược này có ý nghĩa quan trọng đối với sự phát triển tương lai.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 7-9_2",
+            "level": "HSK 7-9",
+            "stt": "2",
+            "hanzi": "协调",
+            "primaryHanzi": "协调",
+            "pinyin": "xiétiáo",
+            "pos": "Động từ",
+            "meaning": "Điều phối, phối hợp nhịp nhàng",
+            "example": "我们需要认真分析并妥善协调这个问题。",
+            "examplePinyin": "Wǒmen xūyào rènzhēn fēnxī bìng tuǒshàn xiétiáo zhège wèntí.",
+            "exampleMeaning": "Chúng ta cần phân tích nghiêm túc và điều phối vấn đề này thỏa đáng.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 7-9_3",
+            "level": "HSK 7-9",
+            "stt": "3",
+            "hanzi": "实事求是",
+            "primaryHanzi": "实事求是",
+            "pinyin": "shíshì-qiúshì",
+            "pos": "Thành ngữ",
+            "meaning": "Thực sự cầu thị, tôn trọng sự thật",
+            "example": "无论遇到什么困难，我们都要坚持实事求是的精神。",
+            "examplePinyin": "Wúlùn yùdào shénme kùnnan, wǒmen dōu yào jiānchí shíshì-qiúshì de jīngshén.",
+            "exampleMeaning": "Dù gặp khó khăn gì, chúng ta cũng phải kiên trì tinh thần thực sự cầu thị.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 7-9_4",
+            "level": "HSK 7-9",
+            "stt": "4",
+            "hanzi": "严谨",
+            "primaryHanzi": "严谨",
+            "pinyin": "yánjǐn",
+            "pos": "Tính từ",
+            "meaning": "Nghiêm ngặt, chặt chẽ, cẩn trọng",
+            "example": "这里的环境显得十分严谨，令人印象深刻。",
+            "examplePinyin": "Zhèlǐ de huánjìng xiǎnde shífēn yánjǐn, lìng rén yìnxiàng shēnkè.",
+            "exampleMeaning": "Môi trường ở đây thể hiện sự rất nghiêm ngặt, khiến người ta ấn tượng sâu sắc.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 7-9_5",
+            "level": "HSK 7-9",
+            "stt": "5",
+            "hanzi": "阐释",
+            "primaryHanzi": "阐释",
+            "pinyin": "chǎnshì",
+            "pos": "Động từ",
+            "meaning": "Diễn giải, làm sáng tỏ",
+            "example": "作者深入阐释了这一核心概念。",
+            "examplePinyin": "Zuòzhě shēnrù chǎnshì le zhè yī héxīn gàiniàn.",
+            "exampleMeaning": "Tác giả đã diễn giải sâu sắc khái niệm cốt lõi này.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 7-9_6",
+            "level": "HSK 7-9",
+            "stt": "6",
+            "hanzi": "兼顾",
+            "primaryHanzi": "兼顾",
+            "pinyin": "jiāngù",
+            "pos": "Động từ",
+            "meaning": "Vừa chú ý cả hai mặt, kiêm cố",
+            "example": "制定方案时要兼顾效率与公平。",
+            "examplePinyin": "Zhìdìng fāng'àn shí yào jiāngù xiàolǜ yǔ gōngpíng.",
+            "exampleMeaning": "Khi xây dựng phương án cần vừa chú ý hiệu quả vừa bảo đảm công bằng.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 7-9_7",
+            "level": "HSK 7-9",
+            "stt": "7",
+            "hanzi": "统筹",
+            "primaryHanzi": "统筹",
+            "pinyin": "tǒngchóu",
+            "pos": "Động từ / Danh từ",
+            "meaning": "Thống nhất điều phối, quy hoạch tổng thể",
+            "example": "需要加强对各类资源的统筹配置。",
+            "examplePinyin": "Xūyào jiāqiáng duì gè lèi zīyuán de tǒngchóu pèizhì.",
+            "exampleMeaning": "Cần tăng cường điều phối và phân bổ tổng thể các loại nguồn lực.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      },
+      {
+            "id": "HSK 7-9_8",
+            "level": "HSK 7-9",
+            "stt": "8",
+            "hanzi": "循序渐进",
+            "primaryHanzi": "循序渐进",
+            "pinyin": "xúnxù-jiànjìn",
+            "pos": "Thành ngữ",
+            "meaning": "Tuần tự từng bước, đi từng bước vững chắc",
+            "example": "学习语言必须循序渐进，切忌急于求成。",
+            "examplePinyin": "Xuéxí yǔyán bìxū xúnxù-jiànjìn, qièjì jíyú-qiúchéng.",
+            "exampleMeaning": "Học ngôn ngữ phải đi từng bước vững chắc, tránh nóng vội.",
+            "isAutoExample": false,
+            "autoVariant": 0
+      }
+];
 
     // =========================================================================
     // 3. TRẠNG THÁI ỨNG DỤNG, SỔ TAY TỪ HAY SAI (SRS) & LƯU TRỮ
@@ -3169,7 +4907,8 @@
       { id: "mahjong", icon: "🀄", title: "Mạt Chược Liên Hoàn",  tag: "Ghép siêu tốc",    desc: "Xóa sạch 16 quân bài Hán - Việt với chuỗi Combo nhân điểm." },
       { id: "tower",   icon: "🏯", title: "Trấn Thủ Ải Quan",     tag: "Gõ Pinyin",        desc: "Gõ nhanh Pinyin không dấu (hoặc chạm nghĩa) để bắn pháo bảo vệ cổng thành!" },
       { id: "dragon",     icon: "🐉", title: "Long Môn Vượt Vũ Môn",   tag: "9 Cửa Ải",         desc: "Vượt 9 bậc thi đình từ Đồng Sinh tới Trạng Nguyên Hán Ngữ trong 12s/ải." },
-      { id: "woodcutter", icon: "🪓", title: "Tiểu Phu Cứu Công Chúa", tag: "30 Ải Pixel Trap", desc: "Vượt 30 ải từ Xuân sang Đông, Ngày sang Đêm đầy bẫy troll; giải đố HSK 1–9 để hồi sinh!" }
+      { id: "woodcutter", icon: "🪓", title: "Tiểu Phu Cứu Công Chúa", tag: "30 Ải Pixel Trap", desc: "Vượt 30 ải từ Xuân sang Đông, Ngày sang Đêm đầy bẫy troll; giải đố HSK 1–9 để hồi sinh!" },
+      { id: "inkrun",     icon: "🥁", title: "Nhịp Trống Hội Làng",     tag: "Temple Run 3 Làn", desc: "Chạy rẽ 3 làn hội làng Chibi Pixel, né chướng ngại & thu đúng thẻ chữ Hán theo nghĩa!" }
     ];
 
     let activeGameId = null;
@@ -3262,6 +5001,7 @@
       else if (gameId === "tower") startTowerDefenseGame(stage, pool);
       else if (gameId === "dragon") startDragonGateGame(stage, pool);
       else if (gameId === "woodcutter") startWoodcutterPrincessGame(stage, pool);
+      else if (gameId === "inkrun") startInkEndlessRunGame(stage, pool);
     }
 
     function startFruitNinjaGame(stage, pool) {
@@ -5426,6 +7166,929 @@
       };
       buildStage(0, false);
       updateAndRender();
+    }
+
+    
+    // =========================================================================
+    // TRÒ CHƠI 10: NHỊP TRỐNG HỘI LÀNG (庙会鼓点) — TEMPLE RUN 3 LÀN CHIBI PIXEL
+    // =========================================================================
+    class FestivalDrumBGM {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.muted = false;
+        this.timerId = null;
+        this.step = 0;
+        this.bpm = 102;
+        this.volume = 0.16;
+        // Ngũ cung G major pentatonic (Hz)
+        this.scale = [392.0, 440.0, 493.88, 587.33, 659.25, 783.99];
+      }
+
+      ensureContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+
+      playFestivalBell(freq, duration = 0.28, gainPeak = 0.16) {
+        if (!this.ctx || !this.isPlaying || this.muted) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, gainPeak * this.volume), now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.03);
+      }
+
+      playVillageDrum(isAccent = false) {
+        if (!this.ctx || !this.isPlaying || this.muted) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(isAccent ? 128 : 96, now);
+        osc.frequency.exponentialRampToValueAtTime(44, now + 0.13);
+        const peak = (isAccent ? 0.38 : 0.22) * this.volume;
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(peak, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.15);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.17);
+      }
+
+      start(bpm = 102) {
+        this.ensureContext();
+        this.bpm = bpm;
+        if (this.isPlaying) return;
+        this.isPlaying = true;
+        this.step = 0;
+
+        const tick = () => {
+          if (!this.isPlaying) return;
+          const beatInBar = this.step % 8;
+          if (beatInBar === 0 || beatInBar === 3 || beatInBar === 6) {
+            this.playVillageDrum(beatInBar === 0);
+          }
+
+          const pattern = [0, 2, 3, 5, 3, 2, 1, 2];
+          const noteIdx = pattern[beatInBar];
+          this.playFestivalBell(this.scale[noteIdx], 0.26, 0.15);
+
+          this.step++;
+          const stepMs = (60 / this.bpm / 2) * 1000;
+          this.timerId = setTimeout(tick, stepMs);
+        };
+
+        tick();
+      }
+
+      setTempo(newBpm) {
+        this.bpm = Math.max(92, Math.min(144, newBpm));
+      }
+
+      setMuted(m) {
+        this.muted = Boolean(m);
+        if (!this.muted && this.isPlaying) this.ensureContext();
+      }
+
+      stop() {
+        this.isPlaying = false;
+        if (this.timerId) {
+          clearTimeout(this.timerId);
+          this.timerId = null;
+        }
+      }
+    }
+
+    function startInkEndlessRunGame(stage, pool) {
+      const bgm = new FestivalDrumBGM();
+      // Ưu tiên dùng kho từ HSK 1-9 lớn nhất hiện có để không bao giờ lặp từ sớm
+      const baseSource = (filteredVocab && filteredVocab.length >= 20)
+        ? filteredVocab
+        : (allVocab && allVocab.length > 0 ? allVocab : pool);
+
+      // Hàng đợi xáo trộn không lặp từ (Deck Shuffle Bag)
+      let wordDeck = shuffleArray([...baseSource]);
+      let usedIdsInCycle = new Set();
+
+      function drawUniqueWord(excludeIds = new Set()) {
+        if (wordDeck.length === 0) {
+          wordDeck = shuffleArray([...baseSource]);
+          usedIdsInCycle.clear();
+        }
+        // Tìm từ chưa dùng gần đây và không nằm trong excludeIds
+        for (let i = 0; i < wordDeck.length; i++) {
+          const candidate = wordDeck[i];
+          if (!excludeIds.has(candidate.id) && !usedIdsInCycle.has(candidate.id)) {
+            wordDeck.splice(i, 1);
+            usedIdsInCycle.add(candidate.id);
+            return candidate;
+          }
+        }
+        // Nếu gần hết vòng thì lấy bất kỳ từ nào khác excludeIds
+        for (let i = 0; i < wordDeck.length; i++) {
+          const candidate = wordDeck[i];
+          if (!excludeIds.has(candidate.id)) {
+            wordDeck.splice(i, 1);
+            return candidate;
+          }
+        }
+        return wordDeck.pop() || baseSource[0];
+      }
+
+      let score = 0;
+      let combo = 0;
+      let distance = 0;
+      let lives = 3;
+      let shieldTimer = 0;
+      let gameOver = false;
+      let isPausedForQuiz = false;
+      let tickCount = 0;
+      let wordsLearnedCount = 0;
+      let waveCount = 0;
+
+      // Nhiệm vụ ôn từ vựng HSK (KHÔNG tự đọc phát âm để học sinh tự nhận mặt chữ)
+      let targetWord = null;
+      let distractorWord = null;
+      let targetSpawnedForCurrentWord = false;
+      let challengeMode = "meaning_to_hanzi"; // "meaning_to_hanzi" | "pinyin_to_hanzi"
+
+      function pickNewTargetWord() {
+        const exclude = new Set();
+        if (targetWord) exclude.add(targetWord.id);
+        if (distractorWord) exclude.add(distractorWord.id);
+
+        targetWord = drawUniqueWord(exclude);
+        exclude.add(targetWord.id);
+        distractorWord = drawUniqueWord(exclude);
+        targetSpawnedForCurrentWord = false;
+
+        // Cứ mỗi 4 từ thu đúng sẽ xen kẽ thử thách đọc Pinyin tìm Chữ Hán
+        challengeMode = (wordsLearnedCount > 0 && wordsLearnedCount % 4 === 3 && targetWord.pinyin && targetWord.pinyin !== "—")
+          ? "pinyin_to_hanzi"
+          : "meaning_to_hanzi";
+
+        const badgeEl = document.getElementById("fdr-mode-badge");
+        const targetEl = document.getElementById("fdr-target-clue");
+        const posEl = document.getElementById("fdr-target-pos");
+
+        if (challengeMode === "pinyin_to_hanzi") {
+          if (badgeEl) badgeEl.textContent = "🎯 THỬ THÁCH PINYIN";
+          if (targetEl) targetEl.textContent = targetWord.pinyin;
+          if (posEl) posEl.textContent = `${targetWord.level} • Tìm chữ Hán khớp phiên âm`;
+        } else {
+          if (badgeEl) badgeEl.textContent = "🏮 TÌM CHỮ HÁN";
+          if (targetEl) targetEl.textContent = targetWord.meaning;
+          if (posEl) posEl.textContent = `${targetWord.level} • ${targetWord.pos}`;
+        }
+      }
+
+      stage.innerHTML = `
+        <div class="bg-paperWarm px-3 sm:px-4 py-2 border-b border-bambooLine flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-lg bg-lanternRed text-amber-200 font-hanzi font-black">庙会鼓点</span>
+            <span class="font-bold text-inkCharcoal">Quãng đường: <b id="fdr-dist" class="text-lanternRed">0m</b></span>
+            <span class="font-bold text-emerald-800">Đã thu từ: <b id="fdr-learned-cnt">0</b></span>
+            <span class="px-2 py-0.5 rounded bg-white border border-bambooLine text-[10px] font-bold text-stone-600">
+              Kho từ: <b>${baseSource.length.toLocaleString()}</b> từ
+            </span>
+            <span id="fdr-shield-badge" class="hidden px-2 py-0.5 rounded-full bg-amber-500 text-inkCharcoal font-extrabold text-[10px]">🛡️ Trống Đồng Hộ Thân</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="fdr-bgm-toggle" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-bambooLine font-bold text-inkCharcoal">
+              🥁 Nhạc: Bật
+            </button>
+            <label class="flex items-center gap-1 text-[11px] font-bold text-stone-600">
+              <span>Âm lượng</span>
+              <input id="fdr-bgm-vol" type="range" min="0" max="1" step="0.05" value="0.55" class="w-16 accent-lanternRed cursor-pointer" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Thanh Nhiệm Vụ Từ Vựng HSK (Tự nhận diện chữ Hán, không đọc sẵn) -->
+        <div class="bg-gradient-to-r from-lanternDark via-lanternRed to-lanternDark text-paper px-3 sm:px-4 py-2 border-b-2 border-imperialGold flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="fdr-mode-badge" class="px-2 py-0.5 rounded bg-amber-400 text-inkCharcoal font-black text-[11px]">🏮 TÌM CHỮ HÁN</span>
+            <span class="text-xs sm:text-sm font-extrabold text-white" id="fdr-target-clue">Đang tải từ...</span>
+            <span class="text-[11px] text-amber-200" id="fdr-target-pos"></span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="fdr-skip-word" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold">
+              Đổi từ khác ↻
+            </button>
+          </div>
+        </div>
+
+        <div class="relative w-full h-[385px] sm:h-[420px] overflow-hidden bg-[#2A1410] select-none" id="fdr-arena">
+          <canvas id="fdr-canvas" class="block w-full h-full touch-none cursor-pointer"></canvas>
+
+          <!-- Hộp Giải Đố Hồi Sinh Khi Hết Mạng -->
+          <div id="fdr-revive-modal" class="hidden absolute inset-0 z-20 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+            <div class="bg-paper border-2 border-imperialGold rounded-2xl max-w-md w-full p-4 sm:p-5 shadow-2xl space-y-3 text-center animate-pop">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lanternRed text-white text-xs font-black">
+                <span>🥁 GÕ NHỊP HỒI SINH</span>
+              </div>
+              <p class="text-xs text-stone-700">Chọn đúng chữ Hán tương ứng với nghĩa bên dưới để chạy tiếp qua hội làng!</p>
+              <div class="bg-paperWarm p-3 rounded-xl border border-bambooLine">
+                <div class="text-[11px] font-bold text-goldDark uppercase">Nghĩa tiếng Việt</div>
+                <div id="fdr-revive-meaning" class="text-base sm:text-lg font-black text-inkCharcoal mt-1">—</div>
+              </div>
+              <div id="fdr-revive-options" class="grid grid-cols-2 gap-2"></div>
+              <button id="fdr-giveup-btn" class="text-[11px] font-bold text-stone-500 hover:text-lanternRed underline">
+                Kết thúc & Xem tổng kết
+              </button>
+            </div>
+          </div>
+
+          <!-- Overlay Tổng Kết Game Over -->
+          <div id="fdr-gameover-overlay" class="hidden absolute inset-0 z-20 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+            <div class="bg-paper border-2 border-imperialGold rounded-3xl max-w-sm w-full p-6 text-center space-y-3 shadow-2xl animate-pop">
+              <div class="text-4xl">🏮</div>
+              <h3 class="text-xl font-black text-lanternRed">Hết Nhịp Hội Làng</h3>
+              <p class="text-xs text-stone-700">
+                Quãng đường: <b id="fdr-final-dist">0m</b> • Thu thập: <b id="fdr-final-words" class="text-emerald-700">0 từ</b> • Điểm: <b id="fdr-final-score" class="text-lanternRed text-base">0</b>
+              </p>
+              <button id="fdr-restart-btn" class="px-6 py-2.5 rounded-xl bg-lanternRed hover:bg-lanternDark text-white font-extrabold text-xs sm:text-sm shadow">
+                Chạy lại ngay
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bảng Nút Điều Hướng Rẽ Làn & Nhảy/Trượt (PC + iPad + Điện Thoại) -->
+        <div class="bg-paperWarm px-3 sm:px-4 py-2.5 border-t border-bambooLine flex flex-wrap items-center justify-between gap-2">
+          <div class="text-[11px] sm:text-xs text-stone-600 font-semibold hidden md:block">
+            ⌨️ <b>A / ←</b> Rẽ Trái • <b>D / →</b> Rẽ Phải • <b>W / ↑ / Space</b> Nhảy qua trống/pháo • <b>S / ↓</b> Trượt qua cờ cao
+          </div>
+          <div class="flex items-center justify-between md:justify-end gap-2 w-full md:w-auto">
+            <button id="fdr-btn-left" class="flex-1 md:flex-initial px-4 py-2.5 rounded-xl bg-lanternRed active:bg-lanternDark text-white font-black text-xs shadow">
+              ◀ RẼ TRÁI
+            </button>
+            <button id="fdr-btn-jump" class="px-3.5 py-2.5 rounded-xl bg-amber-600 active:bg-amber-700 text-white font-black text-xs shadow">
+              ▲ NHẢY
+            </button>
+            <button id="fdr-btn-slide" class="px-3.5 py-2.5 rounded-xl bg-inkCharcoal active:bg-stone-800 text-amber-200 font-black text-xs shadow">
+              ▼ TRƯỢT
+            </button>
+            <button id="fdr-btn-right" class="flex-1 md:flex-initial px-4 py-2.5 rounded-xl bg-lanternRed active:bg-lanternDark text-white font-black text-xs shadow">
+              RẼ PHẢI ▶
+            </button>
+          </div>
+        </div>
+      `;
+
+      const canvas = document.getElementById("fdr-canvas");
+      const ctx = canvas.getContext("2d");
+
+      function resizeFestivalCanvas() {
+        const box = document.getElementById("fdr-arena");
+        if (!box) return;
+        const rect = box.getBoundingClientRect();
+        canvas.width = Math.max(360, Math.round(rect.width));
+        canvas.height = Math.max(320, Math.round(rect.height));
+      }
+      resizeFestivalCanvas();
+
+      // Khởi chạy nhạc nền hội làng liên tục ngay khi vào màn chơi
+      bgm.start(102);
+      const unlockAudioOnFirstGesture = () => {
+        bgm.ensureContext();
+        if (!bgm.isPlaying && !gameOver) bgm.start(Math.round(102 + combo * 2.5));
+        window.removeEventListener("pointerdown", unlockAudioOnFirstGesture);
+        window.removeEventListener("keydown", unlockAudioOnFirstGesture);
+      };
+      window.addEventListener("pointerdown", unlockAudioOnFirstGesture);
+      window.addEventListener("keydown", unlockAudioOnFirstGesture);
+
+      pickNewTargetWord();
+
+      let currentLane = 1;
+      let visualLaneX = 0;
+
+      const player = {
+        y: 0,
+        zJump: 0,
+        vzJump: 0,
+        sliding: false,
+        slideTimer: 0
+      };
+
+      // Nhịp chạy vừa đủ để học sinh nhìn rõ chữ Hán nhưng càng xa càng nhiều thử thách đa dạng
+      let scrollSpeed = 2.75;
+      let obstacles = [];
+      let tokens = [];
+      let bursts = [];
+      let floatingTexts = [];
+      let tileScroll = 0;
+      let spawnCooldown = 50;
+
+      function getRoadGeometry() {
+        const w = canvas.width;
+        const h = canvas.height;
+        const roadW = Math.min(390, Math.max(240, Math.round(w * 0.62)));
+        const roadLeft = Math.round((w - roadW) / 2);
+        const laneW = roadW / 3;
+        const getLaneCenterX = (ln) => Math.round(roadLeft + laneW * (ln + 0.5));
+        const runnerY = Math.round(h * 0.76);
+        return { w, h, roadW, roadLeft, laneW, getLaneCenterX, runnerY };
+      }
+
+      function syncPlayerAnchor() {
+        const geo = getRoadGeometry();
+        player.y = geo.runnerY;
+        if (visualLaneX === 0) visualLaneX = geo.getLaneCenterX(currentLane);
+      }
+      syncPlayerAnchor();
+
+      function shiftLane(delta) {
+        if (gameOver || isPausedForQuiz) return;
+        bgm.ensureContext();
+        currentLane = Math.max(0, Math.min(2, currentLane + delta));
+      }
+
+      function triggerJump() {
+        if (gameOver || isPausedForQuiz) return;
+        bgm.ensureContext();
+        if (player.zJump <= 0) {
+          player.vzJump = 6.4;
+          player.sliding = false;
+        }
+      }
+
+      function triggerSlide() {
+        if (gameOver || isPausedForQuiz) return;
+        bgm.ensureContext();
+        if (!player.sliding) {
+          player.sliding = true;
+          player.slideTimer = 28;
+        }
+      }
+
+      function onKeyDown(e) {
+        if (activeGameId !== "inkrun") return;
+        if (["ArrowLeft", "a", "A"].includes(e.key)) {
+          e.preventDefault();
+          shiftLane(-1);
+        } else if (["ArrowRight", "d", "D"].includes(e.key)) {
+          e.preventDefault();
+          shiftLane(1);
+        } else if (["ArrowUp", "w", "W", " "].includes(e.key)) {
+          e.preventDefault();
+          triggerJump();
+        } else if (["ArrowDown", "s", "S"].includes(e.key)) {
+          e.preventDefault();
+          triggerSlide();
+        }
+      }
+      window.addEventListener("keydown", onKeyDown);
+
+      let touchStartX = null;
+      let touchStartY = null;
+
+      canvas.addEventListener("pointerdown", (e) => {
+        touchStartX = e.clientX;
+        touchStartY = e.clientY;
+      });
+
+      canvas.addEventListener("pointerup", (e) => {
+        if (touchStartX === null || touchStartY === null) return;
+        const dx = e.clientX - touchStartX;
+        const dy = e.clientY - touchStartY;
+        const absX = Math.abs(dx);
+        const absY = Math.abs(dy);
+
+        if (absX > 24 && absX >= absY) {
+          shiftLane(dx < 0 ? -1 : 1);
+        } else if (absY > 24 && absY > absX) {
+          if (dy < 0) triggerJump();
+          else triggerSlide();
+        } else {
+          const rect = canvas.getBoundingClientRect();
+          const clickX = e.clientX - rect.left;
+          const geo = getRoadGeometry();
+          const curX = geo.getLaneCenterX(currentLane);
+          if (clickX < curX - 18) shiftLane(-1);
+          else if (clickX > curX + 18) shiftLane(1);
+          else triggerJump();
+        }
+        touchStartX = null;
+        touchStartY = null;
+      });
+
+      document.getElementById("fdr-btn-left").onclick = () => shiftLane(-1);
+      document.getElementById("fdr-btn-right").onclick = () => shiftLane(1);
+      document.getElementById("fdr-btn-jump").onclick = triggerJump;
+      document.getElementById("fdr-btn-slide").onclick = triggerSlide;
+
+      document.getElementById("fdr-skip-word").onclick = () => {
+        pickNewTargetWord();
+      };
+
+      const volSlider = document.getElementById("fdr-bgm-vol");
+      volSlider.oninput = () => {
+        bgm.volume = parseFloat(volSlider.value) * 0.28;
+      };
+      bgm.volume = parseFloat(volSlider.value) * 0.28;
+
+      const toggleBtn = document.getElementById("fdr-bgm-toggle");
+      toggleBtn.onclick = () => {
+        bgm.setMuted(!bgm.muted);
+        toggleBtn.textContent = bgm.muted ? "🔇 Nhạc: Tắt" : "🥁 Nhạc: Bật";
+        if (!bgm.muted && !gameOver) bgm.start(Math.round(102 + combo * 2.5));
+      };
+
+      document.getElementById("fdr-restart-btn").onclick = () => launchGame("inkrun");
+      document.getElementById("fdr-giveup-btn").onclick = () => {
+        document.getElementById("fdr-revive-modal").classList.add("hidden");
+        endFestivalGame();
+      };
+
+      function spawnTempleRow() {
+        const minY = Math.min(...tokens.map(t => t.y), ...obstacles.map(o => o.y), 999);
+        if (minY < 105) return;
+
+        waveCount++;
+        const shuffledLanes = shuffleArray([0, 1, 2]);
+        const yStart = -38;
+        const difficulty = Math.min(1, distance / 900);
+
+        const reachableLanes = [0, 1, 2].filter(ln => Math.abs(ln - currentLane) <= 1);
+        const preferredLane = reachableLanes[Math.floor(Math.random() * reachableLanes.length)];
+
+        if (!targetSpawnedForCurrentWord) {
+          targetSpawnedForCurrentWord = true;
+          // Đặt thẻ từ đúng ở 1 làn, và đặt 1 hoặc 2 thẻ từ nhiễu (đều là từ duy nhất từ kho) ở các làn còn lại để tăng thử thách nhận mặt chữ!
+          tokens.push({
+            lane: preferredLane,
+            y: yStart,
+            kind: "target_word",
+            wordObj: targetWord,
+            label: targetWord.primaryHanzi,
+            collected: false
+          });
+
+          const otherLanes = shuffledLanes.filter(ln => ln !== preferredLane);
+          if (otherLanes.length > 0) {
+            tokens.push({
+              lane: otherLanes[0],
+              y: yStart,
+              kind: "decoy_word",
+              wordObj: distractorWord,
+              label: distractorWord.primaryHanzi,
+              collected: false
+            });
+          }
+
+          if (otherLanes.length > 1) {
+            if (difficulty > 0.25 && Math.random() < 0.55) {
+              // Cả 3 làn đều có thẻ chữ Hán khác nhau -> bắt buộc đọc đúng chữ!
+              const thirdWord = drawUniqueWord(new Set([targetWord.id, distractorWord.id]));
+              tokens.push({
+                lane: otherLanes[1],
+                y: yStart,
+                kind: "decoy_word",
+                wordObj: thirdWord,
+                label: thirdWord.primaryHanzi,
+                collected: false
+              });
+            } else {
+              obstacles.push({
+                lane: otherLanes[1],
+                y: yStart,
+                kind: Math.random() < 0.5 ? "low_drum" : "high_banner",
+                hit: false
+              });
+            }
+          }
+        } else {
+          // Các đợt thử thách chướng ngại vật hội làng phong phú xen kẽ giữa các lần ra từ
+          const challengeRoll = Math.random();
+          if (challengeRoll < 0.34) {
+            // Thử thách 1: Hai chướng ngại vật khác kiểu cùng hàng (1 làn phải Nhảy, 1 làn phải Trượt, 1 làn trống)
+            obstacles.push({ lane: shuffledLanes[0], y: yStart, kind: "low_drum", hit: false });
+            obstacles.push({ lane: shuffledLanes[1], y: yStart, kind: "high_banner", hit: false });
+            if (Math.random() < 0.35) {
+              tokens.push({ lane: shuffledLanes[2], y: yStart, kind: "shield", label: "盾", collected: false });
+            }
+          } else if (challengeRoll < 0.66) {
+            // Thử thách 2: Bánh pháo hội lăn ngang qua lại giữa các làn (Moving Firecracker Wheel)
+            obstacles.push({
+              lane: shuffledLanes[0],
+              y: yStart,
+              kind: "rolling_wheel",
+              moveDir: shuffledLanes[0] === 0 ? 1 : -1,
+              laneFloat: shuffledLanes[0],
+              hit: false
+            });
+          } else {
+            // Thử thách 3: Cặp thẻ từ nhiễu + bẫy trống hội
+            const wObj = drawUniqueWord(new Set([targetWord?.id]));
+            tokens.push({
+              lane: shuffledLanes[0],
+              y: yStart,
+              kind: "decoy_word",
+              wordObj: wObj,
+              label: wObj.primaryHanzi,
+              collected: false
+            });
+            obstacles.push({
+              lane: shuffledLanes[1],
+              y: yStart,
+              kind: Math.random() < 0.5 ? "low_drum" : "high_banner",
+              hit: false
+            });
+          }
+        }
+      }
+
+      function addBurst(x, y, color = "#FACC15") {
+        for (let i = 0; i < 10; i++) {
+          bursts.push({
+            x, y,
+            vx: (Math.random() - 0.5) * 4.5,
+            vy: (Math.random() - 0.5) * 4.5,
+            r: 2 + Math.random() * 2.5,
+            alpha: 1,
+            color
+          });
+        }
+      }
+
+      function addFloatingText(x, y, text, color = "#4ADE80") {
+        floatingTexts.push({ x, y, text, color, alpha: 1, vy: -0.9 });
+      }
+
+      function openReviveQuiz() {
+        isPausedForQuiz = true;
+        const qWord = targetWord || drawUniqueWord();
+        const ex = new Set([qWord.id]);
+        const d1 = drawUniqueWord(ex); ex.add(d1.id);
+        const d2 = drawUniqueWord(ex); ex.add(d2.id);
+        const d3 = drawUniqueWord(ex);
+        const options = shuffleArray([qWord, d1, d2, d3]);
+
+        document.getElementById("fdr-revive-meaning").textContent = `${qWord.meaning} (${qWord.pinyin})`;
+        const box = document.getElementById("fdr-revive-options");
+        box.innerHTML = options.map(opt => `
+          <button data-ok="${opt.id === qWord.id}"
+            class="p-3 rounded-xl bg-white hover:bg-amber-50 border-2 border-bambooLine hover:border-lanternRed font-hanzi text-xl font-black text-inkCharcoal transition">
+            ${escapeHtml(opt.primaryHanzi)}
+          </button>
+        `).join("");
+
+        box.querySelectorAll("button").forEach(btn => {
+          btn.onclick = () => {
+            if (btn.dataset.ok === "true") {
+              isPausedForQuiz = false;
+              lives = 2;
+              shieldTimer = 200;
+              obstacles = [];
+              tokens = [];
+              document.getElementById("fdr-revive-modal").classList.add("hidden");
+              const sb = document.getElementById("fdr-shield-badge");
+              if (sb) sb.classList.remove("hidden");
+              addXP(10, "Gõ nhịp hồi sinh Hội Làng");
+              showToast("🥁 Hồi sinh tiếp tục rẽ làn hội làng!", "lantern");
+              pickNewTargetWord();
+            } else {
+              recordWordMistake(qWord.id);
+              document.getElementById("fdr-revive-modal").classList.add("hidden");
+              endFestivalGame();
+            }
+          };
+        });
+
+        document.getElementById("fdr-revive-modal").classList.remove("hidden");
+      }
+
+      function endFestivalGame() {
+        gameOver = true;
+        isPausedForQuiz = false;
+        bgm.stop();
+        recordGameHighScore("inkrun", score);
+        addXP(Math.max(10, Math.round(score / 15)), "Nhịp Trống Hội Làng");
+        document.getElementById("fdr-final-dist").textContent = `${Math.floor(distance)}m`;
+        document.getElementById("fdr-final-words").textContent = `${wordsLearnedCount} từ`;
+        document.getElementById("fdr-final-score").textContent = String(score);
+        document.getElementById("fdr-gameover-overlay").classList.remove("hidden");
+      }
+
+      function drawFestivalTempleGround(geo) {
+        const { w, h, roadLeft, roadW, laneW } = geo;
+        ctx.fillStyle = "#1E3A2F";
+        ctx.fillRect(0, 0, roadLeft, h);
+        ctx.fillRect(roadLeft + roadW, 0, w - (roadLeft + roadW), h);
+
+        tileScroll = (tileScroll + scrollSpeed) % 64;
+        for (let ly = -64 + tileScroll; ly < h + 64; ly += 64) {
+          ctx.fillStyle = "#DC2626";
+          ctx.fillRect(roadLeft - 18, Math.round(ly), 10, 12);
+          ctx.fillStyle = "#FACC15";
+          ctx.fillRect(roadLeft - 15, Math.round(ly) + 12, 4, 4);
+
+          ctx.fillStyle = "#DC2626";
+          ctx.fillRect(roadLeft + roadW + 8, Math.round(ly), 10, 12);
+          ctx.fillStyle = "#FACC15";
+          ctx.fillRect(roadLeft + roadW + 11, Math.round(ly) + 12, 4, 4);
+        }
+
+        ctx.fillStyle = "#F5E6C8";
+        ctx.fillRect(roadLeft, 0, roadW, h);
+
+        ctx.fillStyle = "rgba(180, 120, 40, 0.22)";
+        for (let gy = -32 + (tileScroll % 32); gy < h + 32; gy += 32) {
+          ctx.fillRect(roadLeft, Math.round(gy), roadW, 2);
+        }
+
+        ctx.fillStyle = "#D4A037";
+        ctx.fillRect(roadLeft - 4, 0, 4, h);
+        ctx.fillRect(roadLeft + roadW, 0, 4, h);
+
+        ctx.fillStyle = "rgba(200, 40, 40, 0.28)";
+        for (let i = 1; i <= 2; i++) {
+          const lx = Math.round(roadLeft + laneW * i);
+          for (let dy = -24 + (tileScroll % 24); dy < h + 24; dy += 24) {
+            ctx.fillRect(lx - 1, Math.round(dy), 2, 12);
+          }
+        }
+      }
+
+      function drawChibiVillagerPixel(cx, cy, zJump, sliding) {
+        const px = Math.round(cx);
+        const py = Math.round(cy - zJump);
+        const bob = Math.sin(tickCount * 0.28) * 2;
+
+        ctx.fillStyle = "rgba(0, 0, 0, 0.24)";
+        ctx.fillRect(px - 10, Math.round(cy) + 8, 20, 6);
+
+        if (shieldTimer > 0) {
+          ctx.strokeStyle = "#D4A037";
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(px - 16, py - 18 - bob, 32, 34);
+        }
+
+        if (sliding) {
+          ctx.fillStyle = "#B91C1C";
+          ctx.fillRect(px - 12, py - 4, 24, 10);
+          ctx.fillStyle = "#FACC15";
+          ctx.fillRect(px - 14, py - 8, 10, 5);
+          ctx.fillStyle = "#FED7AA";
+          ctx.fillRect(px + 2, py - 8, 10, 8);
+          return;
+        }
+
+        const headY = Math.round(py - 14 + bob);
+        ctx.fillStyle = "#FACC15";
+        ctx.fillRect(px - 11, headY - 4, 22, 4);
+        ctx.fillStyle = "#FED7AA";
+        ctx.fillRect(px - 9, headY, 18, 12);
+        ctx.fillStyle = "#FDA4AF";
+        ctx.fillRect(px - 7, headY + 7, 3, 2);
+        ctx.fillRect(px + 4, headY + 7, 3, 2);
+        ctx.fillStyle = "#1E293B";
+        ctx.fillRect(px - 5, headY + 4, 2, 3);
+        ctx.fillRect(px + 3, headY + 4, 2, 3);
+
+        const bodyY = headY + 12;
+        ctx.fillStyle = "#C82828";
+        ctx.fillRect(px - 8, bodyY, 16, 8);
+        ctx.fillStyle = "#FACC15";
+        ctx.fillRect(px - 8, bodyY + 6, 16, 2);
+
+        ctx.fillStyle = "#1E293B";
+        const step = Math.sin(tickCount * 0.35) * 3;
+        ctx.fillRect(px - 6, bodyY + 8, 4, 5 + (step > 0 ? 1 : 0));
+        ctx.fillRect(px + 2, bodyY + 8, 4, 5 + (step < 0 ? 1 : 0));
+      }
+
+      function loop() {
+        if (activeGameId !== "inkrun") return;
+        resizeFestivalCanvas();
+        const geo = getRoadGeometry();
+        const targetX = geo.getLaneCenterX(currentLane);
+        if (visualLaneX === 0) visualLaneX = targetX;
+
+        if (!gameOver && !isPausedForQuiz) {
+          tickCount++;
+          scrollSpeed = Math.min(4.85, 2.75 + distance / 750);
+          distance += scrollSpeed * 0.14;
+          score += Math.round(scrollSpeed * 0.25);
+          bgm.setTempo(Math.round(102 + combo * 2.8));
+
+          visualLaneX += (targetX - visualLaneX) * 0.26;
+
+          if (shieldTimer > 0) {
+            shieldTimer--;
+            if (shieldTimer === 0) {
+              const sb = document.getElementById("fdr-shield-badge");
+              if (sb) sb.classList.add("hidden");
+            }
+          }
+
+          if (player.zJump > 0 || player.vzJump > 0) {
+            player.zJump += player.vzJump;
+            player.vzJump -= 0.42;
+            if (player.zJump <= 0) {
+              player.zJump = 0;
+              player.vzJump = 0;
+            }
+          }
+
+          if (player.sliding) {
+            player.slideTimer--;
+            if (player.slideTimer <= 0) player.sliding = false;
+          }
+
+          spawnCooldown--;
+          if (spawnCooldown <= 0) {
+            spawnTempleRow();
+            spawnCooldown = Math.max(42, Math.round(70 - (scrollSpeed - 2.75) * 8));
+          }
+
+          const hitYMin = geo.runnerY - 18;
+          const hitYMax = geo.runnerY + 14;
+
+          for (const ob of obstacles) {
+            ob.y += scrollSpeed;
+            if (ob.kind === "rolling_wheel") {
+              ob.laneFloat += ob.moveDir * 0.022;
+              if (ob.laneFloat >= 2) { ob.laneFloat = 2; ob.moveDir = -1; }
+              if (ob.laneFloat <= 0) { ob.laneFloat = 0; ob.moveDir = 1; }
+              ob.lane = Math.round(ob.laneFloat);
+            }
+
+            if (!ob.hit && ob.lane === currentLane && ob.y > hitYMin && ob.y < hitYMax) {
+              const dodged = ((ob.kind === "low_drum" || ob.kind === "rolling_wheel") && player.zJump > 10) ||
+                             (ob.kind === "high_banner" && player.sliding);
+              if (!dodged) {
+                ob.hit = true;
+                addBurst(geo.getLaneCenterX(ob.lane), ob.y, "#EF4444");
+                if (shieldTimer > 0) {
+                  shieldTimer = 0;
+                  const sb = document.getElementById("fdr-shield-badge");
+                  if (sb) sb.classList.add("hidden");
+                  showToast("🛡️ Trống Đồng đỡ chướng ngại!", "gold");
+                } else {
+                  lives--;
+                  combo = 0;
+                  if (lives <= 0) openReviveQuiz();
+                  else showToast(`💥 Va chướng ngại! Còn ${lives} mạng`, "lantern");
+                }
+              }
+            }
+          }
+          obstacles = obstacles.filter(o => o.y < geo.h + 50 && !o.hit);
+
+          for (const tok of tokens) {
+            tok.y += scrollSpeed;
+            if (!tok.collected && tok.lane === currentLane && tok.y > hitYMin - 6 && tok.y < hitYMax + 6) {
+              tok.collected = true;
+              const tx = geo.getLaneCenterX(tok.lane);
+              if (tok.kind === "shield") {
+                shieldTimer = 320;
+                score += 40;
+                const sb = document.getElementById("fdr-shield-badge");
+                if (sb) sb.classList.remove("hidden");
+                addFloatingText(tx, tok.y, "+40 🛡️ Hộ Thân", "#B45309");
+                addBurst(tx, tok.y, "#FACC15");
+              } else if (tok.kind === "target_word") {
+                combo++;
+                wordsLearnedCount++;
+                const pts = 50 + combo * 10;
+                score += pts;
+                addXP(6);
+                addFloatingText(tx, tok.y, `+${pts} ✓ ${tok.label}`, "#15803D");
+                addBurst(tx, tok.y, "#22C55E");
+                const lc = document.getElementById("fdr-learned-cnt");
+                if (lc) lc.textContent = String(wordsLearnedCount);
+                pickNewTargetWord();
+              } else {
+                combo = 0;
+                if (targetWord) recordWordMistake(targetWord.id);
+                addFloatingText(tx, tok.y, `✗ Nhầm (${tok.label})`, "#C82828");
+                addBurst(tx, tok.y, "#EF4444");
+              }
+            }
+          }
+          tokens = tokens.filter(t => t.y < geo.h + 50 && !t.collected);
+
+          const distEl = document.getElementById("fdr-dist");
+          if (distEl) distEl.textContent = `${Math.floor(distance)}m`;
+          updateGameHUD(score, combo, "❤️".repeat(Math.max(0, lives)));
+        }
+
+        drawFestivalTempleGround(geo);
+
+        // Vẽ các thẻ chữ Hán trên làn đường
+        for (const tok of tokens) {
+          const tx = geo.getLaneCenterX(tok.lane);
+          const ty = Math.round(tok.y);
+          const isShield = tok.kind === "shield";
+          const boxW = Math.max(54, tok.label.length * 18 + 16);
+          const boxH = 34;
+
+          ctx.fillStyle = isShield ? "#FACC15" : "#FFFDF8";
+          ctx.strokeStyle = isShield ? "#8F1919" : "#C82828";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.roundRect(tx - boxW / 2, ty - boxH / 2, boxW, boxH, 10);
+          ctx.fill();
+          ctx.stroke();
+
+          const fSize = tok.label.length >= 4 ? 14 : tok.label.length === 3 ? 16 : 18;
+          ctx.font = `900 ${fSize}px "Noto Serif SC", serif`;
+          ctx.fillStyle = "#241C18";
+          ctx.textAlign = "center";
+          ctx.fillText(tok.label, tx, ty + 6);
+        }
+
+        // Vẽ các loại chướng ngại vật thử thách
+        for (const ob of obstacles) {
+          const ox = ob.kind === "rolling_wheel"
+            ? Math.round(geo.roadLeft + geo.laneW * (ob.laneFloat + 0.5))
+            : geo.getLaneCenterX(ob.lane);
+          const oy = Math.round(ob.y);
+
+          if (ob.kind === "low_drum") {
+            ctx.fillStyle = "#991B1B";
+            ctx.fillRect(ox - 16, oy - 10, 32, 20);
+            ctx.fillStyle = "#FDE047";
+            ctx.fillRect(ox - 14, oy - 8, 28, 16);
+            ctx.font = 'bold 10px "Be Vietnam Pro", sans-serif';
+            ctx.fillStyle = "#78350F";
+            ctx.textAlign = "center";
+            ctx.fillText("▲NHẢY", ox, oy + 3);
+          } else if (ob.kind === "rolling_wheel") {
+            ctx.fillStyle = "#7C2D12";
+            ctx.fillRect(ox - 15, oy - 11, 30, 22);
+            ctx.fillStyle = "#FB923C";
+            ctx.fillRect(ox - 12, oy - 8, 24, 16);
+            ctx.font = 'bold 9px "Be Vietnam Pro", sans-serif';
+            ctx.fillStyle = "#FFFBEB";
+            ctx.textAlign = "center";
+            ctx.fillText("⇄PHÁO", ox, oy + 3);
+          } else {
+            ctx.fillStyle = "#1E293B";
+            ctx.fillRect(ox - 20, oy - 12, 40, 14);
+            ctx.fillStyle = "#FB7185";
+            ctx.fillRect(ox - 16, oy - 10, 32, 10);
+            ctx.font = 'bold 10px "Be Vietnam Pro", sans-serif';
+            ctx.fillStyle = "#FFFBEB";
+            ctx.textAlign = "center";
+            ctx.fillText("▼TRƯỢT", ox, oy - 2);
+          }
+        }
+
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          b.alpha -= 0.045;
+          if (b.alpha <= 0) { bursts.splice(i, 1); continue; }
+          ctx.globalAlpha = b.alpha;
+          ctx.fillStyle = b.color;
+          ctx.fillRect(Math.round(b.x), Math.round(b.y), Math.round(b.r), Math.round(b.r));
+          ctx.globalAlpha = 1;
+        }
+
+        for (let i = floatingTexts.length - 1; i >= 0; i--) {
+          const ft = floatingTexts[i];
+          ft.y += ft.vy;
+          ft.alpha -= 0.022;
+          if (ft.alpha <= 0) { floatingTexts.splice(i, 1); continue; }
+          ctx.globalAlpha = ft.alpha;
+          ctx.font = 'bold 13px "Be Vietnam Pro", sans-serif';
+          ctx.fillStyle = ft.color;
+          ctx.textAlign = "center";
+          ctx.fillText(ft.text, Math.round(ft.x), Math.round(ft.y));
+          ctx.globalAlpha = 1;
+        }
+
+        drawChibiVillagerPixel(visualLaneX, geo.runnerY, player.zJump, player.sliding);
+        activeAnimFrame = requestAnimationFrame(loop);
+      }
+
+      activeGameCleanup = () => {
+        bgm.stop();
+        window.removeEventListener("keydown", onKeyDown);
+        window.removeEventListener("pointerdown", unlockAudioOnFirstGesture);
+        window.removeEventListener("keydown", unlockAudioOnFirstGesture);
+      };
+
+      loop();
     }
 
     // =========================================================================
