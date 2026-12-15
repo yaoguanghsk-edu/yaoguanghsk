@@ -12333,93 +12333,103 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
         return "clear";
       }
 
-      // Xác định vị trí & thời tiết thực tế từ IP người dùng qua Open-Meteo (không cần API key)
+      // Xác định vị trí & thời tiết thực tế từ IP người dùng qua nhiều nguồn dự phòng + Open-Meteo (không cần API key)
+      async function fetchJsonWithTimeout(url, timeoutMs = 4500) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const res = await fetch(url, { cache: "no-store", signal: controller.signal });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return await res.json();
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function resolveGeoByIP() {
+        // 1. Thử ipapi.co
+        try {
+          const g = await fetchJsonWithTimeout("https://ipapi.co/json/", 4000);
+          const lat = parseFloat(g && g.latitude);
+          const lon = parseFloat(g && g.longitude);
+          if (!isNaN(lat) && !isNaN(lon)) {
+            return {
+              lat,
+              lon,
+              city: g.city || g.region || "",
+              timezone: g.timezone || ""
+            };
+          }
+        } catch (e) {}
+
+        // 2. Dự phòng ip-api.com (hỗ trợ cả http và https tùy môi trường)
+        try {
+          const protocol = window.location.protocol === "https:" ? "https:" : "http:";
+          const g2 = await fetchJsonWithTimeout(`${protocol}//ip-api.com/json/?fields=status,city,regionName,lat,lon,timezone`, 4000);
+          const lat = parseFloat(g2 && g2.lat);
+          const lon = parseFloat(g2 && g2.lon);
+          if (g2 && g2.status === "success" && !isNaN(lat) && !isNaN(lon)) {
+            return {
+              lat,
+              lon,
+              city: g2.city || g2.regionName || "",
+              timezone: g2.timezone || ""
+            };
+          }
+        } catch (e) {}
+
+        // 3. Dự phòng ipwho.is
+        try {
+          const g3 = await fetchJsonWithTimeout("https://ipwho.is/", 4000);
+          const lat = parseFloat(g3 && g3.latitude);
+          const lon = parseFloat(g3 && g3.longitude);
+          if (g3 && g3.success !== false && !isNaN(lat) && !isNaN(lon)) {
+            return {
+              lat,
+              lon,
+              city: g3.city || g3.region || "",
+              timezone: (g3.timezone && g3.timezone.id) || ""
+            };
+          }
+        } catch (e) {}
+
+        // 4. Cuối cùng nếu mọi IP API bị chặn/timeout ở mạng nội bộ, dùng tọa độ mặc định Thượng Hải (31.2304, 121.4737)
+        return {
+          lat: 31.2304,
+          lon: 121.4737,
+          city: "上海",
+          timezone: "Asia/Shanghai",
+          fallbackCity: true
+        };
+      }
+
       async function detectLocationAndWeatherByIP() {
         try {
-          const geoRes = await fetch("https://ipapi.co/json/", { cache: "no-store" });
-          if (!geoRes.ok) throw new Error("ipapi failed");
-          const geo = await geoRes.json();
+          const geo = await resolveGeoByIP();
           if (geo && geo.timezone) detectedTimeZone = geo.timezone;
 
-          const lat = parseFloat(geo.latitude);
-          const lon = parseFloat(geo.longitude);
-          if (!isNaN(lat) && !isNaN(lon)) {
-            const wxRes = await fetch(
-              `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=weather_code,temperature_2m&timezone=auto`,
-              { cache: "no-store" }
+          if (geo && !isNaN(geo.lat) && !isNaN(geo.lon)) {
+            const wxData = await fetchJsonWithTimeout(
+              `https://api.open-meteo.com/v1/forecast?latitude=${geo.lat}&longitude=${geo.lon}&current=weather_code,temperature_2m,precipitation,rain,showers&timezone=auto`,
+              5000
             );
-            if (wxRes.ok) {
-              const wxData = await wxRes.json();
-              const cur = wxData && wxData.current;
-              if (cur) {
-                ipWeatherKey = mapWmoCodeToWeatherKey(cur.weather_code);
-                const wObj = WEATHER_TYPES.find(w => w.key === ipWeatherKey);
-                const tempStr = typeof cur.temperature_2m === "number" ? ` ${Math.round(cur.temperature_2m)}°C` : "";
-                ipWeatherLabel = `${geo.city || "IP"}: ${wObj ? wObj.label : "Trời quang"}${tempStr}`;
-              }
+            const cur = wxData && wxData.current;
+            if (cur) {
+              let mappedKey = mapWmoCodeToWeatherKey(cur.weather_code);
+              const rainAmt = Number(cur.rain || 0) + Number(cur.showers || 0) + Number(cur.precipitation || 0);
+              if (rainAmt >= 4.0) mappedKey = "heavy_rain";
+              else if (rainAmt > 0.05 && (mappedKey === "clear" || mappedKey === "sunny" || mappedKey === "cloudy")) mappedKey = "rain";
+
+              ipWeatherKey = mappedKey;
+              const wObj = WEATHER_TYPES.find(w => w.key === ipWeatherKey);
+              const tempStr = typeof cur.temperature_2m === "number" ? ` ${Math.round(cur.temperature_2m)}°C` : "";
+              const cityTag = geo.city ? `${geo.city}: ` : "IP: ";
+              ipWeatherLabel = `${cityTag}${wObj ? wObj.label : "Trời quang"}${tempStr}`;
             }
           }
           evaluateAtmosphere();
         } catch (e) {
           evaluateAtmosphere();
-        }
-      }
-
-      function getCurrentHourInZone() {
-        try {
-          const fmt = new Intl.DateTimeFormat("en-US", {
-            timeZone: detectedTimeZone,
-            hour: "numeric",
-            hour12: false
-          });
-          const hr = parseInt(fmt.format(new Date()), 10);
-          return isNaN(hr) ? new Date().getHours() : hr;
-        } catch (e) {
-          return new Date().getHours();
-        }
-      }
-
-      function evaluateAtmosphere() {
-        let phase = timePref;
-        if (phase === "auto") {
-          const hour = getCurrentHourInZone();
-          if (hour >= 6 && hour < 17) phase = "day";
-          else if (hour >= 17 && hour < 19) phase = "sunset";
-          else phase = "night";
-        }
-        activeTimePhase = phase;
-        activeWeatherKey = wxPref === "auto" ? ipWeatherKey : wxPref;
-
-        const wxMeta = WEATHER_TYPES.find(w => w.key === activeWeatherKey) || WEATHER_TYPES[1];
-        const useTimeBase = (wxPref === "auto" && (activeWeatherKey === "clear" || activeWeatherKey === "sunny" || activeWeatherKey === "cloudy")) || wxPref === "auto";
-        if (phase === "night" && useTimeBase && activeWeatherKey !== "rain" && activeWeatherKey !== "heavy_rain" && activeWeatherKey !== "snow" && activeWeatherKey !== "blizzard") {
-          backdrop.className = "wx-night";
-        } else if (phase === "sunset" && useTimeBase && activeWeatherKey !== "rain" && activeWeatherKey !== "heavy_rain") {
-          backdrop.className = "wx-sunset";
-        } else {
-          backdrop.className = wxMeta.wxClass || `sky-${phase}`;
-        }
-
-        const iconEl = document.getElementById("header-sky-icon");
-        const labelEl = document.getElementById("header-sky-label");
-        const btnEl = document.getElementById("header-sky-btn");
-
-        if (iconEl && labelEl) {
-          if (wxPref !== "auto") {
-            iconEl.textContent = wxMeta.icon;
-            labelEl.textContent = wxMeta.label;
-          } else if (timePref !== "auto") {
-            const tMap = { day: ["☀️", "Ban ngày"], sunset: ["🌅", "Hoàng hôn"], night: ["🌙", "Ban đêm"] };
-            iconEl.textContent = tMap[timePref][0];
-            labelEl.textContent = tMap[timePref][1];
-          } else {
-            const pIcon = phase === "night" ? "🌙" : phase === "sunset" ? "🌅" : wxMeta.icon;
-            iconEl.textContent = pIcon;
-            labelEl.textContent = ipWeatherLabel ? `${wxMeta.label}` : (phase === "night" ? "Ban đêm" : phase === "sunset" ? "Hoàng hôn" : "Tự động");
-          }
-        }
-        if (btnEl) {
-          btnEl.title = `Thời tiết & Giờ: ${ipWeatherLabel || "Tự động theo IP & múi giờ"} • Nhấn để đổi kiểu`;
         }
       }
 
