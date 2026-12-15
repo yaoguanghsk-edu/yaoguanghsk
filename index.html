@@ -150,7 +150,7 @@
     #dynamic-sky-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 0;
+      z-index: 1;
       pointer-events: none;
       overflow: hidden;
       transition: background 1.2s ease;
@@ -170,9 +170,13 @@
       display: block;
     }
     /* Đảm bảo các lớp nội dung nằm trên nền trời động */
-    #home-landing-screen, #logged-in-app-shell {
+    #home-landing-screen, #logged-in-app-shell, header, section, nav, main {
       position: relative;
-      z-index: 1;
+      z-index: 10;
+    }
+    .scroll-card {
+      background: rgba(255, 253, 247, 0.86) !important;
+      backdrop-filter: blur(4px);
     }
   
     /* ==================== DYNAMIC WEATHER & TIME ATMOSPHERE ==================== */
@@ -12283,7 +12287,6 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
       const SKY_MODE_KEY = "yaoguang_sky_mode_v2";
       const WX_OVERRIDE_KEY = "yaoguang_wx_override_v2";
 
-      // Các kiểu thời tiết tương tự: 晴天、大晴天、阴天、雨天、暴雨天、下雪、雨夹雪、暴雪
       const WEATHER_TYPES = [
         { key: "auto",       zh: "自动",   label: "Tự động IP",   icon: "🌐", wxClass: "" },
         { key: "clear",      zh: "晴天",   label: "Trời quang",   icon: "🌤️", wxClass: "wx-clear" },
@@ -12296,9 +12299,9 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
         { key: "blizzard",   zh: "暴雪",   label: "Bão tuyết",    icon: "🌬️", wxClass: "wx-blizzard" }
       ];
 
-      let timePref = localStorage.getItem(SKY_MODE_KEY) || "auto"; // auto | day | sunset | night
+      let timePref = localStorage.getItem(SKY_MODE_KEY) || "auto";
       let wxPref = localStorage.getItem(WX_OVERRIDE_KEY) || "auto";
-      let detectedTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Ho_Chi_Minh";
+      let detectedTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Shanghai";
       let ipWeatherKey = "clear";
       let ipWeatherLabel = "";
       let activeTimePhase = "day";
@@ -12313,8 +12316,8 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
       let H = window.innerHeight;
 
       function resizeCanvas() {
-        W = window.innerWidth;
-        H = window.innerHeight;
+        W = Math.max(320, window.innerWidth);
+        H = Math.max(320, window.innerHeight);
         canvas.width = W;
         canvas.height = H;
       }
@@ -12333,7 +12336,6 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
         return "clear";
       }
 
-      // Xác định vị trí & thời tiết thực tế từ IP người dùng qua nhiều nguồn dự phòng + Open-Meteo (không cần API key)
       async function fetchJsonWithTimeout(url, timeoutMs = 4500) {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -12347,60 +12349,30 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
       }
 
       async function resolveGeoByIP() {
-        // 1. Thử ipapi.co
         try {
           const g = await fetchJsonWithTimeout("https://ipapi.co/json/", 4000);
           const lat = parseFloat(g && g.latitude);
           const lon = parseFloat(g && g.longitude);
           if (!isNaN(lat) && !isNaN(lon)) {
-            return {
-              lat,
-              lon,
-              city: g.city || g.region || "",
-              timezone: g.timezone || ""
-            };
+            return { lat, lon, city: g.city || g.region || "", timezone: g.timezone || "" };
           }
         } catch (e) {}
 
-        // 2. Dự phòng ip-api.com (hỗ trợ cả http và https tùy môi trường)
         try {
-          const protocol = window.location.protocol === "https:" ? "https:" : "http:";
-          const g2 = await fetchJsonWithTimeout(`${protocol}//ip-api.com/json/?fields=status,city,regionName,lat,lon,timezone`, 4000);
-          const lat = parseFloat(g2 && g2.lat);
-          const lon = parseFloat(g2 && g2.lon);
-          if (g2 && g2.status === "success" && !isNaN(lat) && !isNaN(lon)) {
+          const g2 = await fetchJsonWithTimeout("https://ipwho.is/", 4000);
+          const lat = parseFloat(g2 && g2.latitude);
+          const lon = parseFloat(g2 && g2.longitude);
+          if (g2 && g2.success !== false && !isNaN(lat) && !isNaN(lon)) {
             return {
               lat,
               lon,
-              city: g2.city || g2.regionName || "",
-              timezone: g2.timezone || ""
+              city: g2.city || g2.region || "",
+              timezone: (g2.timezone && g2.timezone.id) || ""
             };
           }
         } catch (e) {}
 
-        // 3. Dự phòng ipwho.is
-        try {
-          const g3 = await fetchJsonWithTimeout("https://ipwho.is/", 4000);
-          const lat = parseFloat(g3 && g3.latitude);
-          const lon = parseFloat(g3 && g3.longitude);
-          if (g3 && g3.success !== false && !isNaN(lat) && !isNaN(lon)) {
-            return {
-              lat,
-              lon,
-              city: g3.city || g3.region || "",
-              timezone: (g3.timezone && g3.timezone.id) || ""
-            };
-          }
-        } catch (e) {}
-
-        // 4. Cuối cùng nếu mọi IP API bị chặn/timeout ở mạng nội bộ, dùng tọa độ mặc định Thượng Hải (31.2304, 121.4737)
-        return {
-          lat: 31.2304,
-          lon: 121.4737,
-          city: "上海",
-          timezone: "Asia/Shanghai",
-          fallbackCity: true
-        };
+        return { lat: 31.2304, lon: 121.4737, city: "上海", timezone: "Asia/Shanghai" };
       }
 
       async function detectLocationAndWeatherByIP() {
@@ -12418,13 +12390,13 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
               let mappedKey = mapWmoCodeToWeatherKey(cur.weather_code);
               const rainAmt = Number(cur.rain || 0) + Number(cur.showers || 0) + Number(cur.precipitation || 0);
               if (rainAmt >= 4.0) mappedKey = "heavy_rain";
-              else if (rainAmt > 0.05 && (mappedKey === "clear" || mappedKey === "sunny" || mappedKey === "cloudy")) mappedKey = "rain";
-
+              else if (rainAmt > 0.05 && (mappedKey === "clear" || mappedKey === "sunny" || mappedKey === "cloudy")) {
+                mappedKey = "rain";
+              }
               ipWeatherKey = mappedKey;
               const wObj = WEATHER_TYPES.find(w => w.key === ipWeatherKey);
               const tempStr = typeof cur.temperature_2m === "number" ? ` ${Math.round(cur.temperature_2m)}°C` : "";
-              const cityTag = geo.city ? `${geo.city}: ` : "IP: ";
-              ipWeatherLabel = `${cityTag}${wObj ? wObj.label : "Trời quang"}${tempStr}`;
+              ipWeatherLabel = `${geo.city ? geo.city + ": " : "IP: "}${wObj ? wObj.label : "Trời quang"}${tempStr}`;
             }
           }
           evaluateAtmosphere();
@@ -12433,18 +12405,74 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
         }
       }
 
-      // Cho phép bấm xoay vòng qua các kiểu thời tiết & khung giờ ngay trên Header
+      function getCurrentHourInZone() {
+        try {
+          const fmt = new Intl.DateTimeFormat("en-US", {
+            timeZone: detectedTimeZone,
+            hour: "numeric",
+            hour12: false
+          });
+          const hr = parseInt(fmt.format(new Date()), 10);
+          return isNaN(hr) ? new Date().getHours() : hr;
+        } catch (e) {
+          return new Date().getHours();
+        }
+      }
+
+      function evaluateAtmosphere() {
+        let phase = timePref;
+        if (phase === "auto") {
+          const hour = getCurrentHourInZone();
+          if (hour >= 6 && hour < 17) phase = "day";
+          else if (hour >= 17 && hour < 19) phase = "sunset";
+          else phase = "night";
+        }
+        activeTimePhase = phase;
+        activeWeatherKey = wxPref === "auto" ? ipWeatherKey : wxPref;
+
+        const wxMeta = WEATHER_TYPES.find(w => w.key === activeWeatherKey) || WEATHER_TYPES[1];
+        if (phase === "night" && wxPref === "auto" && activeWeatherKey !== "rain" && activeWeatherKey !== "heavy_rain" && activeWeatherKey !== "snow" && activeWeatherKey !== "blizzard") {
+          backdrop.className = "wx-night";
+        } else if (phase === "sunset" && wxPref === "auto" && activeWeatherKey !== "rain" && activeWeatherKey !== "heavy_rain") {
+          backdrop.className = "wx-sunset";
+        } else {
+          backdrop.className = wxMeta.wxClass || `sky-${phase}`;
+        }
+
+        const iconEl = document.getElementById("header-sky-icon");
+        const labelEl = document.getElementById("header-sky-label");
+        const btnEl = document.getElementById("header-sky-btn");
+
+        if (iconEl && labelEl) {
+          if (wxPref !== "auto") {
+            iconEl.textContent = wxMeta.icon;
+            labelEl.textContent = wxMeta.label;
+          } else if (timePref !== "auto") {
+            const tMap = { day: ["☀️", "Ban ngày"], sunset: ["🌅", "Hoàng hôn"], night: ["🌙", "Ban đêm"] };
+            iconEl.textContent = tMap[timePref][0];
+            labelEl.textContent = tMap[timePref][1];
+          } else {
+            const pIcon = phase === "night" ? "🌙" : phase === "sunset" ? "🌅" : wxMeta.icon;
+            iconEl.textContent = pIcon;
+            labelEl.textContent = ipWeatherLabel ? wxMeta.label : (phase === "night" ? "Ban đêm" : phase === "sunset" ? "Hoàng hôn" : "Tự động");
+          }
+        }
+        if (btnEl) {
+          btnEl.title = `Thời tiết & Giờ: ${ipWeatherLabel || "Tự động theo IP & múi giờ"} • Nhấn để đổi cảnh`;
+        }
+      }
+
       const CYCLE_PRESETS = [
         { time: "auto",   wx: "auto",       toast: "🌐 Tự động theo IP & thời gian thực" },
-        { time: "day",    wx: "sunny",      toast: "☀️ Nắng rực (大晴天) — Trời sáng rực rỡ" },
-        { time: "sunset", wx: "clear",      toast: "🌅 Chiều hoàng hôn & trời quang (晴天)" },
-        { time: "day",    wx: "cloudy",     toast: "☁️ Nhiều mây (阴天) — Mây dịu mát" },
-        { time: "day",    wx: "rain",       toast: "🌧️ Mưa nhẹ (雨天) — Hạt mưa rơi êm" },
+        { time: "day",    wx: "sunny",      toast: "☀️ Nắng rực (大晴天)" },
+        { time: "sunset", wx: "clear",      toast: "🌅 Hoàng hôn & trời quang (晴天)" },
+        { time: "day",    wx: "cloudy",     toast: "☁️ Nhiều mây (阴天)" },
+        { time: "day",    wx: "rain",       toast: "🌧️ Mưa nhẹ (雨天)" },
         { time: "night",  wx: "heavy_rain", toast: "⛈️ Mưa lớn & đêm tối (暴雨天)" },
-        { time: "day",    wx: "snow",       toast: "❄️ Tuyết rơi (下雪) — Bông tuyết bay nhẹ" },
-        { time: "day",    wx: "sleet",      toast: "🌨️ Mưa tuyết (雨夹雪) — Mưa & tuyết đan xen" },
+        { time: "day",    wx: "snow",       toast: "❄️ Tuyết rơi (下雪)" },
+        { time: "day",    wx: "sleet",      toast: "🌨️ Mưa tuyết (雨夹雪)" },
         { time: "night",  wx: "blizzard",   toast: "🌬️ Bão tuyết & đêm đông (暴雪)" },
-        { time: "night",  wx: "clear",      toast: "🌙 Ban đêm trời quang — Trăng sao & đom đóm" }
+        { time: "night",  wx: "clear",      toast: "🌙 Ban đêm trời quang" }
       ];
       let presetIdx = 0;
 
@@ -12464,38 +12492,38 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
       setInterval(evaluateAtmosphere, 60000);
       setInterval(detectLocationAndWeatherByIP, 900000);
 
-      const clouds = Array.from({ length: 7 }, (_, i) => ({
-        x: (W / 6) * i + Math.random() * 140,
-        y: 45 + Math.random() * 150,
-        scale: 0.72 + Math.random() * 0.65,
-        speed: 0.22 + Math.random() * 0.28
+      const clouds = Array.from({ length: 8 }, (_, i) => ({
+        x: (1800 / 8) * i + Math.random() * 120,
+        y: 55 + Math.random() * 170,
+        scale: 0.78 + Math.random() * 0.65,
+        speed: 0.25 + Math.random() * 0.3
       }));
 
-      const stars = Array.from({ length: 55 }, () => ({
+      const stars = Array.from({ length: 65 }, () => ({
         x: Math.random() * 1920,
-        y: Math.random() * 650,
-        r: Math.random() < 0.28 ? 2.1 : 1.2,
+        y: Math.random() * 680,
+        r: Math.random() < 0.3 ? 2.2 : 1.3,
         phase: Math.random() * Math.PI * 2
       }));
 
-      const leaves = Array.from({ length: 22 }, () => ({
+      const leaves = Array.from({ length: 28 }, () => ({
         x: Math.random() * 1920,
         y: Math.random() * 1080,
-        size: 6 + Math.random() * 6,
-        vx: -0.4 - Math.random() * 0.7,
-        vy: 0.55 + Math.random() * 0.85,
+        size: 7 + Math.random() * 6,
+        vx: -0.45 - Math.random() * 0.75,
+        vy: 0.6 + Math.random() * 0.85,
         angle: Math.random() * Math.PI * 2,
         spin: (Math.random() - 0.5) * 0.03,
         swayPhase: Math.random() * Math.PI * 2
       }));
 
-      const weatherDrops = Array.from({ length: 75 }, () => ({
+      const weatherDrops = Array.from({ length: 95 }, () => ({
         x: Math.random() * 1920,
         y: Math.random() * 1080,
-        len: 9 + Math.random() * 10,
-        r: 2 + Math.random() * 3.2,
-        vx: -1.4 - Math.random() * 1.4,
-        vy: 4.5 + Math.random() * 4.5,
+        len: 11 + Math.random() * 12,
+        r: 2.2 + Math.random() * 3.4,
+        vx: -1.5 - Math.random() * 1.4,
+        vy: 5.2 + Math.random() * 4.5,
         phase: Math.random() * Math.PI * 2
       }));
 
@@ -12505,11 +12533,11 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
         ctx.scale(c.scale, c.scale);
         ctx.fillStyle = tint;
         ctx.beginPath();
-        ctx.arc(0, 0, 26, 0, Math.PI * 2);
-        ctx.arc(24, -8, 32, 0, Math.PI * 2);
-        ctx.arc(54, -2, 26, 0, Math.PI * 2);
-        ctx.arc(76, 6, 20, 0, Math.PI * 2);
-        ctx.arc(-20, 6, 19, 0, Math.PI * 2);
+        ctx.arc(0, 0, 28, 0, Math.PI * 2);
+        ctx.arc(26, -9, 34, 0, Math.PI * 2);
+        ctx.arc(58, -2, 28, 0, Math.PI * 2);
+        ctx.arc(82, 7, 21, 0, Math.PI * 2);
+        ctx.arc(-22, 7, 20, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
@@ -12520,10 +12548,10 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
         if (isFirefly) {
           const glow = 0.45 + 0.55 * Math.sin(lf.swayPhase * 2);
           ctx.beginPath();
-          ctx.arc(0, 0, lf.size * 0.55, 0, Math.PI * 2);
+          ctx.arc(0, 0, lf.size * 0.6, 0, Math.PI * 2);
           ctx.fillStyle = `rgba(253, 224, 71, ${glow})`;
           ctx.shadowColor = "#FACC15";
-          ctx.shadowBlur = 10;
+          ctx.shadowBlur = 12;
           ctx.fill();
         } else {
           ctx.rotate(lf.angle);
@@ -12546,11 +12574,10 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
         const isSunset = activeTimePhase === "sunset";
         const wx = activeWeatherKey;
 
-        // 1. Mặt Trăng / Sao (khi ban đêm) hoặc Mặt Trời (khi trời quang/nắng/hoàng hôn)
         if (isNight && wx !== "heavy_rain" && wx !== "blizzard") {
           stars.forEach(s => {
             const sx = s.x % W;
-            const sy = s.y % (H * 0.75);
+            const sy = s.y % (H * 0.78);
             const alpha = 0.35 + 0.65 * Math.abs(Math.sin(tick * 1.3 + s.phase));
             ctx.fillStyle = `rgba(254, 249, 195, ${alpha})`;
             ctx.beginPath();
@@ -12559,33 +12586,33 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
           });
 
           const moonX = W - Math.min(150, W * 0.16);
-          const moonY = 95;
+          const moonY = 98;
           ctx.save();
-          ctx.shadowColor = "rgba(253, 224, 71, 0.55)";
-          ctx.shadowBlur = 28;
+          ctx.shadowColor = "rgba(253, 224, 71, 0.65)";
+          ctx.shadowBlur = 32;
           ctx.fillStyle = "#FEF08A";
           ctx.beginPath();
-          ctx.arc(moonX, moonY, 32, 0, Math.PI * 2);
+          ctx.arc(moonX, moonY, 34, 0, Math.PI * 2);
           ctx.fill();
           ctx.fillStyle = "#0F172A";
           ctx.beginPath();
-          ctx.arc(moonX - 11, moonY - 7, 27, 0, Math.PI * 2);
+          ctx.arc(moonX - 11, moonY - 7, 28, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
         } else if (!isNight && (wx === "clear" || wx === "sunny" || isSunset)) {
           const sunX = W - Math.min(155, W * 0.16);
-          const sunY = isSunset ? 155 : 92;
-          const radius = wx === "sunny" ? 92 : 68;
+          const sunY = isSunset ? 150 : 96;
+          const radius = wx === "sunny" ? 105 : 78;
           const pulse = 1 + 0.05 * Math.sin(tick * 1.5);
           ctx.save();
-          const grad = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, radius * pulse);
+          const grad = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, radius * pulse);
           if (isSunset) {
-            grad.addColorStop(0, "rgba(254, 240, 138, 0.95)");
-            grad.addColorStop(0.5, "rgba(251, 146, 60, 0.45)");
+            grad.addColorStop(0, "rgba(254, 240, 138, 0.98)");
+            grad.addColorStop(0.5, "rgba(251, 146, 60, 0.55)");
             grad.addColorStop(1, "rgba(251, 146, 60, 0)");
           } else {
-            grad.addColorStop(0, "rgba(254, 249, 195, 0.98)");
-            grad.addColorStop(0.45, wx === "sunny" ? "rgba(250, 204, 21, 0.52)" : "rgba(253, 224, 71, 0.38)");
+            grad.addColorStop(0, "rgba(254, 249, 195, 1)");
+            grad.addColorStop(0.45, wx === "sunny" ? "rgba(250, 204, 21, 0.62)" : "rgba(253, 224, 71, 0.45)");
             grad.addColorStop(1, "rgba(253, 224, 71, 0)");
           }
           ctx.fillStyle = grad;
@@ -12595,13 +12622,12 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
           ctx.restore();
         }
 
-        // 2. Đám mây động (dày & đậm hơn khi 阴天 / 雨天 / 暴雨天 / 暴雪)
         const cloudTint =
-          wx === "heavy_rain" || wx === "blizzard" ? "rgba(51, 65, 85, 0.52)" :
-          wx === "cloudy" || wx === "rain" || wx === "sleet" ? "rgba(100, 116, 139, 0.42)" :
-          isNight ? "rgba(148, 163, 184, 0.14)" :
-          isSunset ? "rgba(255, 237, 213, 0.58)" :
-          "rgba(255, 255, 255, 0.72)";
+          wx === "heavy_rain" || wx === "blizzard" ? "rgba(51, 65, 85, 0.62)" :
+          wx === "cloudy" || wx === "rain" || wx === "sleet" ? "rgba(100, 116, 139, 0.52)" :
+          isNight ? "rgba(148, 163, 184, 0.2)" :
+          isSunset ? "rgba(255, 237, 213, 0.68)" :
+          "rgba(255, 255, 255, 0.82)";
 
         const speedMult = wx === "blizzard" || wx === "heavy_rain" ? 2.2 : 1.0;
         clouds.forEach(c => {
@@ -12610,11 +12636,7 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
           drawCloud(c, cloudTint);
         });
 
-        // 3. Lá rơi / Đom đóm bay nhẹ nhàng
-        const leafColor =
-          isSunset ? "rgba(234, 88, 12, 0.72)" :
-          "rgba(16, 185, 129, 0.58)";
-
+        const leafColor = isSunset ? "rgba(234, 88, 12, 0.78)" : "rgba(16, 185, 129, 0.65)";
         leaves.forEach(lf => {
           lf.swayPhase += 0.03;
           lf.x += lf.vx + Math.sin(lf.swayPhase) * 0.45;
@@ -12629,27 +12651,26 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
           drawLeaf(lf, leafColor, isNight && (wx === "clear" || wx === "sunny"));
         });
 
-        // 4. Hiệu ứng thời tiết đặc trưng (雨天 / 暴雨天 / 下雪 / 雨夹雪 / 暴雪)
         if (wx === "rain" || wx === "heavy_rain") {
-          const count = wx === "heavy_rain" ? weatherDrops.length : 36;
+          const count = wx === "heavy_rain" ? weatherDrops.length : 48;
           ctx.save();
-          ctx.strokeStyle = wx === "heavy_rain" ? "rgba(186, 230, 253, 0.65)" : "rgba(224, 242, 254, 0.52)";
-          ctx.lineWidth = wx === "heavy_rain" ? 2.1 : 1.4;
+          ctx.strokeStyle = wx === "heavy_rain" ? "rgba(186, 230, 253, 0.78)" : "rgba(224, 242, 254, 0.65)";
+          ctx.lineWidth = wx === "heavy_rain" ? 2.2 : 1.6;
           for (let i = 0; i < count; i++) {
             const d = weatherDrops[i];
-            const spd = wx === "heavy_rain" ? 1.55 : 0.95;
+            const spd = wx === "heavy_rain" ? 1.6 : 1.05;
             d.x = (d.x % W + W) % W;
             d.y = (d.y % H + H) % H;
             ctx.beginPath();
             ctx.moveTo(d.x, d.y);
-            ctx.lineTo(d.x + d.vx * spd * 1.4, d.y + d.vy * spd * 1.4);
+            ctx.lineTo(d.x + d.vx * spd * 1.5, d.y + d.vy * spd * 1.5);
             ctx.stroke();
             d.x += d.vx * spd;
             d.y += d.vy * spd;
           }
           ctx.restore();
         } else if (wx === "snow" || wx === "blizzard" || wx === "sleet") {
-          const count = wx === "blizzard" ? weatherDrops.length : 45;
+          const count = wx === "blizzard" ? weatherDrops.length : 55;
           ctx.save();
           for (let i = 0; i < count; i++) {
             const d = weatherDrops[i];
@@ -12657,18 +12678,18 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
             d.y = (d.y % H + H) % H;
             const isSleetRain = wx === "sleet" && (i % 2 === 0);
             if (isSleetRain) {
-              ctx.strokeStyle = "rgba(186, 230, 253, 0.65)";
-              ctx.lineWidth = 1.4;
+              ctx.strokeStyle = "rgba(186, 230, 253, 0.75)";
+              ctx.lineWidth = 1.5;
               ctx.beginPath();
               ctx.moveTo(d.x, d.y);
-              ctx.lineTo(d.x - 2, d.y + 9);
+              ctx.lineTo(d.x - 2, d.y + 10);
               ctx.stroke();
               d.x -= 1.2;
-              d.y += 5.2;
+              d.y += 5.4;
             } else {
               const windX = wx === "blizzard" ? -4.2 : Math.sin(tick + d.phase) * 0.6;
-              const fallY = wx === "blizzard" ? 2.6 : 1.25;
-              ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+              const fallY = wx === "blizzard" ? 2.6 : 1.3;
+              ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
               ctx.beginPath();
               ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
               ctx.fill();
