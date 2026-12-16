@@ -5152,51 +5152,7 @@
                 `).join("")}
               </div>
 
-              <!-- 信息表 A & B -->
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 bg-white p-3.5 rounded-2xl border border-bambooLine text-xs">
-                <div class="space-y-1.5">
-                  <div class="font-extrabold text-lanternDark">📇 信息表 A</div>
-                  <div class="overflow-x-auto">
-                    <table class="w-full text-[11px] border-collapse border border-bambooLine">
-                      <tr class="bg-paperWarm">
-                        <th class="border border-bambooLine p-1">名字</th>
-                        <th class="border border-bambooLine p-1">公司</th>
-                        <th class="border border-bambooLine p-1">部门/职务</th>
-                        <th class="border border-bambooLine p-1">微信名</th>
-                      </tr>
-                      ${POA_LESSON_1_DATA.cardTableA.map(r => `
-                        <tr>
-                          <td class="border border-bambooLine p-1 font-bold">${escapeHtml(r.name)}</td>
-                          <td class="border border-bambooLine p-1">${escapeHtml(r.company)}</td>
-                          <td class="border border-bambooLine p-1">${escapeHtml(r.role)}</td>
-                          <td class="border border-bambooLine p-1">${escapeHtml(r.wechat)}</td>
-                        </tr>
-                      `).join("")}
-                    </table>
-                  </div>
-                </div>
-                <div class="space-y-1.5">
-                  <div class="font-extrabold text-lanternDark">📇 信息表 B</div>
-                  <div class="overflow-x-auto">
-                    <table class="w-full text-[11px] border-collapse border border-bambooLine">
-                      <tr class="bg-paperWarm">
-                        <th class="border border-bambooLine p-1">名字</th>
-                        <th class="border border-bambooLine p-1">公司</th>
-                        <th class="border border-bambooLine p-1">部门/职务</th>
-                        <th class="border border-bambooLine p-1">微信名</th>
-                      </tr>
-                      ${POA_LESSON_1_DATA.cardTableB.map(r => `
-                        <tr>
-                          <td class="border border-bambooLine p-1 font-bold">${escapeHtml(r.name)}</td>
-                          <td class="border border-bambooLine p-1">${escapeHtml(r.company)}</td>
-                          <td class="border border-bambooLine p-1">${escapeHtml(r.role)}</td>
-                          <td class="border border-bambooLine p-1">${escapeHtml(r.wechat)}</td>
-                        </tr>
-                      `).join("")}
-                    </table>
-                  </div>
-                </div>
-              </div>
+
             </div>
           </div>
         `;
@@ -5238,6 +5194,52 @@
 
         phaseContentHtml = `
           <div class="space-y-5 text-xs sm:text-sm text-inkCharcoal">
+            <!-- Tổng hợp tri thức đã học: 生词 + 句式/表达 -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-paperWarm/85 border-2 border-amber-300 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-bambooLine pb-2.5">
+                <div class="font-extrabold text-base text-lanternDark">📚 0. 知识梳理：生词与常用表达汇总</div>
+                <span class="px-2.5 py-0.5 rounded-full bg-lanternRed text-white text-[11px] font-extrabold">巩固生词 · 句式与交际表达</span>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs">
+                <!-- Tổng hợp từ mới -->
+                <div class="lg:col-span-6 bg-white p-3.5 rounded-2xl border border-bambooLine space-y-2">
+                  <div class="font-extrabold text-lanternRed">📝 本课生词汇总（核心词 & 补充词）</div>
+                  <div class="flex flex-wrap gap-1.5 max-h-48 overflow-y-auto pr-1">
+                    ${POA_LESSON_1_DATA.vocab.map(w => `
+                      <button onclick='playPoaVocabItem(${JSON.stringify(w)})'
+                        class="px-2.5 py-1.5 rounded-xl bg-paperWarm/70 hover:bg-amber-100 border border-bambooLine text-left transition">
+                        <span class="font-hanzi font-black text-sm text-inkCharcoal">${escapeHtml(w.zh)}</span>
+                        <span class="text-[11px] font-bold text-lanternRed ml-1">${escapeHtml(w.py)}</span>
+                        <div class="text-[10px] text-stone-600 line-clamp-1">${escapeHtml(w.vi)}</div>
+                      </button>
+                    `).join("")}
+                    ${POA_LESSON_1_DATA.extVocab.map(ev => `
+                      <button onclick="speakChinese('${escapeHtml(ev.zh)}', 1)"
+                        class="px-2.5 py-1.5 rounded-xl bg-emerald-50/80 hover:bg-emerald-100 border border-emerald-200 text-left transition">
+                        <span class="font-hanzi font-black text-sm text-inkCharcoal">${escapeHtml(ev.zh)}</span>
+                        <span class="text-[11px] font-bold text-lanternDark ml-1">${escapeHtml(ev.py)}</span>
+                        <div class="text-[10px] text-stone-600">${escapeHtml(ev.vi)}</div>
+                      </button>
+                    `).join("")}
+                  </div>
+                </div>
+
+                <!-- Tổng hợp cấu trúc câu & biểu thức giao tiếp -->
+                <div class="lg:col-span-6 bg-white p-3.5 rounded-2xl border border-bambooLine space-y-2.5">
+                  <div class="font-extrabold text-lanternDark">💬 核心句式与交际表达汇总</div>
+                  <div class="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+                    ${POA_LESSON_1_DATA.introSteps.map(st => `
+                      <div class="p-2 rounded-xl bg-paperWarm/60 border border-bambooLine/80">
+                        <div class="font-extrabold text-lanternRed text-[11px]">${escapeHtml(st.step)}</div>
+                        <div class="text-inkCharcoal text-xs mt-0.5">${escapeHtml(st.samples)}</div>
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <!-- Phần 1: 产出：选择性产出任务 -->
             <div class="p-4 sm:p-5 rounded-2xl bg-white border-2 border-amber-200 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
