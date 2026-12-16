@@ -3847,11 +3847,14 @@
     }
 
     function openVocabLevelFromIndex(lvl) {
+      if (!isCurrentUserAdmin()) {
+        pushStudentHistoryStep();
+      }
       currentLevel = lvl;
       currentUnitRange = "ALL";
       currentPage = 1;
       rebuildFiltersAndRender();
-      switchMainTab("vocab");
+      switchMainTab("vocab", true);
     }
 
     function rebuildFiltersAndRender() {
@@ -5229,12 +5232,29 @@
                 <div class="lg:col-span-6 bg-white p-3.5 rounded-2xl border border-bambooLine space-y-2.5">
                   <div class="font-extrabold text-lanternDark">💬 核心句式与交际表达汇总</div>
                   <div class="space-y-1.5 max-h-48 overflow-y-auto pr-1">
-                    ${POA_LESSON_1_DATA.introSteps.map(st => `
-                      <div class="p-2 rounded-xl bg-paperWarm/60 border border-bambooLine/80">
-                        <div class="font-extrabold text-lanternRed text-[11px]">${escapeHtml(st.step)}</div>
-                        <div class="text-inkCharcoal text-xs mt-0.5">${escapeHtml(st.samples)}</div>
-                      </div>
-                    `).join("")}
+                    ${POA_LESSON_1_DATA.introSteps.map(st => {
+                      const rawParts = String(st.samples || "")
+                        .split("/")
+                        .map(s => s.trim())
+                        .filter(Boolean);
+                      const seen = new Set();
+                      const uniqueParts = rawParts.filter(p => {
+                        const key = p.replace(/[！。？…\s]/g, "");
+                        if (!key || seen.has(key)) return false;
+                        seen.add(key);
+                        return true;
+                      });
+                      return `
+                        <div class="p-2.5 rounded-xl bg-paperWarm/60 border border-bambooLine/80 space-y-1.5">
+                          <div class="font-extrabold text-lanternRed text-[11px]">${escapeHtml(st.step)}</div>
+                          <div class="flex flex-wrap gap-1.5">
+                            ${uniqueParts.map(item => `
+                              <span class="px-2.5 py-1 rounded-lg bg-white border border-bambooLine text-inkCharcoal text-xs font-semibold">${escapeHtml(item)}</span>
+                            `).join("")}
+                          </div>
+                        </div>
+                      `;
+                    }).join("")}
                   </div>
                 </div>
               </div>
@@ -5496,13 +5516,243 @@
     let currentLearningTrack = "hub"; // hub | hsk | specialized
     let currentSelectedMajorId = "business";
     let studentFocusedSubView = false;
+    let studentNavHistory = []; // Lưu ngăn xếp từng bước để học sinh bấm nút thoát/lùi từng cấp một
+
+    // Trạng thái điều hướng phân cấp sâu cho Tiếng Trung Thương Mại (POA)
+    let businessNavState = {
+      view: "menu",        // menu | poa_levels | poa_volumes | poa_lessons | lesson_content
+      poaLevel: "初级",    // 初级 | 中级 | 准高级 | 高级
+      poaVolume: "上",     // 上 | 下
+      lessonNum: 1         // 1..5
+    };
+
+    function isPoaLessonUnlocked(lvl, vol, num) {
+      return lvl === "初级" && vol === "上" && Number(num) === 1;
+    }
 
     function isStudentFocusMode() {
       return !isCurrentUserAdmin();
     }
 
+    function getCurrentActiveViewName() {
+      const checks = [
+        ["vocab", "view-vocab"],
+        ["practice", "view-practice"],
+        ["games", "view-games"],
+        ["exam", "view-exam"],
+        ["wenyan", "view-wenyan"],
+        ["progress", "view-progress"],
+        ["specialized_index", "view-specialized-index"],
+        ["hsk_index", "view-hsk-index"],
+        ["exam_index", "view-exam-index"],
+        ["games_hub", "view-games-hub"],
+        ["track_hub", "view-track-hub"]
+      ];
+      for (const [name, id] of checks) {
+        const el = document.getElementById(id);
+        if (el && !el.classList.contains("hidden")) return name;
+      }
+      return "track_hub";
+    }
+
+    function getStudentBreadcrumbs(tabName) {
+      // Trả về chuỗi các mốc điều hướng từ gốc (màn hình chính / Cổng chọn chương trình) tới màn hiện tại
+      const homeStep = {
+        view: "track_hub",
+        track: "hub",
+        majorId: "business",
+        focusedSub: false,
+        bizView: "menu",
+        bizLevel: "初级",
+        bizVol: "上",
+        bizLesson: 1,
+        level: "ALL",
+        unit: "ALL",
+        page: 1,
+        label: "Màn hình chính"
+      };
+
+      if (tabName === "track_hub") {
+        return [homeStep];
+      }
+
+      if (tabName === "specialized_index") {
+        const listStep = {
+          ...homeStep,
+          view: "specialized_index",
+          track: "specialized",
+          majorId: currentSelectedMajorId,
+          focusedSub: false,
+          bizView: "menu",
+          label: "Danh sách ngành"
+        };
+        const majorObj = SPECIALIZED_MAJORS.find(m => m.id === currentSelectedMajorId);
+        const majorStep = {
+          ...listStep,
+          focusedSub: true,
+          bizView: "menu",
+          label: majorObj ? majorObj.title : "Chuyên ngành"
+        };
+
+        if (currentSelectedMajorId === "business") {
+          const steps = [homeStep, listStep, majorStep];
+          const bView = businessNavState.view;
+          if (bView === "poa_levels") {
+            steps.push({ ...majorStep, bizView: "poa_levels", label: "Giáo trình POA" });
+          } else if (bView === "poa_volumes") {
+            steps.push({ ...majorStep, bizView: "poa_levels", label: "Giáo trình POA" });
+            steps.push({ ...majorStep, bizView: "poa_volumes", poaLevel: businessNavState.poaLevel, label: `Cấp ${businessNavState.poaLevel}` });
+          } else if (bView === "poa_lessons") {
+            steps.push({ ...majorStep, bizView: "poa_levels", label: "Giáo trình POA" });
+            steps.push({ ...majorStep, bizView: "poa_volumes", poaLevel: businessNavState.poaLevel, label: `Cấp ${businessNavState.poaLevel}` });
+            steps.push({ ...majorStep, bizView: "poa_lessons", poaLevel: businessNavState.poaLevel, poaVolume: businessNavState.poaVolume, label: `${businessNavState.poaLevel}·${businessNavState.poaVolume}` });
+          } else if (bView === "lesson_content") {
+            steps.push({ ...majorStep, bizView: "poa_levels", label: "Giáo trình POA" });
+            steps.push({ ...majorStep, bizView: "poa_volumes", poaLevel: businessNavState.poaLevel, label: `Cấp ${businessNavState.poaLevel}` });
+            steps.push({ ...majorStep, bizView: "poa_lessons", poaLevel: businessNavState.poaLevel, poaVolume: businessNavState.poaVolume, label: `${businessNavState.poaLevel}·${businessNavState.poaVolume}` });
+            steps.push({ ...majorStep, bizView: "lesson_content", poaLevel: businessNavState.poaLevel, poaVolume: businessNavState.poaVolume, lessonNum: businessNavState.lessonNum, label: `Bài ${businessNavState.lessonNum}` });
+          }
+          return steps;
+        }
+
+        return studentFocusedSubView ? [homeStep, listStep, majorStep] : [homeStep, listStep];
+      }
+
+      if (tabName === "hsk_index") {
+        return [
+          homeStep,
+          { ...homeStep, view: "hsk_index", track: "hsk", label: "Phân khu HSK" }
+        ];
+      }
+
+      if (tabName === "vocab") {
+        return [
+          homeStep,
+          { ...homeStep, view: "hsk_index", track: "hsk", label: "Phân khu HSK" },
+          { ...homeStep, view: "vocab", track: "hsk", level: currentLevel, unit: currentUnitRange, page: currentPage, label: currentLevel && currentLevel !== "ALL" ? currentLevel : "Từ vựng" }
+        ];
+      }
+
+      if (tabName === "exam_index") {
+        return [
+          homeStep,
+          { ...homeStep, view: "exam_index", track: "hsk", label: "Mục lục thi" }
+        ];
+      }
+
+      if (tabName === "exam") {
+        return [
+          homeStep,
+          { ...homeStep, view: "exam_index", track: "hsk", label: "Mục lục thi" },
+          { ...homeStep, view: "exam", track: "hsk", label: "Phòng thi thử" }
+        ];
+      }
+
+      if (tabName === "games_hub") {
+        return [
+          homeStep,
+          { ...homeStep, view: "games_hub", track: "hsk", label: "Luyện & Game" }
+        ];
+      }
+
+      if (tabName === "practice") {
+        return [
+          homeStep,
+          { ...homeStep, view: "games_hub", track: "hsk", label: "Luyện & Game" },
+          { ...homeStep, view: "practice", track: "hsk", label: "Góc luyện tập" }
+        ];
+      }
+
+      if (tabName === "games") {
+        const gameStage = document.getElementById("game-stage-wrapper");
+        const inStage = gameStage && !gameStage.classList.contains("hidden");
+        const base = [
+          homeStep,
+          { ...homeStep, view: "games_hub", track: "hsk", label: "Luyện & Game" },
+          { ...homeStep, view: "games", track: "hsk", label: "Khu trò chơi" }
+        ];
+        if (inStage) {
+          base.push({ ...homeStep, view: "games", track: "hsk", inGameStage: true, label: "Đang chơi" });
+        }
+        return base;
+      }
+
+      if (tabName === "wenyan") {
+        return [
+          homeStep,
+          { ...homeStep, view: "wenyan", track: "hsk", label: "Học Hán cổ" }
+        ];
+      }
+
+      if (tabName === "progress") {
+        return [
+          homeStep,
+          { ...homeStep, view: "progress", track: "hsk", label: "Bảng vàng" }
+        ];
+      }
+
+      return [
+        homeStep,
+        { ...homeStep, view: tabName, label: "Trang trước" }
+      ];
+    }
+
+    function applyBreadcrumbSnapshot(target) {
+      if (!target) return;
+      currentLearningTrack = target.track || "hub";
+      currentSelectedMajorId = target.majorId || "business";
+      studentFocusedSubView = Boolean(target.focusedSub);
+      businessNavState.view = target.bizView || "menu";
+      businessNavState.poaLevel = target.bizLevel || "初级";
+      businessNavState.poaVolume = target.bizVol || "上";
+      businessNavState.lessonNum = target.bizLesson || 1;
+      currentLevel = target.level || "ALL";
+      currentUnitRange = target.unit || "ALL";
+      currentPage = target.page || 1;
+
+      if (target.view === "vocab") {
+        rebuildFiltersAndRender();
+      }
+      switchMainTab(target.view, true);
+      if (target.view === "games" && !target.inGameStage) {
+        exitGameToLobby();
+      }
+    }
+
+    function pushStudentHistoryStep() {
+      // Giữ hàm tương thích nếu chỗ khác gọi, nhưng điều hướng lùi dùng cây phân cấp tuyến tính không bao giờ tạo vòng lặp
+    }
+
+    function stepBackStudentView() {
+      if (isCurrentUserAdmin()) {
+        switchMainTab("track_hub");
+        return;
+      }
+
+      const curView = getCurrentActiveViewName();
+      const crumbs = getStudentBreadcrumbs(curView);
+
+      if (crumbs.length <= 1) {
+        applyBreadcrumbSnapshot(crumbs[0] || { view: "track_hub", track: "hub" });
+        return;
+      }
+
+      const parentStep = crumbs[crumbs.length - 2];
+      applyBreadcrumbSnapshot(parentStep);
+    }
+
+    function getStudentBackLabel(tabName) {
+      const crumbs = getStudentBreadcrumbs(tabName);
+      if (crumbs.length >= 2) {
+        return crumbs[crumbs.length - 2].label || "Màn hình chính";
+      }
+      return "Màn hình chính";
+    }
+
     function returnToHomeFromBrand() {
       studentFocusedSubView = false;
+      studentNavHistory = [];
+      businessNavState.view = "menu";
       stopActiveGames();
       stopPracticeTimers();
       if (!currentAuthUser) {
@@ -5510,7 +5760,43 @@
         if (landing) landing.scrollIntoView({ behavior: "smooth" });
         return;
       }
-      selectLearningTrack("hub");
+      selectLearningTrack("hub", null, null, true);
+    }
+
+    function renderFloatingStudentExitDoor(tabName) {
+      const floatingOld = document.getElementById("student-exit-door-btn");
+      if (floatingOld) floatingOld.remove();
+
+      const headerLeft = document.querySelector("header .flex.items-center.gap-3");
+      if (!headerLeft) return;
+
+      let door = document.getElementById("student-header-back-btn");
+      if (!door) {
+        door = document.createElement("button");
+        door.id = "student-header-back-btn";
+        door.type = "button";
+        door.onclick = stepBackStudentView;
+        headerLeft.appendChild(door);
+      }
+
+      const showDoor = Boolean(currentAuthUser) && !isCurrentUserAdmin() && tabName !== "track_hub";
+      if (!showDoor) {
+        door.className = "hidden";
+        return;
+      }
+
+      const backLabel = getStudentBackLabel(tabName);
+      door.title = `Quay lại: ${backLabel}`;
+      door.setAttribute("aria-label", `Quay lại: ${backLabel}`);
+      door.className = "ml-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/25 hover:bg-black/40 text-amber-100 border border-amber-300/50 text-xs font-extrabold transition cursor-pointer shrink-0";
+      door.innerHTML = `
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7" />
+          <path d="M10 12h11" />
+          <path d="M14 8l-4 4 4 4" />
+        </svg>
+        <span>${backLabel}</span>
+      `;
     }
 
     function applyStudentFocusUiState(tabName) {
@@ -5523,13 +5809,10 @@
       if (adminMode) {
         if (switcherBar) switcherBar.classList.remove("hidden");
         if (filterBar) filterBar.classList.remove("hidden");
+        renderFloatingStudentExitDoor(tabName);
         return;
       }
 
-      // Đối với học sinh:
-      // - Ở Cổng chọn chương trình (track_hub): hiển thị chọn phân khu, ẩn bộ lọc từ vựng
-      // - Khi vào một Phân khu học (hsk hoặc specialized) nhưng chưa mở sâu 1 mục/trò chơi: chỉ hiện phân khu đó
-      // - Khi ấn vào một mục học cụ thể hoặc trò chơi (vocab, practice, games, exam, wenyan, progress, hoặc đang ở game stage / bài học): 100% tập trung vào phần đó, ẩn thanh chuyển tab/bộ lọc dư thừa (muốn về trang chủ ấn chữ Yaoguang góc trên trái)
       const isDeepFocusView = ["vocab", "practice", "games", "exam", "wenyan", "progress", "soon_ai", "soon_club"].includes(tabName) || studentFocusedSubView;
 
       if (tabName === "track_hub") {
@@ -5537,6 +5820,7 @@
         if (subHsk) { subHsk.classList.add("hidden"); subHsk.classList.remove("grid"); }
         if (subSpec) { subSpec.classList.add("hidden"); subSpec.classList.remove("grid"); }
         if (filterBar) filterBar.classList.add("hidden");
+        renderFloatingStudentExitDoor(tabName);
         return;
       }
 
@@ -5555,15 +5839,23 @@
           if (subHsk) { subHsk.classList.remove("hidden"); subHsk.classList.add("grid"); }
           if (subSpec) { subSpec.classList.add("hidden"); subSpec.classList.remove("grid"); }
         } else if (currentLearningTrack === "specialized") {
-          if (subSpec) { subSpec.classList.remove("hidden"); subSpec.classList.add("grid"); }
+          if (tabName === "specialized_index") {
+            if (subSpec) { subSpec.classList.add("hidden"); subSpec.classList.remove("grid"); }
+          } else {
+            if (subSpec) { subSpec.classList.remove("hidden"); subSpec.classList.add("grid"); }
+          }
           if (subHsk) { subHsk.classList.add("hidden"); subHsk.classList.remove("grid"); }
         }
       }
+
+      renderFloatingStudentExitDoor(tabName);
     }
 
-    function selectLearningTrack(track, targetTab = null, majorId = null) {
+    function selectLearningTrack(track, targetTab = null, majorId = null, skipHistory = false) {
+      if (!skipHistory) pushStudentHistoryStep();
       currentLearningTrack = track;
       studentFocusedSubView = false;
+      businessNavState.view = "menu";
       const pillHub = document.getElementById("track-pill-hub");
       const pillHsk = document.getElementById("track-pill-hsk");
       const pillSpec = document.getElementById("track-pill-specialized");
@@ -5578,7 +5870,7 @@
         if (subHsk) { subHsk.classList.remove("hidden"); subHsk.classList.add("grid"); }
         if (subSpec) { subSpec.classList.add("hidden"); subSpec.classList.remove("grid"); }
         if (indicator) indicator.innerHTML = `Đang ở: <b class="text-lanternDark">Phân Khu 1 • Học & Khảo thí HSK 1–9</b>`;
-        switchMainTab(targetTab || "hsk_index");
+        switchMainTab(targetTab || "hsk_index", true);
       } else if (track === "specialized") {
         if (pillHub) pillHub.className = "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-paperWarm hover:bg-amber-200/70 text-lanternDark border border-bambooLine transition flex items-center gap-1.5";
         if (pillHsk) pillHsk.className = "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-paperWarm hover:bg-white text-inkCharcoal border border-bambooLine transition flex items-center gap-1.5";
@@ -5586,8 +5878,11 @@
         if (subHsk) { subHsk.classList.add("hidden"); subHsk.classList.remove("grid"); }
         if (subSpec) { subSpec.classList.remove("hidden"); subSpec.classList.add("grid"); }
         if (indicator) indicator.innerHTML = `Đang ở: <b class="text-amber-800">Phân Khu 2 • Tiếng Trung Chuyên Ngành</b>`;
-        if (majorId) currentSelectedMajorId = majorId;
-        switchMainTab(targetTab || "specialized_index");
+        if (majorId) {
+          currentSelectedMajorId = majorId;
+          studentFocusedSubView = !isCurrentUserAdmin();
+        }
+        switchMainTab(targetTab || "specialized_index", true);
       } else {
         if (pillHub) pillHub.className = "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-lanternRed text-white shadow-xs transition flex items-center gap-1.5";
         if (pillHsk) pillHsk.className = "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-paperWarm hover:bg-white text-inkCharcoal border border-bambooLine transition flex items-center gap-1.5";
@@ -5595,27 +5890,196 @@
         if (subHsk) { subHsk.classList.add("hidden"); subHsk.classList.remove("grid"); }
         if (subSpec) { subSpec.classList.add("hidden"); subSpec.classList.remove("grid"); }
         if (indicator) indicator.innerHTML = `Đang ở: <b class="text-lanternDark">Cổng Chọn Chương Trình Học</b>`;
-        switchMainTab("track_hub");
+        switchMainTab("track_hub", true);
       }
     }
 
     function openSpecializedMajor(majorId) {
+      if (!isCurrentUserAdmin()) {
+        pushStudentHistoryStep();
+      }
       currentSelectedMajorId = majorId;
+      businessNavState.view = "menu";
       studentFocusedSubView = !isCurrentUserAdmin();
       if (currentLearningTrack !== "specialized") {
         currentLearningTrack = "specialized";
       }
-      switchMainTab("specialized_index");
+      switchMainTab("specialized_index", true);
+    }
+
+    function setBusinessPoaStep(nextView, opts = {}) {
+      if (!isCurrentUserAdmin()) {
+        pushStudentHistoryStep();
+      }
+      businessNavState.view = nextView;
+      if (opts.poaLevel !== undefined) businessNavState.poaLevel = opts.poaLevel;
+      if (opts.poaVolume !== undefined) businessNavState.poaVolume = opts.poaVolume;
+      if (opts.lessonNum !== undefined) businessNavState.lessonNum = opts.lessonNum;
+      studentFocusedSubView = !isCurrentUserAdmin();
+      renderSpecializedIndex();
+      applyStudentFocusUiState("specialized_index");
+    }
+
+    function renderBusinessMajorView(activeMajor, grid, detailBox, isStudent, studentFocus) {
+      const poaLevels = [
+        { key: "初级", label: "初级 (Sơ cấp)" },
+        { key: "中级", label: "中级 (Trung cấp)" },
+        { key: "准高级", label: "准高级 (Chuẩn cao cấp)" },
+        { key: "高级", label: "高级 (Cao cấp)" }
+      ];
+      const poaVolumes = [
+        { key: "上", label: "上册 (Tập Thượng)" },
+        { key: "下", label: "下册 (Tập Hạ)" }
+      ];
+
+      if (businessNavState.view === "menu") {
+        grid.classList.add("hidden");
+        grid.innerHTML = "";
+        detailBox.classList.remove("hidden");
+        detailBox.innerHTML = `
+          <div class="scroll-card rounded-3xl p-5 sm:p-6 border-2 border-amber-300 space-y-5">
+            <div class="space-y-1 border-b border-bambooLine pb-3">
+              <h3 class="text-lg sm:text-xl font-black text-inkCharcoal">${escapeHtml(activeMajor.title)}</h3>
+              <p class="text-xs sm:text-sm text-stone-600">Chọn mục bài học để bắt đầu.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <button type="button" onclick="setBusinessPoaStep('poa_levels')"
+                class="p-5 rounded-2xl bg-paperWarm/85 hover:bg-amber-100/80 border-2 border-amber-400 text-left transition space-y-2 shadow-xs">
+                <div class="text-base sm:text-lg font-black text-inkCharcoal">📘 Bài Học Giáo Trình Tiếng Trung Thương Mại POA Chuẩn</div>
+                <p class="text-xs text-stone-600">初级 · 中级 · 准高级 · 高级 • 上册 & 下册</p>
+              </button>
+
+              ${activeMajor.modules.map(mod => `
+                <div class="p-4 rounded-2xl bg-white/75 border border-bambooLine/80 opacity-65 select-none pointer-events-none space-y-1">
+                  <div class="text-[11px] font-extrabold text-stone-500">${escapeHtml(mod.code)}</div>
+                  <div class="font-bold text-xs sm:text-sm text-stone-700">${escapeHtml(mod.name)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (businessNavState.view === "poa_levels") {
+        grid.classList.add("hidden");
+        grid.innerHTML = "";
+        detailBox.classList.remove("hidden");
+        detailBox.innerHTML = `
+          <div class="scroll-card rounded-3xl p-5 sm:p-6 border-2 border-amber-300 space-y-5">
+            <div class="space-y-1 border-b border-bambooLine pb-3">
+              <h3 class="text-lg sm:text-xl font-black text-inkCharcoal">📘 Bài Học Giáo Trình Tiếng Trung Thương Mại POA Chuẩn</h3>
+              <p class="text-xs sm:text-sm text-stone-600">Chọn cấp độ:</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              ${poaLevels.map(lv => `
+                <button type="button" onclick="setBusinessPoaStep('poa_volumes', { poaLevel: '${lv.key}' })"
+                  class="p-5 rounded-2xl bg-paperWarm/85 hover:bg-amber-100 border-2 border-bambooLine hover:border-amber-600 text-left transition space-y-1.5">
+                  <div class="font-hanzi text-xl font-black text-inkCharcoal">${escapeHtml(lv.key)}</div>
+                  <div class="text-xs font-bold text-stone-600">${escapeHtml(lv.label)}</div>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (businessNavState.view === "poa_volumes") {
+        grid.classList.add("hidden");
+        grid.innerHTML = "";
+        detailBox.classList.remove("hidden");
+        detailBox.innerHTML = `
+          <div class="scroll-card rounded-3xl p-5 sm:p-6 border-2 border-amber-300 space-y-5">
+            <div class="space-y-1 border-b border-bambooLine pb-3">
+              <h3 class="text-lg sm:text-xl font-black text-inkCharcoal">POA • ${escapeHtml(businessNavState.poaLevel)}</h3>
+              <p class="text-xs sm:text-sm text-stone-600">Chọn đầu sách:</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${poaVolumes.map(vol => `
+                <button type="button" onclick="setBusinessPoaStep('poa_lessons', { poaVolume: '${vol.key}' })"
+                  class="p-5 rounded-2xl bg-paperWarm/85 hover:bg-amber-100 border-2 border-bambooLine hover:border-amber-600 text-left transition space-y-1.5">
+                  <div class="font-hanzi text-2xl font-black text-inkCharcoal">${escapeHtml(businessNavState.poaLevel)} · ${escapeHtml(vol.key)}</div>
+                  <div class="text-xs font-bold text-stone-600">${escapeHtml(vol.label)}</div>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (businessNavState.view === "poa_lessons") {
+        grid.classList.add("hidden");
+        grid.innerHTML = "";
+        detailBox.classList.remove("hidden");
+        const isPrimaryUpper = businessNavState.poaLevel === "初级" && businessNavState.poaVolume === "上";
+        const lessonItems = [1, 2, 3, 4, 5].map(num => {
+          const unlocked = isPoaLessonUnlocked(businessNavState.poaLevel, businessNavState.poaVolume, num);
+          const titleText = (isPrimaryUpper && num === 1)
+            ? `第 1 课：${POA_LESSON_1_DATA.title.replace(/^第一课：/, "")}`
+            : `第 ${num} 课`;
+          if (unlocked) {
+            return `
+              <button type="button" onclick="setBusinessPoaStep('lesson_content', { lessonNum: ${num} })"
+                class="p-4 rounded-2xl bg-paperWarm/90 hover:bg-emerald-50 border-2 border-emerald-500 text-left transition space-y-1 shadow-xs">
+                <div class="text-sm sm:text-base font-black text-inkCharcoal">${escapeHtml(titleText)}</div>
+              </button>
+            `;
+          }
+          return `
+            <div aria-disabled="true"
+              class="p-4 rounded-2xl bg-stone-100/80 border border-stone-200 text-left opacity-45 select-none pointer-events-none space-y-1">
+              <div class="text-sm sm:text-base font-bold text-stone-500">${escapeHtml(titleText)}</div>
+            </div>
+          `;
+        }).join("");
+
+        detailBox.innerHTML = `
+          <div class="scroll-card rounded-3xl p-5 sm:p-6 border-2 border-amber-300 space-y-5">
+            <div class="space-y-1 border-b border-bambooLine pb-3">
+              <h3 class="text-lg sm:text-xl font-black text-inkCharcoal">POA • ${escapeHtml(businessNavState.poaLevel)} · ${escapeHtml(businessNavState.poaVolume)}</h3>
+              <p class="text-xs sm:text-sm text-stone-600">Danh sách bài học (5 bài):</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              ${lessonItems}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (businessNavState.view === "lesson_content") {
+        if (!isPoaLessonUnlocked(businessNavState.poaLevel, businessNavState.poaVolume, businessNavState.lessonNum)) {
+          businessNavState.view = "poa_lessons";
+          renderBusinessMajorView(activeMajor, grid, detailBox, isStudent, studentFocus);
+          return;
+        }
+        grid.classList.add("hidden");
+        grid.innerHTML = "";
+        detailBox.classList.remove("hidden");
+        detailBox.innerHTML = `<div id="poa-lesson1-sample-box"></div>`;
+        renderPoaLesson1Sample();
+      }
     }
 
     function renderSpecializedIndex() {
       const grid = document.getElementById("specialized-majors-grid");
       const detailBox = document.getElementById("specialized-major-detail");
+      const specSectionBanner = document.querySelector("#view-specialized-index > div:first-child");
       if (!grid || !detailBox) return;
 
-      const studentFocus = !isCurrentUserAdmin() && studentFocusedSubView;
+      const isStudent = !isCurrentUserAdmin();
+      const studentFocus = isStudent && studentFocusedSubView;
 
-      // Highlight sub-tabs
+      if (specSectionBanner) {
+        if (studentFocus) specSectionBanner.classList.add("hidden");
+        else specSectionBanner.classList.remove("hidden");
+      }
+
       const tabMap = {
         business: "tab-btn-spec-business",
         logistics: "tab-btn-spec-logistics",
@@ -5630,8 +6094,40 @@
         activeSpecBtn.className = "spec-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition bg-amber-600 text-white shadow border border-amber-300/30";
       }
 
+      if (isStudent && !studentFocus) {
+        grid.classList.remove("hidden");
+        detailBox.classList.add("hidden");
+        detailBox.innerHTML = "";
+        grid.innerHTML = SPECIALIZED_MAJORS.map(m => `
+          <button onclick="openSpecializedMajor('${m.id}')"
+            class="scroll-card rounded-2xl p-4 text-left transition border-2 border-bambooLine hover:border-amber-600 flex flex-col justify-between space-y-2.5">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-2xl">${m.icon}</span>
+                <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[10px] font-extrabold">${escapeHtml(m.badge)}</span>
+              </div>
+              <h3 class="font-extrabold text-base text-inkCharcoal">${escapeHtml(m.title)}</h3>
+              <p class="text-xs text-stone-600 line-clamp-2">${escapeHtml(m.desc)}</p>
+            </div>
+            <div class="pt-2 border-t border-bambooLine/70 flex items-center justify-between text-[11px] font-bold">
+              <span class="text-lanternDark">${escapeHtml(m.status)}</span>
+              <span class="text-amber-800">Vào học ngành này →</span>
+            </div>
+          </button>
+        `).join("");
+        return;
+      }
+
+      const activeMajor = SPECIALIZED_MAJORS.find(m => m.id === currentSelectedMajorId) || SPECIALIZED_MAJORS[0];
+
+      if (activeMajor.id === "business") {
+        renderBusinessMajorView(activeMajor, grid, detailBox, isStudent, studentFocus);
+        return;
+      }
+
       if (studentFocus) {
         grid.classList.add("hidden");
+        grid.innerHTML = "";
       } else {
         grid.classList.remove("hidden");
         grid.innerHTML = SPECIALIZED_MAJORS.map(m => {
@@ -5658,7 +6154,7 @@
         }).join("");
       }
 
-      const activeMajor = SPECIALIZED_MAJORS.find(m => m.id === currentSelectedMajorId) || SPECIALIZED_MAJORS[0];
+      detailBox.classList.remove("hidden");
       detailBox.innerHTML = `
         <div class="scroll-card rounded-3xl p-5 sm:p-6 border-2 border-amber-300 space-y-5">
           <div class="flex flex-wrap items-start justify-between gap-3 border-b border-bambooLine pb-4">
@@ -5676,7 +6172,6 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <!-- Cấu trúc học phần / Giáo trình -->
             <div class="lg:col-span-6 space-y-2.5">
               <h4 class="font-extrabold text-sm text-lanternDark">📖 Cấu Trúc Học Phần & Giáo Trình</h4>
               <div class="space-y-2">
@@ -5694,7 +6189,6 @@
               </div>
             </div>
 
-            <!-- Thuật ngữ chuyên ngành tiêu biểu -->
             <div class="lg:col-span-6 space-y-2.5">
               <h4 class="font-extrabold text-sm text-lanternDark">🏷️ Thuật Ngữ Chuyên Ngành Tiêu Biểu (Bấm để nghe phát âm)</h4>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -5717,11 +6211,12 @@
           </div>
         </div>
       `;
-      detailBox.innerHTML += `<div id="poa-lesson1-sample-box" class="mt-4"></div>`;
-      renderPoaLesson1Sample();
     }
 
-    function switchMainTab(tabName) {
+    function switchMainTab(tabName, skipHistory = false) {
+      if (!skipHistory && !isCurrentUserAdmin()) {
+        pushStudentHistoryStep();
+      }
       stopActiveGames();
       stopPracticeTimers();
 
@@ -5844,6 +6339,9 @@
     }
 
     function selectPracticeMode(mode) {
+      if (!isCurrentUserAdmin() && currentPracticeMode !== mode) {
+        pushStudentHistoryStep();
+      }
       stopPracticeTimers();
       currentPracticeMode = mode;
       renderPracticeModeSelector();
@@ -6780,6 +7278,8 @@
       stopActiveGames();
       document.getElementById("game-stage-wrapper").classList.add("hidden");
       document.getElementById("game-lobby").classList.remove("hidden");
+      studentFocusedSubView = false;
+      applyStudentFocusUiState("games");
       renderGameLobby();
     }
 
@@ -13393,7 +13893,11 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
         } catch (err) {}
         updateAuthHeaderUI();
         closeAuthModal();
-        switchMainTab("hsk_index");
+        if (isCurrentUserAdmin()) {
+          switchMainTab("hsk_index");
+        } else {
+          selectLearningTrack("hub");
+        }
         showToast(`🏮 Xin chào ${currentAuthUser.fullName}!`, "lantern");
       };
 
@@ -13488,7 +13992,11 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
         if (btn) btn.disabled = false;
         updateAuthHeaderUI();
         closeAuthModal();
-        switchMainTab("hsk_index");
+        if (isCurrentUserAdmin()) {
+          switchMainTab("hsk_index");
+        } else {
+          selectLearningTrack("hub");
+        }
         showToast(`✨ Chào mừng ${fullName} đã tham gia YaoguangHSK!`, "lantern");
       });
     }
