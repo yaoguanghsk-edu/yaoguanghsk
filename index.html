@@ -12518,41 +12518,49 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
               <div class="text-[11px] text-stone-500 text-right">当前字数：<b id="char-count-${qNo}">${savedVal.replace(/\s+/g, "").length}</b> 字</div>
             </div>
           `;
-        } else if (q.Question_Type === "ESSAY") {
+        } else if (q.Question_Type === "ESSAY" || (q.Skill === "Dịch" && !String(q.Part || "").includes("口译") && q.Question_Type !== "SPEAK")) {
+          const isTransWrite = (q.Skill === "Dịch") || String(q.Part || "").includes("翻译") || String(q.Part || "").includes("笔译");
+          const charCountNow = savedVal.replace(/\s+/g, "").length;
           inputControlHtml = `
-            <div class="pt-2 space-y-1.5">
-              <textarea rows="9" oninput="setExamAnswer('${qNo}', this.value, true)"
-                placeholder="请在此输入中文作答内容..."
+            <div class="pt-2 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] font-bold text-lanternDark bg-paperWarm/70 px-3 py-1.5 rounded-xl border border-bambooLine">
+                <span>${isTransWrite ? "✍️ 笔译作答区（请完整输入译文）" : "✍️ 作文/简答作答区"}</span>
+                <span>${!isCurrentUserAdmin() ? "⏱️ 限时作答 • 时间到自动进入下一部分（不可返回）" : "👑 管理员模式（不限时间/可自由跳转）"}</span>
+              </div>
+              <textarea id="essay-answer-input-${qNo}" rows="${isTransWrite ? "10" : "9"}"
+                oninput="setExamAnswer('${qNo}', this.value, true)"
+                placeholder="${isTransWrite ? "请在此输入中文译文作答内容..." : "请在此输入中文作答内容..."}"
                 class="w-full p-3.5 rounded-2xl bg-white border-2 border-bambooLine focus:border-lanternRed font-hanzi ${fClass} leading-relaxed text-inkCharcoal focus:outline-none">${escapeHtml(savedVal)}</textarea>
               <div class="flex justify-between text-[11px] text-stone-500">
                 <span>系统实时保存作答内容</span>
-                <span>总字数：<b id="char-count-${qNo}" class="text-lanternRed">${savedVal.replace(/\s+/g, "").length}</b> 字</span>
+                <span>总字数：<b id="char-count-${qNo}" class="text-lanternRed">${charCountNow}</b> 字</span>
               </div>
             </div>
           `;
         } else if (q.Question_Type === "SPEAK") {
           const recMeta = (activeExamSession && activeExamSession.audioRecordings && activeExamSession.audioRecordings[qNo]) || null;
           const totalSec = getSpeakingDurationSeconds(qNo);
-          const isLockedQ = isSpeakingLockedQuestion(qNo);
           const nStr = String(qNo).trim();
           const isHsk3Q = String(s.level || "").trim() === "3" || /^HSK3/i.test(String(s.examId || ""));
           const qNumInt = parseInt(nStr, 10);
+          const isTransSpeak = (q.Skill === "Dịch") || String(q.Part || "").includes("口译") || (q.Question_Type === "SPEAK" && (nStr === "85" || nStr === "86"));
+          const savedScratch = (activeExamSession && activeExamSession.speakDrafts && activeExamSession.speakDrafts[nStr]) || "";
           {
           const isHsk3SpeakCompact = isHsk3Q && qNumInt >= 71 && qNumInt <= 85;
           const isHsk3RepeatQ = isHsk3Q && qNumInt >= 71 && qNumInt <= 83;
           const ruleDesc = isHsk3Q
             ? (q.Question_Text || "口语作答")
-            : (nStr === "85" || nStr === "86")
-            ? `翻译第二部分（口译）• 第${nStr}题：听完录音后限时 2 分钟（02:00）口译作答，时间到自动跳转下一题（不可返回）`
-            : nStr === "87"
-              ? "口语第一部分 • 第87题：听完录音后限时 3 分钟（03:00）作答，时间到自动跳转下一题（不可返回）"
-              : (nStr === "88" || nStr === "89")
-                ? `口语第二部分 • 第${nStr}题：听完录音后限时 30 秒作答，时间到自动跳转下一题（不可返回）`
-                : nStr === "90"
-                  ? "口语第二部分 • 第90题：听完录音后限时 2 分钟（02:00）作答，时间到自动跳转下一题（不可返回）"
-                  : nStr === "91"
-                    ? "口语第三部分 • 第91题：听完录音后限时 3 分钟（03:00）作答，时间到自动结束考试（不可返回）"
-                    : "录音作答（限时3分钟，结束后自动跳转下一题）";
+            : isTransSpeak
+              ? `翻译第二部分（口译）• 第${nStr}题：限时 ${formatMMSS(totalSec)} 口译录音作答，时间到自动跳转下一题${!isCurrentUserAdmin() ? "（不可返回）" : "（管理员可自由跳转）"}`
+              : nStr === "87"
+                ? `口语第一部分 • 第87题：限时 3 分钟（03:00）作答，时间到自动跳转下一题${!isCurrentUserAdmin() ? "（不可返回）" : ""}`
+                : (nStr === "88" || nStr === "89")
+                  ? `口语第二部分 • 第${nStr}题：限时 30 秒作答，时间到自动跳转下一题${!isCurrentUserAdmin() ? "（不可返回）" : ""}`
+                  : nStr === "90"
+                    ? `口语第二部分 • 第90题：限时 2 分钟（02:00）作答，时间到自动跳转下一题${!isCurrentUserAdmin() ? "（不可返回）" : ""}`
+                    : nStr === "91"
+                      ? `口语第三部分 • 第91题：限时 3 分钟（03:00）作答，时间到自动结束考试${!isCurrentUserAdmin() ? "（不可返回）" : ""}`
+                      : `录音作答（限时 ${formatMMSS(totalSec)}，时间到自动跳转下一题）`;
           inputControlHtml = `
             <div class="pt-1 space-y-2.5" id="speak-recorder-panel-${qNo}">
               ${isHsk3SpeakCompact ? `
@@ -12588,13 +12596,13 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
               ${isHsk3RepeatQ ? "" : `
               <div class="pt-1 space-y-1">
                 <div class="flex items-center justify-between text-[11px] font-bold text-stone-600">
-                  <span>✍️ 口语草稿/打草稿框（仅辅助构思，切题后自动清空刷新）</span>
-                  <span>字数：<b id="speak-draft-count-${qNo}">0</b></span>
+                  <span>✍️ ${isTransSpeak ? "口译草稿/打草稿框（辅助记录译点，切题后自动清空刷新）" : "口语草稿/打草稿框（仅辅助构思，切题后自动清空刷新）"}</span>
+                  <span>字数：<b id="speak-draft-count-${qNo}">${savedScratch.replace(/\s+/g, "").length}</b></span>
                 </div>
                 <textarea id="speak-scratchpad-${qNo}" rows="3"
                   oninput="setSpeakScratchpadDraft('${qNo}', this.value)"
-                  placeholder="在此快速记关键词、提纲或口译草稿（转入下一题时自动刷新清空）..."
-                  class="w-full p-2.5 rounded-xl bg-white border border-bambooLine focus:border-lanternRed font-hanzi text-sm text-inkCharcoal focus:outline-none"></textarea>
+                  placeholder="${isTransSpeak ? "在此记录口译关键词、专有名词或草稿（转入下一题时自动刷新清空）..." : "在此快速记关键词、提纲或口译草稿（转入下一题时自动刷新清空）..."}"
+                  class="w-full p-2.5 rounded-xl bg-white border border-bambooLine focus:border-lanternRed font-hanzi text-sm text-inkCharcoal focus:outline-none">${escapeHtml(savedScratch)}</textarea>
               </div>
               `}
             </div>
@@ -12630,8 +12638,8 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
       `;
       qContainer.scrollTop = 0;
 
-      const autoSpeakQ = cluster.questions.find(qq => qq.Question_Type === "SPEAK" && isSpeakingLockedQuestion(qq.Question_No) && !hasCompletedSpeakingQuestion(qq.Question_No))
-        || cluster.questions.find(qq => qq.Question_Type === "SPEAK" && isSpeakingLockedQuestion(qq.Question_No));
+      const autoSpeakQ = cluster.questions.find(qq => qq.Question_Type === "SPEAK" && (isSpeakingLockedQuestion(qq.Question_No) || !isCurrentUserAdmin()) && !hasCompletedSpeakingQuestion(qq.Question_No))
+        || cluster.questions.find(qq => qq.Question_Type === "SPEAK" && (isSpeakingLockedQuestion(qq.Question_No) || !isCurrentUserAdmin()));
       if (autoSpeakQ) {
         const qKey = String(autoSpeakQ.Question_No).trim();
         if (!hasCompletedSpeakingQuestion(qKey)) {
@@ -12663,7 +12671,7 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
         }
       }
 
-      const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().length > 0).length;
+const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().length > 0).length;
       document.getElementById("exam-answered-counter").textContent =
         `已作答：${totalAnswered} / ${s.allQuestions.filter(q => !isExamExampleRow(q)).length} 题`;
 
