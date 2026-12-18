@@ -4277,16 +4277,17 @@
         practice3: "./POA_1_BT3.mp3"
       },
       images: {
-        driveScene: "./pic/POA_1_drive.jpg",
-        pic1: "./pic/POA_1_A3_1.jpg",
-        pic2: "./pic/POA_1_A3_2.jpg",
-        pic3: "./pic/POA_1_A3_3.jpg",
-        pic4: "./pic/POA_1_A3_4.jpg",
-        orderA: "./pic/POA_1_BT3_A.jpg",
-        orderB: "./pic/POA_1_BT3_B.jpg",
-        orderC: "./pic/POA_1_BT3_C.jpg",
-        orderD: "./pic/POA_1_BT3_D.jpg",
-        orderE: "./pic/POA_1_BT3_E.jpg"
+        driveScene: "./pic/poa/poa_1_daoru.jpg",
+        pic1: "./pic/poa/poa_1_bt3_pic1.jpg",
+        pic2: "./pic/poa/poa_1_bt3_pic2.jpg",
+        pic3: "./pic/poa/poa_1_bt3_pic3.jpg",
+        pic4: "./pic/poa/poa_1_bt3_pic4.jpg",
+        orderA: "./pic/poa/poa_1_tuozhanb3_pic1.jpg",
+        orderB: "./pic/poa/poa_1_tuozhanb3_pic2.jpg",
+        orderC: "./pic/poa/poa_1_tuozhanb3_pic3.jpg",
+        orderD: "./pic/poa/poa_1_tuozhanb3_pic4.jpg",
+        orderE: "./pic/poa/poa_1_tuozhanb3_pic5.jpg",
+        tuozhan1: "./pic/poa/poa_1_tuozhan1.jpg"
       },
       vocab: [
         { id: "v1",  zh: "您",     py: "nín",        pos: "Đại",       vi: "anh, chị, ông, bà, ngài,... (đại từ nhân xưng ngôi thứ hai mang tính lịch sự, lễ phép)", startSec: 0,  endSec: 2 },
@@ -4399,10 +4400,10 @@
       ],
       // 看图口头描述 (chỉ dùng đúng lời gợi ý có sẵn trong sách ở Table 4 & Table 5, không tự bịa thêm)
       picturePrompts: [
-        { id: "poa_l1_pic1", imgKey: "pic1", pic: "图 1", givenPrompt: "这位是______。" },
-        { id: "poa_l1_pic2", imgKey: "pic2", pic: "图 2", givenPrompt: "A：请问_______________?  B：______________在那边。" },
-        { id: "poa_l1_pic3", imgKey: "pic3", pic: "图 3", givenPrompt: "" },
-        { id: "poa_l1_pic4", imgKey: "pic4", pic: "图 4", givenPrompt: "您好，这是______。  你以后______。（提示词：负责 fùzé: phụ trách）" }
+        { id: "poa_l1_pic1", imgKey: "pic1", pic: "图 1", givenPrompt: "A：请问_______________?  B：______________在那边。" },
+        { id: "poa_l1_pic2", imgKey: "pic2", pic: "图 2", givenPrompt: "这位是______。" },
+        { id: "poa_l1_pic3", imgKey: "pic3", pic: "图 3", givenPrompt: "您好，这是______。" },
+        { id: "poa_l1_pic4", imgKey: "pic4", pic: "图 4", givenPrompt: "你以后______。（提示词：负责 fùzé: phụ trách）" }
       ],
       // 根据课文内容，口头回答问题 (đúng 5 câu trong sách, không tự thêm gợi ý thừa)
       readingQuestions: [
@@ -4431,13 +4432,13 @@
       ],
       // 练习三：听录音，根据录音内容将下列图片按故事发生的先后顺序重新排列（由A至E）并用自己的语言口头复述故事
       orderPicturesAE: [
-        { code: "A", imgKey: "orderA", label: "图 A" },
-        { code: "B", imgKey: "orderB", label: "图 B" },
-        { code: "C", imgKey: "orderC", label: "图 C" },
-        { code: "D", imgKey: "orderD", label: "图 D" },
-        { code: "E", imgKey: "orderE", label: "图 E" }
+        { code: "A", imgKey: "orderA", label: "图 A", defaultOrder: "", defaultNote: "" },
+        { code: "B", imgKey: "orderB", label: "图 B", defaultOrder: "", defaultNote: "" },
+        { code: "C", imgKey: "orderC", label: "图 C", defaultOrder: "1", defaultNote: "备注：蔡经理带小阮去财务部与范总见面" },
+        { code: "D", imgKey: "orderD", label: "图 D", defaultOrder: "", defaultNote: "" },
+        { code: "E", imgKey: "orderE", label: "图 E", defaultOrder: "", defaultNote: "" }
       ],
-      expectedOrderAE: ["B", "A", "C", "D", "E"],
+      expectedOrderAE: ["C", "A", "B", "D", "E"],
       introSteps: [
         { step: "问候", samples: "您好！ / 你好！ / 你们好！ / 各位好！ / 早上好！ / .....总/经理好！" },
         { step: "确认身份", samples: "请问，这里是.......吗？ / 请问您是......吗？" },
@@ -4636,7 +4637,18 @@
     let poaActivePhase = "kientao"; // kientao | nghiengam | morong | danhgia
     let poaVocabAudioPlayer = null;
     let poaVocabStopTimer = null;
-    let poaOrderSelected = [];
+    let poaOrderSelected = ["C"];
+    let poaOrderNotes = {
+      A: "",
+      B: "",
+      C: "备注：蔡经理带小阮去财务部与范总见面",
+      D: "",
+      E: ""
+    };
+
+    function updatePoaOrderNote(code, val) {
+      poaOrderNotes[code] = val;
+    }
 
     function playPoaVocabItem(wordObj) {
       const url = POA_LESSON_1_DATA.audioFiles.vocab;
@@ -4716,7 +4728,14 @@
     }
 
     function resetPoaOrderPic() {
-      poaOrderSelected = [];
+      poaOrderSelected = ["C"];
+      poaOrderNotes = {
+        A: "",
+        B: "",
+        C: "备注：蔡经理带小阮去财务部与范总见面",
+        D: "",
+        E: ""
+      };
       renderPoaLesson1Sample();
     }
 
@@ -5052,18 +5071,26 @@
                 ${POA_LESSON_1_DATA.orderPicturesAE.map(item => {
                   const posNum = poaOrderSelected.indexOf(item.code);
                   const isPicked = posNum !== -1;
+                  const noteVal = poaOrderNotes[item.code] !== undefined ? poaOrderNotes[item.code] : (item.defaultNote || "");
                   return `
-                    <button onclick="togglePoaOrderPic('${item.code}')"
-                      class="p-3 rounded-2xl border-2 text-left transition flex flex-col justify-between space-y-1.5 ${
-                        isPicked ? "bg-emerald-50 border-emerald-600 ring-2 ring-emerald-400/40" : "bg-white border-bambooLine hover:border-lanternRed"
-                      }">
-                      <div class="flex items-center justify-between">
-                        <span class="px-2 py-0.5 rounded-md bg-lanternRed text-white text-xs font-black">${item.code}</span>
-                        <span class="text-[11px] font-extrabold text-emerald-700">${isPicked ? `序号：${posNum + 1}` : "Chọn"}</span>
+                    <div class="p-3 rounded-2xl border-2 text-left transition flex flex-col justify-between space-y-2 ${
+                      isPicked ? "bg-emerald-50 border-emerald-600 ring-2 ring-emerald-400/40" : "bg-white border-bambooLine hover:border-lanternRed"
+                    }">
+                      <button type="button" onclick="togglePoaOrderPic('${item.code}')" class="w-full text-left space-y-1.5">
+                        <div class="flex items-center justify-between">
+                          <span class="px-2 py-0.5 rounded-md bg-lanternRed text-white text-xs font-black">${item.code}</span>
+                          <span class="text-[11px] font-extrabold text-emerald-700">${isPicked ? `序号：${posNum + 1}` : "Chọn"}</span>
+                        </div>
+                        ${renderPoaImageCard(item.imgKey, item.label, "🎬")}
+                        <div class="font-extrabold text-xs text-inkCharcoal">${escapeHtml(item.label)}</div>
+                      </button>
+                      <div class="space-y-1 text-[11px]">
+                        <div class="font-bold text-lanternDark">序号：${isPicked ? posNum + 1 : "—"}</div>
+                        <textarea rows="2" oninput="updatePoaOrderNote('${item.code}', this.value)"
+                          placeholder="备注：..."
+                          class="w-full px-2 py-1 rounded-lg bg-paperWarm/70 border border-bambooLine text-[11px] text-inkCharcoal focus:outline-none focus:border-lanternRed">${escapeHtml(noteVal)}</textarea>
                       </div>
-                      ${renderPoaImageCard(item.imgKey, item.label, "🎬")}
-                      <div class="font-extrabold text-xs text-inkCharcoal">${escapeHtml(item.label)}</div>
-                    </button>
+                    </div>
                   `;
                 }).join("")}
               </div>
