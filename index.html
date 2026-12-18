@@ -11755,7 +11755,7 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
         if (num === 84 || num === 85) return 270; // Trả lời câu hỏi (3 phút chuẩn bị + 1.5 phút trả lời = 270s)
       }
       if (n === "85" || n === "86") return 180; // 1 phút đọc đề (60s) + 2 phút dịch ghi âm (120s)
-      if (n === "87") return 240; // 1 phút đọc đề chuẩn bị (60s) + 3 phút nói (180s)
+      if (n === "87") return 360; // 3 phút chuẩn bị (180s) + 3 phút nói/ghi âm (180s)
       if (n === "88" || n === "89") return 30;
       if (n === "90") return 120;
       if (n === "91") return 180;
@@ -12671,7 +12671,7 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
         const qKey = String(autoPrepSpeakQ.Question_No).trim();
         const qNum = parseInt(qKey, 10);
         const isAfter85 = !isCurrentExamHsk3() && !Number.isNaN(qNum) && qNum >= 85;
-        const delaySec = !isAfter85 ? 0 : (qNum === 85 ? 77.5 : 3.5);
+        const delaySec = !isAfter85 ? 0 : (qNum === 85 ? 77.5 : ((qNum === 86 || qNum === 87) ? 10.5 : 3.5));
         if (delaySec <= 0) {
           window.__speakAutoDelayTimeout = setTimeout(() => {
             if (activeExamSession && !activeExamSession.finished && !hasCompletedSpeakingQuestion(qKey)) {
@@ -12826,12 +12826,12 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           if (remainingSec > 180) {
             const prepLeft = remainingSec - 180;
             if (clockEl) clockEl.textContent = formatMMSS(prepLeft);
-            if (phaseEl) phaseEl.textContent = `阶段 1/2：读题准备中（${formatMMSS(prepLeft)} 后自动开始 03:00 录音）`;
-            if (statusEl) statusEl.textContent = "📖 读题准备中，暂未开始录音";
+            if (phaseEl) phaseEl.textContent = `准备阶段：${formatMMSS(prepLeft)} 后自动开始 03:00 录音`;
+            if (statusEl) statusEl.textContent = "📝 准备中（3分钟），暂未开始录音";
           } else {
             if (clockEl) clockEl.textContent = formatMMSS(remainingSec);
             if (!recordingStarted) beginMicrophoneCapture();
-            if (phaseEl) phaseEl.textContent = `阶段 2/2：正在口语录音（剩余 ${formatMMSS(remainingSec)}，时间到自动跳转）`;
+            if (phaseEl) phaseEl.textContent = `作答阶段：正在录音（剩余 ${formatMMSS(remainingSec)}，时间到自动跳转）`;
           }
         } else if (isHsk79Q91PrepSpeak) {
           if (remainingSec > 180) {
