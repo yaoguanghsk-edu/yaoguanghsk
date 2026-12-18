@@ -12653,6 +12653,14 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
           if (statusEl && !statusEl.textContent.includes("✓")) statusEl.textContent = "未开始录音";
         }
       });
+      if (window.__speakAutoDelayInterval) {
+        clearInterval(window.__speakAutoDelayInterval);
+        window.__speakAutoDelayInterval = null;
+      }
+      if (window.__speakAutoDelayTimeout) {
+        clearTimeout(window.__speakAutoDelayTimeout);
+        window.__speakAutoDelayTimeout = null;
+      }
       const autoPrepSpeakQ = cluster.questions.find(qq => {
         if (qq.Question_Type !== "SPEAK") return false;
         const qKey = String(qq.Question_No).trim();
@@ -12661,11 +12669,44 @@ const EMBEDDED_HSK3_SAMPLE = [{"Exam_ID": "HSK3_SAMPLE_01", "Level": "3", "Skill
       });
       if (autoPrepSpeakQ) {
         const qKey = String(autoPrepSpeakQ.Question_No).trim();
-        setTimeout(() => {
-          if (activeExamSession && !activeExamSession.finished && !hasCompletedSpeakingQuestion(qKey)) {
-            startExamSpeakQuestionTimer(qKey);
-          }
-        }, 300);
+        const qNum = parseInt(qKey, 10);
+        const isAfter85 = !isCurrentExamHsk3() && !Number.isNaN(qNum) && qNum >= 85;
+        const delaySec = !isAfter85 ? 0 : (qNum === 85 ? 77.5 : 3.5);
+        if (delaySec <= 0) {
+          window.__speakAutoDelayTimeout = setTimeout(() => {
+            if (activeExamSession && !activeExamSession.finished && !hasCompletedSpeakingQuestion(qKey)) {
+              startExamSpeakQuestionTimer(qKey);
+            }
+          }, 300);
+        } else {
+          let waitLeft = Math.ceil(delaySec);
+          const phaseEl = document.getElementById(`speak-phase-label-${qKey}`);
+          const renderWaitLabel = () => {
+            if (phaseEl) {
+              phaseEl.textContent = qNum === 85
+                ? `🎧 正在听导语/短文（约 ${waitLeft}s 后自动开始第85题读题倒计时）`
+                : `⏳ 题间停顿（约 ${waitLeft}s 后自动开始第${qNum}题读题准备倒计时）`;
+            }
+          };
+          renderWaitLabel();
+          window.__speakAutoDelayInterval = setInterval(() => {
+            waitLeft = Math.max(0, waitLeft - 1);
+            renderWaitLabel();
+            if (waitLeft <= 0 && window.__speakAutoDelayInterval) {
+              clearInterval(window.__speakAutoDelayInterval);
+              window.__speakAutoDelayInterval = null;
+            }
+          }, 1000);
+          window.__speakAutoDelayTimeout = setTimeout(() => {
+            if (window.__speakAutoDelayInterval) {
+              clearInterval(window.__speakAutoDelayInterval);
+              window.__speakAutoDelayInterval = null;
+            }
+            if (activeExamSession && !activeExamSession.finished && !hasCompletedSpeakingQuestion(qKey)) {
+              startExamSpeakQuestionTimer(qKey);
+            }
+          }, Math.round(delaySec * 1000));
+        }
       }
 
 const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().length > 0).length;
