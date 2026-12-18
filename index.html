@@ -239,6 +239,9 @@
           <a href="#teacher-profile-card" class="px-5 py-3 rounded-2xl bg-black/30 hover:bg-black/45 text-amber-100 border border-amber-300/40 font-bold text-xs sm:text-sm transition">
             <span>Tìm hiểu giáo viên & lớp học</span>
           </a>
+          <button type="button" onclick="toggleSiteLanguageZh()" class="px-5 py-3 rounded-2xl bg-amber-300/25 hover:bg-amber-300/40 text-amber-100 border border-amber-200/60 font-extrabold text-xs sm:text-sm transition cursor-pointer">
+            <span id="landing-lang-label">🇨🇳 切换到全中文界面</span>
+          </button>
         </div>
       </div>
       <div class="shrink-0">
@@ -352,6 +355,12 @@
           <span id="header-sky-label" class="hidden sm:inline">Tự động</span>
         </button>
 
+        <button id="header-lang-btn" onclick="toggleSiteLanguageZh()"
+          class="flex items-center gap-1.5 bg-amber-300/25 hover:bg-amber-300/40 text-amber-100 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-extrabold transition shadow-sm border border-amber-200/70 cursor-pointer"
+          title="切换全站界面为中文 / Chuyển giao diện sang tiếng Trung">
+          <span id="header-lang-icon">🇨🇳</span>
+          <span id="header-lang-label">中文</span>
+        </button>
         <button onclick="openVoiceModal()" class="flex items-center gap-1.5 bg-black/25 hover:bg-black/40 text-amber-100 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold transition shadow-sm border border-amber-300/40" title="Cài đặt giọng đọc tiếng Trung">
           <span>🎙️</span>
           <span class="hidden sm:inline">Giọng đọc</span>
@@ -4438,7 +4447,7 @@
         { code: "D", imgKey: "orderD", label: "图 D", defaultOrder: "", defaultNote: "" },
         { code: "E", imgKey: "orderE", label: "图 E", defaultOrder: "", defaultNote: "" }
       ],
-      expectedOrderAE: ["C", "A", "B", "D", "E"],
+      expectedOrderAE: ["D", "B", "C", "A", "E"],
       introSteps: [
         { step: "问候", samples: "您好！ / 你好！ / 你们好！ / 各位好！ / 早上好！ / .....总/经理好！" },
         { step: "确认身份", samples: "请问，这里是.......吗？ / 请问您是......吗？" },
@@ -15218,4 +15227,384 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       animateSky();
     })();
   </script>
+
+  <!-- ==================== 全站中文化切换引擎 (保留词义/例句越译) ==================== -->
+  <script>
+    (function () {
+      const LANG_KEY = "yaoguang_site_lang_v1";
+      let currentSiteLang = "vi";
+      try {
+        const saved = localStorage.getItem(LANG_KEY);
+        if (saved === "zh" || saved === "vi") currentSiteLang = saved;
+      } catch (e) {}
+
+      const EXACT_VI_TO_ZH = {
+        "Đăng nhập / Đăng ký để vào học →": "登录 / 注册进入学习 →",
+        "Tìm hiểu giáo viên & lớp học": "了解教师与课程",
+        "Đăng nhập / Đăng ký": "登录 / 注册",
+        "Đăng nhập / Đăng ký học viên": "学员登录 / 注册",
+        "Đăng ký tài khoản mới": "注册新账号",
+        "Đăng nhập": "登录",
+        "Đăng nhập vào lớp học": "🏮 登录进入课堂",
+        "Tạo tài khoản & Bắt đầu học": "✨ 创建账号并开始学习",
+        "Đồng bộ tiến độ lên máy chủ ngay": "☁️ 立即同步进度至服务器",
+        "Đăng xuất tài khoản": "🚪 退出登录",
+        "Đồng bộ Sheet": "同步表格",
+        "Tự động": "自动",
+        "Giọng đọc": "语音设置",
+        "Quản trị": "管理后台",
+        "Cổng Chọn Chương Trình": "课程中心",
+        "Phân Khu 1: Học HSK (1–9)": "专区一：HSK 学习（1–9）",
+        "Phân Khu 2: Tiếng Trung Chuyên Ngành": "专区二：专业汉语",
+        "Học HSK 1–9": "HSK 1–9级",
+        "Thi Thử HSK": "HSK 模拟考",
+        "Luyện & Game": "练习与游戏",
+        "Học Hán Cổ": "古文与文言",
+        "Bảng Vàng": "荣誉榜",
+        "(sắp ra mắt)": "（即将上线）",
+        "Danh Mục Chuyên Ngành": "专业目录",
+        "Danh Mục Tiếng Trung Chuyên Ngành": "专业汉语目录",
+        "Tiếng Trung Thương Mại": "商务汉语",
+        "Tiếng Trung Logistics": "物流汉语",
+        "Tiếng Trung Logistics & Chuỗi Cung Ứng": "物流与供应链汉语",
+        "Hàng Không – Vũ Trụ": "航空航天汉语",
+        "Tiếng Trung Hàng Không – Vũ Trụ": "航空航天汉语",
+        "Các Ngành Khác": "其他专业",
+        "Các Chuyên Ngành Mở Rộng Khác": "其他拓展专业",
+        "Mục Lục Chương Trình Học HSK 1 – HSK 7-9": "HSK 1–9级课程目录",
+        "Mục Lục Phòng Thi Thử HSK": "HSK 模拟考场目录",
+        "Mục Lục Luyện Tập & Trò Chơi Tương Tác": "练习与互动游戏目录",
+        "Góc Luyện Tập Đa Chế Độ": "多模式练习场",
+        "Khu Vui Chơi Hán Ngữ Tương Tác": "互动汉语游乐场",
+        "Chuyên Mục Học Hán Cổ & Văn Ngôn Văn": "古汉语与文言文专区",
+        "Danh Mục Chủ Đề": "主题目录",
+        "Luyện Tập Hán Cổ": "文言专项训练",
+        "Tổng từ đã thuộc": "已掌握词汇",
+        "Tổng điểm XP": "累计经验值",
+        "Danh hiệu hiện tại": "当前头衔",
+        "Xuất tiến độ (.CSV)": "导出进度 (.CSV)",
+        "Tiến Độ Chinh Phục Từng Cấp Độ (HSK 1 – HSK 7-9)": "各级别掌握进度（HSK 1–9级）",
+        "Bảng Kỷ Lục 10 Trò Chơi Hán Ngữ": "十大汉语游戏纪录榜",
+        "Trước": "上一页",
+        "Sau": "下一页",
+        "Trang trước": "上一页",
+        "Trang sau": "下一页",
+        "Tất cả loại từ": "全部词性",
+        "Toàn bộ từ trong cấp độ": "本级全部词汇",
+        "Đổi phân khu học": "切换学习专区",
+        "Vào Phân Khu Học HSK 1–9 →": "进入 HSK 1–9级专区 →",
+        "Vào Phân Khu Tiếng Trung Chuyên Ngành →": "进入专业汉语专区 →",
+        "Chọn mục bài học để bắt đầu.": "请选择学习模块开始：",
+        "Chọn cấp độ:": "请选择级别：",
+        "Chọn đầu sách:": "请选择分册：",
+        "Danh sách bài học (5 bài):": "课程列表（共5课）：",
+        "Đặt lại": "重置",
+        "✓ Kiểm tra thứ tự": "✓ 检查顺序",
+        "Gỡ": "移除",
+        "Chưa có tranh": "暂无图片",
+        "Kéo tranh từ dưới lên hoặc bấm chọn tranh rồi bấm ô này": "从下方拖入图片，或先点选图片再点击此格",
+        "Ngân hàng tranh (kéo thả hoặc bấm chọn để đưa vào ô 1, 2, 4, 5):": "图片库（拖拽或点选后放入第 1、2、4、5 格）：",
+        "Kéo / Chọn": "拖拽 / 选择",
+        "✓ Lưu kết quả (+20 XP)": "✓ 保存结果（+20 XP）",
+        "Nhập câu trả lời của bạn...": "请输入你的回答……",
+        "Viết nội dung chuẩn bị của bạn...": "请填写准备内容……",
+        "Viết câu trả lời của bạn...": "请输入你的句子……",
+        "Nhập câu trả lời của bạn...": "请输入答案……",
+        "Nhập góp ý...": "请输入评语……",
+        "Nhập nội dung tự đánh giá...": "请填写自我评价……",
+        "Nhập phản hồi...": "请填写课堂反馈……",
+        "Tìm chữ Hán, Pinyin hoặc nghĩa tiếng Việt...": "搜索汉字、拼音或释义……",
+        "Chưa có bản ghi âm": "暂无录音",
+        "✓ Đã lưu bản ghi âm": "✓ 已保存录音",
+        "Ghi âm lại": "重新录音",
+        "Ghi âm (口头)": "录音（口头）",
+        "Xóa": "删除",
+        "Màn hình chính": "主页",
+        "Danh sách ngành": "专业列表",
+        "Chuyên ngành": "专业",
+        "Giáo trình POA": "POA教材",
+        "Từ vựng": "词汇",
+        "Mục lục thi": "考试目录",
+        "Phòng thi thử": "模拟考场",
+        "Góc luyện tập": "练习场",
+        "Khu trò chơi": "游戏区",
+        "Đang chơi": "进行中",
+        "Học Hán cổ": "古文学习",
+        "Bảng vàng": "荣誉榜",
+        "Ví dụ cố định": "固定示例",
+        "Ví dụ / 例": "示例 / 例",
+        "Chưa gán": "未放入",
+        "Thả tranh": "拖入图片",
+        "Bỏ chọn": "取消",
+        "Lưu Key": "保存密钥",
+        "Kết nối Server": "连接服务器",
+        "Xong": "完成",
+        "Đang cập nhật": "更新中",
+        "1 bộ đề": "1套试卷",
+        "Vào học ngành này →": "进入该专业 →",
+        "Xem giáo trình →": "查看教材 →",
+        "Đang biên soạn & mở học": "编纂与开放中",
+        "Sắp ra mắt giáo trình đầy đủ": "完整教材即将上线",
+        "Đang lên kế hoạch biên soạn": "规划编纂中",
+        "Bạn Muốn Học Chương Trình Nào Hôm Nay?": "今天你想学习哪套课程？",
+        "Học & Khảo Thí HSK (HSK 1 – HSK 7-9)": "HSK 学习与考试（HSK 1–9级）",
+        "Học Tiếng Trung Chuyên Ngành": "专业汉语学习",
+        "PHÂN KHU 1 • TIÊU CHUẨN QUỐC TẾ": "专区一 • 国际标准",
+        "PHÂN KHU 2 • ỨNG DỤNG NGHỀ NGHIỆP": "专区二 • 职业应用",
+        "HỆ THỐNG ĐÀO TẠO HÁN NGỮ TOÀN DIỆN YAOGUANG": "耀光综合汉语教学系统",
+        "CHƯƠNG TRÌNH ĐÀO TẠO CHUYÊN SÂU": "专业深化课程",
+        "Chọn cấp độ bạn muốn học để mở danh sách từ vựng và bài học tương ứng.": "选择你想学习的级别，打开对应词表与课程。",
+        "Chọn cấp độ đề thi để xem danh sách đề và bắt đầu làm bài.": "选择考试级别，查看试卷列表并开始作答。",
+        "Chọn chế độ luyện tập hoặc trò chơi bạn muốn vào ngay.": "选择你想立即进入的练习模式或游戏。",
+        "Mở danh sách từ vựng & câu ví dụ": "打开词表与例句",
+        "Nền tảng luyện từ vựng, 10 chế độ luyện tập, 8 trò chơi tương tác và phòng thi thử HSK mô phỏng chuẩn cấu trúc đề thi thực tế.": "集词汇训练、10种练习模式、8款互动游戏与贴近真题结构的 HSK 模拟考场于一体。",
+        "Chinh Phục HSK 1 – HSK 7-9 Bài Bản & Chuẩn Xác": "系统高效攻克 HSK 1–9级",
+        // Practice modes & subtitles
+        "Đố Vui Bốn Đáp Án": "四选一竞猜",
+        "Chọn nhanh nghĩa Hán – Việt": "快速辨析词义",
+        "Nối Cặp Song Sinh": "双生配对",
+        "Ghép đôi 6 cặp Hán – Việt": "匹配6组词义",
+        "Điền Chữ Vào Câu": "语境填词",
+        "Tìm mảnh ghép còn thiếu": "补全缺失词条",
+        "Luyện Tai Nghe Chép": "听音辨写",
+        "Nghe & gõ chuẩn xác": "听写准确词条",
+        "Bắt Nhịp Thanh Điệu": "声调节拍",
+        "Chuẩn hóa dấu thanh 1–2–3–4": "校准1–2–3–4声调",
+        "Xếp Câu Việt – Trung": "组句训练",
+        "Ghép thẻ thành câu hoàn chỉnh": "拼接完整句子",
+        "Nhận Diện Từ Loại": "词性识别",
+        "Danh · Động · Tính · Thành ngữ": "名·动·形·成语",
+        "Góc Ôn Từ Hay Nhầm": "易错词本",
+        "Ghi nhớ sâu các từ dễ sai": "巩固易混词汇",
+        "Thử Thách 60 Giây": "60秒冲刺",
+        "Tăng tốc phản xạ tổng hợp": "综合反应提速",
+        "Chạm vào thẻ để lật mặt sau": "点击卡片翻转查看背面",
+        // Game titles in leaderboard / lobby
+        "Tiệc Trái Cây Hán Tự": "汉字水果派对",
+        "Ú Òa Chuột Hamster": "仓鼠打地鼠",
+        "Phi Thuyền Sao Băng": "流星战机",
+        "Thắp Đèn Lồng Ước Nguyện": "祈愿灯笼猜音",
+        "Gấu Trúc Xếp Thẻ Tre": "熊猫竹简拼句",
+        "Ghép Thẻ Phô Mai Que": "奶酪棒配对",
+        "Bảo Vệ Lâu Đài Bánh Kem": "蛋糕城堡守卫",
+        "Cá Chép Hóa Rồng": "鲤鱼跃龙门",
+        "Tiểu Phu Giải Cứu Công Chúa": "樵夫救公主",
+        "Chibi Chạy Hội Trống Làng": "Q版鼓队跑酷"
+      };
+
+      const PHRASE_REPLACEMENTS = [
+        [/Chọn chế độ luyện tập yêu thích của bạn\s*\(Nghe · Nói · Đọc · Viết\)/g, "选择你喜爱的练习模式（听·说·读·写）"],
+        [/Chọn chế độ luyện tập yêu thích của bạn\s*\(听·说·读·写\)/g, "选择你喜爱的练习模式（听·说·读·写）"],
+        [/Thẻ\s+(\d+)\s*\/\s*(\d+)/g, "第 $1 / $2 张"],
+        [/(\d+)\s*\/\s*(\d+)\s*từ\s*\((\d+%)\)/g, "$1 / $2 词（$3）"],
+        [/Nắng rực/g, "晴朗"],
+        [/Mây rải rác/g, "疏云"],
+        [/Nhiều mây/g, "多云"],
+        [/Mưa nhẹ/g, "小雨"],
+        [/Mưa to/g, "大雨"],
+        [/Có tuyết/g, "降雪"],
+        [/Đêm quang/g, "晴夜"],
+        [/Phân Khu 1:\s*Học HSK\s*\(1–9\)/g, "专区一：HSK 学习（1–9）"],
+        [/Phân Khu 2:\s*Tiếng Trung Chuyên Ngành/g, "专区二：专业汉语"],
+        [/Phân Khu 1\s*•\s*TIÊU CHUẨN QUỐC TẾ/g, "专区一 • 国际标准"],
+        [/Phân Khu 2\s*•\s*ỨNG DỤNG NGHỀ NGHIỆP/g, "专区二 • 职业应用"],
+        [/Phòng Thi\s+(HSK\s*[\d–-]+)/g, "$1 考场"],
+        [/Chương Trình\s+(HSK\s*[\d–-]+)/g, "$1 课程"],
+        [/Mở danh sách đề thi mô phỏng\s+(HSK\s*[\d–-]+)/g, "打开 $1 模拟试卷列表"],
+        [/Mở danh sách từ vựng\s*&\s*câu ví dụ/g, "打开词表与例句"],
+        [/(\d+)\s*bộ đề/g, "$1套试卷"],
+        [/(\d+)\s*đã thuộc/g, "已掌握 $1"],
+        [/(\d+)\s*Chủ Đề/g, "$1个主题"],
+        [/(\d+)\s*Danh Ngôn Kinh Điển/g, "$1条经典名言"],
+        [/(\d+)\s*Cổ Từ\s*&\s*Thành Ngữ/g, "$1个古词与成语"],
+        [/(\d+)\s*Danh Nhân Trung\s*–\s*Ngoại/g, "$1位中外名人"],
+        [/Chuyên Ngành Vận Tải\s*•\s*Hải Quan/g, "运输专业 • 海关"],
+        [/Chuyên Ngành Kỹ Thuật\s*•\s*Dịch Vụ Bay/g, "技术专业 • 航空服务"],
+        [/Lộ Trình Cập Nhật Tiếp Theo/g, "后续更新规划"],
+        [/SGK Tự Biên Soạn\s*•\s*Chuẩn POA/g, "自编教材 • POA标准"],
+        [/Học phần\s*(\d+)/g, "模块 $1"],
+        [/Nhánh\s*(\d+)/g, "方向 $1"],
+        [/Dự kiến\s*(\d+)/g, "拟建 $1"],
+        [/Chủ đề\s*(\d+)/g, "专题 $1"],
+        [/thuật ngữ/g, "术语"],
+        [/Đang cập nhật/g, "更新中"],
+        [/Chọn chuyên ngành bạn muốn học để xem lộ trình giáo trình,.*?thực hành\./g, "选择你想学习的专业，查看课程路线、专业词汇与实训场景。"],
+        [/Chọn phân khu học tập phù hợp với mục tiêu của bạn:.*?chuyên ngành\./g, "根据学习目标选择对应专区：标准 HSK 备考或分专业实用汉语。"],
+        [/Chương trình luyện thi HSK 9 bậc toàn diện.*?Hán cổ\./g, "覆盖九级 HSK 的完整备考体系，融合标准词库、仿真 IBT 考场、练习模式、互动游戏与古文专区。"],
+        [/Hệ thống học thuật ngữ, hội thoại thực chiến.*?POA\)\./g, "提供分行业术语、实战对话与专项教材（含按 POA 理念自编的商务汉语教材）。"],
+        [/Tổng hợp \d+ chủ đề cốt lõi.*?chuyên sâu\./g, "汇集核心主题与经典名言，配备古词注释、白话释义、语境用法、古词成语库、中外名人关联及专项训练。"],
+        [/Chấm\s*AI/g, "AI批改"],
+        [/Luyện\s*Nói/g, "口语练"],
+        [/Hiển thị/g, "显示"],
+        [/từ vựng/g, "词条"],
+        [/Trang\s+/g, "第 "],
+        [/đã thuộc/g, "已掌握"],
+        [/Đánh dấu thuộc/g, "标记掌握"],
+        [/Đã thuộc/g, "已掌握"],
+        [/Đã ở ô\s*/g, "已放入第 "],
+        [/Ô\s*(\d+)/g, "第 $1 格"],
+        [/Vị trí\s*(\d+)/g, "第 $1 格"],
+        [/Thứ tự 5 ô:/g, "五格顺序："],
+        [/Ô 3 cố định:/g, "第3格固定："],
+        [/Đang chọn\s*([A-E]):\s*bấm ô 1, 2, 4 hoặc 5 để thả/g, "已选 $1：点击第 1、2、4 或 5 格放入"],
+        [/Chưa chọn/g, "未选择"],
+        [/Chưa có bản ghi âm/g, "暂无录音"],
+        [/Đã lưu bản ghi âm/g, "已保存录音"],
+        [/Đang ghi âm\.\.\./g, "正在录音……"],
+        [/Quay lại:\s*/g, "返回："],
+        [/Đang ở:\s*/g, "当前位置："],
+        [/Kho từ sẵn sàng:\s*/g, "可用词库："],
+        [/Nguồn từ:\s*/g, "词库来源："],
+        [/Điểm:\s*/g, "得分："],
+        [/Chọn trò khác/g, "返回游戏大厅"],
+        [/Tên Trò Chơi/g, "游戏名称"]
+      ];
+
+      function isMeaningOrTranslationNode(node) {
+        if (!node) return false;
+        const el = node.nodeType === 1 ? node : node.parentElement;
+        if (!el) return false;
+        if (el.closest("[data-keep-vi='true'], .vi-meaning, .vi-translation")) return true;
+        if (el.matches && el.matches(".italic") && el.closest("#vocab-grid, #poa-lesson1-sample-box")) {
+          return true;
+        }
+        return false;
+      }
+
+      function translateTextToZh(text) {
+        if (!text) return text;
+        const normalized = text.replace(/\s+/g, " ").trim();
+        if (!normalized) return text;
+        if (EXACT_VI_TO_ZH[normalized]) {
+          return EXACT_VI_TO_ZH[normalized];
+        }
+        let out = normalized;
+        for (const [pattern, rep] of PHRASE_REPLACEMENTS) {
+          out = out.replace(pattern, rep);
+        }
+        return out;
+      }
+
+      const originalTextSnapshot = new WeakMap();
+      const originalAttrSnapshot = new WeakMap();
+
+      function applyChineseSweep() {
+        if (currentSiteLang !== "zh") return;
+
+        document.querySelectorAll("[placeholder], [title], [aria-label]").forEach(el => {
+          if (isMeaningOrTranslationNode(el)) return;
+          if (!originalAttrSnapshot.has(el)) {
+            originalAttrSnapshot.set(el, {
+              placeholder: el.getAttribute("placeholder"),
+              title: el.getAttribute("title"),
+              ariaLabel: el.getAttribute("aria-label")
+            });
+          }
+          for (const attr of ["placeholder", "title", "aria-label"]) {
+            const val = el.getAttribute(attr);
+            if (val && /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(val)) {
+              el.setAttribute(attr, translateTextToZh(val));
+            }
+          }
+        });
+
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const p = node.parentElement;
+            if (!p) return NodeFilter.FILTER_REJECT;
+            const tag = p.tagName;
+            if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT") return NodeFilter.FILTER_REJECT;
+            if (isMeaningOrTranslationNode(node)) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        const textNodes = [];
+        let cur;
+        while ((cur = walker.nextNode())) textNodes.push(cur);
+
+        for (const tn of textNodes) {
+          const val = tn.nodeValue;
+          if (!/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(val)) {
+            continue;
+          }
+          if (!originalTextSnapshot.has(tn)) {
+            originalTextSnapshot.set(tn, val);
+          }
+          const zhVal = translateTextToZh(val);
+          if (zhVal !== val) tn.nodeValue = zhVal;
+        }
+      }
+
+      function restoreVietnameseFromSnapshot() {
+        document.querySelectorAll("*").forEach(el => {
+          const snap = originalAttrSnapshot.get(el);
+          if (snap) {
+            if (snap.placeholder !== null) el.setAttribute("placeholder", snap.placeholder);
+            if (snap.title !== null) el.setAttribute("title", snap.title);
+            if (snap.ariaLabel !== null) el.setAttribute("aria-label", snap.ariaLabel);
+          }
+        });
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        let tn;
+        while ((tn = walker.nextNode())) {
+          const snap = originalTextSnapshot.get(tn);
+          if (typeof snap === "string" && tn.nodeValue !== snap) {
+            tn.nodeValue = snap;
+          }
+        }
+      }
+
+      function updateLangButtonsUI() {
+        const icon = document.getElementById("header-lang-icon");
+        const label = document.getElementById("header-lang-label");
+        const landingLabel = document.getElementById("landing-lang-label");
+        if (currentSiteLang === "zh") {
+          document.documentElement.lang = "zh-CN";
+          if (icon) icon.textContent = "🇻🇳";
+          if (label) label.textContent = "越南语";
+          if (landingLabel) landingLabel.textContent = "🇻🇳 切换到越南语界面";
+        } else {
+          document.documentElement.lang = "vi";
+          if (icon) icon.textContent = "🇨🇳";
+          if (label) label.textContent = "中文";
+          if (landingLabel) landingLabel.textContent = "🇨🇳 切换到全中文界面";
+        }
+      }
+
+      function setSiteLanguage(lang) {
+        currentSiteLang = lang === "zh" ? "zh" : "vi";
+        try {
+          localStorage.setItem(LANG_KEY, currentSiteLang);
+        } catch (e) {}
+        updateLangButtonsUI();
+        if (currentSiteLang === "zh") {
+          applyChineseSweep();
+        } else {
+          restoreVietnameseFromSnapshot();
+        }
+      }
+
+      window.toggleSiteLanguageZh = function () {
+        setSiteLanguage(currentSiteLang === "zh" ? "vi" : "zh");
+      };
+
+      let sweepTimer = null;
+      const observer = new MutationObserver(() => {
+        if (currentSiteLang !== "zh") return;
+        clearTimeout(sweepTimer);
+        sweepTimer = setTimeout(applyChineseSweep, 30);
+      });
+
+      window.addEventListener("DOMContentLoaded", () => {
+        observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+        updateLangButtonsUI();
+        if (currentSiteLang === "zh") {
+          setTimeout(applyChineseSweep, 120);
+        }
+      });
+    })();
+  </script>
+
 </body>
