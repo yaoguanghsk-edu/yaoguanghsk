@@ -210,6 +210,208 @@
     #dynamic-sky-backdrop.wx-night {
       background: linear-gradient(180deg, #090D16 0%, #1E1B4B 52%, #064E3B 100%);
     }
+  
+    /* ==================== HAPPY FARM SIGNPOST & MEADOW THEME (v162-farm4) ==================== */
+    body::after {
+      content: "";
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 22px;
+      z-index: 25;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #78350f 0px, #78350f 14px,
+          transparent 14px, transparent 34px
+        ),
+        linear-gradient(180deg, rgba(101, 163, 13, 0.25) 0%, rgba(63, 98, 18, 0.72) 100%);
+      border-top: 2px solid #fde68a;
+      opacity: 0.72;
+    }
+
+    .scroll-card {
+      position: relative;
+      background-color: #fffbeb !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='180' viewBox='0 0 380 180'%3E%3Crect width='380' height='180' fill='%23fffbeb'/%3E%3Cpath d='M-10 28 Q95 14 190 32 T390 24' fill='none' stroke='%23d97706' stroke-opacity='0.08' stroke-width='2.2'/%3E%3Cpath d='M-10 74 Q110 92 215 68 T390 78' fill='none' stroke='%2392400e' stroke-opacity='0.07' stroke-width='2.6'/%3E%3Cpath d='M-10 126 Q85 110 185 132 T390 120' fill='none' stroke='%23b45309' stroke-opacity='0.07' stroke-width='2'/%3E%3Cellipse cx='275' cy='96' rx='34' ry='8' fill='none' stroke='%2392400e' stroke-opacity='0.06' stroke-width='1.4'/%3E%3C/svg%3E") !important;
+      background-size: 380px 180px !important;
+      background-repeat: repeat !important;
+      border: 3px solid #7c4214 !important;
+      border-radius: 24px !important;
+      box-shadow:
+        inset 0 0 0 2px #fde68a,
+        inset 0 3px 8px rgba(255, 255, 255, 0.72),
+        0 7px 0 #592c0b,
+        0 16px 26px -12px rgba(59, 27, 5, 0.28) !important;
+      backdrop-filter: none !important;
+    }
+
+    .scroll-card::before {
+      content: "🌱";
+      position: absolute;
+      top: -11px;
+      right: 16px;
+      font-size: 15px;
+      line-height: 1;
+      background: #fef3c7;
+      border: 2px solid #7c4214;
+      border-radius: 999px;
+      padding: 2px 6px;
+      box-shadow: 0 2px 0 #592c0b;
+      pointer-events: none;
+    }
+
+    .scroll-card:hover {
+      border-color: #4d7c0f !important;
+      box-shadow:
+        inset 0 0 0 2px #ecfccb,
+        inset 0 3px 8px rgba(255, 255, 255, 0.8),
+        0 8px 0 #365314,
+        0 18px 30px -12px rgba(54, 83, 20, 0.3) !important;
+    }
+
+    #nav-subtabs-hsk,
+    #nav-subtabs-specialized,
+    #main-track-switcher-bar {
+      background-color: #fef3c7 !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='180' viewBox='0 0 380 180'%3E%3Crect width='380' height='180' fill='%23fffbeb'/%3E%3Cpath d='M-10 28 Q95 14 190 32 T390 24' fill='none' stroke='%23d97706' stroke-opacity='0.08' stroke-width='2.2'/%3E%3Cpath d='M-10 74 Q110 92 215 68 T390 78' fill='none' stroke='%2392400e' stroke-opacity='0.07' stroke-width='2.6'/%3E%3Cpath d='M-10 126 Q85 110 185 132 T390 120' fill='none' stroke='%23b45309' stroke-opacity='0.07' stroke-width='2'/%3E%3Cellipse cx='275' cy='96' rx='34' ry='8' fill='none' stroke='%2392400e' stroke-opacity='0.06' stroke-width='1.4'/%3E%3C/svg%3E") !important;
+      background-size: 380px 180px !important;
+      border: 3px solid #7c4214 !important;
+      border-radius: 22px !important;
+      box-shadow:
+        inset 0 0 0 2px #fde68a,
+        0 6px 0 #592c0b,
+        0 12px 20px -10px rgba(59, 27, 5, 0.25) !important;
+    }
+
+    header.sticky {
+      background-color: #15803d !important;
+      background-image:
+        linear-gradient(180deg, rgba(22, 163, 74, 0.86) 0%, rgba(20, 83, 45, 0.92) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='140' viewBox='0 0 420 140'%3E%3Cdefs%3E%3ClinearGradient id='w' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23d48c46'/%3E%3Cstop offset='50%25' stop-color='%23ab6426'/%3E%3Cstop offset='100%25' stop-color='%237c4214'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='420' height='140' fill='url(%23w)'/%3E%3Cpath d='M-15 24 Q90 12 205 28 T435 20' fill='none' stroke='%23522507' stroke-opacity='0.26' stroke-width='2.4'/%3E%3Cpath d='M-15 58 Q115 74 225 52 T435 64' fill='none' stroke='%23f7d5a3' stroke-opacity='0.2' stroke-width='2'/%3E%3Cpath d='M-15 96 Q85 82 195 104 T435 92' fill='none' stroke='%23471e05' stroke-opacity='0.25' stroke-width='2.6'/%3E%3Cellipse cx='148' cy='62' rx='32' ry='9' fill='none' stroke='%23471e05' stroke-opacity='0.2' stroke-width='1.5'/%3E%3Cellipse cx='325' cy='40' rx='22' ry='6.5' fill='none' stroke='%23471e05' stroke-opacity='0.18' stroke-width='1.4'/%3E%3Ccircle cx='18' cy='18' r='4' fill='%23451a03' fill-opacity='0.55'/%3E%3Ccircle cx='402' cy='18' r='4' fill='%23451a03' fill-opacity='0.55'/%3E%3Ccircle cx='18' cy='122' r='4' fill='%23451a03' fill-opacity='0.55'/%3E%3Ccircle cx='402' cy='122' r='4' fill='%23451a03' fill-opacity='0.55'/%3E%3C/svg%3E") !important;
+      background-size: 100% 100%, 420px 140px !important;
+      background-blend-mode: soft-light, normal !important;
+      border-bottom: 4px solid #592c0b !important;
+      box-shadow: 0 6px 0 #3b1b05, 0 12px 22px rgba(20, 83, 45, 0.28) !important;
+    }
+
+    #view-track-hub > div:first-child,
+    #view-specialized-index > div:first-child,
+    #view-hsk-index > div:first-child,
+    #view-exam-index > div:first-child,
+    #view-games-hub > div:first-child,
+    #view-wenyan > div:first-child,
+    .farm-wood-panel {
+      position: relative;
+      background-color: #92400e !important;
+      background-image:
+        linear-gradient(180deg, rgba(69, 26, 3, 0.14) 0%, rgba(28, 12, 3, 0.42) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='140' viewBox='0 0 420 140'%3E%3Cdefs%3E%3ClinearGradient id='w' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23d48c46'/%3E%3Cstop offset='50%25' stop-color='%23ab6426'/%3E%3Cstop offset='100%25' stop-color='%237c4214'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='420' height='140' fill='url(%23w)'/%3E%3Cpath d='M-15 24 Q90 12 205 28 T435 20' fill='none' stroke='%23522507' stroke-opacity='0.26' stroke-width='2.4'/%3E%3Cpath d='M-15 58 Q115 74 225 52 T435 64' fill='none' stroke='%23f7d5a3' stroke-opacity='0.2' stroke-width='2'/%3E%3Cpath d='M-15 96 Q85 82 195 104 T435 92' fill='none' stroke='%23471e05' stroke-opacity='0.25' stroke-width='2.6'/%3E%3Cellipse cx='148' cy='62' rx='32' ry='9' fill='none' stroke='%23471e05' stroke-opacity='0.2' stroke-width='1.5'/%3E%3Cellipse cx='325' cy='40' rx='22' ry='6.5' fill='none' stroke='%23471e05' stroke-opacity='0.18' stroke-width='1.4'/%3E%3Ccircle cx='18' cy='18' r='4' fill='%23451a03' fill-opacity='0.55'/%3E%3Ccircle cx='402' cy='18' r='4' fill='%23451a03' fill-opacity='0.55'/%3E%3Ccircle cx='18' cy='122' r='4' fill='%23451a03' fill-opacity='0.55'/%3E%3Ccircle cx='402' cy='122' r='4' fill='%23451a03' fill-opacity='0.55'/%3E%3C/svg%3E") !important;
+      background-size: 100% 100%, 420px 140px !important;
+      border: 3.5px solid #fde68a !important;
+      box-shadow:
+        inset 0 2px 0 rgba(254, 243, 199, 0.45),
+        0 8px 0 #3b1b05,
+        0 16px 26px rgba(59, 27, 5, 0.32) !important;
+    }
+
+    #view-track-hub > div:first-child h2,
+    #view-specialized-index > div:first-child h2,
+    #view-hsk-index > div:first-child h2,
+    #view-exam-index > div:first-child h2,
+    #view-games-hub > div:first-child h2,
+    #view-wenyan > div:first-child h2 {
+      text-shadow: 0 2px 5px rgba(28, 12, 3, 0.72);
+    }
+  
+    /* ==================== UNIFIED HAPPY FARM THEME ACROSS ALL MODULES (v162-farm5) ==================== */
+    #view-exam .bg-\[\#059669\],
+    #view-games .bg-\[\#059669\],
+    #view-practice .bg-\[\#059669\],
+    #game-stage-wrapper .bg-\[\#0D9488\],
+    #exam-room-wrapper > div:first-child,
+    #voice-modal .bg-\[\#0D9488\],
+    #admin-modal .bg-\[\#0D9488\],
+    #auth-modal .bg-\[\#059669\],
+    #exam-utility-modal .bg-\[\#0D9488\] {
+      background-color: #92400e !important;
+      background-image:
+        linear-gradient(180deg, rgba(69, 26, 3, 0.16) 0%, rgba(28, 12, 3, 0.44) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='140' viewBox='0 0 420 140'%3E%3Cdefs%3E%3ClinearGradient id='w' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23d48c46'/%3E%3Cstop offset='50%25' stop-color='%23ab6426'/%3E%3Cstop offset='100%25' stop-color='%237c4214'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='420' height='140' fill='url(%23w)'/%3E%3Cpath d='M-15 24 Q90 12 205 28 T435 20' fill='none' stroke='%23522507' stroke-opacity='0.26' stroke-width='2.4'/%3E%3Cpath d='M-15 58 Q115 74 225 52 T435 64' fill='none' stroke='%23f7d5a3' stroke-opacity='0.2' stroke-width='2'/%3E%3Cpath d='M-15 96 Q85 82 195 104 T435 92' fill='none' stroke='%23471e05' stroke-opacity='0.25' stroke-width='2.6'/%3E%3Cellipse cx='148' cy='62' rx='32' ry='9' fill='none' stroke='%23471e05' stroke-opacity='0.2' stroke-width='1.5'/%3E%3Cellipse cx='325' cy='40' rx='22' ry='6.5' fill='none' stroke='%23471e05' stroke-opacity='0.18' stroke-width='1.4'/%3E%3Ccircle cx='18' cy='18' r='4' fill='%23451a03' fill-opacity='0.55'/%3E%3Ccircle cx='402' cy='18' r='4' fill='%23451a03' fill-opacity='0.55'/%3E%3Ccircle cx='18' cy='122' r='4' fill='%23451a03' fill-opacity='0.55'/%3E%3Ccircle cx='402' cy='122' r='4' fill='%23451a03' fill-opacity='0.55'/%3E%3C/svg%3E") !important;
+      background-size: 100% 100%, 420px 140px !important;
+      border-color: #fde68a !important;
+      box-shadow: inset 0 2px 0 rgba(254, 243, 199, 0.4), 0 6px 0 #3b1b05 !important;
+    }
+
+    #exam-audio-bar,
+    #exam-speak-prompt-audio-bar,
+    #exam-room-wrapper aside .bg-\[\#047857\] {
+      background-color: #7c4214 !important;
+      background-image:
+        linear-gradient(180deg, rgba(41, 20, 5, 0.25) 0%, rgba(28, 12, 3, 0.55) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='140' viewBox='0 0 420 140'%3E%3Cdefs%3E%3ClinearGradient id='w' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23d48c46'/%3E%3Cstop offset='50%25' stop-color='%23ab6426'/%3E%3Cstop offset='100%25' stop-color='%237c4214'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='420' height='140' fill='url(%23w)'/%3E%3Cpath d='M-15 24 Q90 12 205 28 T435 20' fill='none' stroke='%23522507' stroke-opacity='0.26' stroke-width='2.4'/%3E%3Cpath d='M-15 58 Q115 74 225 52 T435 64' fill='none' stroke='%23f7d5a3' stroke-opacity='0.2' stroke-width='2'/%3E%3Cpath d='M-15 96 Q85 82 195 104 T435 92' fill='none' stroke='%23471e05' stroke-opacity='0.25' stroke-width='2.6'/%3E%3Cellipse cx='148' cy='62' rx='32' ry='9' fill='none' stroke='%23471e05' stroke-opacity='0.2' stroke-width='1.5'/%3E%3Cellipse cx='325' cy='40' rx='22' ry='6.5' fill='none' stroke='%23471e05' stroke-opacity='0.18' stroke-width='1.4'/%3E%3Ccircle cx='18' cy='18' r='4' fill='%23451a03' fill-opacity='0.55'/%3E%3Ccircle cx='402' cy='18' r='4' fill='%23451a03' fill-opacity='0.55'/%3E%3Ccircle cx='18' cy='122' r='4' fill='%23451a03' fill-opacity='0.55'/%3E%3Ccircle cx='402' cy='122' r='4' fill='%23451a03' fill-opacity='0.55'/%3E%3C/svg%3E") !important;
+      background-size: 100% 100%, 420px 140px !important;
+      border-color: #fde68a !important;
+    }
+
+    #view-vocab > div:first-child,
+    #view-exam .bg-white\/90,
+    #exam-room-wrapper .bg-paperWarm,
+    #exam-room-wrapper .bg-paperWarm\/95,
+    #exam-room-wrapper .bg-white\/95,
+    #practice-arena,
+    #game-stage-body,
+    #voice-modal > div,
+    #admin-modal > div,
+    #auth-modal > div,
+    #exam-utility-modal > div {
+      background-color: #fffbeb !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='180' viewBox='0 0 380 180'%3E%3Crect width='380' height='180' fill='%23fffbeb'/%3E%3Cpath d='M-10 28 Q95 14 190 32 T390 24' fill='none' stroke='%23d97706' stroke-opacity='0.08' stroke-width='2.2'/%3E%3Cpath d='M-10 74 Q110 92 215 68 T390 78' fill='none' stroke='%2392400e' stroke-opacity='0.07' stroke-width='2.6'/%3E%3Cpath d='M-10 126 Q85 110 185 132 T390 120' fill='none' stroke='%23b45309' stroke-opacity='0.07' stroke-width='2'/%3E%3Cellipse cx='275' cy='96' rx='34' ry='8' fill='none' stroke='%2392400e' stroke-opacity='0.06' stroke-width='1.4'/%3E%3C/svg%3E") !important;
+      background-size: 380px 180px !important;
+      border-color: #7c4214 !important;
+    }
+
+    #view-vocab article .bg-paperWarm\/90,
+    #poa-lesson1-sample-box .bg-paperWarm\/80,
+    #poa-lesson1-sample-box .bg-paperWarm\/75,
+    #poa-lesson1-sample-box .bg-paperWarm\/70,
+    #poa-lesson1-sample-box .bg-paperWarm\/65,
+    #specialized-major-detail .bg-paperWarm\/85,
+    #specialized-major-detail .bg-paperWarm\/90,
+    #view-progress .scroll-card,
+    #view-wenyan .scroll-card {
+      border-color: rgba(124, 66, 20, 0.45) !important;
+      box-shadow: inset 0 0 0 1px rgba(253, 230, 138, 0.75) !important;
+    }
+
+    #view-vocab article:hover,
+    #hsk-index-grid button:hover,
+    #exam-index-grid button:hover,
+    #games-hub button:hover,
+    #specialized-majors-grid button:hover {
+      border-color: #4d7c0f !important;
+      box-shadow:
+        inset 0 0 0 2px #ecfccb,
+        0 7px 0 #365314,
+        0 14px 24px -10px rgba(54, 83, 20, 0.28) !important;
+    }
+
+    #exam-room-wrapper table th,
+    #poa-lesson1-sample-box table th,
+    #specialized-major-detail table th {
+      background-color: #fde68a !important;
+      color: #451a03 !important;
+      border-color: #92400e !important;
+    }
+
+    #exam-room-wrapper table td,
+    #poa-lesson1-sample-box table td,
+    #specialized-major-detail table td {
+      border-color: rgba(146, 64, 14, 0.35) !important;
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans selection:bg-lanternRed selection:text-white">
