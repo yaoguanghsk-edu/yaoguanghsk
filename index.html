@@ -4640,7 +4640,9 @@
     let poaActivePhase = "kientao"; // kientao | nghiengam | morong | danhgia
     let poaVocabAudioPlayer = null;
     let poaVocabStopTimer = null;
-    let poaOrderSelected = ["C"];
+    // 5 ô hàng ngang: index 2 (ô thứ 3) khóa sẵn "C" + 备注 mẫu; các ô 0, 1, 3, 4 cho kéo thả / bấm chọn A, B, D, E
+    let poaOrderSlots = [null, null, "C", null, null];
+    let poaPickedSourceCode = null;
     let poaOrderNotes = {
       A: "",
       B: "",
@@ -4650,7 +4652,50 @@
     };
 
     function updatePoaOrderNote(code, val) {
+      if (!code) return;
       poaOrderNotes[code] = val;
+    }
+
+    function allowPoaDrop(ev) {
+      ev.preventDefault();
+    }
+
+    function onPoaDragStart(ev, code) {
+      if (!code || code === "C") {
+        ev.preventDefault();
+        return;
+      }
+      if (ev.dataTransfer) {
+        ev.dataTransfer.setData("text/plain", code);
+        ev.dataTransfer.effectAllowed = "move";
+      }
+    }
+
+    function onPoaDropSlot(ev, slotIdx) {
+      ev.preventDefault();
+      if (slotIdx === 2) return;
+      const code = ev.dataTransfer ? ev.dataTransfer.getData("text/plain") : "";
+      placePoaCodeAtSlot(code, slotIdx);
+    }
+
+    function placePoaCodeAtSlot(code, slotIdx) {
+      if (!code || code === "C" || slotIdx === 2) return;
+      poaOrderSlots = poaOrderSlots.map((v, idx) => (idx === 2 ? "C" : (v === code ? null : v)));
+      poaOrderSlots[slotIdx] = code;
+      poaPickedSourceCode = null;
+      renderPoaLesson1Sample();
+    }
+
+    function clearPoaSlot(slotIdx) {
+      if (slotIdx === 2) return;
+      poaOrderSlots[slotIdx] = null;
+      renderPoaLesson1Sample();
+    }
+
+    function pickPoaSourceCard(code) {
+      if (!code || code === "C") return;
+      poaPickedSourceCode = (poaPickedSourceCode === code) ? null : code;
+      renderPoaLesson1Sample();
     }
 
     function playPoaVocabItem(wordObj) {
@@ -4700,39 +4745,37 @@
       renderPoaLesson1Sample();
     }
 
-    function togglePoaOrderPic(code) {
-      const idx = poaOrderSelected.indexOf(code);
-      if (idx !== -1) {
-        poaOrderSelected.splice(idx, 1);
-      } else if (poaOrderSelected.length < 5) {
-        poaOrderSelected.push(code);
-      }
-      renderPoaLesson1Sample();
-    }
-
     function checkPoaOrderPicAnswer() {
       const resEl = document.getElementById("poa-order-check-res");
       if (!resEl) return;
-      const remainingExpected = POA_LESSON_1_DATA.expectedOrderAE.filter(c => c !== "C");
-      const userRemaining = poaOrderSelected.filter(c => c !== "C");
-      if (userRemaining.length < remainingExpected.length) {
+      const slotsNow = [
+        poaOrderSlots[0],
+        poaOrderSlots[1],
+        "C",
+        poaOrderSlots[3],
+        poaOrderSlots[4]
+      ];
+      const filledCount = slotsNow.filter(Boolean).length;
+      if (filledCount < 5) {
         resEl.className = "text-xs font-bold text-amber-800";
-        resEl.textContent = `Ví dụ đã có C; hãy chọn đủ ${remainingExpected.length} ảnh còn lại trong A, B, D, E (đã chọn ${userRemaining.length}/${remainingExpected.length}).`;
+        resEl.textContent = `Ô thứ 3 đã có C; hãy kéo/chọn đủ 4 tranh còn lại (A, B, D, E) vào các ô 1, 2, 4, 5 (hiện có ${filledCount}/5).`;
         return;
       }
-      const isRight = remainingExpected.every((c, i) => userRemaining[i] === c);
+      const expected = POA_LESSON_1_DATA.expectedOrderAE;
+      const isRight = expected.every((c, i) => slotsNow[i] === c);
       if (isRight) {
         resEl.className = "text-xs font-extrabold text-emerald-700";
-        resEl.textContent = `✓ Chính xác! (Ví dụ: C • Thứ tự còn lại: ${remainingExpected.join(" → ")})`;
+        resEl.textContent = `✓ Chính xác! (${expected.join(" → ")})`;
         addXP(10, "Hoàn thành练习三");
       } else {
         resEl.className = "text-xs font-extrabold text-rose-600";
-        resEl.textContent = `✗ Chưa đúng thứ tự các ảnh còn lại, hãy nghe lại và chọn lại trong A, B, D, E.`;
+        resEl.textContent = `✗ Chưa đúng thứ tự truyện (${slotsNow.join(" → ")}). Hãy nghe lại và kéo/thả lại.`;
       }
     }
 
     function resetPoaOrderPic() {
-      poaOrderSelected = ["C"];
+      poaOrderSlots = [null, null, "C", null, null];
+      poaPickedSourceCode = null;
       poaOrderNotes = {
         A: "",
         B: "",
@@ -5068,82 +5111,96 @@
                 </div>
               </div>
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-inkCharcoal bg-white px-3 py-2 rounded-xl border border-bambooLine">
-                <div>Ví dụ: <span class="text-emerald-700 font-black">序号：C</span> • Thứ tự 4 ảnh còn lại (A, B, D, E): <span class="text-lanternRed font-black">${poaOrderSelected.filter(c => c !== "C").length ? poaOrderSelected.filter(c => c !== "C").join(" → ") : "Chưa chọn"}</span></div>
+                <div>
+                  Ô 3 cố định: <span class="text-emerald-700 font-black">C (例)</span> •
+                  Thứ tự 5 ô: <span class="text-lanternRed font-black">${[poaOrderSlots[0] || "—", poaOrderSlots[1] || "—", "C", poaOrderSlots[3] || "—", poaOrderSlots[4] || "—"].join(" → ")}</span>
+                  ${poaPickedSourceCode ? `<span class="ml-2 px-2 py-0.5 rounded bg-amber-100 text-amber-900">Đang chọn ${poaPickedSourceCode}: bấm ô 1, 2, 4 hoặc 5 để thả</span>` : ""}
+                </div>
                 <span id="poa-order-check-res" class="text-xs font-bold"></span>
               </div>
-              <div class="space-y-3">
-                ${(() => {
-                  const exampleItem = POA_LESSON_1_DATA.orderPicturesAE.find(x => x.code === "C") || POA_LESSON_1_DATA.orderPicturesAE[0];
-                  const remainingCodes = ["A", "B", "D", "E"];
-                  const pickedRemaining = poaOrderSelected.filter(c => remainingCodes.includes(c));
-                  const exampleNote = poaOrderNotes[exampleItem.code] !== undefined ? poaOrderNotes[exampleItem.code] : (exampleItem.defaultNote || "");
-                  const exampleCardHtml = `
-                    <div class="rounded-2xl border-2 border-emerald-600 bg-emerald-50/70 p-3.5 space-y-2.5">
-                      <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-xs font-extrabold text-emerald-800">例如：${escapeHtml(exampleItem.label)} • 序号：${escapeHtml(exampleItem.code)}</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">Ví dụ cố định</span>
+
+              <!-- 5 ô hàng ngang (Ô 3 khóa sẵn tranh C + 备注; Ô 1, 2, 4, 5 kéo thả / bấm chọn) -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                ${[0, 1, 2, 3, 4].map(slotIdx => {
+                  const isLocked = slotIdx === 2;
+                  const code = isLocked ? "C" : poaOrderSlots[slotIdx];
+                  const item = code ? POA_LESSON_1_DATA.orderPicturesAE.find(x => x.code === code) : null;
+                  const noteVal = code ? (poaOrderNotes[code] !== undefined ? poaOrderNotes[code] : "") : "";
+                  return `
+                    <div
+                      ondragover="allowPoaDrop(event)"
+                      ondrop="onPoaDropSlot(event, ${slotIdx})"
+                      ${!isLocked && poaPickedSourceCode ? `onclick="placePoaCodeAtSlot('${poaPickedSourceCode}', ${slotIdx})"` : ""}
+                      class="rounded-2xl border-2 p-2.5 flex flex-col justify-between gap-2 transition ${
+                        isLocked
+                          ? "border-emerald-600 bg-emerald-50/75"
+                          : code
+                            ? "border-lanternRed bg-white"
+                            : poaPickedSourceCode
+                              ? "border-dashed border-amber-500 bg-amber-50/40 cursor-pointer"
+                              : "border-dashed border-bambooLine bg-white/95"
+                      }">
+                      <div class="space-y-1.5">
+                        <div class="flex items-center justify-between text-xs font-extrabold">
+                          <span class="${isLocked ? "text-emerald-800" : "text-lanternDark"}">Ô ${slotIdx + 1} • 序号：${code || "—"}</span>
+                          ${isLocked
+                            ? `<span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px]">例</span>`
+                            : code
+                              ? `<button type="button" onclick="event.stopPropagation(); clearPoaSlot(${slotIdx})" class="text-[11px] text-rose-600 hover:underline">Gỡ</button>`
+                              : `<span class="text-[10px] text-stone-400">Thả tranh</span>`
+                          }
+                        </div>
+                        ${item
+                          ? renderPoaImageCard(item.imgKey, item.label, "🎬")
+                          : `<div class="h-36 rounded-xl bg-paperWarm/50 border border-dashed border-bambooLine flex items-center justify-center text-[11px] text-stone-500 font-semibold text-center px-2">
+                               Kéo tranh từ dưới lên hoặc bấm chọn tranh rồi bấm ô này
+                             </div>`
+                        }
+                        <div class="text-[11px] font-bold text-inkCharcoal">${item ? escapeHtml(item.label) : "Chưa có tranh"}</div>
                       </div>
-                      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-                        <div class="md:col-span-5">
-                          ${renderPoaImageCard(exampleItem.imgKey, exampleItem.label, "🎬")}
-                        </div>
-                        <div class="md:col-span-7 text-xs font-semibold text-inkCharcoal bg-white/85 p-3 rounded-xl border border-emerald-200">
-                          ${escapeHtml(exampleNote)}
-                        </div>
+                      <div class="space-y-1">
+                        <div class="text-[10px] font-bold text-stone-500">备注：</div>
+                        <textarea rows="2" ${isLocked ? "readonly" : ""}
+                          ${code ? `oninput="updatePoaOrderNote('${code}', this.value)"` : "disabled"}
+                          placeholder="备注：..."
+                          class="w-full px-2 py-1 rounded-lg border border-bambooLine text-[11px] text-inkCharcoal ${isLocked ? "bg-emerald-100/60 font-semibold" : "bg-paperWarm/50"} focus:outline-none focus:border-lanternRed">${escapeHtml(noteVal)}</textarea>
                       </div>
                     </div>
                   `;
-                  const slotsGridHtml = `
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                      ${[0, 1, 2, 3].map(slotIdx => {
-                        const assignedCode = pickedRemaining[slotIdx] || "";
-                        const assignedObj = POA_LESSON_1_DATA.orderPicturesAE.find(x => x.code === assignedCode);
-                        const slotNote = assignedCode ? (poaOrderNotes[assignedCode] || "") : "";
-                        return `
-                          <div class="rounded-2xl border-2 ${assignedCode ? "border-lanternRed bg-white" : "border-bambooLine bg-white/95"} p-3 flex flex-col justify-between space-y-2.5">
-                            <div class="space-y-2">
-                              <div class="flex items-center justify-between text-xs font-extrabold">
-                                <span class="text-lanternDark">序号：${assignedCode ? escapeHtml(assignedCode) : `Vị trí ${slotIdx + 1}`}</span>
-                                ${assignedCode ? `<button type="button" onclick="togglePoaOrderPic('${assignedCode}')" class="text-[11px] text-rose-600 hover:underline">Bỏ chọn</button>` : `<span class="text-[10px] text-stone-400">Chưa gán</span>`}
-                              </div>
-                              ${assignedObj ? renderPoaImageCard(assignedObj.imgKey, assignedObj.label, "🎬") : `
-                                <div class="h-36 rounded-xl border border-dashed border-bambooLine flex items-center justify-center text-xs text-stone-500 font-semibold text-center px-2">
-                                  Chọn 1 ảnh (A, B, D, E)
-                                </div>
-                              `}
-                              <div class="flex flex-wrap items-center gap-1">
-                                ${remainingCodes.map(code => {
-                                  const isUsed = pickedRemaining.includes(code);
-                                  const isHere = assignedCode === code;
-                                  return `
-                                    <button type="button" onclick="togglePoaOrderPic('${code}')"
-                                      class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold border transition ${
-                                        isHere
-                                          ? "bg-lanternRed text-white border-lanternRed"
-                                          : isUsed
-                                            ? "bg-emerald-100 text-emerald-800 border-emerald-300"
-                                            : "bg-paperWarm text-inkCharcoal border-bambooLine hover:border-lanternRed"
-                                      }">
-                                      ${code}
-                                    </button>
-                                  `;
-                                }).join("")}
-                              </div>
-                            </div>
-                            <div class="space-y-1">
-                              <div class="text-[11px] font-bold text-stone-600">备注：</div>
-                              <textarea rows="2"
-                                oninput="${assignedCode ? `updatePoaOrderNote('${assignedCode}', this.value)` : ""}"
-                                placeholder="备注：..."
-                                class="w-full px-2 py-1 rounded-lg bg-paperWarm/50 border border-bambooLine text-[11px] text-inkCharcoal focus:outline-none focus:border-lanternRed">${escapeHtml(slotNote)}</textarea>
-                            </div>
-                          </div>
-                        `;
-                      }).join("")}
-                    </div>
-                  `;
-                  return exampleCardHtml + slotsGridHtml;
-                })()}
+                }).join("")}
+              </div>
+
+              <!-- Ngân hàng tranh nguồn A, B, D, E (đã có link ./pic/poa/..., hỗ trợ kéo thả + bấm chọn) -->
+              <div class="space-y-1.5 pt-1">
+                <div class="text-xs font-extrabold text-lanternDark">Ngân hàng tranh (kéo thả hoặc bấm chọn để đưa vào ô 1, 2, 4, 5):</div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  ${POA_LESSON_1_DATA.orderPicturesAE.filter(x => x.code !== "C").map(item => {
+                    const usedSlotIdx = poaOrderSlots.findIndex((v, i) => i !== 2 && v === item.code);
+                    const isUsed = usedSlotIdx !== -1;
+                    const isPicked = poaPickedSourceCode === item.code;
+                    return `
+                      <div
+                        draggable="${!isUsed}"
+                        ondragstart="onPoaDragStart(event, '${item.code}')"
+                        onclick="pickPoaSourceCard('${item.code}')"
+                        class="rounded-2xl border-2 p-2 transition select-none ${
+                          isUsed
+                            ? "border-stone-200 bg-stone-100/70 opacity-55 cursor-default"
+                            : isPicked
+                              ? "border-lanternRed bg-emerald-50 ring-2 ring-emerald-400/40 cursor-grab"
+                              : "border-bambooLine bg-white hover:border-lanternRed cursor-grab"
+                        }">
+                        <div class="flex items-center justify-between text-xs font-extrabold mb-1">
+                          <span class="text-inkCharcoal">${escapeHtml(item.label)}</span>
+                          <span class="text-[10px] ${isUsed ? "text-emerald-700" : "text-stone-500"}">
+                            ${isUsed ? `Đã ở ô ${usedSlotIdx + 1}` : "Kéo / Chọn"}
+                          </span>
+                        </div>
+                        ${renderPoaImageCard(item.imgKey, item.label, "🎬")}
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
               </div>
               ${renderPoaOralRecorderBox("poa_l1_bt3_retell_oral", "练习三 • 口头复述故事")}
             </div>
