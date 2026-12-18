@@ -14000,7 +14000,10 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         };
 
         const encoded = encodeURIComponent(JSON.stringify(compactPayload));
-        script.src = `${serverWebAppUrl}?callback=${cbName}&payload=${encoded}`;
+        const sep = serverWebAppUrl.includes("?") ? "&" : "?";
+        const extraAction = compactPayload.action ? `&action=${encodeURIComponent(compactPayload.action)}` : "";
+        const extraEmail = compactPayload.adminEmail ? `&adminEmail=${encodeURIComponent(compactPayload.adminEmail)}` : "";
+        script.src = `${serverWebAppUrl}${sep}callback=${cbName}&payload=${encoded}${extraAction}${extraEmail}`;
         document.body.appendChild(script);
       });
     }
@@ -14256,19 +14259,60 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       const examsWrap = document.getElementById("admin-exams-table-wrap");
       if (!usersWrap || !currentAuthUser || !serverWebAppUrl) return;
       usersWrap.innerHTML = `<div class="text-stone-500">Đang tải dữ liệu từ Server...</div>`;
+      if (examsWrap) examsWrap.innerHTML = "";
+
+      const candidateActions = [
+        "admin_list",
+        "admin_list_data",
+        "admin_get_data",
+        "admin_dashboard",
+        "list_users",
+        "get_admin_dashboard"
+      ];
+
       try {
-        const res = await callServerApi({
-          action: "admin_list_data",
-          adminEmail: currentAuthUser.email,
-          passwordHash: currentAuthUser.passwordHash
-        });
+        let res = null;
+        let usedAction = candidateActions[0];
+
+        for (const act of candidateActions) {
+          usedAction = act;
+          const attempt = await callServerApi({
+            action: act,
+            adminEmail: currentAuthUser.email,
+            email: currentAuthUser.email,
+            passwordHash: currentAuthUser.passwordHash
+          });
+          res = attempt;
+          const errMsg = String(attempt?.error || "").toLowerCase();
+          const isInvalidAction = !attempt || (!attempt.ok && (
+            errMsg.includes("không hợp lệ") ||
+            errMsg.includes("invalid") ||
+            errMsg.includes("unknown action") ||
+            errMsg.includes("action")
+          ));
+          if (attempt && attempt.ok) break;
+          if (!isInvalidAction) break;
+        }
+
         if (!res || !res.ok) {
-          usersWrap.innerHTML = `<div class="text-lanternRed">${escapeHtml(res?.error || "Không thể tải danh sách.")}</div>`;
+          const rawErr = res?.error || "Không thể tải danh sách.";
+          usersWrap.innerHTML = `
+            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-lanternRed space-y-1">
+              <div class="font-extrabold">${escapeHtml(rawErr)}</div>
+              <div class="text-[11px] text-stone-600">
+                Đã thử các action: <code>${escapeHtml(candidateActions.join(", "))}</code>.
+                Nếu Web App Apps Script của bạn dùng tên action khác hoặc yêu cầu re-deploy phiên bản mới, hãy cập nhật <code>doGet</code> trong Apps Script.
+              </div>
+            </div>`;
           return;
         }
-        const users = res.users || [];
+
+        const users = res.users || res.members || res.accounts || [];
         usersWrap.innerHTML = `
-          <div class="font-extrabold text-inkCharcoal mb-1.5">👥 Danh sách tài khoản (${users.length})</div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-extrabold text-inkCharcoal">👥 Danh sách tài khoản (${users.length})</span>
+            <span class="text-[10px] text-stone-500 font-mono">action: ${escapeHtml(usedAction)}</span>
+          </div>
           <table class="w-full border-collapse border border-bambooLine text-[11px]">
             <thead>
               <tr class="bg-paperWarm text-lanternDark">
@@ -14282,10 +14326,10 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             <tbody>
               ${users.map(u => `
                 <tr>
-                  <td class="border border-bambooLine p-1.5 font-bold">${escapeHtml(u.fullName || "")}</td>
+                  <td class="border border-bambooLine p-1.5 font-bold">${escapeHtml(u.fullName || u.name || "")}</td>
                   <td class="border border-bambooLine p-1.5">${escapeHtml(u.email || "")}</td>
                   <td class="border border-bambooLine p-1.5 text-center font-bold">${escapeHtml(u.role || "STUDENT")}</td>
-                  <td class="border border-bambooLine p-1.5 text-center font-extrabold text-lanternRed">${u.xp || 0}</td>
+                  <td class="border border-bambooLine p-1.5 text-center font-extrabold text-lanternRed">${escapeHtml(String(u.xp ?? 0))}</td>
                   <td class="border border-bambooLine p-1.5 text-center">
                     <button onclick="adminToggleMemberStatus('${escapeHtml(u.email || "")}')"
                       class="px-2 py-0.5 rounded bg-paperWarm hover:bg-bambooLine font-bold text-[10px]">
@@ -14297,38 +14341,37 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             </tbody>
           </table>
         `;
-        const exams = res.examResults || [];
-        if (examsWrap) {
+
+        const exams = res.exams || res.examResults || res.scores || [];
+        if (examsWrap && Array.isArray(exams) && exams.length > 0) {
           examsWrap.innerHTML = `
-            <div class="font-extrabold text-inkCharcoal mb-1.5">📜 Kết quả thi đã lưu (${exams.length})</div>
-            ${exams.length === 0
-              ? `<div class="text-stone-400 italic">Chưa có bản ghi kết quả thi nào.</div>`
-              : `<table class="w-full border-collapse border border-bambooLine text-[11px]">
-                  <thead>
-                    <tr class="bg-paperWarm text-lanternDark">
-                      <th class="border border-bambooLine p-1.5 text-left">Email</th>
-                      <th class="border border-bambooLine p-1.5 text-left">Đề</th>
-                      <th class="border border-bambooLine p-1.5 text-center">Điểm</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${exams.slice(0, 30).map(ex => `
-                      <tr>
-                        <td class="border border-bambooLine p-1.5">${escapeHtml(ex.email || "")}</td>
-                        <td class="border border-bambooLine p-1.5">${escapeHtml(ex.examId || "")}</td>
-                        <td class="border border-bambooLine p-1.5 text-center font-extrabold text-lanternRed">${escapeHtml(String(ex.score ?? ""))}</td>
-                      </tr>
-                    `).join("")}
-                  </tbody>
-                </table>`
-            }
+            <div class="font-extrabold text-inkCharcoal mb-1.5">📝 Bảng điểm thi (${exams.length})</div>
+            <table class="w-full border-collapse border border-bambooLine text-[11px]">
+              <thead>
+                <tr class="bg-paperWarm text-lanternDark">
+                  <th class="border border-bambooLine p-1.5 text-left">Email</th>
+                  <th class="border border-bambooLine p-1.5 text-left">Đề thi</th>
+                  <th class="border border-bambooLine p-1.5 text-center">Điểm</th>
+                  <th class="border border-bambooLine p-1.5 text-left">Thời gian</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${exams.map(ex => `
+                  <tr>
+                    <td class="border border-bambooLine p-1.5">${escapeHtml(ex.email || "")}</td>
+                    <td class="border border-bambooLine p-1.5 font-bold">${escapeHtml(ex.examTitle || ex.title || ex.level || "")}</td>
+                    <td class="border border-bambooLine p-1.5 text-center font-extrabold text-lanternRed">${escapeHtml(String(ex.score ?? ex.totalScore ?? ""))}</td>
+                    <td class="border border-bambooLine p-1.5 text-stone-600">${escapeHtml(ex.submittedAt || ex.timestamp || ex.date || "")}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
           `;
         }
       } catch (err) {
-        usersWrap.innerHTML = `<div class="text-lanternRed">⚠️ Lỗi tải dữ liệu từ Server.</div>`;
+        usersWrap.innerHTML = `<div class="text-lanternRed">${escapeHtml(err?.message || "Lỗi kết nối máy chủ.")}</div>`;
       }
     }
-
     async function adminToggleMemberStatus(targetEmail) {
       if (!currentAuthUser || !serverWebAppUrl) return;
       const res = await callServerApi({
@@ -15239,158 +15282,142 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       } catch (e) {}
 
       const EXACT_VI_TO_ZH = {
-        "Đăng nhập / Đăng ký để vào học →": "登录 / 注册进入学习 →",
-        "Tìm hiểu giáo viên & lớp học": "了解教师与课程",
-        "Đăng nhập / Đăng ký": "登录 / 注册",
-        "Đăng nhập / Đăng ký học viên": "学员登录 / 注册",
-        "Đăng ký tài khoản mới": "注册新账号",
-        "Đăng nhập": "登录",
-        "Đăng nhập vào lớp học": "🏮 登录进入课堂",
-        "Tạo tài khoản & Bắt đầu học": "✨ 创建账号并开始学习",
-        "Đồng bộ tiến độ lên máy chủ ngay": "☁️ 立即同步进度至服务器",
-        "Đăng xuất tài khoản": "🚪 退出登录",
-        "Đồng bộ Sheet": "同步表格",
-        "Tự động": "自动",
-        "Giọng đọc": "语音设置",
-        "Quản trị": "管理后台",
-        "Cổng Chọn Chương Trình": "课程中心",
-        "Phân Khu 1: Học HSK (1–9)": "专区一：HSK 学习（1–9）",
-        "Phân Khu 2: Tiếng Trung Chuyên Ngành": "专区二：专业汉语",
-        "Học HSK 1–9": "HSK 1–9级",
-        "Thi Thử HSK": "HSK 模拟考",
-        "Luyện & Game": "练习与游戏",
-        "Học Hán Cổ": "古文与文言",
-        "Bảng Vàng": "荣誉榜",
-        "(sắp ra mắt)": "（即将上线）",
-        "Danh Mục Chuyên Ngành": "专业目录",
-        "Danh Mục Tiếng Trung Chuyên Ngành": "专业汉语目录",
-        "Tiếng Trung Thương Mại": "商务汉语",
-        "Tiếng Trung Logistics": "物流汉语",
-        "Tiếng Trung Logistics & Chuỗi Cung Ứng": "物流与供应链汉语",
-        "Hàng Không – Vũ Trụ": "航空航天汉语",
-        "Tiếng Trung Hàng Không – Vũ Trụ": "航空航天汉语",
-        "Các Ngành Khác": "其他专业",
-        "Các Chuyên Ngành Mở Rộng Khác": "其他拓展专业",
-        "Mục Lục Chương Trình Học HSK 1 – HSK 7-9": "HSK 1–9级课程目录",
-        "Mục Lục Phòng Thi Thử HSK": "HSK 模拟考场目录",
-        "Mục Lục Luyện Tập & Trò Chơi Tương Tác": "练习与互动游戏目录",
-        "Góc Luyện Tập Đa Chế Độ": "多模式练习场",
-        "Khu Vui Chơi Hán Ngữ Tương Tác": "互动汉语游乐场",
-        "Chuyên Mục Học Hán Cổ & Văn Ngôn Văn": "古汉语与文言文专区",
-        "Danh Mục Chủ Đề": "主题目录",
-        "Luyện Tập Hán Cổ": "文言专项训练",
-        "Tổng từ đã thuộc": "已掌握词汇",
-        "Tổng điểm XP": "累计经验值",
-        "Danh hiệu hiện tại": "当前头衔",
-        "Xuất tiến độ (.CSV)": "导出进度 (.CSV)",
-        "Tiến Độ Chinh Phục Từng Cấp Độ (HSK 1 – HSK 7-9)": "各级别掌握进度（HSK 1–9级）",
-        "Bảng Kỷ Lục 10 Trò Chơi Hán Ngữ": "十大汉语游戏纪录榜",
-        "Trước": "上一页",
-        "Sau": "下一页",
-        "Trang trước": "上一页",
-        "Trang sau": "下一页",
-        "Tất cả loại từ": "全部词性",
-        "Toàn bộ từ trong cấp độ": "本级全部词汇",
-        "Đổi phân khu học": "切换学习专区",
-        "Vào Phân Khu Học HSK 1–9 →": "进入 HSK 1–9级专区 →",
-        "Vào Phân Khu Tiếng Trung Chuyên Ngành →": "进入专业汉语专区 →",
-        "Chọn mục bài học để bắt đầu.": "请选择学习模块开始：",
-        "Chọn cấp độ:": "请选择级别：",
-        "Chọn đầu sách:": "请选择分册：",
-        "Danh sách bài học (5 bài):": "课程列表（共5课）：",
-        "Đặt lại": "重置",
-        "✓ Kiểm tra thứ tự": "✓ 检查顺序",
-        "Gỡ": "移除",
-        "Chưa có tranh": "暂无图片",
-        "Kéo tranh từ dưới lên hoặc bấm chọn tranh rồi bấm ô này": "从下方拖入图片，或先点选图片再点击此格",
-        "Ngân hàng tranh (kéo thả hoặc bấm chọn để đưa vào ô 1, 2, 4, 5):": "图片库（拖拽或点选后放入第 1、2、4、5 格）：",
-        "Kéo / Chọn": "拖拽 / 选择",
-        "✓ Lưu kết quả (+20 XP)": "✓ 保存结果（+20 XP）",
-        "Nhập câu trả lời của bạn...": "请输入你的回答……",
-        "Viết nội dung chuẩn bị của bạn...": "请填写准备内容……",
-        "Viết câu trả lời của bạn...": "请输入你的句子……",
-        "Nhập câu trả lời của bạn...": "请输入答案……",
-        "Nhập góp ý...": "请输入评语……",
-        "Nhập nội dung tự đánh giá...": "请填写自我评价……",
-        "Nhập phản hồi...": "请填写课堂反馈……",
-        "Tìm chữ Hán, Pinyin hoặc nghĩa tiếng Việt...": "搜索汉字、拼音或释义……",
-        "Chưa có bản ghi âm": "暂无录音",
-        "✓ Đã lưu bản ghi âm": "✓ 已保存录音",
-        "Ghi âm lại": "重新录音",
-        "Ghi âm (口头)": "录音（口头）",
-        "Xóa": "删除",
-        "Màn hình chính": "主页",
-        "Danh sách ngành": "专业列表",
-        "Chuyên ngành": "专业",
-        "Giáo trình POA": "POA教材",
-        "Từ vựng": "词汇",
-        "Mục lục thi": "考试目录",
-        "Phòng thi thử": "模拟考场",
-        "Góc luyện tập": "练习场",
-        "Khu trò chơi": "游戏区",
-        "Đang chơi": "进行中",
-        "Học Hán cổ": "古文学习",
-        "Bảng vàng": "荣誉榜",
-        "Ví dụ cố định": "固定示例",
-        "Ví dụ / 例": "示例 / 例",
-        "Chưa gán": "未放入",
-        "Thả tranh": "拖入图片",
-        "Bỏ chọn": "取消",
-        "Lưu Key": "保存密钥",
-        "Kết nối Server": "连接服务器",
-        "Xong": "完成",
-        "Đang cập nhật": "更新中",
-        "1 bộ đề": "1套试卷",
-        "Vào học ngành này →": "进入该专业 →",
-        "Xem giáo trình →": "查看教材 →",
-        "Đang biên soạn & mở học": "编纂与开放中",
-        "Sắp ra mắt giáo trình đầy đủ": "完整教材即将上线",
-        "Đang lên kế hoạch biên soạn": "规划编纂中",
-        "Bạn Muốn Học Chương Trình Nào Hôm Nay?": "今天你想学习哪套课程？",
-        "Học & Khảo Thí HSK (HSK 1 – HSK 7-9)": "HSK 学习与考试（HSK 1–9级）",
-        "Học Tiếng Trung Chuyên Ngành": "专业汉语学习",
-        "PHÂN KHU 1 • TIÊU CHUẨN QUỐC TẾ": "专区一 • 国际标准",
-        "PHÂN KHU 2 • ỨNG DỤNG NGHỀ NGHIỆP": "专区二 • 职业应用",
-        "HỆ THỐNG ĐÀO TẠO HÁN NGỮ TOÀN DIỆN YAOGUANG": "耀光综合汉语教学系统",
-        "CHƯƠNG TRÌNH ĐÀO TẠO CHUYÊN SÂU": "专业深化课程",
-        "Chọn cấp độ bạn muốn học để mở danh sách từ vựng và bài học tương ứng.": "选择你想学习的级别，打开对应词表与课程。",
-        "Chọn cấp độ đề thi để xem danh sách đề và bắt đầu làm bài.": "选择考试级别，查看试卷列表并开始作答。",
-        "Chọn chế độ luyện tập hoặc trò chơi bạn muốn vào ngay.": "选择你想立即进入的练习模式或游戏。",
-        "Mở danh sách từ vựng & câu ví dụ": "打开词表与例句",
-        "Nền tảng luyện từ vựng, 10 chế độ luyện tập, 8 trò chơi tương tác và phòng thi thử HSK mô phỏng chuẩn cấu trúc đề thi thực tế.": "集词汇训练、10种练习模式、8款互动游戏与贴近真题结构的 HSK 模拟考场于一体。",
-        "Chinh Phục HSK 1 – HSK 7-9 Bài Bản & Chuẩn Xác": "系统高效攻克 HSK 1–9级",
-        // Practice modes & subtitles
-        "Đố Vui Bốn Đáp Án": "四选一竞猜",
-        "Chọn nhanh nghĩa Hán – Việt": "快速辨析词义",
-        "Nối Cặp Song Sinh": "双生配对",
-        "Ghép đôi 6 cặp Hán – Việt": "匹配6组词义",
-        "Điền Chữ Vào Câu": "语境填词",
-        "Tìm mảnh ghép còn thiếu": "补全缺失词条",
-        "Luyện Tai Nghe Chép": "听音辨写",
-        "Nghe & gõ chuẩn xác": "听写准确词条",
-        "Bắt Nhịp Thanh Điệu": "声调节拍",
-        "Chuẩn hóa dấu thanh 1–2–3–4": "校准1–2–3–4声调",
-        "Xếp Câu Việt – Trung": "组句训练",
-        "Ghép thẻ thành câu hoàn chỉnh": "拼接完整句子",
-        "Nhận Diện Từ Loại": "词性识别",
-        "Danh · Động · Tính · Thành ngữ": "名·动·形·成语",
-        "Góc Ôn Từ Hay Nhầm": "易错词本",
-        "Ghi nhớ sâu các từ dễ sai": "巩固易混词汇",
-        "Thử Thách 60 Giây": "60秒冲刺",
-        "Tăng tốc phản xạ tổng hợp": "综合反应提速",
-        "Chạm vào thẻ để lật mặt sau": "点击卡片翻转查看背面",
-        // Game titles in leaderboard / lobby
-        "Tiệc Trái Cây Hán Tự": "汉字水果派对",
-        "Ú Òa Chuột Hamster": "仓鼠打地鼠",
-        "Phi Thuyền Sao Băng": "流星战机",
-        "Thắp Đèn Lồng Ước Nguyện": "祈愿灯笼猜音",
-        "Gấu Trúc Xếp Thẻ Tre": "熊猫竹简拼句",
-        "Ghép Thẻ Phô Mai Que": "奶酪棒配对",
-        "Bảo Vệ Lâu Đài Bánh Kem": "蛋糕城堡守卫",
-        "Cá Chép Hóa Rồng": "鲤鱼跃龙门",
-        "Tiểu Phu Giải Cứu Công Chúa": "樵夫救公主",
-        "Chibi Chạy Hội Trống Làng": "Q版鼓队跑酷"
-      };
+  "YaoguangHSK (耀光HSK) — Học Tiếng Trung New HSK 1–9": "YaoguangHSK（耀光HSK）— 新HSK 1–9级学习与考试",
+  "YAOGUANGHSK • HỆ THỐNG HỌC & KHẢO THÍ HÁN NGỮ HSK 1–9": "YAOGUANGHSK • HSK 1–9级综合汉语教学与考试系统",
+  "Chinh Phục": "系统攻克",
+  "Bài Bản & Chuẩn Xác": "科学高效",
+  "Nền tảng luyện từ vựng, 10 chế độ luyện tập, 8 trò chơi tương tác và phòng thi thử HSK mô phỏng chuẩn cấu trúc đề thi thực tế.": "集词汇训练、10种练习模式、8款互动游戏与贴近真题结构的 HSK 模拟考场于一体。",
+  "Đăng nhập / Đăng ký để vào học →": "登录 / 注册进入学习 →",
+  "Tìm hiểu giáo viên & lớp học": "了解教师与班级",
+  "GIÁO VIÊN ĐỨNG ĐẦU (ADMIN)": "主讲教师（管理员）",
+  "YaoguangHSK • Giảng Viên Hán Ngữ": "YaoguangHSK • 汉语讲师",
+  "Chuyên đào tạo HSK 1–6 & HSK 7-9 (IBT), luyện nghe–nói–dịch thực chiến.": "专注 HSK 1–6 与 HSK 7–9（IBT）教学及听说译实战训练。",
+  "Định hướng giảng dạy:": "教学定位：",
+  "Chuẩn hóa phát âm, ngữ pháp, từ vựng và phản xạ làm bài thi HSK trên máy tính (IBT).": "规范语音、语法与词汇，强化机考（IBT）答题反应。",
+  "Lộ trình toàn diện:": "完整进阶：",
+  "Từ nền tảng HSK 1–3, trung–cao cấp HSK 4–6 đến chuyên sâu HSK 7-9.": "覆盖 HSK 1–3 基础、HSK 4–6 中高级及 HSK 7–9 进阶。",
+  "Mô phỏng phòng thi thực tế:": "仿真考场：",
+  "Trải nghiệm bộ đề chuẩn có khóa thanh nghe, tính giờ từng phần và chấm điểm chi tiết.": "配备统一听力播放、分项计时与详细评分的标准试卷。",
+  "Đăng nhập / Đăng ký học viên": "学员登录 / 注册",
+  "🎓 Các Lớp Học Đã Tuyển & Đang Mở": "🎓 已招生与在开班级",
+  "Đăng nhập tài khoản để truy cập kho từ vựng, bài luyện tập và phòng thi thử.": "登录后即可使用词库、练习模式与模拟考场。",
+  "Lớp Nền Tảng HSK 1 – HSK 3": "HSK 1–3级基础班",
+  "Xây dựng nền tảng chữ Hán, Pinyin, thanh điệu và giao tiếp cơ bản vững chắc.": "夯实汉字、拼音、声调与日常交际基础。",
+  "Lớp Trung – Cao Cấp HSK 4 – HSK 6": "HSK 4–6级中高级班",
+  "Mở rộng vốn từ, đọc hiểu văn bản dài, viết đoạn và tăng tốc độ xử lý đề thi.": "扩充词汇、精读长文、段落写作与提速训练。",
+  "Lớp Chuyên Sâu HSK 7–9 (IBT)": "HSK 7–9级（IBT）强化班",
+  "Luyện đề chuẩn cấu trúc IBT: Nghe, Đọc, Viết, Dịch (viết/nói) và Nói.": "对标 IBT 题型：听、读、写、译（笔译/口译）与说。",
+  "Lớp Luyện Phản Xạ & Game Hán Ngữ": "汉语反应与互动游戏班",
+  "Ghi nhớ từ vựng qua 10 chế độ luyện tập và 8 trò chơi tương tác sinh động.": "通过10种练习模式与8款互动游戏巩固记忆。",
+  "Đăng nhập / Đăng ký": "登录 / 注册",
+  "Đồng bộ Sheet": "同步表格",
+  "Tự động": "自动",
+  "Giọng đọc": "语音设置",
+  "Quản trị": "管理后台",
+  "Đang khởi tạo kho từ vựng HSK 1 → HSK 7-9...": "正在初始化 HSK 1–9级词库……",
+  "Tất cả loại từ": "全部词性",
+  "Toàn bộ từ trong cấp độ": "本级全部词汇",
+  "Cổng Chọn Chương Trình": "课程中心",
+  "🎓 Phân Khu 1: Học HSK (1–9)": "🎓 专区一：HSK 学习（1–9）",
+  "💼 Phân Khu 2: Tiếng Trung Chuyên Ngành": "💼 专区二：专业汉语",
+  "Đang ở:": "当前位置：",
+  "Hệ thống Học & Khảo thí HSK 1–9": "HSK 1–9级学习与考试系统",
+  "Học HSK 1–9": "HSK 1–9级",
+  "Thi Thử HSK": "HSK 模拟考",
+  "Luyện & Game": "练习与游戏",
+  "Học Hán Cổ": "古文与文言",
+  "Bảng Vàng": "荣誉榜",
+  "✨ Chấm AI": "✨ AI批改",
+  "(sắp ra mắt)": "（即将上线）",
+  "🎙️ Luyện Nói": "🎙️ 口语练",
+  "📚 Danh Mục Chuyên Ngành": "📚 专业目录",
+  "💼 Tiếng Trung Thương Mại": "💼 商务汉语",
+  "🚢 Tiếng Trung Logistics": "🚢 物流汉语",
+  "🚀 Hàng Không – Vũ Trụ": "🚀 航空航天汉语",
+  "➕ Các Ngành Khác": "➕ 其他专业",
+  "HỆ THỐNG ĐÀO TẠO HÁN NGỮ TOÀN DIỆN YAOGUANG": "耀光综合汉语教学系统",
+  "🧭 Bạn Muốn Học Chương Trình Nào Hôm Nay?": "🧭 今天你想学习哪套课程？",
+  "Chọn phân khu học tập phù hợp với mục tiêu của bạn: luyện thi chứng chỉ HSK tiêu chuẩn hoặc tiếng Trung ứng dụng theo từng chuyên ngành.": "根据学习目标选择对应专区：标准 HSK 备考或分专业实用汉语。",
+  "PHÂN KHU 1 • TIÊU CHUẨN QUỐC TẾ": "专区一 • 国际标准",
+  "Học & Khảo Thí HSK (HSK 1 – HSK 7-9)": "HSK 学习与考试（HSK 1–9级）",
+  "Chương trình luyện thi HSK 9 bậc toàn diện từ sơ cấp đến cao cấp, kết hợp kho từ vựng chuẩn, phòng thi IBT mô phỏng thật, 10 chế độ luyện tập, 10 trò chơi Hán ngữ và chuyên mục Hán cổ.": "覆盖九级 HSK 的完整备考体系，融合标准词库、仿真 IBT 考场、练习模式、互动游戏与古文专区。",
+  "📚 Từ vựng HSK 1–9": "📚 HSK 1–9级词库",
+  "📜 Phòng Thi Thử IBT": "📜 IBT 模拟考场",
+  "🎮 Luyện Tập & Game": "🎮 练习与游戏",
+  "🪶 Học Hán Cổ & Văn Ngôn": "🪶 古文与文言",
+  "Vào Phân Khu Học HSK 1–9 →": "进入 HSK 1–9级专区 →",
+  "PHÂN KHU 2 • ỨNG DỤNG NGHỀ NGHIỆP": "专区二 • 职业应用",
+  "Học Tiếng Trung Chuyên Ngành": "专业汉语学习",
+  "Hệ thống học thuật ngữ, hội thoại thực chiến và giáo trình chuyên sâu theo từng lĩnh vực nghề nghiệp (bao gồm giáo trình Tiếng Trung Thương Mại tự biên soạn theo phương pháp POA).": "提供分行业术语、实战对话与专项教材（含按 POA 理念自编的商务汉语教材）。",
+  "➕ Ngành Khác (Sắp mở)": "➕ 其他专业（即将开放）",
+  "Vào Phân Khu Tiếng Trung Chuyên Ngành →": "进入专业汉语专区 →",
+  "CHƯƠNG TRÌNH ĐÀO TẠO CHUYÊN SÂU": "专业深化课程",
+  "💼 Danh Mục Tiếng Trung Chuyên Ngành": "💼 专业汉语目录",
+  "Chọn chuyên ngành bạn muốn học để xem lộ trình giáo trình, từ vựng chuyên môn và tình huống thực hành.": "选择你想学习的专业，查看课程路线、专业词汇与实训场景。",
+  "← Đổi phân khu học": "← 切换学习专区",
+  "📚 Mục Lục Chương Trình Học HSK 1 – HSK 7-9": "📚 HSK 1–9级课程目录",
+  "Chọn cấp độ bạn muốn học để mở danh sách từ vựng và bài học tương ứng.": "选择你想学习的级别，打开对应词表与课程。",
+  "📜 Mục Lục Phòng Thi Thử HSK": "📜 HSK 模拟考场目录",
+  "Chọn cấp độ đề thi để xem danh sách đề và bắt đầu làm bài.": "选择考试级别，查看试卷列表并开始作答。",
+  "🎮 Mục Lục Luyện Tập & Trò Chơi Tương Tác": "🎮 练习与互动游戏目录",
+  "Chọn chế độ luyện tập hoặc trò chơi bạn muốn vào ngay.": "选择你想立即进入的练习模式或游戏。",
+  "Góc Luyện Tập Đa Chế Độ": "多模式练习场",
+  "Khu Vui Chơi Hán Ngữ Tương Tác": "互动汉语游乐场",
+  "Chuyên Mục Học Hán Cổ & Văn Ngôn Văn": "古汉语与文言文专区",
+  "Danh Mục Chủ Đề": "主题目录",
+  "Luyện Tập Hán Cổ": "文言专项训练",
+  "Tổng từ đã thuộc": "已掌握词汇",
+  "Tổng điểm XP": "累计经验值",
+  "Danh hiệu hiện tại": "当前头衔",
+  "Xuất tiến độ (.CSV)": "导出进度 (.CSV)",
+  "Tiến Độ Chinh Phục Từng Cấp Độ (HSK 1 – HSK 7-9)": "各级别掌握进度（HSK 1–9级）",
+  "Bảng Kỷ Lục 10 Trò Chơi Hán Ngữ": "十大汉语游戏纪录榜",
+  "Trước": "上一页",
+  "Sau": "下一页",
+  "Trang trước": "上一页",
+  "Trang sau": "下一页",
+  "Lưu Key": "保存密钥",
+  "Kết nối Server": "连接服务器",
+  "Xong": "完成",
+  "Đang cập nhật": "更新中",
+  "Đặt lại": "重置",
+  "Gỡ": "移除",
+  "Xóa": "删除",
+  "Đố Vui Bốn Đáp Án": "四选一竞猜",
+  "Chọn nhanh nghĩa Hán – Việt": "快速辨析词义",
+  "Nối Cặp Song Sinh": "双生配对",
+  "Ghép đôi 6 cặp Hán – Việt": "匹配6组词义",
+  "Điền Chữ Vào Câu": "语境填词",
+  "Tìm mảnh ghép còn thiếu": "补全缺失词条",
+  "Luyện Tai Nghe Chép": "听音辨写",
+  "Nghe & gõ chuẩn xác": "听写准确词条",
+  "Bắt Nhịp Thanh Điệu": "声调节拍",
+  "Chuẩn hóa dấu thanh 1–2–3–4": "校准1–2–3–4声调",
+  "Xếp Câu Việt – Trung": "组句训练",
+  "Ghép thẻ thành câu hoàn chỉnh": "拼接完整句子",
+  "Nhận Diện Từ Loại": "词性识别",
+  "Danh · Động · Tính · Thành ngữ": "名·动·形·成语",
+  "Góc Ôn Từ Hay Nhầm": "易错词本",
+  "Ghi nhớ sâu các từ dễ sai": "巩固易混词汇",
+  "Thử Thách 60 Giây": "60秒冲刺",
+  "Tăng tốc phản xạ tổng hợp": "综合反应提速",
+  "Chạm vào thẻ để lật mặt sau": "点击卡片翻转查看背面",
+  "Tiệc Trái Cây Hán Tự": "汉字水果派对",
+  "Ú Òa Chuột Hamster": "仓鼠打地鼠",
+  "Phi Thuyền Sao Băng": "流星战机",
+  "Thắp Đèn Lồng Ước Nguyện": "祈愿灯笼猜音",
+  "Gấu Trúc Xếp Thẻ Tre": "熊猫竹简拼句",
+  "Ghép Thẻ Phô Mai Que": "奶酪棒配对",
+  "Bảo Vệ Lâu Đài Bánh Kem": "蛋糕城堡守卫",
+  "Cá Chép Hóa Rồng": "鲤鱼跃龙门",
+  "Tiểu Phu Giải Cứu Công Chúa": "樵夫救公主",
+  "Chibi Chạy Hội Trống Làng": "Q版鼓队跑酷",
+  "← Quay về Mục Lục Học HSK 1–9": "HSK 课程目录",
+  "Cài Đặt Giọng Đọc Tiếng Trung": "设置",
+  "trong Google Sheet để bật tính năng Đăng ký/Đăng nhập và lưu điểm học viên lên máy chủ.": "登录 / 注册",
+  "Đăng nhập": "登录 / 注册",
+  "🏮 Đăng nhập vào lớp học": "登录 / 注册"
+};
 
       const PHRASE_REPLACEMENTS = [
         [/Chọn chế độ luyện tập yêu thích của bạn\s*\(Nghe · Nói · Đọc · Viết\)/g, "选择你喜爱的练习模式（听·说·读·写）"],
@@ -15588,6 +15615,11 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
 
       window.toggleSiteLanguageZh = function () {
         setSiteLanguage(currentSiteLang === "zh" ? "vi" : "zh");
+        if (currentSiteLang === "zh") {
+          applyChineseSweep();
+          setTimeout(applyChineseSweep, 80);
+          setTimeout(applyChineseSweep, 250);
+        }
       };
 
       let sweepTimer = null;
