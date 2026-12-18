@@ -4633,7 +4633,7 @@
       const src = (POA_LESSON_1_DATA.images && POA_LESSON_1_DATA.images[imgKey]) || "";
       const imgClass = imgKey === "driveScene"
         ? "w-full max-h-72 object-contain bg-white/80"
-        : "w-full h-44 sm:h-48 object-cover";
+        : "w-full h-44 sm:h-52 object-contain bg-white/80";
       return `
         <div class="rounded-xl overflow-hidden border border-bambooLine bg-paperWarm/50">
           ${src ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(fallbackTitle)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="${imgClass}" />` : ""}
