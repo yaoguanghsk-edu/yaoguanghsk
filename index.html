@@ -5679,7 +5679,7 @@
                 <!-- Tổng hợp cấu trúc câu & biểu thức giao tiếp -->
                 <div class="lg:col-span-6 bg-white p-3.5 rounded-2xl border border-bambooLine space-y-2.5">
                   <div class="font-extrabold text-lanternDark">💬 核心句式与交际表达汇总</div>
-                  <div class="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+                  <div class="space-y-2 max-h-60 overflow-y-auto pr-1">
                     ${POA_LESSON_1_DATA.introSteps.map(st => {
                       const rawList = Array.isArray(st.samples)
                         ? st.samples
@@ -5698,11 +5698,16 @@
                         return true;
                       });
                       return `
-                        <div class="p-2.5 rounded-xl bg-paperWarm/60 border border-bambooLine/80 space-y-1.5">
+                        <div class="p-2.5 rounded-xl bg-paperWarm/60 border border-bambooLine/80 space-y-2">
                           <div class="font-extrabold text-lanternRed text-[11px]">${escapeHtml(st.step)}</div>
-                          <div class="flex flex-wrap gap-1.5">
+                          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             ${uniqueParts.map(item => `
-                              <span class="px-2.5 py-1 rounded-lg bg-white border border-bambooLine text-inkCharcoal text-xs font-semibold">${escapeHtml(item)}</span>
+                              <button type="button"
+                                onclick="navigator.clipboard?.writeText('${escapeHtml(item).replace(/'/g, "\\'")}'); showToast('Đã sao chép: ${escapeHtml(item).replace(/'/g, "\\'")}','dark'); if (typeof speakChinese === 'function') speakChinese('${escapeHtml(item).replace(/'/g, "\\'")}', 1);"
+                                class="px-3 py-2 rounded-xl bg-white hover:bg-amber-50 border border-bambooLine text-inkCharcoal text-xs font-semibold text-left transition flex items-center justify-between gap-2 shadow-2xs">
+                                <span class="leading-snug">${escapeHtml(item)}</span>
+                                <i class="fa-solid fa-volume-high text-[10px] text-lanternRed/70 shrink-0"></i>
+                              </button>
                             `).join("")}
                           </div>
                         </div>
