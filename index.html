@@ -4695,13 +4695,13 @@
       ],
       expectedOrderAE: ["D", "B", "C", "A", "E"],
       introSteps: [
-        { step: "问候", samples: "您好！ / 你好！ / 你们好！ / 各位好！ / 早上好！ / .....总/经理好！" },
-        { step: "确认身份", samples: "请问，这里是.......吗？ / 请问您是......吗？" },
-        { step: "自我介绍", samples: "我是......，是......。 / 我叫......，在......工作。" },
-        { step: "介绍别人", samples: "我来介绍一下，这是...... / 这位是......" },
-        { step: "交换名片", samples: "这是我的名片，请多关照。" },
-        { step: "加联系方式（手机号、微信、Zalo等）", samples: "您有微信（Zalo）吗？ / 我们加个微信（Zalo）吧。 / 我可以加您的手机号吗？ / 您扫我吧。 / 加好了。 / 我的微信（Zalo）名是...... / 我的手机号是......" },
-        { step: "结束", samples: "认识您很高兴。 / 以后有事，就找我。别客气。 / 谢谢！再见！" }
+        { step: "问候", samples: ["您好！", "你好！", "你们好！", "各位好！", "早上好！", "……总 / 经理好！"] },
+        { step: "确认身份", samples: ["请问，这里是……吗？", "请问您是……吗？"] },
+        { step: "自我介绍", samples: ["我是……，是……。", "我叫……，在……工作。"] },
+        { step: "介绍别人", samples: ["我来介绍一下，这是……", "这位是……"] },
+        { step: "交换名片", samples: ["这是我的名片，请多关照。"] },
+        { step: "加联系方式（手机号、微信、Zalo等）", samples: ["您有微信（Zalo）吗？", "我们加个微信（Zalo）吧。", "我可以加您的手机号吗？", "您扫我吧。", "加好了。", "我的微信（Zalo）名是……", "我的手机号是……"] },
+        { step: "结束", samples: ["认识您很高兴。", "以后有事，就找我。别客气。", "谢谢！再见！"] }
       ],
       cultureMcq: [
         { q: "1. 第一次见到销售经理邓国豪，应该叫他：", opts: ["A 国豪", "B 邓经理", "C 国豪哥"], ans: "B 邓经理" },
@@ -5326,20 +5326,49 @@
                 </div>
               </div>
               <div class="text-xs font-bold text-inkCharcoal">听补充课文，补全对话 Nghe bài khoá, hoàn thiện hội thoại.</div>
-              ${POA_LESSON_1_DATA.extraDialogueBlanks.map((ed, idx) => `
-                <div class="p-2.5 rounded-xl bg-paperWarm/65 border border-bambooLine space-y-1.5 text-xs">
-                  <div class="font-bold text-inkCharcoal">${escapeHtml(ed.prompt)}</div>
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    ${ed.opts.map(op => `
-                      <button onclick="const r=document.getElementById('poa-ed-res-${idx}'); if(r){ r.textContent = ('${escapeHtml(op)}'==='${escapeHtml(ed.ans)}') ? '✓ Đúng (${escapeHtml(ed.ans)})' : '✗ Thử lại'; r.className = ('${escapeHtml(op)}'==='${escapeHtml(ed.ans)}') ? 'text-xs font-extrabold text-emerald-700 ml-1' : 'text-xs font-bold text-rose-600 ml-1'; }"
-                        class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-bambooLine font-bold text-inkCharcoal">
-                        ${escapeHtml(op)}
-                      </button>
-                    `).join("")}
-                    <span id="poa-ed-res-${idx}" class="text-xs font-bold ml-1"></span>
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center p-3.5 rounded-2xl bg-paperWarm/60 border border-bambooLine">
+                <div class="md:col-span-7 space-y-2.5 text-xs sm:text-sm leading-relaxed text-inkCharcoal">
+                  <div class="font-bold italic text-lanternDark">（上午，销售部办公室）</div>
+                  <div>
+                    <span class="font-extrabold text-inkCharcoal">邓国豪：</span>小阮，你有
+                    <input id="poa-ext-b1" type="text" class="inline-block w-24 px-1.5 py-0.5 text-center border-b-2 border-lanternRed/70 bg-white/80 rounded focus:outline-none focus:border-solid text-xs sm:text-sm font-bold text-lanternDark poa-ext-inp" />
+                    吗？
+                  </div>
+                  <div>
+                    <span class="font-extrabold text-inkCharcoal">阮明月：</span>
+                    <input id="poa-ext-b2" type="text" class="inline-block w-24 px-1.5 py-0.5 text-center border-b-2 border-lanternRed/70 bg-white/80 rounded focus:outline-none focus:border-solid text-xs sm:text-sm font-bold text-lanternDark poa-ext-inp" />，邓哥。
+                  </div>
+                  <div>
+                    <span class="font-extrabold text-inkCharcoal">邓国豪：</span>我们和
+                    <input id="poa-ext-b3" type="text" class="inline-block w-24 px-1.5 py-0.5 text-center border-b-2 border-lanternRed/70 bg-white/80 rounded focus:outline-none focus:border-solid text-xs sm:text-sm font-bold text-lanternDark poa-ext-inp" />
+                    都用
+                    <input id="poa-ext-b4" type="text" class="inline-block w-24 px-1.5 py-0.5 text-center border-b-2 border-lanternRed/70 bg-white/80 rounded focus:outline-none focus:border-solid text-xs sm:text-sm font-bold text-lanternDark poa-ext-inp" />。
+                    <br class="hidden sm:block" />来，先
+                    <input id="poa-ext-b5" type="text" class="inline-block w-24 px-1.5 py-0.5 text-center border-b-2 border-lanternRed/70 bg-white/80 rounded focus:outline-none focus:border-solid text-xs sm:text-sm font-bold text-lanternDark poa-ext-inp" />，你
+                    <input id="poa-ext-b6" type="text" class="inline-block w-20 px-1.5 py-0.5 text-center border-b-2 border-lanternRed/70 bg-white/80 rounded focus:outline-none focus:border-solid text-xs sm:text-sm font-bold text-lanternDark poa-ext-inp" />
+                    我吧。
+                  </div>
+                  <div>
+                    <span class="font-extrabold text-inkCharcoal">阮明月：</span>好的……
+                    <input id="poa-ext-b7" type="text" class="inline-block w-24 px-1.5 py-0.5 text-center border-b-2 border-lanternRed/70 bg-white/80 rounded focus:outline-none focus:border-solid text-xs sm:text-sm font-bold text-lanternDark poa-ext-inp" />
+                    好了。
+                  </div>
+                  <div>
+                    <span class="font-extrabold text-inkCharcoal">邓国豪：</span>好。以后
+                    <input id="poa-ext-b8" type="text" class="inline-block w-24 px-1.5 py-0.5 text-center border-b-2 border-lanternRed/70 bg-white/80 rounded focus:outline-none focus:border-solid text-xs sm:text-sm font-bold text-lanternDark poa-ext-inp" />
+                    的事，就
+                    <input id="poa-ext-b9" type="text" class="inline-block w-24 px-1.5 py-0.5 text-center border-b-2 border-lanternRed/70 bg-white/80 rounded focus:outline-none focus:border-solid text-xs sm:text-sm font-bold text-lanternDark poa-ext-inp" />
+                    问我，别
+                    <input id="poa-ext-b10" type="text" class="inline-block w-24 px-1.5 py-0.5 text-center border-b-2 border-lanternRed/70 bg-white/80 rounded focus:outline-none focus:border-solid text-xs sm:text-sm font-bold text-lanternDark poa-ext-inp" />。
+                  </div>
+                  <div>
+                    <span class="font-extrabold text-inkCharcoal">阮明月：</span>谢谢邓哥！
                   </div>
                 </div>
-              `).join("")}
+                <div class="md:col-span-5">
+                  ${renderPoaImageCard("tuozhan1", "上午，销售部办公室", "🖼️")}
+                </div>
+              </div>
               <div class="pt-2 space-y-2">
                 <div class="text-xs font-bold text-inkCharcoal">再听第二遍补充课文，用自己的语言复述你所听到的内容。注意尽量用上所学的词语</div>
                 ${renderPoaOralRecorderBox("poa_l1_ext_retell_oral", "补充课文 • 复述")}
@@ -5461,15 +5490,34 @@
             </div>
 
             <!-- 知识库 -->
-            <div class="p-4 rounded-2xl bg-white border border-bambooLine space-y-2.5">
-              <div class="font-extrabold text-sm text-lanternDark">💡 知识库</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                ${POA_LESSON_1_DATA.introSteps.map(st => `
-                  <div class="p-2.5 rounded-xl bg-paperWarm/60 border border-bambooLine">
-                    <span class="font-extrabold text-lanternRed">${escapeHtml(st.step)}：</span>
-                    <span class="text-inkCharcoal">${escapeHtml(st.samples)}</span>
-                  </div>
-                `).join("")}
+            <div class="p-4 rounded-2xl bg-white border border-bambooLine space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="font-extrabold text-sm text-lanternDark">💡 知识库</div>
+                <div class="text-[11px] text-stone-500">按句式分组展示，点击可复制</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                ${POA_LESSON_1_DATA.introSteps.map(st => {
+                  const list = Array.isArray(st.samples)
+                    ? st.samples
+                    : String(st.samples || "").split(" / ").map(s => s.trim()).filter(Boolean);
+                  return `
+                    <div class="p-3 rounded-xl bg-paperWarm/60 border border-bambooLine space-y-2">
+                      <div class="font-extrabold text-lanternRed flex items-center gap-1.5">
+                        <span class="inline-block w-1.5 h-1.5 rounded-full bg-lanternRed"></span>
+                        <span>${escapeHtml(st.step)}</span>
+                      </div>
+                      <div class="flex flex-wrap gap-1.5">
+                        ${list.map(item => `
+                          <button type="button"
+                            onclick="navigator.clipboard?.writeText('${escapeHtml(item).replace(/'/g, "\'")}'); showToast('Đã sao chép: ${escapeHtml(item).replace(/'/g, "\'")}', 'dark');"
+                            class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-bambooLine/90 text-inkCharcoal font-medium leading-snug text-left transition shadow-2xs">
+                            ${escapeHtml(item)}
+                          </button>
+                        `).join("")}
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
               </div>
             </div>
 
