@@ -14427,12 +14427,29 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       const pwd = document.getElementById("login-password").value;
       const errBox = document.getElementById("auth-error-msg");
       const btn = document.getElementById("login-submit-btn");
-      if (errBox) errBox.classList.add("hidden");
+      const showAuthError = (msg) => {
+        if (errBox) {
+          errBox.textContent = msg;
+          errBox.classList.remove("hidden");
+        }
+      };
+      if (errBox) {
+        errBox.textContent = "";
+        errBox.classList.add("hidden");
+      }
+
+      if (!email || !pwd) {
+        showAuthError("Vui lòng nhập đầy đủ email và mật khẩu.");
+        return;
+      }
 
       const finishLocalLogin = async (userObj) => {
         currentAuthUser = userObj;
         try {
           localStorage.setItem(AUTH_USER_STORAGE_KEY, JSON.stringify(currentAuthUser));
+          const localUsers = JSON.parse(localStorage.getItem("yaoguang_local_users_v1") || "{}");
+          localUsers[email] = userObj;
+          localStorage.setItem("yaoguang_local_users_v1", JSON.stringify(localUsers));
         } catch (err) {}
         updateAuthHeaderUI();
         closeAuthModal();
@@ -14444,53 +14461,41 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         showToast(`🏮 Xin chào ${currentAuthUser.fullName}!`, "lantern");
       };
 
-      if (!serverWebAppUrl) {
-        sha256Hex(pwd).then(hash => {
-          finishLocalLogin({
-            fullName: email.split("@")[0] || "Học viên",
-            email,
-            gender: "男",
-            country: "越南",
-            role: email.includes("admin") ? "ADMIN" : "STUDENT",
-            passwordHash: hash,
-            xp: userProgress.xp || 0
-          });
-        });
-        return;
-      }
-
       if (btn) btn.disabled = true;
-      sha256Hex(pwd).then(async (passwordHash) => {
-        try {
+      try {
+        const passwordHash = await sha256Hex(pwd);
+        if (serverWebAppUrl) {
           const res = await callServerApi({ action: "login", email, passwordHash });
           if (res && res.ok && res.user) {
             await finishLocalLogin({ ...res.user, passwordHash });
           } else {
-            // Nếu chưa kết nối được hoặc tài khoản chưa có trên sheet nhưng có Server URL, vẫn cho phép vào nhanh bằng tài khoản cục bộ nếu lỗi mạng
-            await finishLocalLogin({
-              fullName: email.split("@")[0] || "Học viên",
-              email,
-              gender: "男",
-              country: "越南",
-              role: email.includes("admin") ? "ADMIN" : "STUDENT",
-              passwordHash,
-              xp: userProgress.xp || 0
-            });
+            showAuthError((res && res.message) || "Email hoặc mật khẩu không chính xác.");
           }
-        } catch (err) {
-          await finishLocalLogin({
-            fullName: email.split("@")[0] || "Học viên",
-            email,
-            gender: "男",
-            country: "越南",
-            role: email.includes("admin") ? "ADMIN" : "STUDENT",
-            passwordHash,
-            xp: userProgress.xp || 0
-          });
-        } finally {
-          if (btn) btn.disabled = false;
+          return;
         }
-      });
+
+        // Chế độ cục bộ (không có Server URL): chỉ cho phép đăng nhập nếu đã đăng ký và khớp passwordHash
+        let localUsers = {};
+        try {
+          localUsers = JSON.parse(localStorage.getItem("yaoguang_local_users_v1") || "{}");
+        } catch (err) {
+          localUsers = {};
+        }
+        const savedUser = localUsers[email];
+        if (!savedUser || !savedUser.passwordHash) {
+          showAuthError("Tài khoản chưa tồn tại ở chế độ cục bộ. Vui lòng đăng ký trước.");
+          return;
+        }
+        if (savedUser.passwordHash !== passwordHash) {
+          showAuthError("Mật khẩu không chính xác.");
+          return;
+        }
+        await finishLocalLogin({ ...savedUser, passwordHash });
+      } catch (err) {
+        showAuthError("Không thể xác thực đăng nhập. Vui lòng thử lại sau.");
+      } finally {
+        if (btn) btn.disabled = false;
+      }
     }
 
     function submitRegisterForm(e) {
