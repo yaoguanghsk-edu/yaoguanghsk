@@ -4705,13 +4705,13 @@
       ],
       expectedOrderAE: ["D", "B", "C", "A", "E"],
       introSteps: [
-        { step: "问候", samples: ["您好！", "你好！", "你们好！", "各位好！", "早上好！", "……总 / 经理好！"] },
+        { step: "问候", samples: ["您好！", "你好！", "你们好！", "各位好！", "早上好！", "……总好！", "……经理好！"] },
         { step: "确认身份", samples: ["请问，这里是……吗？", "请问您是……吗？"] },
         { step: "自我介绍", samples: ["我是……，是……。", "我叫……，在……工作。"] },
         { step: "介绍别人", samples: ["我来介绍一下，这是……", "这位是……"] },
         { step: "交换名片", samples: ["这是我的名片，请多关照。"] },
         { step: "加联系方式（手机号、微信、Zalo等）", samples: ["您有微信（Zalo）吗？", "我们加个微信（Zalo）吧。", "我可以加您的手机号吗？", "您扫我吧。", "加好了。", "我的微信（Zalo）名是……", "我的手机号是……"] },
-        { step: "结束", samples: ["认识您很高兴。", "以后有事，就找我。别客气。", "谢谢！再见！"] }
+        { step: "结束", samples: ["认识您很高兴。", "以后有事，就找我。", "别客气。", "谢谢！再见！"] }
       ],
       cultureMcq: [
         { q: "1. 第一次见到销售经理邓国豪，应该叫他：", opts: ["A 国豪", "B 邓经理", "C 国豪哥"], ans: "B 邓经理" },
@@ -5681,10 +5681,15 @@
                   <div class="font-extrabold text-lanternDark">💬 核心句式与交际表达汇总</div>
                   <div class="space-y-1.5 max-h-48 overflow-y-auto pr-1">
                     ${POA_LESSON_1_DATA.introSteps.map(st => {
-                      const rawParts = String(st.samples || "")
-                        .split("/")
-                        .map(s => s.trim())
-                        .filter(Boolean);
+                      const rawList = Array.isArray(st.samples)
+                        ? st.samples
+                        : String(st.samples || "").split("/");
+                      const rawParts = rawList.flatMap(s =>
+                        String(s || "")
+                          .split("/")
+                          .map(x => x.trim())
+                          .filter(Boolean)
+                      );
                       const seen = new Set();
                       const uniqueParts = rawParts.filter(p => {
                         const key = p.replace(/[！。？…\s]/g, "");
