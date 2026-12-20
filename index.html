@@ -4474,19 +4474,7 @@
                 </button>
               </div>
               <div class="text-[11px] text-lanternDark font-semibold">${escapeHtml(word.examplePinyin)}</div>
-              <!-- 专有名词 -->
-            <div class="p-4 rounded-2xl bg-white border border-bambooLine space-y-2.5">
-              <div class="font-extrabold text-sm text-lanternDark">🏷️ 专有名词</div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
-                ${POA_LESSON_1_DATA.properNames.map(pn => `
-                  <div class="p-3 rounded-xl bg-paperWarm/60 border border-bambooLine space-y-1">
-                    <div class="font-extrabold text-lanternRed">${escapeHtml(pn.zh)}</div>
-                    <div class="text-[11px] text-stone-600 font-medium">${escapeHtml(pn.py)}</div>
-                    <div class="text-[11px] text-inkCharcoal">${escapeHtml(pn.vi)}</div>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
+              
 
             <div class="text-[11px] text-stone-600 italic">${escapeHtml(word.exampleMeaning)}</div>
             </div>
@@ -22457,19 +22445,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                 </button>
               </div>
               <div class="text-[11px] text-lanternDark font-semibold">${escapeHtml(word.examplePinyin)}</div>
-              <!-- 专有名词 -->
-            <div class="p-4 rounded-2xl bg-white border border-bambooLine space-y-2.5">
-              <div class="font-extrabold text-sm text-lanternDark">🏷️ 专有名词</div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
-                ${POA_LESSON_1_DATA.properNames.map(pn => `
-                  <div class="p-3 rounded-xl bg-paperWarm/60 border border-bambooLine space-y-1">
-                    <div class="font-extrabold text-lanternRed">${escapeHtml(pn.zh)}</div>
-                    <div class="text-[11px] text-stone-600 font-medium">${escapeHtml(pn.py)}</div>
-                    <div class="text-[11px] text-inkCharcoal">${escapeHtml(pn.vi)}</div>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
+              
 
             <div class="text-[11px] text-stone-600 italic">${escapeHtml(word.exampleMeaning)}</div>
             </div>
