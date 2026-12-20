@@ -4408,7 +4408,21 @@
                 </button>
               </div>
               <div class="text-[11px] text-lanternDark font-semibold">${escapeHtml(word.examplePinyin)}</div>
-              <div class="text-[11px] text-stone-600 italic">${escapeHtml(word.exampleMeaning)}</div>
+              <!-- 专有名词 -->
+            <div class="p-4 rounded-2xl bg-white border border-bambooLine space-y-2.5">
+              <div class="font-extrabold text-sm text-lanternDark">🏷️ 专有名词</div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                ${POA_LESSON_1_DATA.properNames.map(pn => `
+                  <div class="p-3 rounded-xl bg-paperWarm/60 border border-bambooLine space-y-1">
+                    <div class="font-extrabold text-lanternRed">${escapeHtml(pn.zh)}</div>
+                    <div class="text-[11px] text-stone-600 font-medium">${escapeHtml(pn.py)}</div>
+                    <div class="text-[11px] text-inkCharcoal">${escapeHtml(pn.vi)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="text-[11px] text-stone-600 italic">${escapeHtml(word.exampleMeaning)}</div>
             </div>
           </article>
         `;
@@ -4740,7 +4754,96 @@
         { name: "周芳", company: "东方公司", role: "财务部经理", wechat: "周芳—东方公司" },
         { name: "照明", company: "远大公司", role: "销售部助理", wechat: "照明—远大公司" },
         { name: "孙丽", company: "金桥公司", role: "财务部助理", wechat: "孙丽—金桥公司" }
-      ]
+      ],
+      properNames: [
+        {
+          zh: "越川商贸有限公司（越川）",
+          py: "Yuèchuān shāngmào gōngsī (Yuèchuān)",
+          vi: "Công ty TNHH Thương mại Việt Xuyên (Yuechuan Trading Co., Ltd. / Việt Xuyên)"
+        },
+        {
+          zh: "河内国家大学所属外国语大学",
+          py: "Hénèi Guójiā dàxué suǒshǔ Wàiguóyǔ dàxué",
+          vi: "Đại học Ngoại ngữ trực thuộc Đại học Quốc gia Hà Nội"
+        }
+      ],
+      businessPatterns: [
+        {
+          title: "引荐/介绍构式",
+          vi: "Câu thức giới thiệu:",
+          patterns: ["这位是……（职务）", "我来介绍一下，这是……"],
+          examples: [
+            "范总，您好！这位是新来的销售助理，阮明月。",
+            "李经理，这位是我们公司的财务主管，张先生。",
+            "黎姐，我来介绍一下，这是新来的销售助理，阮明月。",
+            "大家停一下手中的工作，我来介绍一下，这是今天刚入职的市场部专员，王伟。"
+          ]
+        },
+        {
+          title: "商务客套/表态构式",
+          vi: "Câu thức biểu thị sự khách sáo hoặc bày tỏ thái độ trong môi trường giao tiếp thương mại:",
+          patterns: ["好的，我会努力的。", "这是我的名片，请多关照。"],
+          examples: [
+            "范总，您放心，好的，我会努力的。",
+            "谢谢邓哥的鼓励，好的，我会努力的！",
+            "范总，您好！这是我的名片，请多关照。",
+            "张经理，初次见面，这是我的名片，请多关照。"
+          ]
+        }
+      ],
+      listeningFillB1: {
+        instructionZh: "听两遍课文后，根据录音内容，填空",
+        instructionVi: "Sau khi nghe hai lần bài khoá, dựa vào nội dung đoạn ghi âm, điền từ còn thiếu vào chỗ trống.",
+        items: [
+          { spk: "女", role: "Khách / Nhân viên", before: "您好！请问，这里是", blank: "……", after: "吗？", ans: "越川商贸有限公司", fullZh: "您好！请问，这里是越川商贸有限公司吗？" },
+          { spk: "女", role: "黎秋河", before: "欢迎欢迎！我姓黎，在", blank: "……", after: "工作，叫我", blank2: "……", after2: "就行。", ans: "财务部 / 黎姐", fullZh: "欢迎欢迎！我姓黎，在财务部工作，叫我黎姐就行。" },
+          { spk: "男", role: "邓国豪", before: "别", blank: "……", after: "。有问题，", blank2: "……", after2: "问我。叫我邓哥就行。", ans: "客气 / 随时", fullZh: "别客气。有问题，随时问我。叫我邓哥就行。" },
+          { spk: "女", role: "阮明月", before: "黎姐，您好！", blank: "……", after: "。", ans: "请多关照", fullZh: "黎姐，您好！请多关照。" },
+          { spk: "女", role: "阮明月", before: "范总，您好！这是我的", blank: "……", after: "，", blank2: "……", after2: "。", ans: "名片 / 请多关照", fullZh: "范总，您好！这是我的名片，请多关照。" },
+          { spk: "男", role: "范文德", before: "很好。我们公司和中国客户合作很多，你要", blank: "……", after: "。", ans: "加油 / 好好努力", fullZh: "很好。我们公司和中国客户合作很多，你要加油。" }
+        ]
+      },
+      roleplayB4: {
+        title: "两人一组，选择课文涉及的三个场景之中任意一个进行分角色扮演对话",
+        vi: "Hai người một nhóm, lựa chọn một bối cảnh bất kì trong ba bối cảnh được đề cập trong bài khoá và tiến hành chia vai hội thoại.",
+        scenes: [
+          { name: "场景一：销售部办公室", roles: "阮明月（销售部助理）× 邓国豪（销售部经理）" },
+          { name: "场景二：财务部", roles: "阮明月 × 黎秋河（财务部）" },
+          { name: "场景三：总经理办公室", roles: "阮明月 × 范文德（总经理）" }
+        ]
+      },
+      businessKnowledge: [
+        {
+          tag: "财务部 • Phòng tài chính",
+          zh: "财务部是公司的“安全闸门”，属于后端风控部门。核心职责是资金管理、核算成本、开具发票、处理报销，以及评估客户信用以防坏账。",
+          vi: "Phòng tài chính là “chốt chặn an toàn” của công ty, thuộc bộ phận kiểm soát rủi ro tuyến sau. Nghiệp vụ chính là quản lý nguồn tài nguyên, dự toán vốn, xuất hoá đơn, thanh toán hoàn ứng, và đánh giá tín dụng công ty nhằm đề phòng nợ xấu."
+        },
+        {
+          tag: "销售部 • Phòng kinh doanh",
+          zh: "销售部是公司的“利润引擎”，属于前端业务部门。核心职责是开发客户、商务谈判、签订合同并完成销售指标。在课文中，范文德先生提到的“与中国客户合作”正是销售部负责的核心业务。",
+          vi: "Phòng kinh doanh là “đầu tàu lợi nhuận” của công ty, thuộc bộ phận kinh doanh tuyến đầu. Nghiệp vụ chính là tìm kiếm khách hàng đàm phán thương mại, kí kết hợp đồng và hoàn thành chỉ tiêu kinh doanh. Trong bài khoá, ông Phạm Văn Đức có nhắc tới “hợp tác với khách hàng Trung Quốc” chính là nghiệp vụ chính mà phòng kinh doanh cần thực hiện."
+        },
+        {
+          tag: "国际贸易与供应链合作 • B2B 跨境贸易/服务",
+          zh: "这属于 B2B 跨境贸易/服务。企业在本地雇佣具备对口语言能力与专业背景的员工，属于本土化运营策略的一环，用以降低跨境沟通成本并提升履约效率。",
+          vi: "Đây là một kiểu loại giao thương/dịch vụ xuyên quốc gia B2B. Doanh nghiệp bản địa tuyển dụng những nhân viên có năng lực ngôn ngữ, thuộc một khâu trong quá trình bản địa hoá chiến lược vận hành, với mục đích giảm chi phí giao tiếp xuyên biên giới và nâng cao hiệu quả thực hiện hợp đồng."
+        }
+      ],
+      brainstormExt: {
+        titleZh: "集思广益",
+        promptZh: "三人一组，谈一谈、说一说商务交际场景中初次见面的认识流程",
+        promptVi: "Ba người một nhóm, bàn luận về quy trình làm quen trong lần đầu gặp mặt ở ngữ cảnh giao tiếp thương mại."
+      },
+      discourseStructure: {
+        introZh: "你是某公司新来的销售助理，今天第一天上班。跟同事（范总）谈事后，有一位中国客户（李经理）来公司，你们第一次见面。请你录一段 1 至 2 分钟的视频或语音，完成三个部分：",
+        introVi: "Bạn là trợ lý kinh doanh mới ở công ty X. Hôm nay sau khi nói chuyện với đồng nghiệp (sếp Phạm), một khách hàng Trung Quốc (giám đốc Lý) đến công ty, hai người gặp nhau lần đầu. Hãy ghi một đoạn video hoặc ghi âm 1–2 phút, gồm ba phần:",
+        steps: [
+          { title: "自我介绍", req: "要求：对着镜头，像面对范经理一样说：问好 → 自我介绍 → 说怎么称呼 → 递名片 → 说谦辞" },
+          { title: "互相问答", req: "要求：找同学扮演公司负责人，范总问你一个关于工作和学习的问题，你当场回答。" },
+          { title: "认识客户", req: "要求：对着镜头，像面对李经理一样说：问好 → 自我介绍 → 说怎么称呼 → 递名片 → 问联系方式" }
+        ],
+        note: "注意：至少使用本课学习的 5 个词语和 3 个表达结构。"
+      }
     };
 
     const POA_RECORDINGS_KEY = "yaoguang_poa_recordings_v1";
@@ -5125,7 +5228,7 @@
             <!-- Từ mới -->
             <div class="p-4 rounded-2xl bg-white border-2 border-amber-200 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h5 class="font-extrabold text-sm text-inkCharcoal">📝 Từ mới (生词)</h5>
+                <h5 class="font-extrabold text-sm text-inkCharcoal">📝 生词</h5>
                 <div class="w-full sm:w-auto sm:min-w-[260px]">
                   <audio controls preload="none" src="${escapeHtml(POA_LESSON_1_DATA.audioFiles.vocab)}" class="w-full h-9"></audio>
                 </div>
@@ -5149,6 +5252,19 @@
                   </div>
                 `).join("")}
               </div>
+
+            <!-- 专有名词 (mục riêng thuộc phần từ mới) -->
+            <div class="p-4 rounded-2xl bg-white border border-bambooLine space-y-2.5">
+              <div class="font-extrabold text-sm text-lanternDark">🏷️ 专有名词</div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                ${POA_LESSON_1_DATA.properNames.map(pn => `
+                  <div class="p-3 rounded-xl bg-paperWarm/60 border border-bambooLine space-y-1">
+                    <div class="font-extrabold text-lanternRed">${escapeHtml(pn.zh)}</div>
+                    <div class="text-[11px] text-inkCharcoal">${escapeHtml(pn.vi)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
             </div>
 
             <!-- 语言点核心知识 -->
@@ -5167,13 +5283,41 @@
               </div>
             </div>
 
+            <!-- 常见商务构式 -->
+            <div class="p-4 rounded-2xl bg-white border border-bambooLine space-y-3">
+              <div class="font-extrabold text-sm text-lanternDark">💬 常见商务构式 (Câu thức biểu đạt trong từng trường hợp)</div>
+              <div class="space-y-3 text-xs">
+                ${POA_LESSON_1_DATA.businessPatterns.map(bp => `
+                  <div class="p-3 rounded-xl bg-paperWarm/55 border border-bambooLine space-y-2">
+                    <div class="font-extrabold text-lanternRed">${escapeHtml(bp.title)} <span class="font-normal text-stone-600">${escapeHtml(bp.vi)}</span></div>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${bp.patterns.map(pt => `
+                        <span class="px-2.5 py-1 rounded-lg bg-lanternRed/10 border border-lanternRed/30 text-lanternDark font-bold">${escapeHtml(pt)}</span>
+                      `).join("")}
+                    </div>
+                    <div class="space-y-1 pt-1">
+                      <div class="text-[11px] font-bold text-stone-500">例句：</div>
+                      ${bp.examples.map(ex => `
+                        <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-bambooLine/70">
+                          <span class="text-inkCharcoal">✓ ${escapeHtml(ex)}</span>
+                          <button type="button" onclick="speakChinese('${escapeHtml(ex)}', 0.92)" class="text-lanternRed hover:text-lanternDark shrink-0" title="Nghe ví dụ">
+                            <i class="fa-solid fa-volume-low"></i>
+                          </button>
+                        </div>
+                      `).join("")}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
             <!-- A语言促成 -->
             <div class="p-4 rounded-2xl bg-paperWarm/80 border border-bambooLine space-y-5">
               <div class="font-extrabold text-sm text-lanternDark">✍️ A语言促成</div>
 
               <!-- A1. 选词填空 -->
               <div class="space-y-2.5">
-                <div class="text-xs font-extrabold text-inkCharcoal">1. 选词填空 Chọn từ thích hợp điền vào chỗ trống.</div>
+                <div class="text-xs font-extrabold text-inkCharcoal">选词填空 Chọn từ thích hợp điền vào chỗ trống.</div>
                 ${POA_LESSON_1_DATA.fillBlanks.map((fb, idx) => `
                   <div class="p-3 rounded-xl bg-white border border-bambooLine space-y-2">
                     <div class="text-xs sm:text-sm font-bold text-inkCharcoal">${idx + 1}. ${escapeHtml(fb.q)}</div>
@@ -5192,7 +5336,7 @@
 
               <!-- A2. 连词成句 -->
               <div class="space-y-2 pt-2 border-t border-bambooLine">
-                <div class="text-xs font-extrabold text-inkCharcoal">2. 连词成句 Sắp xếp lại thành câu hoàn chỉnh.</div>
+                <div class="text-xs font-extrabold text-inkCharcoal">连词成句 Sắp xếp lại thành câu hoàn chỉnh.</div>
                 ${POA_LESSON_1_DATA.sentenceOrder.map((so, idx) => `
                   <div class="p-3 rounded-xl bg-white border border-bambooLine space-y-2 text-xs">
                     <div class="font-bold text-inkCharcoal">${idx + 1}. ${escapeHtml(so.parts.join(" / "))}</div>
@@ -5204,7 +5348,10 @@
 
               <!-- A3. 用新学的词语和语言点口头描述以下图 -->
               <div class="space-y-2 pt-2 border-t border-bambooLine">
-                <div class="text-xs font-extrabold text-inkCharcoal">3. 用新学的词语和语言点口头描述以下图 Dùng những từ vựng và điểm ngữ pháp mới học miêu tả bằng lời những bức tranh dưới đây.</div>
+                
+
+
+<div class="text-xs font-extrabold text-inkCharcoal">用新学的词语和语言点口头描述以下图 Dùng những từ vựng và điểm ngữ pháp mới học miêu tả bằng lời những bức tranh dưới đây.</div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                   ${POA_LESSON_1_DATA.picturePrompts.map(pp => `
                     <div class="p-3 rounded-xl bg-white border border-bambooLine space-y-2 text-xs">
@@ -5220,13 +5367,46 @@
               </div>
             </div>
 
-            <!-- Bài khóa -->
+            <!-- B课文促成 -->
+            <div class="p-4 rounded-2xl bg-white border-2 border-amber-200 space-y-5">
+              <div class="font-extrabold text-sm text-lanternDark">📖 B课文促成</div>
+
+              <!-- 1. 听录音填空 (audio đặt tại đây) -->
+              <div class="p-3.5 rounded-2xl bg-paperWarm/55 border border-bambooLine space-y-3 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div class="font-extrabold text-lanternDark">${escapeHtml(POA_LESSON_1_DATA.listeningFillB1.instructionZh)}</div>
+                    <div class="text-[11px] text-stone-600">${escapeHtml(POA_LESSON_1_DATA.listeningFillB1.instructionVi)}</div>
+                  </div>
+                  <div class="w-full sm:w-auto sm:min-w-[260px]">
+                    <audio controls preload="none" src="${escapeHtml(POA_LESSON_1_DATA.audioFiles.textbook)}" class="w-full h-9"></audio>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                  ${POA_LESSON_1_DATA.listeningFillB1.items.map((it, idx) => `
+                    <div class="p-3 rounded-xl bg-white border border-bambooLine space-y-2">
+                      <div class="text-[11px] font-bold text-lanternRed">${escapeHtml(it.spk)} • ${escapeHtml(it.role)}</div>
+                      <div class="font-medium text-inkCharcoal leading-relaxed">
+                        ${escapeHtml(it.before)}
+                        <input type="text" placeholder="Điền..." class="inline-block w-28 mx-1 px-2 py-0.5 rounded border border-bambooLine bg-paperWarm/40 text-xs focus:outline-none focus:border-lanternRed" />
+                        ${escapeHtml(it.after)}
+                        ${it.blank2 ? `<input type="text" placeholder="Điền..." class="inline-block w-24 mx-1 px-2 py-0.5 rounded border border-bambooLine bg-paperWarm/40 text-xs focus:outline-none focus:border-lanternRed" />${escapeHtml(it.after2 || "")}` : ""}
+                      </div>
+                      <details class="text-[11px]">
+                        <summary class="cursor-pointer text-emerald-700 font-bold">Xem đáp án (${idx + 1})</summary>
+                        <div class="mt-1 text-stone-700"><b>Đáp án:</b> ${escapeHtml(it.ans)} — <span class="italic">${escapeHtml(it.fullZh)}</span></div>
+                      </details>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+
+              <!-- 2. 课文 (không có audio riêng, có nút ghi âm đọc thành tiếng) -->
+              <!-- Bài khóa -->
             <div class="space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h5 class="font-extrabold text-sm text-lanternDark">💬 Bài khóa (课文)</h5>
-                <div class="w-full sm:w-auto sm:min-w-[260px]">
-                  <audio controls preload="none" src="${escapeHtml(POA_LESSON_1_DATA.audioFiles.textbook)}" class="w-full h-9"></audio>
-                </div>
+                <h5 class="font-extrabold text-sm text-lanternDark">课文（朗读并录音）</h5>
+                
               </div>
               <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
                 ${POA_LESSON_1_DATA.textbookScenes.map(sc => `
@@ -5249,11 +5429,10 @@
                 `).join("")}
               </div>
             </div>
+                <div class="pt-2">${renderPoaOralRecorderBox("poa_l1_textbook_read_oral", "课文朗读 (录音)")}</div>
 
-            <!-- B课文促成 -->
-            <div class="p-4 rounded-2xl bg-white border-2 border-amber-200 space-y-4">
-              <div class="font-extrabold text-sm text-lanternDark">📖 B课文促成</div>
-              <div class="space-y-2.5 text-xs">
+              <!-- 3. 回答问题 -->
+              <div class="space-y-2.5 text-xs pt-2 border-t border-bambooLine">
                 <div class="font-extrabold text-inkCharcoal">根据课文内容，口头回答问题。注意加粗新词的意思 Dựa vào nội dung bài khoá, dùng lời nói trả lời câu hỏi. Lưu ý nghĩa từ mới được tô đậm</div>
                 ${POA_LESSON_1_DATA.readingQuestions.map((rq, i) => `
                   <div class="p-2.5 rounded-xl bg-paperWarm/65 border border-bambooLine space-y-2">
@@ -5265,6 +5444,22 @@
                 `).join("")}
               </div>
 
+              <!-- 4. 分角色扮演对话 -->
+              <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2.5 text-xs">
+                <div class="font-extrabold text-lanternDark">${escapeHtml(POA_LESSON_1_DATA.roleplayB4.title)}</div>
+                <div class="text-[11px] text-stone-600 italic">${escapeHtml(POA_LESSON_1_DATA.roleplayB4.vi)}</div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                  ${POA_LESSON_1_DATA.roleplayB4.scenes.map(sc => `
+                    <div class="p-2.5 rounded-xl bg-white border border-bambooLine space-y-1">
+                      <div class="font-extrabold text-lanternRed">${escapeHtml(sc.name)}</div>
+                      <div class="text-[11px] text-stone-700">${escapeHtml(sc.roles)}</div>
+                    </div>
+                  `).join("")}
+                </div>
+                ${renderPoaOralRecorderBox("poa_l1_b4_roleplay_oral", "分角色扮演对话 (录音)")}
+              </div>
+
+              <!-- 5. 复述课文内容 -->
               <div class="space-y-2.5 pt-2 border-t border-bambooLine">
                 <div class="text-xs font-extrabold text-inkCharcoal">根据课文内容，请调用旧知识，结合这课所学词语及语言点，用自己的话复述课文内容。复述时，注意表达顺畅、结构完整。(学生可以在下面写作区准备自己的复述）</div>
                 <div class="text-xs font-semibold text-stone-600">${escapeHtml(POA_LESSON_1_DATA.retellGivenExample)}</div>
@@ -5303,6 +5498,20 @@
                 </div>
               </div>
             </div>
+
+            <!-- 商务知识 -->
+            <div class="p-4 rounded-2xl bg-white border border-bambooLine space-y-3">
+              <div class="font-extrabold text-sm text-lanternDark">💼 商务知识</div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                ${POA_LESSON_1_DATA.businessKnowledge.map(bk => `
+                  <div class="p-3.5 rounded-xl bg-paperWarm/60 border border-bambooLine space-y-1.5">
+                    <div class="font-extrabold text-lanternRed">${escapeHtml(bk.tag)}</div>
+                    <div class="text-inkCharcoal leading-relaxed">${escapeHtml(bk.zh)}</div>
+                    <div class="text-[11px] text-stone-600 italic leading-relaxed">${escapeHtml(bk.vi)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
           </div>
         `;
       } else if (phase === "morong") {
@@ -5330,7 +5539,7 @@
             <!-- Bài khóa bổ sung -->
             <div class="p-4 rounded-2xl bg-white border border-bambooLine space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="font-extrabold text-sm text-lanternDark">💬 Bài khóa bổ sung (补充课文)</div>
+                <div class="font-extrabold text-sm text-lanternDark">💬 补充课文</div>
                 <div class="w-full sm:w-auto sm:min-w-[260px]">
                   <audio controls preload="none" src="${escapeHtml(POA_LESSON_1_DATA.audioFiles.extraText)}" class="w-full h-9"></audio>
                 </div>
@@ -5388,7 +5597,7 @@
             <!-- Bài luyện tập 3 -->
             <div class="p-4 rounded-2xl bg-paperWarm/85 border-2 border-amber-200 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="font-extrabold text-sm text-lanternDark">🖼️ Bài luyện tập 3 (练习三)</div>
+                <div class="font-extrabold text-sm text-lanternDark">🖼️ 听录音，按故事顺序排列图片</div>
                 <div class="w-full sm:w-auto sm:min-w-[260px]">
                   <audio controls preload="none" src="${escapeHtml(POA_LESSON_1_DATA.audioFiles.practice3)}" class="w-full h-9"></audio>
                 </div>
@@ -5499,48 +5708,26 @@
               ${renderPoaOralRecorderBox("poa_l1_bt3_retell_oral", "练习三 • 口头复述故事")}
             </div>
 
-            <!-- 知识库 -->
-            <div class="p-4 rounded-2xl bg-white border border-bambooLine space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <div class="font-extrabold text-sm text-lanternDark">💡 知识库</div>
-                <div class="text-[11px] text-stone-500">按句式分组展示，点击可复制</div>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                ${POA_LESSON_1_DATA.introSteps.map(st => {
-                  const list = Array.isArray(st.samples)
-                    ? st.samples
-                    : String(st.samples || "").split(" / ").map(s => s.trim()).filter(Boolean);
-                  return `
-                    <div class="p-3 rounded-xl bg-paperWarm/60 border border-bambooLine space-y-2">
-                      <div class="font-extrabold text-lanternRed flex items-center gap-1.5">
-                        <span class="inline-block w-1.5 h-1.5 rounded-full bg-lanternRed"></span>
-                        <span>${escapeHtml(st.step)}</span>
-                      </div>
-                      <div class="flex flex-wrap gap-1.5">
-                        ${list.map(item => `
-                          <button type="button"
-                            onclick="navigator.clipboard?.writeText('${escapeHtml(item).replace(/'/g, "\'")}'); showToast('Đã sao chép: ${escapeHtml(item).replace(/'/g, "\'")}', 'dark');"
-                            class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-bambooLine/90 text-inkCharcoal font-medium leading-snug text-left transition shadow-2xs">
-                            ${escapeHtml(item)}
-                          </button>
-                        `).join("")}
-                      </div>
-                    </div>
-                  `;
-                }).join("")}
-              </div>
+            <!-- 集思广益 -->
+            <div class="p-4 rounded-2xl bg-white border border-bambooLine space-y-2.5">
+              <div class="font-extrabold text-sm text-lanternDark">🧠 ${escapeHtml(POA_LESSON_1_DATA.brainstormExt.titleZh)}</div>
+              <div class="text-xs font-bold text-lanternRed">${escapeHtml(POA_LESSON_1_DATA.brainstormExt.promptZh)}</div>
+              <div class="text-xs text-stone-600 italic">${escapeHtml(POA_LESSON_1_DATA.brainstormExt.promptVi)}</div>
+              <textarea rows="2" placeholder="Ghi chú ý kiến thảo luận nhóm của bạn..."
+                class="w-full px-3 py-2 rounded-xl bg-paperWarm/50 border border-bambooLine text-xs focus:outline-none focus:border-lanternRed"></textarea>
+              <div class="pt-1">${renderPoaOralRecorderBox("poa_l1_brainstorm_oral", "集思广益 • 口头讨论录音")}</div>
             </div>
 
             <!-- 商务文化：第一次见面 -->
             <div class="p-4 rounded-2xl bg-[#059669]/10 border-2 border-lanternRed/40 space-y-4">
-              <div class="font-extrabold text-sm text-lanternDark">🏮 第一次见面 LẦN ĐẦU GẶP MẶT</div>
+              <div class="font-extrabold text-sm text-lanternDark">🏮 初次见面</div>
               <p class="text-xs sm:text-sm text-inkCharcoal leading-relaxed">
                 在中国的公司，第一次见面，常常叫“姓＋职务”，比如“邓经理”、“范总”。认识以后，同事可以叫“邓哥”、“黎姐”，上级会叫年轻人“小阮”、“小黎”。在越南，大家常常用名字，比如“anh Hào”、“chị Hà”。所以说中文的时候，在正式场合里，不应该说“国豪哥”，要说“邓哥”。中国和越南一样，递名片、接名片都用双手，先看一看，再收好。新同事说“请多关照”时，对方便答“别客气”。和中国客户联系，常常用微信，就像越南人常常用 Zalo。第一次见面，加个微信或Zalo是件再正常不过的事情。
               </p>
 
               <!-- 选一选 -->
               <div class="space-y-2 bg-white p-3.5 rounded-2xl border border-bambooLine">
-                <div class="text-xs font-extrabold text-inkCharcoal">1. 选一选适当的称呼 Chọn cách gọi thích hợp.</div>
+                <div class="text-xs font-extrabold text-inkCharcoal">选一选适当的称呼 Chọn cách gọi thích hợp.</div>
                 ${POA_LESSON_1_DATA.cultureMcq.map((mcq, idx) => `
                   <div class="space-y-1 text-xs pb-2 border-b border-bambooLine/50 last:border-b-0">
                     <div class="font-bold text-inkCharcoal">${escapeHtml(mcq.q)}</div>
@@ -5559,7 +5746,7 @@
 
               <!-- 选择对错 -->
               <div class="space-y-2 bg-white p-3.5 rounded-2xl border border-bambooLine">
-                <div class="text-xs font-extrabold text-inkCharcoal">2. 选择对错 Chọn đúng sai</div>
+                <div class="text-xs font-extrabold text-inkCharcoal">选择对错 Chọn đúng sai</div>
                 ${POA_LESSON_1_DATA.cultureTf.map((tf, idx) => `
                   <div class="space-y-1 text-xs pb-2 border-b border-bambooLine/50 last:border-b-0">
                     <div class="font-bold text-inkCharcoal">${escapeHtml(tf.q)}</div>
@@ -5578,7 +5765,7 @@
 
               <!-- 找错并改正 (đúng đoạn hội thoại và 3 hàng 错误 / 改正 trong Table 10 của sách) -->
               <div class="space-y-2.5 bg-white p-3.5 rounded-2xl border border-bambooLine">
-                <div class="text-xs font-extrabold text-inkCharcoal">3. 下面的对话有不合适的地方，请找出来，并改正。Đoạn hội thoại dưới đây có những chỗ chưa phù hợp, hãy tìm ra và sửa lại.</div>
+                <div class="text-xs font-extrabold text-inkCharcoal">下面的对话有不合适的地方，请找出来，并改正。Đoạn hội thoại dưới đây có những chỗ chưa phù hợp, hãy tìm ra và sửa lại.</div>
                 <div class="p-3 rounded-xl bg-paperWarm/75 border border-bambooLine text-xs space-y-1 text-inkCharcoal">
                   <div class="font-bold">（第一次见面，销售部办公室）</div>
                   <div>阮明月： 你好，国豪！我是新来的助理。</div>
@@ -5612,21 +5799,15 @@
         const bookTasks = [
           {
             id: "task1",
-            badge: "产出 • 场景角色扮演",
-            title: "两人一组，选择课文涉及的三个场景之中任意一个进行分角色扮演对话",
-            desc: "场景一：销售部办公室 / 场景二：财务部 / 场景三：总经理办公室"
+            badge: "产出 • 1–2分钟视频/语音任务",
+            title: "你是某公司新来的销售助理，今天第一天上班。跟同事（范总）谈事后，有一位中国客户（李经理）来公司，你们第一次见面。请录一段 1 至 2 分钟的视频或语音，完成三个部分。",
+            desc: "Bạn là trợ lý kinh doanh mới ở công ty X. Sau khi nói chuyện với sếp Phạm, giám đốc Lý đến công ty, hai người gặp nhau lần đầu."
           },
           {
             id: "task2",
             badge: "产出 • 信息表 A/B 自我介绍",
             title: "两人一组，选择任意一个角色，互相自我介绍，并填写下面的信息表。",
             desc: "A同学从信息表“A”中随机选出一个角色，B同学从信息表“B”中随机选出一个角色，两人进行角色扮演，各自做自我介绍、互相认识。"
-          },
-          {
-            id: "task3",
-            badge: "产出 • 复述课文内容",
-            title: "根据课文内容，请调用旧知识，结合这课所学词语及语言点，用自己的话复述课文内容。复述时，注意表达顺畅、结构完整。",
-            desc: "例如：今天是阮明天上班第一天......."
           }
         ];
         const abRules = [
@@ -5648,7 +5829,7 @@
             <!-- Tổng hợp tri thức đã học: 生词 + 句式/表达 -->
             <div class="p-4 sm:p-5 rounded-2xl bg-paperWarm/85 border-2 border-amber-300 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-bambooLine pb-2.5">
-                <div class="font-extrabold text-base text-lanternDark">📚 0. 知识梳理：生词与常用表达汇总</div>
+                <div class="font-extrabold text-base text-lanternDark">📚 知识梳理：生词与常用表达汇总</div>
                 <span class="px-2.5 py-0.5 rounded-full bg-lanternRed text-white text-[11px] font-extrabold">巩固生词 · 句式与交际表达</span>
               </div>
 
@@ -5721,11 +5902,11 @@
             <!-- Phần 1: 产出：选择性产出任务 -->
             <div class="p-4 sm:p-5 rounded-2xl bg-white border-2 border-amber-200 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="font-extrabold text-base text-lanternDark">🎯 1. 产出：选择性产出任务</div>
+                <div class="font-extrabold text-base text-lanternDark">🎯 产出：选择性产出任务</div>
                 <span class="px-2.5 py-0.5 rounded-full bg-paperWarm border border-bambooLine text-[11px] font-bold text-lanternRed">产出与评价</span>
               </div>
 
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                 ${bookTasks.map(tk => {
                   const active = poaEvalState.selectedTask === tk.id;
                   return `
@@ -5740,6 +5921,26 @@
                   `;
                 }).join("")}
               </div>
+
+              ${poaEvalState.selectedTask === "task1" ? `
+                <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3 text-xs">
+                  <div class="font-extrabold text-lanternDark">📐 语篇构架 (Yǔpiān gòujià)</div>
+                  <div class="text-stone-700 leading-relaxed">${escapeHtml(POA_LESSON_1_DATA.discourseStructure.introZh)}</div>
+                  <div class="text-[11px] text-stone-600 italic leading-relaxed">${escapeHtml(POA_LESSON_1_DATA.discourseStructure.introVi)}</div>
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                    ${POA_LESSON_1_DATA.discourseStructure.steps.map((ds, dIdx) => `
+                      <div class="p-3 rounded-xl bg-white border border-bambooLine space-y-1.5">
+                        <div class="flex items-center gap-1.5 font-extrabold text-lanternRed">
+                          <span class="px-2 py-0.5 rounded-md bg-amber-100 text-lanternDark text-[11px]">${escapeHtml(ds.title)}</span>
+                          ${dIdx < 2 ? '<span class="text-lanternRed">»</span>' : ''}
+                        </div>
+                        <div class="text-[11px] text-stone-700 leading-relaxed">${escapeHtml(ds.req)}</div>
+                      </div>
+                    `).join("")}
+                  </div>
+                  <div class="text-[11px] font-bold text-lanternRed">${escapeHtml(POA_LESSON_1_DATA.discourseStructure.note)}</div>
+                                  </div>
+              ` : ""}
 
               ${poaEvalState.selectedTask === "task2" ? `
                 <div class="p-4 rounded-2xl bg-paperWarm/70 border border-bambooLine space-y-3">
@@ -5818,101 +6019,142 @@
                     </div>
                   </div>
                 </div>
-              ` : `
-                <div class="space-y-2 pt-1">
-                  <textarea rows="3" oninput="poaEvalState.taskDraft = this.value; savePoaEvalState();"
-                    placeholder="Viết nội dung chuẩn bị của bạn..."
-                    class="w-full px-3 py-2 rounded-xl bg-paperWarm/50 border border-bambooLine text-xs focus:outline-none focus:border-lanternRed">${escapeHtml(poaEvalState.taskDraft || "")}</textarea>
-                </div>
-              `}
+              ` : ""}
 
-              ${renderPoaOralRecorderBox("poa_l1_eval_oral", "产出 • 口头")}
+              <div class="space-y-2 pt-2">
+                <textarea rows="3" oninput="poaEvalState.taskDraft = this.value; savePoaEvalState();"
+                  placeholder="Viết nội dung chuẩn bị của bạn..."
+                  class="w-full px-3 py-2 rounded-xl bg-paperWarm/50 border border-bambooLine text-xs focus:outline-none focus:border-lanternRed">${escapeHtml(poaEvalState.taskDraft || "")}</textarea>
+                <div class="pt-1">
+                  ${poaEvalState.selectedTask === "task2"
+                    ? renderPoaOralRecorderBox("poa_l1_task2_oral", "信息表 A/B 自我介绍 • 录音")
+                    : renderPoaOralRecorderBox("poa_l1_task1_oral", "1–2分钟视频/语音任务 • 录音")}
+                </div>
+              </div>
+
             </div>
 
-            <!-- Phần 2: 评价：同伴互评 -->
+            <!-- 评价项目：理解与掌握程度自评表 -->
             <div class="p-4 sm:p-5 rounded-2xl bg-white border-2 border-amber-200 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="font-extrabold text-base text-lanternDark">🤝 2. 同伴互评</div>
-                <span class="px-3 py-1 rounded-xl bg-emerald-50 border border-emerald-300 text-xs font-black text-emerald-800">
-                  Tổng điểm: ${totalPeerScore} / 25
-                </span>
-              </div>
+              <div class="font-extrabold text-base text-lanternDark">📊 评价项目（自评掌握程度）</div>
               <div class="overflow-x-auto">
-                <table class="w-full text-[11px] border-collapse border border-bambooLine">
+                <table class="w-full text-xs border-collapse border border-bambooLine">
                   <thead>
-                    <tr class="bg-paperWarm text-lanternDark">
-                      <th class="border border-bambooLine p-1.5 text-center">序号 / STT</th>
-                      <th class="border border-bambooLine p-1.5 text-left">评估指标 / Tiêu chí đánh giá</th>
-                      <th class="border border-bambooLine p-1.5 text-left">具体评价内容 / Nội dung đánh giá</th>
-                      <th class="border border-bambooLine p-1.5 text-center">评分 / Điểm / (5)</th>
-                      <th class="border border-bambooLine p-1.5 text-left">具体建议 / Góp ý cụ thể</th>
+                    <tr class="bg-sky-100/80 text-lanternDark">
+                      <th class="border border-bambooLine p-2 text-left">评价项目</th>
+                      <th class="border border-bambooLine p-2 text-center w-24">还不会<br><span class="inline-block w-6 h-1.5 bg-sky-700 rounded-xs mt-1"></span></th>
+                      <th class="border border-bambooLine p-2 text-center w-24">有点儿会<br><span class="inline-block w-6 h-1.5 bg-sky-700 rounded-xs mt-1"></span></th>
+                      <th class="border border-bambooLine p-2 text-center w-24">基本会<br><span class="inline-block w-6 h-1.5 bg-sky-700 rounded-xs mt-1"></span></th>
+                      <th class="border border-bambooLine p-2 text-center w-24">很熟练<br><span class="inline-block w-6 h-1.5 bg-sky-700 rounded-xs mt-1"></span></th>
                     </tr>
                   </thead>
                   <tbody>
-                    ${POA_LESSON_1_DATA.retellCriteria.map((rc, rIdx) => {
-                      const rowState = (poaEvalState.peerRubric && poaEvalState.peerRubric[rIdx]) || { score: 5, comment: "" };
-                      return `
-                        <tr>
-                          <td class="border border-bambooLine p-1.5 text-center font-bold">${rc.stt}</td>
-                          <td class="border border-bambooLine p-1.5 font-bold text-inkCharcoal">${escapeHtml(rc.zh)}<br><span class="text-stone-500 font-normal">${escapeHtml(rc.vi)}</span></td>
-                          <td class="border border-bambooLine p-1.5 text-stone-700">${escapeHtml(rc.desc)}</td>
-                          <td class="border border-bambooLine p-1.5 text-center">
-                            <select onchange="updatePoaPeerScore(${rIdx}, this.value)" class="px-1.5 py-1 rounded bg-white border border-bambooLine font-bold">
-                              ${[5, 4, 3, 2, 1].map(n => `<option value="${n}" ${Number(rowState.score) === n ? "selected" : ""}>${n}</option>`).join("")}
-                            </select>
+                    ${[
+                      "① 我能听懂本课一切录音。",
+                      "② 我能模仿主线课文及补充课文中人物的表达。",
+                      "③ 我能使用上新学的词语及语言点。",
+                      "④ 我能使用课中若干常见表达来完成真实对话。",
+                      "⑤ 我能理解课中涉及的商务知识。",
+                      "⑥ 我能理解课中涉及的商务礼仪（初次见面如何自我介绍、互相问好、互相称呼等中越文化）。"
+                    ].map((item, rIdx) => `
+                      <tr class="hover:bg-paperWarm/40">
+                        <td class="border border-bambooLine p-2 font-semibold text-inkCharcoal">${escapeHtml(item)}</td>
+                        ${[0, 1, 2, 3].map(cIdx => `
+                          <td class="border border-bambooLine p-2 text-center">
+                            <input type="radio" name="poa_l1_self_matrix_${rIdx}" value="${cIdx}" class="accent-lanternRed cursor-pointer" />
                           </td>
-                          <td class="border border-bambooLine p-1.5">
-                            <input type="text" value="${escapeHtml(rowState.comment || "")}"
-                              oninput="updatePoaPeerComment(${rIdx}, this.value)"
-                              placeholder="Nhập góp ý..."
-                              class="w-full px-2 py-1 rounded bg-paperWarm/50 border border-bambooLine text-[11px]" />
-                          </td>
-                        </tr>
-                      `;
-                    }).join("")}
+                        `).join("")}
+                      </tr>
+                    `).join("")}
                   </tbody>
                 </table>
               </div>
             </div>
 
-            <!-- Phần 3: 自我评价 / 课堂反馈 -->
-            <div class="p-4 sm:p-5 rounded-2xl bg-paperWarm/85 border-2 border-amber-200 space-y-3.5">
-              <div class="font-extrabold text-base text-lanternDark">🪞 3. 自我评价 / 课堂反馈</div>
+            <!-- Phần 2: 我的收获 (自我评价) -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-paperWarm/85 border-2 border-amber-200 space-y-4">
+              <div class="font-extrabold text-base text-lanternDark">🪞 我的收获：请简单写一写 <span class="text-xs font-semibold text-stone-600">Thu hoạch của tôi: Hãy viết một vài dòng dưới đây.</span></div>
 
-              <div class="space-y-2 bg-white p-3.5 rounded-2xl border border-bambooLine">
-                <div class="text-xs font-extrabold text-inkCharcoal">学习目标 (1 – 5):</div>
-                ${selfObjectives.map((objText, oIdx) => {
-                  const curVal = Number((poaEvalState.selfMastery && poaEvalState.selfMastery[oIdx]) || 4);
-                  return `
-                    <div class="flex flex-wrap items-center justify-between gap-2 py-1.5 border-b border-bambooLine/50 last:border-b-0">
-                      <span class="text-xs font-semibold text-inkCharcoal">${escapeHtml(objText)}</span>
-                      <div class="flex items-center gap-1">
-                        ${[1, 2, 3, 4, 5].map(star => `
-                          <button onclick="updatePoaSelfMastery(${oIdx}, ${star})"
-                            class="w-7 h-7 rounded-lg text-xs font-extrabold border transition ${
-                              curVal >= star ? "bg-amber-500 text-white border-amber-600" : "bg-paperWarm text-stone-500 border-bambooLine"
-                            }">
-                            ${star}
-                          </button>
-                        `).join("")}
-                      </div>
-                    </div>
-                  `;
-                }).join("")}
-              </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="space-y-3 bg-white p-4 rounded-2xl border border-bambooLine text-xs">
                 <div class="space-y-1">
-                  <label class="text-xs font-extrabold text-inkCharcoal block">📝 自我评价:</label>
-                  <textarea rows="2" oninput="poaEvalState.selfReflection = this.value; savePoaEvalState();"
-                    placeholder="Nhập nội dung tự đánh giá..."
-                    class="w-full px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs focus:outline-none focus:border-lanternRed">${escapeHtml(poaEvalState.selfReflection || "")}</textarea>
+                  <label class="font-bold text-inkCharcoal block">完成产出任务时，我用了这些新学的表达，比如：</label>
+                  <input type="text" placeholder="Nhập các biểu đạt mới bạn đã dùng..."
+                    class="w-full px-3 py-2 rounded-xl bg-paperWarm/40 border border-bambooLine focus:outline-none focus:border-lanternRed" />
                 </div>
                 <div class="space-y-1">
-                  <label class="text-xs font-extrabold text-inkCharcoal block">💬 课堂反馈:</label>
-                  <textarea rows="2" oninput="poaEvalState.classFeedback = this.value; savePoaEvalState();"
-                    placeholder="Nhập phản hồi..."
-                    class="w-full px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs focus:outline-none focus:border-lanternRed">${escapeHtml(poaEvalState.classFeedback || "")}</textarea>
+                  <label class="font-bold text-inkCharcoal block">我说得最好的一句话是：</label>
+                  <input type="text" placeholder="Nhập câu bạn nói tốt nhất..."
+                    class="w-full px-3 py-2 rounded-xl bg-paperWarm/40 border border-bambooLine focus:outline-none focus:border-lanternRed" />
+                </div>
+                <div class="space-y-1">
+                  <label class="font-bold text-inkCharcoal block">我觉得最难的地方是：</label>
+                  <input type="text" placeholder="Nhập phần bạn thấy khó nhất..."
+                    class="w-full px-3 py-2 rounded-xl bg-paperWarm/40 border border-bambooLine focus:outline-none focus:border-lanternRed" />
+                </div>
+                <div class="space-y-1">
+                  <label class="font-bold text-inkCharcoal block">和第一节课的尝试比，我现在会说了：</label>
+                  <input type="text" placeholder="So với lần thử đầu, giờ bạn đã nói được gì..."
+                    class="w-full px-3 py-2 rounded-xl bg-paperWarm/40 border border-bambooLine focus:outline-none focus:border-lanternRed" />
+                </div>
+                <div class="space-y-1">
+                  <label class="font-bold text-inkCharcoal block">下次见到中国客户，我还想学会说：</label>
+                  <input type="text" placeholder="Lần tới gặp khách hàng Trung Quốc, bạn muốn học thêm câu gì..."
+                    class="w-full px-3 py-2 rounded-xl bg-paperWarm/40 border border-bambooLine focus:outline-none focus:border-lanternRed" />
+                </div>
+              </div>
+
+              <!-- Mục riêng cho lớp học -->
+              <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-3 text-xs">
+                <div class="font-extrabold text-lanternDark">🏫 课堂反馈</div>
+                <div class="space-y-1.5">
+                  <div class="font-bold text-inkCharcoal">这节课我最喜欢的活动是：</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-0.5">
+                    <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-lanternRed" /> 集思广益</label>
+                    <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-lanternRed" /> 分角色练习</label>
+                    <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-lanternRed" /> 听一听，填一填，说一说</label>
+                    <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-lanternRed" /> 个人录音</label>
+                    <label class="flex items-center gap-2 sm:col-span-2">
+                      <input type="checkbox" class="accent-lanternRed" />
+                      <span>其他：</span>
+                      <input type="text" placeholder="Ghi thêm hoạt động khác..." class="flex-1 px-2.5 py-1 rounded-lg bg-white border border-bambooLine text-xs focus:outline-none focus:border-lanternRed" />
+                    </label>
+                  </div>
+                </div>
+                <div class="space-y-1 pt-1">
+                  <label class="font-bold text-inkCharcoal block">我想对老师、课堂安排或教材说（可以不写）：</label>
+                  <textarea rows="2" placeholder="Nhập góp ý (không bắt buộc)..."
+                    class="w-full px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs focus:outline-none focus:border-lanternRed"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Phần 3: 同伴互评 (theo SGK) -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-white border-2 border-amber-200 space-y-3.5">
+              <div>
+                <div class="font-extrabold text-base text-lanternDark">🤝 同伴互评：听同学的录音或看他/她表现后，评一评</div>
+                <div class="text-xs text-stone-600 italic">Đánh giá chéo: Sau khi nghe bản ghi âm của bạn học hoặc biểu hiện trên lớp của bạn ấy, hãy đánh giá.</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-2.5 text-xs">
+                <div class="text-center font-extrabold text-sky-900">写在这里：</div>
+                <div class="space-y-1">
+                  <label class="font-bold text-inkCharcoal block">他/她的名字：</label>
+                  <input type="text" placeholder="Nhập tên bạn học..."
+                    class="w-full px-3 py-2 rounded-xl bg-white border border-sky-200 focus:outline-none focus:border-lanternRed" />
+                </div>
+                <div class="space-y-1">
+                  <label class="font-bold text-inkCharcoal block">他/她课上的表现：</label>
+                  <textarea rows="2" placeholder="Nhận xét biểu hiện trên lớp / bản ghi âm..."
+                    class="w-full px-3 py-2 rounded-xl bg-white border border-sky-200 focus:outline-none focus:border-lanternRed"></textarea>
+                </div>
+                <div class="space-y-1">
+                  <label class="font-bold text-inkCharcoal block">我最喜欢他/她说的一句话：</label>
+                  <input type="text" placeholder="Câu bạn thích nhất..."
+                    class="w-full px-3 py-2 rounded-xl bg-white border border-sky-200 focus:outline-none focus:border-lanternRed" />
+                </div>
+                <div class="space-y-1">
+                  <label class="font-bold text-inkCharcoal block">我对他/她提出的小建议：</label>
+                  <textarea rows="2" placeholder="Góp ý nhỏ dành cho bạn học..."
+                    class="w-full px-3 py-2 rounded-xl bg-white border border-sky-200 focus:outline-none focus:border-lanternRed"></textarea>
                 </div>
               </div>
 
