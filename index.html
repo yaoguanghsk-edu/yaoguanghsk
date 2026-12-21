@@ -796,7 +796,7 @@
     </div>
 
     <!-- Thanh công cụ con của Phân Khu 1: Học HSK -->
-    <div id="nav-subtabs-hsk" class="grid grid-cols-2 sm:grid-cols-6 gap-1.5 sm:gap-2 bg-paperWarm p-1.5 rounded-2xl border border-bambooLine">
+    <div id="nav-subtabs-hsk" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5 sm:gap-2 bg-paperWarm p-1.5 rounded-2xl border border-bambooLine">
       <button onclick="switchMainTab('hsk_index')" id="tab-btn-hsk_index"
         class="main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition bg-lanternRed text-white shadow border border-amber-300/30">
         <i class="fa-solid fa-book-open"></i>
@@ -821,6 +821,11 @@
         class="main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-inkCharcoal hover:bg-white/80">
         <i class="fa-solid fa-compass text-jadeSeal"></i>
         <span>Khám Phá TQ</span>
+      </button>
+      <button onclick="switchMainTab('ai_chat')" id="tab-btn-ai_chat"
+        class="main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-inkCharcoal hover:bg-white/80">
+        <i class="fa-solid fa-robot text-lanternRed"></i>
+        <span>Trò Chuyện AI</span>
       </button>
       <button onclick="switchMainTab('progress')" id="tab-btn-progress"
         class="main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-inkCharcoal hover:bg-white/80">
@@ -893,6 +898,10 @@
               </button>
               <button onclick="selectLearningTrack('hsk', 'wenyan')" class="p-2.5 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-lanternDark transition">
                 🪶 Học Hán Cổ & Văn Ngôn
+              </button>
+              <button onclick="selectLearningTrack('hsk', 'ai_chat')" class="col-span-2 p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border-2 border-lanternRed/50 text-left text-lanternDark font-extrabold transition flex items-center justify-between">
+                <span>🤖 Trò Chuyện AI Tiếng Trung (HSK 1–9)</span>
+                <span class="px-2 py-0.5 rounded-full bg-lanternRed text-white text-[10px]">MỚI</span>
               </button>
             </div>
           </div>
@@ -1347,6 +1356,159 @@
 
       <!-- MÀN HÌNH KẾT QUẢ & CHẤM ĐIỂM SAU THI -->
       <div id="exam-result-wrapper" class="hidden space-y-4"></div>
+    </section>
+
+    <!-- ==================== PHÂN KHU: TRÒ CHUYỆN VỚI AI BẰNG TIẾNG TRUNG (HSK 1–9) ==================== -->
+    <section id="view-ai_chat" class="hidden space-y-4">
+      <!-- Bảng tiêu đề phong cách gỗ nông trại -->
+      <div class="farm-wood-panel text-paper p-5 sm:p-6 rounded-3xl flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1 max-w-2xl">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-400/25 border border-amber-300 text-amber-200 text-[11px] font-extrabold">AI 中文口语陪练 • NEW HSK 1–9</span>
+            <span id="yg-ai-mode-badge" class="px-2.5 py-0.5 rounded-full bg-black/35 border border-amber-200/50 text-amber-100 text-[11px] font-bold">Chế độ Demo</span>
+          </div>
+          <h2 class="text-lg sm:text-2xl font-black text-white">🤖 Trò Chuyện Với AI Bằng Tiếng Trung</h2>
+          <p class="text-xs sm:text-sm text-amber-50/95 leading-relaxed">
+            Luyện phản xạ giao tiếp tiếng Trung theo đúng trình độ HSK 1–9, tự động sửa lỗi ngữ pháp – gợi ý cách nói địa phương và chấm vận dụng từ vựng mục tiêu.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="toggleYgAiKeyPanel()" class="px-3.5 py-2 rounded-xl bg-black/35 hover:bg-black/50 text-amber-200 border border-amber-300/50 text-xs font-extrabold transition">
+            ⚙️ Cấu hình API Key
+          </button>
+          <button type="button" onclick="resetYgAiConversation()" class="px-3.5 py-2 rounded-xl bg-[#FACC15] hover:bg-amber-300 text-slate-950 text-xs font-black shadow transition">
+            🔄 Hội thoại mới
+          </button>
+        </div>
+      </div>
+
+      <!-- Khung cấu hình API Key thu gọn -->
+      <div id="yg-ai-key-panel" class="hidden scroll-card rounded-2xl p-4 border-2 border-amber-300 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-extrabold text-xs sm:text-sm text-lanternDark">🔑 Nhập Gemini API Key để bật AI hội thoại trực tuyến</span>
+          <button type="button" onclick="toggleYgAiKeyPanel()" class="text-xs font-bold text-stone-500 hover:text-inkCharcoal">Đóng ✕</button>
+        </div>
+        <p class="text-xs text-stone-600">
+          Key được lưu cục bộ trên trình duyệt của bạn (dùng chung với mục Quản trị nếu đã nhập). Để trống nếu bạn chỉ muốn dùng thử chế độ Demo.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <input id="yg-ai-apikey-input" type="password" placeholder="Dán Gemini API Key (AIzaSy...)..."
+            class="flex-1 min-w-[220px] px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs font-mono focus:outline-none focus:border-lanternRed" />
+          <button type="button" onclick="saveYgAiApiKey()" class="px-4 py-2 rounded-xl bg-lanternRed hover:bg-lanternDark text-white text-xs font-extrabold shadow">
+            Lưu & Kích hoạt AI
+          </button>
+        </div>
+      </div>
+
+      <!-- Bố cục 2 cột: Trái (Cài đặt & Từ mục tiêu) | Phải (Khung Chat) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Cột trái -->
+        <aside class="lg:col-span-4 scroll-card rounded-3xl p-4 sm:p-5 space-y-4">
+          <div class="space-y-1.5">
+            <label class="text-xs font-extrabold text-lanternDark block">🎯 Cấp độ hội thoại (HSK 1–9)</label>
+            <select id="yg-ai-level" onchange="onYgAiConfigChange()"
+              class="w-full px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs sm:text-sm font-bold text-inkCharcoal focus:outline-none focus:border-lanternRed">
+              <option value="HSK 1">HSK 1 — Sơ cấp 1 (Câu ngắn, từ cơ bản)</option>
+              <option value="HSK 2">HSK 2 — Sơ cấp 2 (Giao tiếp quen thuộc)</option>
+              <option value="HSK 3" selected>HSK 3 — Sơ cấp 3 (Hội thoại hằng ngày)</option>
+              <option value="HSK 4">HSK 4 — Trung cấp 1 (Trình bày quan điểm)</option>
+              <option value="HSK 5">HSK 5 — Trung cấp 2 (Thảo luận chủ đề sâu)</option>
+              <option value="HSK 6">HSK 6 — Trung cấp 3 (Thành ngữ & diễn đạt chuẩn)</option>
+              <option value="HSK 7-9">HSK 7–9 — Cao cấp (Học thuật & tranh luận)</option>
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-xs font-extrabold text-lanternDark block">🗺️ Chủ đề / Kịch bản nhập vai</label>
+            <select id="yg-ai-topic" onchange="onYgAiConfigChange()"
+              class="w-full px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs sm:text-sm font-bold text-inkCharcoal focus:outline-none focus:border-lanternRed">
+              <option value="Giao tiếp hằng ngày (日常交流)">💬 Giao tiếp hằng ngày (日常交流)</option>
+              <option value="Gọi món & ẩm thực Trung Hoa (餐厅点餐)">🍜 Gọi món & Ẩm thực (餐厅点餐)</option>
+              <option value="Mua sắm & hỏi giá (购物与砍价)">🛍️ Mua sắm & Hỏi giá (购物与砍价)</option>
+              <option value="Du lịch, sân bay & hỏi đường (旅游与问路)">✈️ Du lịch & Hỏi đường (旅游与问路)</option>
+              <option value="Luyện phỏng vấn & thi nói HSKK (HSKK口语模拟)">🎙️ Mô phỏng thi nói HSKK (口语模拟)</option>
+              <option value="Công sở & đàm phán thương mại (职场与商务)">💼 Công sở & Thương mại (职场与商务)</option>
+              <option value="Thảo luận xã hội, văn hóa & AI (热点与学术讨论)">📰 Thảo luận xã hội & Học thuật (深度讨论)</option>
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-xs font-extrabold text-lanternDark block">🧑‍🏫 Phong cách phản hồi của AI</label>
+            <select id="yg-ai-persona" onchange="onYgAiConfigChange()"
+              class="w-full px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs sm:text-sm font-bold text-inkCharcoal focus:outline-none focus:border-lanternRed">
+              <option value="tutor">🧑‍🏫 Gia sư thân thiện (Sửa lỗi nhẹ nhàng, khích lệ)</option>
+              <option value="examiner">📝 Giám khảo HSKK (Chấm điểm & nhận xét sát đề)</option>
+              <option value="native">🗣️ Bạn bản xứ (Khẩu ngữ tự nhiên, gợi ý 地道表达)</option>
+            </select>
+          </div>
+
+          <!-- Tùy chọn hiển thị -->
+          <div class="p-3 rounded-2xl bg-paperWarm/80 border border-bambooLine space-y-2 text-xs font-bold text-inkCharcoal">
+            <label class="flex items-center justify-between cursor-pointer">
+              <span>Hiện phiên âm (Pinyin)</span>
+              <input id="yg-ai-opt-pinyin" type="checkbox" checked onchange="toggleYgAiDisplay('pinyin', this.checked)" class="accent-lanternRed w-4 h-4" />
+            </label>
+            <label class="flex items-center justify-between cursor-pointer">
+              <span>Hiện bản dịch tiếng Việt</span>
+              <input id="yg-ai-opt-vi" type="checkbox" checked onchange="toggleYgAiDisplay('vi', this.checked)" class="accent-lanternRed w-4 h-4" />
+            </label>
+            <label class="flex items-center justify-between cursor-pointer">
+              <span>Tự động đọc câu AI trả lời 🔊</span>
+              <input id="yg-ai-opt-autospeak" type="checkbox" checked class="accent-lanternRed w-4 h-4" />
+            </label>
+          </div>
+
+          <!-- Thử thách vận dụng từ vựng mục tiêu từ kho allVocab -->
+          <div class="p-3.5 rounded-2xl bg-white border border-bambooLine space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-lanternDark">🌱 Từ mục tiêu (+10 XP/từ)</span>
+              <button type="button" onclick="refreshYgAiTargetWords()" class="text-[11px] font-bold text-lanternRed hover:underline">🔄 Đổi từ</button>
+            </div>
+            <p class="text-[11px] text-stone-500">Thử lồng ghép các từ dưới đây vào câu trả lời của bạn (bấm vào từ để nghe):</p>
+            <div id="yg-ai-target-words" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </aside>
+
+        <!-- Cột phải: Khung hội thoại -->
+        <div class="lg:col-span-8 scroll-card rounded-3xl overflow-hidden flex flex-col">
+          <!-- Thanh trạng thái chat -->
+          <div class="px-4 py-3 bg-paperWarm/90 border-b border-bambooLine flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="font-extrabold text-inkCharcoal flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span id="yg-ai-chat-header-info">HSK 3 • Giao tiếp hằng ngày</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="yg-ai-turn-count" class="px-2.5 py-0.5 rounded-full bg-white border border-bambooLine font-bold text-lanternDark">0 lượt nói</span>
+              <button type="button" onclick="copyYgAiTranscript()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 border border-bambooLine font-bold text-inkCharcoal">
+                📋 Chép đoạn chat
+              </button>
+            </div>
+          </div>
+
+          <!-- Danh sách tin nhắn -->
+          <div id="yg-ai-messages" class="h-[430px] overflow-y-auto p-4 space-y-3 bg-[#FFFDF7]"></div>
+
+          <!-- Thanh gợi ý trả lời nhanh -->
+          <div id="yg-ai-suggestions" class="px-4 py-2.5 bg-paperWarm/75 border-t border-bambooLine flex flex-wrap items-center gap-1.5"></div>
+
+          <!-- Ô nhập & nút Mic -->
+          <div class="p-3 sm:p-4 bg-white border-t border-bambooLine flex items-center gap-2">
+            <button type="button" id="yg-ai-mic-btn" onclick="toggleYgAiSpeechInput()"
+              class="w-11 h-11 rounded-xl bg-paperWarm hover:bg-amber-200 border border-bambooLine text-inkCharcoal flex items-center justify-center shrink-0 transition"
+              title="Nói tiếng Trung bằng Micro (zh-CN)">
+              <i class="fa-solid fa-microphone"></i>
+            </button>
+            <input id="yg-ai-input" type="text" autocomplete="off"
+              onkeydown="if(event.key==='Enter'){ event.preventDefault(); sendYgAiMessage(); }"
+              placeholder="Nhập câu tiếng Trung của bạn (hoặc bấm 🎙️ để nói)..."
+              class="flex-1 px-3.5 py-2.5 rounded-xl bg-paperWarm/40 border border-bambooLine text-sm font-medium focus:outline-none focus:border-lanternRed" />
+            <button type="button" id="yg-ai-send-btn" onclick="sendYgAiMessage()"
+              class="px-4 sm:px-5 py-2.5 rounded-xl bg-lanternRed hover:bg-lanternDark text-white font-extrabold text-xs sm:text-sm shadow transition shrink-0">
+              Gửi <i class="fa-solid fa-paper-plane ml-1"></i>
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== PHÂN KHU: KHÁM PHÁ TQ (了解现代中国) ==================== -->
@@ -6394,6 +6556,8 @@
         ["games", "view-games"],
         ["exam", "view-exam"],
         ["wenyan", "view-wenyan"],
+        ["modern_china", "view-modern_china"],
+        ["ai_chat", "view-ai_chat"],
         ["progress", "view-progress"],
         ["specialized_index", "view-specialized-index"],
         ["hsk_index", "view-hsk-index"],
@@ -6530,6 +6694,13 @@
           base.push({ ...homeStep, view: "games", track: "hsk", inGameStage: true, label: "Đang chơi" });
         }
         return base;
+      }
+
+      if (tabName === "ai_chat") {
+        return [
+          homeStep,
+          { ...homeStep, view: "ai_chat", track: "hsk", label: "Trò chuyện AI" }
+        ];
       }
 
       if (tabName === "wenyan") {
@@ -7119,7 +7290,7 @@
 
       const allViews = [
         "track_hub", "specialized_index",
-        "hsk_index", "exam_index", "games_hub", "wenyan", "modern_china",
+        "hsk_index", "exam_index", "games_hub", "wenyan", "modern_china", "ai_chat",
         "vocab", "practice", "games", "exam", "progress",
         "soon_ai", "soon_club"
       ];
@@ -7174,6 +7345,7 @@
       if (tabName === "hsk_index") renderHskIndexGrid();
       if (tabName === "wenyan") initWenyanModule();
       if (tabName === "modern_china" && typeof window.renderModernChinaView === "function") window.renderModernChinaView();
+      if (tabName === "ai_chat" && typeof window.initAiChineseChat === "function") window.initAiChineseChat();
       if (tabName === "exam_index") renderExamIndexGrid();
       if (tabName === "vocab") renderVocabPage();
       if (tabName === "practice") {
@@ -17588,5 +17760,482 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       }
     });
     </script>
-    </body>
+    
+  <style>
+    .yg-ai-hidden { display: none !important; }
+    .yg-ai-mic-active {
+      background: #DC2626 !important;
+      color: #FFFFFF !important;
+      border-color: #991B1B !important;
+      animation: pulse 1.2s infinite;
+    }
+  </style>
+
+  <script>
+    (function () {
+      const AI_KEY_STORAGE = "yaoguang_ai_chat_gemini_key";
+      // Nếu bạn triển khai server/Netlify Function proxy để giấu API key, điền URL vào đây:
+      const AI_PROXY_ENDPOINT = "";
+
+      const ygAiState = {
+        initialized: false,
+        showPinyin: true,
+        showVi: true,
+        isLoading: false,
+        turns: 0,
+        history: [],
+        transcript: [],
+        targetWords: [],
+        usedTargetWords: new Set(),
+        recognition: null,
+        isRecording: false
+      };
+
+      function esc(str) { const a = String.fromCharCode(38); return String(str || "").replace(/&/g, a+"amp;").replace(/</g, a+"lt;").replace(/>/g, a+"gt;").replace(/"/g, a+"quot;").replace(/'/g, a+"#39;"); }
+
+      function aiSpeak(text, rate = 1) {
+        if (!text) return;
+        if (typeof window.speakChinese === "function") {
+          window.speakChinese(text, rate);
+        } else if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "zh-CN";
+          u.rate = rate;
+          window.speechSynthesis.speak(u);
+        }
+      }
+
+      function getActiveApiKey() {
+        const localKey = (localStorage.getItem(AI_KEY_STORAGE) || "").trim();
+        if (localKey) return localKey;
+        if (typeof userProgress !== "undefined" && userProgress && userProgress.geminiApiKey) {
+          return String(userProgress.geminiApiKey).trim();
+        }
+        return "";
+      }
+
+      function updateModeBadge() {
+        const badge = document.getElementById("yg-ai-mode-badge");
+        if (!badge) return;
+        const hasLive = Boolean(AI_PROXY_ENDPOINT || getActiveApiKey());
+        if (hasLive) {
+          badge.textContent = "🟢 AI Trực Tuyến (Gemini)";
+          badge.className = "px-2.5 py-0.5 rounded-full bg-emerald-500/30 border border-emerald-200 text-emerald-100 text-[11px] font-extrabold";
+        } else {
+          badge.textContent = "🟡 Chế độ Demo (Chưa gắn API Key)";
+          badge.className = "px-2.5 py-0.5 rounded-full bg-black/35 border border-amber-200/50 text-amber-100 text-[11px] font-bold";
+        }
+      }
+
+      window.toggleYgAiKeyPanel = function () {
+        const panel = document.getElementById("yg-ai-key-panel");
+        const input = document.getElementById("yg-ai-apikey-input");
+        if (!panel) return;
+        panel.classList.toggle("hidden");
+        if (!panel.classList.contains("hidden") && input) {
+          input.value = getActiveApiKey();
+          input.focus();
+        }
+      };
+
+      window.saveYgAiApiKey = function () {
+        const input = document.getElementById("yg-ai-apikey-input");
+        const val = (input ? input.value : "").trim();
+        localStorage.setItem(AI_KEY_STORAGE, val);
+        if (typeof userProgress !== "undefined" && userProgress) {
+          userProgress.geminiApiKey = val;
+          if (typeof saveProgress === "function") saveProgress();
+        }
+        updateModeBadge();
+        const panel = document.getElementById("yg-ai-key-panel");
+        if (panel) panel.classList.add("hidden");
+        if (typeof showToast === "function") {
+          showToast(val ? "✅ Đã kích hoạt AI Gemini cho hội thoại!" : "ℹ️ Đã chuyển về chế độ Demo.", "lantern");
+        }
+      };
+
+      window.toggleYgAiDisplay = function (type, checked) {
+        if (type === "pinyin") ygAiState.showPinyin = checked;
+        if (type === "vi") ygAiState.showVi = checked;
+        const box = document.getElementById("yg-ai-messages");
+        if (!box) return;
+        box.querySelectorAll(type === "pinyin" ? ".yg-ai-py" : ".yg-ai-vi").forEach((el) => {
+          el.classList.toggle("yg-ai-hidden", !checked);
+        });
+      };
+
+      window.refreshYgAiTargetWords = function () {
+        const level = (document.getElementById("yg-ai-level") || {}).value || "HSK 3";
+        const source = (typeof allVocab !== "undefined" && Array.isArray(allVocab)) ? allVocab : [];
+        let pool = source.filter((w) => w.level === level && w.primaryHanzi);
+        if (pool.length < 5) pool = source.filter((w) => w.primaryHanzi);
+
+        const shuffled = [...pool].sort(() => Math.random() - 0.5);
+        ygAiState.targetWords = shuffled.slice(0, 5);
+        ygAiState.usedTargetWords = new Set();
+        renderTargetWords();
+      };
+
+      function renderTargetWords() {
+        const wrap = document.getElementById("yg-ai-target-words");
+        if (!wrap) return;
+        if (ygAiState.targetWords.length === 0) {
+          wrap.innerHTML = '<span class="text-[11px] text-stone-400 italic">Đang tải từ vựng...</span>';
+          return;
+        }
+        wrap.innerHTML = ygAiState.targetWords.map((w) => {
+          const used = ygAiState.usedTargetWords.has(w.primaryHanzi);
+          return `
+            <button type="button" onclick="window.speakChinese ? speakChinese('${esc(w.primaryHanzi)}', 1) : null"
+              title="${esc(w.pinyin)} — ${esc(w.meaning)}"
+              class="px-2.5 py-1.5 rounded-xl border text-left transition ${
+                used
+                  ? "bg-emerald-100 border-emerald-500 text-emerald-900"
+                  : "bg-paperWarm/70 hover:bg-amber-100 border-bambooLine text-inkCharcoal"
+              }">
+              <div class="font-hanzi font-black text-sm leading-tight">${used ? "✓ " : ""}${esc(w.primaryHanzi)}</div>
+              <div class="text-[10px] font-semibold text-lanternDark">${esc(w.pinyin)}</div>
+            </button>
+          `;
+        }).join("");
+      }
+
+      function renderSuggestions(list) {
+        const wrap = document.getElementById("yg-ai-suggestions");
+        if (!wrap) return;
+        const items = (Array.isArray(list) && list.length > 0)
+          ? list
+          : ["你好！我们开始练习吧。", "请用简单一点的句子说。", "这句话怎么说更地道？"];
+        wrap.innerHTML = '<span class="text-[11px] font-extrabold text-stone-500 mr-1">💡 Gợi ý nói:</span>' +
+          items.map((txt) => `
+            <button type="button" onclick="sendYgAiMessage('${esc(txt)}')"
+              class="px-2.5 py-1 rounded-full bg-white hover:bg-emerald-50 border border-bambooLine hover:border-lanternRed text-xs font-semibold text-inkCharcoal transition">
+              ${esc(txt)}
+            </button>
+          `).join("");
+      }
+
+      function appendUserBubble(text, matchedWords) {
+        const box = document.getElementById("yg-ai-messages");
+        if (!box) return;
+        const div = document.createElement("div");
+        div.className = "flex justify-end animate-pop";
+        const badgeHtml = matchedWords.length > 0
+          ? `<div class="mt-1.5 flex flex-wrap justify-end gap-1">${matchedWords.map((w) => `<span class="px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[10px] font-black">✓ +10 XP: ${esc(w)}</span>`).join("")}</div>`
+          : "";
+        div.innerHTML = `
+          <div class="max-w-[85%] rounded-2xl rounded-br-sm bg-lanternRed text-white px-4 py-2.5 shadow-sm">
+            <div class="font-hanzi text-base font-bold leading-relaxed">${esc(text)}</div>
+            ${badgeHtml}
+          </div>
+        `;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function appendAiBubble(data) {
+        const box = document.getElementById("yg-ai-messages");
+        if (!box) return;
+        const div = document.createElement("div");
+        div.className = "flex justify-start animate-pop";
+        const hanzi = data.hanzi || "你好！";
+        const pinyin = data.pinyin || "";
+        const vi = data.vi || "";
+        const feedback = (data.feedback || "").trim();
+        const better = (data.better || "").trim();
+
+        div.innerHTML = `
+          <div class="max-w-[88%] rounded-2xl rounded-bl-sm bg-white border-2 border-bambooLine px-4 py-3 shadow-xs space-y-1.5">
+            <div class="font-hanzi text-base sm:text-lg font-bold text-inkCharcoal leading-relaxed">${esc(hanzi)}</div>
+            ${pinyin ? `<div class="yg-ai-py text-xs font-bold text-lanternDark ${ygAiState.showPinyin ? "" : "yg-ai-hidden"}">${esc(pinyin)}</div>` : ""}
+            ${vi ? `<div class="yg-ai-vi text-xs text-stone-600 pt-1 border-t border-dashed border-bambooLine ${ygAiState.showVi ? "" : "yg-ai-hidden"}">${esc(vi)}</div>` : ""}
+            ${(feedback || better) ? `
+              <div class="mt-2 p-2.5 rounded-xl bg-amber-50 border-l-4 border-imperialGold text-xs space-y-1">
+                ${feedback ? `<div class="text-amber-950"><b>💡 Góp ý:</b> ${esc(feedback)}</div>` : ""}
+                ${better ? `<div class="text-emerald-900"><b>✨ Cách nói tự nhiên hơn:</b> <span class="font-hanzi font-bold">${esc(better)}</span></div>` : ""}
+              </div>
+            ` : ""}
+            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+              <button type="button" class="yg-ai-btn-norm px-2.5 py-1 rounded-lg bg-paperWarm hover:bg-amber-100 border border-bambooLine text-[11px] font-bold text-inkCharcoal">🔊 Nghe</button>
+              <button type="button" class="yg-ai-btn-slow px-2.5 py-1 rounded-lg bg-paperWarm hover:bg-amber-100 border border-bambooLine text-[11px] font-bold text-inkCharcoal">🐢 Chậm</button>
+              <button type="button" class="yg-ai-btn-copy px-2.5 py-1 rounded-lg bg-paperWarm hover:bg-amber-100 border border-bambooLine text-[11px] font-bold text-stone-600">📋 Chép</button>
+            </div>
+          </div>
+        `;
+        div.querySelector(".yg-ai-btn-norm").addEventListener("click", () => aiSpeak(hanzi, 1));
+        div.querySelector(".yg-ai-btn-slow").addEventListener("click", () => aiSpeak(hanzi, 0.7));
+        div.querySelector(".yg-ai-btn-copy").addEventListener("click", () => {
+          navigator.clipboard?.writeText(hanzi);
+          if (typeof showToast === "function") showToast("📋 Đã sao chép câu tiếng Trung!", "dark");
+        });
+
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function showTypingIndicator() {
+        const box = document.getElementById("yg-ai-messages");
+        if (!box) return;
+        const div = document.createElement("div");
+        div.id = "yg-ai-typing";
+        div.className = "flex justify-start";
+        div.innerHTML = `<div class="px-4 py-2.5 rounded-2xl bg-paperWarm border border-bambooLine text-xs font-bold text-lanternDark animate-pulse">🤖 AI đang soạn câu trả lời tiếng Trung...</div>`;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function removeTypingIndicator() {
+        const el = document.getElementById("yg-ai-typing");
+        if (el) el.remove();
+      }
+
+      function buildSystemPrompt() {
+        const level = (document.getElementById("yg-ai-level") || {}).value || "HSK 3";
+        const topic = (document.getElementById("yg-ai-topic") || {}).value || "Giao tiếp hằng ngày";
+        const persona = (document.getElementById("yg-ai-persona") || {}).value || "tutor";
+        const targets = ygAiState.targetWords.map((w) => w.primaryHanzi).join("、");
+
+        const personaGuide = persona === "examiner"
+          ? "Đóng vai giám khảo HSKK: chấm ngắn gọn mức độ đạt yêu cầu (ví dụ 8.5/10), chỉ rõ lỗi dùng từ/ngữ pháp rồi đặt câu hỏi nối tiếp."
+          : persona === "native"
+            ? "Đóng vai người bạn Trung Quốc bản xứ: trò chuyện tự nhiên, thân mật, ưu tiên khẩu ngữ thực tế."
+            : "Đóng vai gia sư tiếng Trung tận tâm cho người Việt: khích lệ, sửa lỗi rõ ràng bằng tiếng Việt.";
+
+        return [
+          `Bạn là đối tác luyện hội thoại tiếng Trung chuẩn New HSK.`,
+          `Cấp độ mục tiêu: ${level}. Chủ đề: ${topic}.`,
+          `Phong cách: ${personaGuide}`,
+          targets ? `Từ vựng mục tiêu khuyến khích học viên dùng: ${targets}.` : "",
+          `Yêu cầu phản hồi:`,
+          `1. Trả lời bằng chữ Hán giản thể tự nhiên, độ khó từ vựng & cấu trúc câu PHÙ HỢP ĐÚNG cấp độ ${level}. Kết thúc bằng 1 câu hỏi mở để học viên trả lời tiếp.`,
+          `2. Nếu câu của học viên có lỗi sai ngữ pháp/dùng từ, giải thích ngắn gọn bằng tiếng Việt trong "feedback" và gợi ý câu chuẩn hơn trong "better" (chữ Hán). Nếu câu đã tốt thì khen ngắn hoặc để trống.`,
+          `3. Cung cấp 2 đến 3 câu trả lời gợi ý bằng tiếng Trung (phù hợp cấp độ ${level}) trong mảng "suggestions" để học viên tham khảo nếu bí ý.`,
+          `4. CHỈ trả về JSON hợp lệ đúng cấu trúc: {"hanzi":"...","pinyin":"...","vi":"...","feedback":"...","better":"...","suggestions":["...","..."]}`
+        ].filter(Boolean).join("\n");
+      }
+
+      async function requestAiReply(userText) {
+        const apiKey = getActiveApiKey();
+        const level = (document.getElementById("yg-ai-level") || {}).value || "HSK 3";
+
+        if (!AI_PROXY_ENDPOINT && !apiKey) {
+          await new Promise((r) => setTimeout(r, 450));
+          const hasZh = /[\u4e00-\u9fff]/.test(userText);
+          return {
+            hanzi: hasZh
+              ? `你说得很好！我明白了你的意思：“${userText}”。顺便问一下，你平时怎么练习${level}口语呢？`
+              : `欢迎你用中文和我聊天！你可以试着用中文把刚才的话说一遍吗？`,
+            pinyin: hasZh
+              ? `Nǐ shuō de hěn hǎo! Wǒ míngbai le nǐ de yìsi. Shùnbiàn wèn yíxià, nǐ píngshí zěnme liànxí ${level} kǒuyǔ ne?`
+              : `Huānyíng nǐ yòng Zhōngwén hé wǒ liáotiān! Nǐ kěyǐ shìzhe yòng Zhōngwén bǎ gāngcái de huà shuō yí biàn ma?`,
+            vi: hasZh
+              ? `Bạn nói hay lắm! Mình hiểu ý bạn rồi. Nhân tiện cho mình hỏi bình thường bạn luyện nói ${level} thế nào? (Đang ở chế độ Demo — bấm "⚙️ Cấu hình API Key" để chat AI thật.)`
+              : `Chào mừng bạn trò chuyện tiếng Trung cùng mình! Bạn thử nói lại câu vừa rồi bằng tiếng Trung nhé? (Đang ở chế độ Demo.)`,
+            feedback: hasZh
+              ? "Đang chạy chế độ Demo ngoại tuyến. Nhập Gemini API Key miễn phí để AI sửa ngữ pháp chuyên sâu và hội thoại tự do theo mọi chủ đề."
+              : "Hãy thử gõ chữ Hán hoặc bấm nút Micro 🎙️ để nói tiếng Trung nhé!",
+            better: "",
+            suggestions: ["我每天都会练习说中文。", "我觉得听力和口语最重要。", "你可以给我一个新话题吗？"]
+          };
+        }
+
+        const url = AI_PROXY_ENDPOINT
+          ? AI_PROXY_ENDPOINT
+          : `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+        const payload = {
+          system_instruction: { parts: [{ text: buildSystemPrompt() }] },
+          contents: [
+            ...ygAiState.history.slice(-12),
+            { role: "user", parts: [{ text: userText }] }
+          ],
+          generationConfig: {
+            temperature: 0.7,
+            responseMimeType: "application/json"
+          }
+        };
+
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const raw = json?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const cleaned = raw.replace(/^```json\s*|\s*```$/g, "").trim();
+        try {
+          return JSON.parse(cleaned);
+        } catch (_) {
+          return {
+            hanzi: cleaned || "抱歉，请再说一遍。",
+            pinyin: "",
+            vi: "",
+            feedback: "",
+            better: "",
+            suggestions: ["好的，我明白了。", "请再说一次。"]
+          };
+        }
+      }
+
+      window.sendYgAiMessage = async function (presetText) {
+        const input = document.getElementById("yg-ai-input");
+        const sendBtn = document.getElementById("yg-ai-send-btn");
+        const text = (typeof presetText === "string" ? presetText : (input ? input.value : "")).trim();
+        if (!text || ygAiState.isLoading) return;
+
+        ygAiState.isLoading = true;
+        if (sendBtn) sendBtn.disabled = true;
+        if (input && typeof presetText !== "string") input.value = "";
+
+        // Kiểm tra vận dụng từ mục tiêu
+        const newlyMatched = [];
+        ygAiState.targetWords.forEach((w) => {
+          if (w.primaryHanzi && text.includes(w.primaryHanzi) && !ygAiState.usedTargetWords.has(w.primaryHanzi)) {
+            ygAiState.usedTargetWords.add(w.primaryHanzi);
+            newlyMatched.push(w.primaryHanzi);
+          }
+        });
+        if (newlyMatched.length > 0) {
+          renderTargetWords();
+          if (typeof addXP === "function") addXP(newlyMatched.length * 10, `Vận dụng từ mục tiêu: ${newlyMatched.join(", ")}`);
+        } else if (typeof addXP === "function") {
+          addXP(5, "Luyện hội thoại AI");
+        }
+
+        ygAiState.turns += 1;
+        const turnEl = document.getElementById("yg-ai-turn-count");
+        if (turnEl) turnEl.textContent = `${ygAiState.turns} lượt nói`;
+
+        appendUserBubble(text, newlyMatched);
+        ygAiState.transcript.push(`Bạn: ${text}`);
+        showTypingIndicator();
+
+        try {
+          const reply = await requestAiReply(text);
+          removeTypingIndicator();
+          ygAiState.history.push(
+            { role: "user", parts: [{ text }] },
+            { role: "model", parts: [{ text: JSON.stringify(reply) }] }
+          );
+          ygAiState.transcript.push(`AI: ${reply.hanzi || ""}`);
+          appendAiBubble(reply);
+          renderSuggestions(reply.suggestions);
+          const autoSpeak = document.getElementById("yg-ai-opt-autospeak");
+          if (autoSpeak && autoSpeak.checked && reply.hanzi) {
+            aiSpeak(reply.hanzi, 0.95);
+          }
+        } catch (err) {
+          removeTypingIndicator();
+          appendAiBubble({
+            hanzi: "抱歉，网络或接口暂时出现了问题。",
+            pinyin: "Bàoqiàn, wǎngluò huò jiēkǒu zànshí chūxiàn le wèntí.",
+            vi: `Không kết nối được AI (${err.message}). Hãy kiểm tra lại Gemini API Key hoặc kết nối mạng.`,
+            feedback: ""
+          });
+        } finally {
+          ygAiState.isLoading = false;
+          if (sendBtn) sendBtn.disabled = false;
+          if (input) input.focus();
+        }
+      };
+
+      window.resetYgAiConversation = function () {
+        const level = (document.getElementById("yg-ai-level") || {}).value || "HSK 3";
+        const topicFull = (document.getElementById("yg-ai-topic") || {}).value || "Giao tiếp hằng ngày";
+        const topicShort = topicFull.split("(")[0].trim();
+
+        ygAiState.history = [];
+        ygAiState.transcript = [];
+        ygAiState.turns = 0;
+
+        const headerInfo = document.getElementById("yg-ai-chat-header-info");
+        if (headerInfo) headerInfo.textContent = `${level} • ${topicShort}`;
+        const turnEl = document.getElementById("yg-ai-turn-count");
+        if (turnEl) turnEl.textContent = "0 lượt nói";
+
+        const box = document.getElementById("yg-ai-messages");
+        if (box) box.innerHTML = "";
+
+        refreshYgAiTargetWords();
+        updateModeBadge();
+
+        const greeting = {
+          hanzi: `你好！我是你的 ${level} 中文AI陪练。今天我们围绕“${topicShort}”聊一聊吧！你先介绍一下自己或者说说你的想法吧？`,
+          pinyin: `Nǐ hǎo! Wǒ shì nǐ de ${level} Zhōngwén AI péiliàn. Jīntiān wǒmen wéirào zhège huàtí liáo yì liáo ba! Nǐ xiān jièshào yíxià zìjǐ huòzhě shuōshuo nǐ de xiǎngfǎ ba?`,
+          vi: `Xin chào! Mình là bạn luyện nói AI cấp độ ${level} của bạn. Hôm nay chúng ta cùng trò chuyện về chủ đề "${topicShort}" nhé! Bạn hãy giới thiệu qua về bản thân hoặc chia sẻ suy nghĩ của bạn trước nào?`,
+          feedback: ""
+        };
+        ygAiState.transcript.push(`AI: ${greeting.hanzi}`);
+        appendAiBubble(greeting);
+        renderSuggestions([
+          "你好！我叫……，我正在学中文。",
+          "好啊，我们开始这个话题吧！",
+          "请先问我一个简单的问题吧。"
+        ]);
+      };
+
+      window.onYgAiConfigChange = function () {
+        resetYgAiConversation();
+      };
+
+      window.copyYgAiTranscript = function () {
+        const text = ygAiState.transcript.join("\n");
+        if (!text) return;
+        navigator.clipboard?.writeText(text);
+        if (typeof showToast === "function") showToast("📋 Đã sao chép toàn bộ đoạn hội thoại!", "lantern");
+      };
+
+      window.toggleYgAiSpeechInput = function () {
+        const btn = document.getElementById("yg-ai-mic-btn");
+        const input = document.getElementById("yg-ai-input");
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRec) {
+          if (typeof showToast === "function") showToast("⚠️ Trình duyệt này chưa hỗ trợ nhận diện giọng nói (hãy dùng Chrome/Edge/Safari mới).", "gold");
+          return;
+        }
+        if (ygAiState.isRecording && ygAiState.recognition) {
+          ygAiState.recognition.stop();
+          return;
+        }
+        const rec = new SpeechRec();
+        rec.lang = "zh-CN";
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        rec.onstart = () => {
+          ygAiState.isRecording = true;
+          if (btn) btn.classList.add("yg-ai-mic-active");
+          if (typeof showToast === "function") showToast("🎙️ Đang nghe tiếng Trung...", "dark");
+        };
+        rec.onend = () => {
+          ygAiState.isRecording = false;
+          if (btn) btn.classList.remove("yg-ai-mic-active");
+        };
+        rec.onerror = () => {
+          ygAiState.isRecording = false;
+          if (btn) btn.classList.remove("yg-ai-mic-active");
+        };
+        rec.onresult = (ev) => {
+          const spoken = ev.results?.[0]?.[0]?.transcript || "";
+          if (spoken) {
+            if (input) input.value = spoken;
+            sendYgAiMessage(spoken);
+          }
+        };
+        ygAiState.recognition = rec;
+        try { rec.start(); } catch (_) {}
+      };
+
+      window.initAiChineseChat = function () {
+        updateModeBadge();
+        if (!ygAiState.initialized) {
+          ygAiState.initialized = true;
+          resetYgAiConversation();
+        }
+      };
+    })();
+  </script>
+
+</body>
 </html>
