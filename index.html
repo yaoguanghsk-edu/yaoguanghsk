@@ -4613,7 +4613,7 @@
 
       try {
         const prompt = `Tạo 1 câu ví dụ tiếng Trung tự nhiên, chuẩn xác ở trình độ ${item.level} có chứa từ "${item.primaryHanzi}" (${item.pinyin} - nghĩa: ${item.meaning}). Trả về đúng định dạng JSON: {"example":"câu tiếng Trung","examplePinyin":"phiên âm","exampleMeaning":"dịch nghĩa tiếng Việt"}`;
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -17815,11 +17815,29 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         return "";
       }
 
+      function getServerProxyUrl() {
+        if (AI_PROXY_ENDPOINT) return AI_PROXY_ENDPOINT;
+        if (typeof serverWebAppUrl !== "undefined" && serverWebAppUrl) return String(serverWebAppUrl).trim();
+        const inp = document.getElementById("admin-server-url");
+        if (inp && inp.value && inp.value.trim()) return inp.value.trim();
+        return "";
+      }
+
       function updateModeBadge() {
         const badge = document.getElementById("yg-ai-mode-badge");
+        const keyBtn = document.querySelector('#view-ai_chat button[onclick="toggleYgAiKeyPanel()"]');
+        const serverUrl = getServerProxyUrl();
+        const hasKey = Boolean(getActiveApiKey());
+        const isAdmin = typeof isCurrentUserAdmin === "function" ? isCurrentUserAdmin() : true;
+
+        if (keyBtn) {
+          keyBtn.classList.toggle("hidden", Boolean(serverUrl) && !isAdmin);
+        }
         if (!badge) return;
-        const hasLive = Boolean(AI_PROXY_ENDPOINT || getActiveApiKey());
-        if (hasLive) {
+        if (serverUrl) {
+          badge.textContent = "🟢 AI Trực Tuyến (Server lớp học)";
+          badge.className = "px-2.5 py-0.5 rounded-full bg-emerald-500/30 border border-emerald-200 text-emerald-100 text-[11px] font-extrabold";
+        } else if (hasKey) {
           badge.textContent = "🟢 AI Trực Tuyến (Gemini)";
           badge.className = "px-2.5 py-0.5 rounded-full bg-emerald-500/30 border border-emerald-200 text-emerald-100 text-[11px] font-extrabold";
         } else {
@@ -18016,34 +18034,54 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       }
 
       async function requestAiReply(userText) {
+        const serverUrl = getServerProxyUrl();
         const apiKey = getActiveApiKey();
         const level = (document.getElementById("yg-ai-level") || {}).value || "HSK 3";
+        let serverErr = "";
 
-        if (!AI_PROXY_ENDPOINT && !apiKey) {
+        if (serverUrl) {
+          try {
+            const res = await fetch(serverUrl, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({
+                action: "ai_chat",
+                systemPrompt: buildSystemPrompt(),
+                history: ygAiState.history.slice(-12),
+                message: userText
+              })
+            });
+            if (!res.ok) throw new Error("Server HTTP " + res.status);
+            const data = await res.json();
+            if (data && data.ok && data.reply) return data.reply;
+            serverErr = (data && data.error) ? data.error : "Server chua cap nhat action ai_chat";
+            if (!apiKey) throw new Error(serverErr);
+          } catch (err) {
+            serverErr = err.message || String(err);
+            if (!apiKey) throw err;
+          }
+        }
+
+        if (!apiKey) {
           await new Promise((r) => setTimeout(r, 450));
           const hasZh = /[\u4e00-\u9fff]/.test(userText);
           return {
             hanzi: hasZh
-              ? `你说得很好！我明白了你的意思：“${userText}”。顺便问一下，你平时怎么练习${level}口语呢？`
-              : `欢迎你用中文和我聊天！你可以试着用中文把刚才的话说一遍吗？`,
+              ? "你说得很好！我明白了你的意思：“" + userText + "”。顺便问一下，你平时怎么练习" + level + "口语呢？"
+              : "欢迎你用中文和我聊天！你可以试着用中文把刚才的话说一遍吗？",
             pinyin: hasZh
-              ? `Nǐ shuō de hěn hǎo! Wǒ míngbai le nǐ de yìsi. Shùnbiàn wèn yíxià, nǐ píngshí zěnme liànxí ${level} kǒuyǔ ne?`
-              : `Huānyíng nǐ yòng Zhōngwén hé wǒ liáotiān! Nǐ kěyǐ shìzhe yòng Zhōngwén bǎ gāngcái de huà shuō yí biàn ma?`,
+              ? "Nǐ shuō de hěn hǎo! Wǒ míngbai le nǐ de yìsi. Shùnbiàn wèn yíxià, nǐ píngshí zěnme liànxí " + level + " kǒuyǔ ne?"
+              : "Huānyíng nǐ yòng Zhōngwén hé wǒ liáotiān! Nǐ kěyǐ shìzhe yòng Zhōngwén bǎ gāngcái de huà shuō yí biàn ma?",
             vi: hasZh
-              ? `Bạn nói hay lắm! Mình hiểu ý bạn rồi. Nhân tiện cho mình hỏi bình thường bạn luyện nói ${level} thế nào? (Đang ở chế độ Demo — bấm "⚙️ Cấu hình API Key" để chat AI thật.)`
-              : `Chào mừng bạn trò chuyện tiếng Trung cùng mình! Bạn thử nói lại câu vừa rồi bằng tiếng Trung nhé? (Đang ở chế độ Demo.)`,
-            feedback: hasZh
-              ? "Đang chạy chế độ Demo ngoại tuyến. Nhập Gemini API Key miễn phí để AI sửa ngữ pháp chuyên sâu và hội thoại tự do theo mọi chủ đề."
-              : "Hãy thử gõ chữ Hán hoặc bấm nút Micro 🎙️ để nói tiếng Trung nhé!",
+              ? "Bạn nói hay lắm! Mình hiểu ý bạn rồi. Bình thường bạn luyện nói " + level + " thế nào? (Đang ở chế độ Demo.)"
+              : "Chào mừng bạn trò chuyện tiếng Trung cùng mình! Bạn thử nói lại bằng tiếng Trung nhé? (Đang ở chế độ Demo.)",
+            feedback: "Đang ở chế độ Demo. Hãy kết nối Server Google Apps Script hoặc nhập Gemini API Key.",
             better: "",
             suggestions: ["我每天都会练习说中文。", "我觉得听力和口语最重要。", "你可以给我一个新话题吗？"]
           };
         }
 
-        const url = AI_PROXY_ENDPOINT
-          ? AI_PROXY_ENDPOINT
-          : `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-
+        const models = ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash"];
         const payload = {
           system_instruction: { parts: [{ text: buildSystemPrompt() }] },
           contents: [
@@ -18056,27 +18094,42 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           }
         };
 
-        const res = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = await res.json();
-        const raw = json?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-        const cleaned = raw.replace(/^```json\s*|\s*```$/g, "").trim();
-        try {
-          return JSON.parse(cleaned);
-        } catch (_) {
-          return {
-            hanzi: cleaned || "抱歉，请再说一遍。",
-            pinyin: "",
-            vi: "",
-            feedback: "",
-            better: "",
-            suggestions: ["好的，我明白了。", "请再说一次。"]
-          };
+        let lastErr = serverErr || "Khong goi duoc Gemini API";
+        for (let i = 0; i < models.length; i++) {
+          const model = models[i];
+          const url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(apiKey);
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            const json = await res.json();
+            const raw = (json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts && json.candidates[0].content.parts[0].text) || "";
+            const fence = String.fromCharCode(96).repeat(3);
+            const cleaned = raw.split(fence + "json").join("").split(fence).join("").trim();
+            try {
+              return JSON.parse(cleaned);
+            } catch (_) {
+              return {
+                hanzi: cleaned || "抱歉，请再说一遍。",
+                pinyin: "",
+                vi: "",
+                feedback: "",
+                better: "",
+                suggestions: ["好的，我明白了。", "请再说一次。"]
+              };
+            }
+          }
+          let errDetail = "";
+          try {
+            const errJson = await res.json();
+            errDetail = (errJson && errJson.error && errJson.error.message) ? errJson.error.message : "";
+          } catch (_) {}
+          lastErr = model + " HTTP " + res.status + (errDetail ? " - " + errDetail : "");
+          if (res.status !== 404 && res.status !== 429) break;
         }
+        throw new Error(lastErr);
       }
 
       window.sendYgAiMessage = async function (presetText) {
