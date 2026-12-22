@@ -575,6 +575,21 @@
     }
     #game-stage-wrapper[data-game="dragon"] #dg-options button { border-radius: 16px; box-shadow: 0 4px 0 #b45309; transition: transform .12s ease; }
     #game-stage-wrapper[data-game="dragon"] #dg-options button:hover { transform: translateY(-2px); }
+
+    /* ---- Chạy Mực: thanh nhiệm vụ rõ chữ ---- */
+    #game-stage-wrapper[data-game="inkrun"] #game-stage-body > div:nth-child(2) {
+      background: linear-gradient(180deg, #7f1d1d, #4c0519) !important;
+      border-bottom: 3px solid #fbbf24 !important; padding-top: .55rem; padding-bottom: .55rem;
+    }
+    #game-stage-wrapper[data-game="inkrun"] #fdr-target-clue {
+      font-size: clamp(18px, 2.8vw, 26px); font-weight: 900; color: #fde68a; text-shadow: 0 2px 0 rgba(0, 0, 0, .45);
+    }
+    #game-stage-wrapper[data-game="inkrun"] #fdr-mode-badge { font-size: 12px; padding: 3px 10px; }
+    #game-stage-wrapper[data-game="inkrun"] #fdr-target-pos { color: #fecdd3; font-size: 12px; }
+    #game-stage-wrapper[data-game="inkrun"] #game-stage-body > div:last-child.bg-paperWarm {
+      background: linear-gradient(180deg, #2a1410, #1c0f06) !important; border-top: 3px solid #3b1b05 !important;
+    }
+    #game-stage-wrapper[data-game="inkrun"] #game-stage-body > div:last-child.bg-paperWarm .text-stone-600 { color: #fde68a !important; }
     @media (prefers-reduced-motion: reduce) {
       #game-stage-wrapper[data-game="mole"] #game-stage-body > div:nth-child(2)::after,
       #game-stage-wrapper[data-game="lantern"] #lantern-row button > div:nth-child(2),
@@ -11131,6 +11146,16 @@
         return wordDeck.pop() || baseSource[0];
       }
 
+      // Từ chạy nhầm sẽ được đưa lại vào hàng đợi để quay lại sau ~3 câu
+      let questionNo = 0;
+      let retryList = [];
+      function requeueWord(w) {
+        if (!w || retryList.some(r => r.word.id === w.id)) return;
+        retryList.push({ word: w, due: questionNo + 3 });   // quay lại làm CÂU HỎI CHÍNH sau 2 câu khác
+      }
+
+      let wrongStreak = 0;      // số lần chạy nhầm liên tiếp (đủ 3 -> câu điền từ)
+      let swapPending = null;
       let score = 0;
       let combo = 0;
       let distance = 0;
@@ -11153,7 +11178,10 @@
         if (targetWord) exclude.add(targetWord.id);
         if (distractorWord) exclude.add(distractorWord.id);
 
-        targetWord = drawUniqueWord(exclude);
+        questionNo++;
+        const dueIdx = retryList.findIndex(r => r.due <= questionNo && !exclude.has(r.word.id));
+        if (dueIdx >= 0) targetWord = retryList.splice(dueIdx, 1)[0].word;
+        else targetWord = drawUniqueWord(exclude);
         exclude.add(targetWord.id);
         distractorWord = drawUniqueWord(exclude);
         targetSpawnedForCurrentWord = false;
@@ -11206,6 +11234,7 @@
             <span id="fdr-mode-badge" class="px-2 py-0.5 rounded bg-amber-400 text-inkCharcoal font-black text-[11px]">🏮 TÌM CHỮ HÁN</span>
             <span class="text-xs sm:text-sm font-extrabold text-white" id="fdr-target-clue">Đang tải từ...</span>
             <span class="text-[11px] text-amber-200" id="fdr-target-pos"></span>
+            <span id="fdr-wrong-pips" class="px-2 py-0.5 rounded-full bg-black/30 text-[11px] font-black text-amber-100" title="Chạy nhầm liên tiếp (đủ 3 lần sẽ có câu điền từ)"></span>
           </div>
           <div class="flex items-center gap-1.5">
             <button id="fdr-skip-word" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold">
@@ -11223,9 +11252,9 @@
               <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lanternRed text-white text-xs font-black">
                 <span>🥁 GÕ NHỊP HỒI SINH</span>
               </div>
-              <p class="text-xs text-stone-700">Chọn đúng chữ Hán tương ứng với nghĩa bên dưới để chạy tiếp qua hội làng!</p>
+              <p id="fdr-revive-help" class="text-xs text-stone-700">Chọn đúng chữ Hán tương ứng với nghĩa bên dưới để chạy tiếp qua hội làng!</p>
               <div class="bg-paperWarm p-3 rounded-xl border border-bambooLine">
-                <div class="text-[11px] font-bold text-goldDark uppercase">Nghĩa tiếng Việt</div>
+                <div id="fdr-revive-label" class="text-[11px] font-bold text-goldDark uppercase">Nghĩa tiếng Việt</div>
                 <div id="fdr-revive-meaning" class="text-base sm:text-lg font-black text-inkCharcoal mt-1">—</div>
               </div>
               <div id="fdr-revive-options" class="grid grid-cols-2 gap-2"></div>
@@ -11296,6 +11325,7 @@
       window.addEventListener("keydown", unlockAudioOnFirstGesture);
 
       pickNewTargetWord();
+      updateWrongPips();
 
       let currentLane = 1;
       let visualLaneX = 0;
@@ -11309,13 +11339,13 @@
       };
 
       // Nhịp chạy vừa đủ để học sinh nhìn rõ chữ Hán nhưng càng xa càng nhiều thử thách đa dạng
-      let scrollSpeed = 2.75;
+      let scrollSpeed = 1.75;
       let obstacles = [];
       let tokens = [];
       let bursts = [];
       let floatingTexts = [];
       let tileScroll = 0;
-      let spawnCooldown = 50;
+      let spawnCooldown = 90;
 
       function getRoadGeometry() {
         const w = canvas.width;
@@ -11553,37 +11583,59 @@
         floatingTexts.push({ x, y, text, color, alpha: 1, vy: -0.9 });
       }
 
-      function openReviveQuiz() {
-        isPausedForQuiz = true;
-        const qWord = targetWord || drawUniqueWord();
-        const ex = new Set([qWord.id]);
-        const d1 = drawUniqueWord(ex); ex.add(d1.id);
-        const d2 = drawUniqueWord(ex); ex.add(d2.id);
-        const d3 = drawUniqueWord(ex);
-        const options = shuffleArray([qWord, d1, d2, d3]);
+      function updateWrongPips() {
+        const el = document.getElementById("fdr-wrong-pips");
+        if (!el) return;
+        el.textContent = `Sai: ${"●".repeat(Math.min(3, wrongStreak))}${"○".repeat(Math.max(0, 3 - wrongStreak))}`;
+        el.style.color = wrongStreak >= 2 ? "#FCA5A5" : "#FEF3C7";
+      }
 
-        document.getElementById("fdr-revive-meaning").textContent = `${qWord.meaning} (${qWord.pinyin})`;
+      function openReviveQuiz(kind, quizWord) {
+        isPausedForQuiz = true;
+        const qWord = quizWord || targetWord || drawUniqueWord();
+        const ex = new Set([qWord.id]);
+        const ds = [];
+        for (let i = 0; i < 3; i++) { const d = drawUniqueWord(ex); ex.add(d.id); ds.push(d); }
+        const options = shuffleArray([qWord, ...ds]);
+
+        const sent = qWord.example || "";
+        const canBlank = !!(sent && qWord.primaryHanzi && sent.includes(qWord.primaryHanzi));
+        const labelEl = document.getElementById("fdr-revive-label");
+        const metaEl = document.getElementById("fdr-revive-meaning");
+        const helpEl = document.getElementById("fdr-revive-help");
+        if (helpEl) helpEl.textContent = kind === "wrong3"
+          ? "Bạn đã chạy nhầm 3 lần liên tiếp! Điền đúng từ vào câu để được chạy tiếp."
+          : "Hết mạng! Điền đúng từ vào câu để chạy tiếp qua hội làng.";
+        if (canBlank) {
+          if (labelEl) labelEl.textContent = "Điền từ vào chỗ trống";
+          metaEl.innerHTML = `<div class="font-hanzi text-lg sm:text-xl font-black leading-relaxed">${escapeHtml(sent.replace(qWord.primaryHanzi, "［　　］"))}</div><div class="text-xs font-semibold text-stone-600 mt-1">${escapeHtml(qWord.exampleMeaning || qWord.meaning)}</div>`;
+        } else {
+          if (labelEl) labelEl.textContent = "Nghĩa tiếng Việt";
+          metaEl.textContent = `${qWord.meaning} (${qWord.pinyin})`;
+        }
+
         const box = document.getElementById("fdr-revive-options");
         box.innerHTML = options.map(opt => `
           <button data-ok="${opt.id === qWord.id}"
-            class="p-3 rounded-xl bg-white hover:bg-amber-50 border-2 border-bambooLine hover:border-lanternRed font-hanzi text-xl font-black text-inkCharcoal transition">
-            ${escapeHtml(opt.primaryHanzi)}
-          </button>
+            class="p-3 rounded-xl bg-white hover:bg-amber-50 border-2 border-bambooLine hover:border-lanternRed font-hanzi text-xl font-black text-inkCharcoal transition">${escapeHtml(opt.primaryHanzi)}</button>
         `).join("");
 
         box.querySelectorAll("button").forEach(btn => {
           btn.onclick = () => {
             if (btn.dataset.ok === "true") {
               isPausedForQuiz = false;
-              lives = 2;
+              lives = Math.max(lives, 2);
               shieldTimer = 200;
               obstacles = [];
               tokens = [];
+              wrongStreak = 0;
+              updateWrongPips();
               document.getElementById("fdr-revive-modal").classList.add("hidden");
               const sb = document.getElementById("fdr-shield-badge");
               if (sb) sb.classList.remove("hidden");
+              updateGameHUD(score, combo, "❤️".repeat(Math.max(0, lives)));
               addXP(10, "Gõ nhịp hồi sinh Hội Làng");
-              showToast("🥁 Hồi sinh tiếp tục rẽ làn hội làng!", "lantern");
+              showToast("🥁 Đúng rồi! Tiếp tục rẽ làn hội làng!", "lantern");
               pickNewTargetWord();
             } else {
               recordWordMistake(qWord.id);
@@ -11608,43 +11660,57 @@
         document.getElementById("fdr-gameover-overlay").classList.remove("hidden");
       }
 
+      const embers = Array.from({ length: 26 }, () => ({ x: Math.random(), y: Math.random(), s: 0.25 + Math.random() * 0.6, ph: Math.random() * 6 }));
+
       function drawFestivalTempleGround(geo) {
         const { w, h, roadLeft, roadW, laneW } = geo;
-        ctx.fillStyle = "#1E3A2F";
-        ctx.fillRect(0, 0, roadLeft, h);
-        ctx.fillRect(roadLeft + roadW, 0, w - (roadLeft + roadW), h);
+        tileScroll = (tileScroll + scrollSpeed) % 120;
 
-        tileScroll = (tileScroll + scrollSpeed) % 64;
-        for (let ly = -64 + tileScroll; ly < h + 64; ly += 64) {
-          ctx.fillStyle = "#DC2626";
-          ctx.fillRect(roadLeft - 18, Math.round(ly), 10, 12);
-          ctx.fillStyle = "#FACC15";
-          ctx.fillRect(roadLeft - 15, Math.round(ly) + 12, 4, 4);
+        const sky = ctx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, "#1b1033"); sky.addColorStop(1, "#4a1d3f");
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
 
-          ctx.fillStyle = "#DC2626";
-          ctx.fillRect(roadLeft + roadW + 8, Math.round(ly), 10, 12);
-          ctx.fillStyle = "#FACC15";
-          ctx.fillRect(roadLeft + roadW + 11, Math.round(ly) + 12, 4, 4);
+        embers.forEach(e => {
+          e.y -= e.s * 0.0016; if (e.y < -0.02) { e.y = 1.02; e.x = Math.random(); }
+          ctx.globalAlpha = 0.25 + 0.55 * Math.abs(Math.sin(tickCount * 0.05 + e.ph));
+          ctx.fillStyle = "#FDE68A"; ctx.beginPath(); ctx.arc(e.x * w + Math.sin(tickCount * 0.02 + e.ph) * 5, e.y * h, 1.8, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+
+        for (let ly = -120 + tileScroll; ly < h + 120; ly += 120) {
+          [roadLeft - 46, roadLeft + roadW + 46].forEach(lx => {
+            const gl = ctx.createRadialGradient(lx, ly + 12, 2, lx, ly + 12, 48);
+            gl.addColorStop(0, "rgba(253,186,116,.55)"); gl.addColorStop(1, "rgba(253,186,116,0)");
+            ctx.fillStyle = gl; ctx.fillRect(lx - 48, ly - 36, 96, 96);
+            ctx.fillStyle = "#3b1b05"; ctx.fillRect(lx - 2, ly - 30, 4, 34);
+            ctx.fillStyle = "#facc15"; ctx.fillRect(lx - 8, ly - 4, 16, 4);
+            ctx.fillStyle = "#dc2626"; ctx.beginPath(); ctx.ellipse(lx, ly + 12, 13, 15, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "rgba(254,202,202,.45)"; ctx.beginPath(); ctx.ellipse(lx - 4, ly + 7, 4, 7, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#facc15"; ctx.fillRect(lx - 6, ly + 26, 12, 3); ctx.fillRect(lx - 1, ly + 29, 2, 8);
+          });
         }
 
-        ctx.fillStyle = "#F5E6C8";
-        ctx.fillRect(roadLeft, 0, roadW, h);
+        const rg = ctx.createLinearGradient(roadLeft, 0, roadLeft + roadW, 0);
+        rg.addColorStop(0, "#d9c08c"); rg.addColorStop(0.5, "#f3e3bb"); rg.addColorStop(1, "#d9c08c");
+        ctx.fillStyle = rg; ctx.fillRect(roadLeft, 0, roadW, h);
 
-        ctx.fillStyle = "rgba(180, 120, 40, 0.22)";
-        for (let gy = -32 + (tileScroll % 32); gy < h + 32; gy += 32) {
-          ctx.fillRect(roadLeft, Math.round(gy), roadW, 2);
-        }
+        const lx0 = roadLeft + laneW * currentLane;
+        const hl = ctx.createLinearGradient(lx0, 0, lx0 + laneW, 0);
+        hl.addColorStop(0, "rgba(255,255,255,0)"); hl.addColorStop(0.5, "rgba(255,255,255,.28)"); hl.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = hl; ctx.fillRect(lx0, 0, laneW, h);
 
-        ctx.fillStyle = "#D4A037";
-        ctx.fillRect(roadLeft - 4, 0, 4, h);
-        ctx.fillRect(roadLeft + roadW, 0, 4, h);
-
-        ctx.fillStyle = "rgba(200, 40, 40, 0.28)";
+        ctx.fillStyle = "rgba(120,80,30,.22)";
+        for (let gy = -60 + (tileScroll % 60); gy < h + 60; gy += 60) ctx.fillRect(roadLeft, Math.round(gy), roadW, 2);
+        ctx.fillStyle = "rgba(220,38,38,.5)";
         for (let i = 1; i <= 2; i++) {
           const lx = Math.round(roadLeft + laneW * i);
-          for (let dy = -24 + (tileScroll % 24); dy < h + 24; dy += 24) {
-            ctx.fillRect(lx - 1, Math.round(dy), 2, 12);
-          }
+          for (let dy = -24 + (tileScroll % 24); dy < h + 24; dy += 24) ctx.fillRect(lx - 1, Math.round(dy), 2, 12);
+        }
+
+        ctx.fillStyle = "#991b1b"; ctx.fillRect(roadLeft - 9, 0, 9, h); ctx.fillRect(roadLeft + roadW, 0, 9, h);
+        ctx.fillStyle = "#facc15"; ctx.fillRect(roadLeft - 3, 0, 3, h); ctx.fillRect(roadLeft + roadW, 0, 3, h);
+        for (let sy = -60 + (tileScroll % 60); sy < h + 60; sy += 60) {
+          ctx.beginPath(); ctx.arc(roadLeft - 6, sy, 2.5, 0, Math.PI * 2); ctx.arc(roadLeft + roadW + 6, sy, 2.5, 0, Math.PI * 2); ctx.fill();
         }
       }
 
@@ -11705,7 +11771,7 @@
 
         if (!gameOver && !isPausedForQuiz) {
           tickCount++;
-          scrollSpeed = Math.min(4.85, 2.75 + distance / 750);
+          scrollSpeed = Math.min(3.2, 1.75 + distance / 1000);
           distance += scrollSpeed * 0.14;
           score += Math.round(scrollSpeed * 0.25);
           bgm.setTempo(Math.round(102 + combo * 2.8));
@@ -11737,7 +11803,7 @@
           spawnCooldown--;
           if (spawnCooldown <= 0) {
             spawnTempleRow();
-            spawnCooldown = Math.max(42, Math.round(70 - (scrollSpeed - 2.75) * 8));
+            spawnCooldown = Math.max(60, Math.round(175 / scrollSpeed));
           }
 
           const hitYMin = geo.runnerY - 18;
@@ -11766,7 +11832,7 @@
                 } else {
                   lives--;
                   combo = 0;
-                  if (lives <= 0) openReviveQuiz();
+                  if (lives <= 0) openReviveQuiz("life");
                   else showToast(`💥 Va chướng ngại! Còn ${lives} mạng`, "lantern");
                 }
               }
@@ -11776,6 +11842,13 @@
 
           for (const tok of tokens) {
             tok.y += scrollSpeed;
+            if (tok.kind === "target_word" && !tok.collected && !tok.missed && tok.y > hitYMax + 34) {
+              tok.missed = true;
+              if (targetWord && tok.wordObj && tok.wordObj.id === targetWord.id) {
+                targetSpawnedForCurrentWord = false;
+                addFloatingText(geo.w / 2, geo.runnerY - 80, "↻ Chữ này sẽ quay lại", "#FDE68A");
+              }
+            }
             if (!tok.collected && tok.lane === currentLane && tok.y > hitYMin - 6 && tok.y < hitYMax + 6) {
               tok.collected = true;
               const tx = geo.getLaneCenterX(tok.lane);
@@ -11784,7 +11857,7 @@
                 score += 40;
                 const sb = document.getElementById("fdr-shield-badge");
                 if (sb) sb.classList.remove("hidden");
-                addFloatingText(tx, tok.y, "+40 🛡️ Hộ Thân", "#B45309");
+                addFloatingText(tx, tok.y, "+40 🛡️ Hộ Thân", "#FDE68A");
                 addBurst(tx, tok.y, "#FACC15");
               } else if (tok.kind === "target_word") {
                 combo++;
@@ -11792,17 +11865,33 @@
                 const pts = 50 + combo * 10;
                 score += pts;
                 addXP(6);
-                addFloatingText(tx, tok.y, `+${pts} ✓ ${tok.label}`, "#15803D");
+                wrongStreak = 0;
+                updateWrongPips();
+                addFloatingText(tx, tok.y, `+${pts} ✓ ${tok.label}`, "#86EFAC");
                 addBurst(tx, tok.y, "#22C55E");
                 const lc = document.getElementById("fdr-learned-cnt");
                 if (lc) lc.textContent = String(wordsLearnedCount);
                 pickNewTargetWord();
               } else {
                 combo = 0;
+                wrongStreak++;
                 if (targetWord) recordWordMistake(targetWord.id);
-                addFloatingText(tx, tok.y, `✗ Nhầm (${tok.label})`, "#C82828");
+                addFloatingText(tx, tok.y, wrongStreak >= 3 ? `✗ Nhầm (${tok.label}) • Điền từ!` : `✗ Nhầm (${tok.label}) • Đổi từ`, "#FCA5A5");
                 addBurst(tx, tok.y, "#EF4444");
+                updateWrongPips();
+                swapPending = { word: targetWord, quiz: wrongStreak >= 3 };
               }
+            }
+          }
+          if (swapPending) {
+            const sp = swapPending;
+            swapPending = null;
+            tokens = tokens.filter(t => t.kind === "shield");
+            if (sp.quiz) {
+              openReviveQuiz("wrong3", sp.word);
+            } else {
+              requeueWord(sp.word);
+              pickNewTargetWord();
             }
           }
           tokens = tokens.filter(t => t.y < geo.h + 50 && !t.collected);
@@ -11814,64 +11903,71 @@
 
         drawFestivalTempleGround(geo);
 
-        // Vẽ các thẻ chữ Hán trên làn đường
+        // Vẽ các thẻ chữ Hán trên làn đường (to, tương phản cao)
         for (const tok of tokens) {
           const tx = geo.getLaneCenterX(tok.lane);
           const ty = Math.round(tok.y);
           const isShield = tok.kind === "shield";
-          const boxW = Math.max(54, tok.label.length * 18 + 16);
-          const boxH = 34;
-
-          ctx.fillStyle = isShield ? "#FACC15" : "#FFFDF8";
-          ctx.strokeStyle = isShield ? "#8F1919" : "#C82828";
-          ctx.lineWidth = 2.5;
-          ctx.beginPath();
-          ctx.roundRect(tx - boxW / 2, ty - boxH / 2, boxW, boxH, 10);
-          ctx.fill();
-          ctx.stroke();
-
-          const fSize = tok.label.length >= 4 ? 14 : tok.label.length === 3 ? 16 : 18;
-          ctx.font = `900 ${fSize}px "Noto Serif SC", serif`;
-          ctx.fillStyle = "#241C18";
-          ctx.textAlign = "center";
-          ctx.fillText(tok.label, tx, ty + 6);
+          let fs = tok.label.length >= 4 ? 21 : tok.label.length === 3 ? 25 : 30;
+          ctx.font = `900 ${fs}px "Noto Serif SC", serif`;
+          let tw = ctx.measureText(tok.label).width;
+          const maxW = geo.laneW - 12;
+          if (tw + 26 > maxW) { fs = Math.max(14, Math.floor(fs * (maxW - 26) / tw)); ctx.font = `900 ${fs}px "Noto Serif SC", serif`; tw = ctx.measureText(tok.label).width; }
+          const boxW = Math.max(64, Math.min(maxW, tw + 28));
+          const boxH = fs + 24;
+          ctx.save();
+          ctx.strokeStyle = "#7c2d12"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(tx - boxW / 4, ty - boxH / 2 - 9); ctx.lineTo(tx - boxW / 4, ty - boxH / 2); ctx.moveTo(tx + boxW / 4, ty - boxH / 2 - 9); ctx.lineTo(tx + boxW / 4, ty - boxH / 2); ctx.stroke();
+          ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4;
+          ctx.fillStyle = isShield ? "#FACC15" : "#FFF8E1";
+          ctx.beginPath(); ctx.roundRect(tx - boxW / 2, ty - boxH / 2, boxW, boxH, 12); ctx.fill();
+          ctx.shadowColor = "transparent";
+          ctx.strokeStyle = isShield ? "#8F1919" : "#B91C1C"; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.roundRect(tx - boxW / 2, ty - boxH / 2, boxW, boxH, 12); ctx.stroke();
+          ctx.strokeStyle = "#F5B301"; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.roundRect(tx - boxW / 2 + 5, ty - boxH / 2 + 5, boxW - 10, boxH - 10, 8); ctx.stroke();
+          ctx.fillStyle = "#1F1410"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(tok.label, tx, ty + 1);
+          ctx.restore();
         }
 
         // Vẽ các loại chướng ngại vật thử thách
+        const chip = (txt, cx, cy, bg, fg) => {
+          ctx.font = '900 12px "Be Vietnam Pro", sans-serif';
+          const cw = ctx.measureText(txt).width + 16;
+          ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(cx - cw / 2, cy - 10, cw, 20, 10); ctx.fill();
+          ctx.strokeStyle = "rgba(0,0,0,.55)"; ctx.lineWidth = 1.5; ctx.stroke();
+          ctx.fillStyle = fg; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(txt, cx, cy + 1);
+        };
         for (const ob of obstacles) {
           const ox = ob.kind === "rolling_wheel"
             ? Math.round(geo.roadLeft + geo.laneW * (ob.laneFloat + 0.5))
             : geo.getLaneCenterX(ob.lane);
           const oy = Math.round(ob.y);
-
+          ctx.save();
           if (ob.kind === "low_drum") {
-            ctx.fillStyle = "#991B1B";
-            ctx.fillRect(ox - 16, oy - 10, 32, 20);
-            ctx.fillStyle = "#FDE047";
-            ctx.fillRect(ox - 14, oy - 8, 28, 16);
-            ctx.font = 'bold 10px "Be Vietnam Pro", sans-serif';
-            ctx.fillStyle = "#78350F";
-            ctx.textAlign = "center";
-            ctx.fillText("▲NHẢY", ox, oy + 3);
+            ctx.fillStyle = "rgba(0,0,0,.3)"; ctx.beginPath(); ctx.ellipse(ox, oy + 17, 25, 6, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#991B1B"; ctx.beginPath(); ctx.roundRect(ox - 22, oy - 10, 44, 26, 8); ctx.fill();
+            ctx.fillStyle = "#FACC15"; ctx.fillRect(ox - 22, oy - 2, 44, 3); ctx.fillRect(ox - 22, oy + 8, 44, 3);
+            ctx.fillStyle = "#FDE68A"; ctx.beginPath(); ctx.ellipse(ox, oy - 10, 22, 8, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = "#7C2D12"; ctx.lineWidth = 2; ctx.stroke();
+            chip("▲ NHẢY", ox, oy - 30, "#FDE047", "#7C2D12");
           } else if (ob.kind === "rolling_wheel") {
-            ctx.fillStyle = "#7C2D12";
-            ctx.fillRect(ox - 15, oy - 11, 30, 22);
-            ctx.fillStyle = "#FB923C";
-            ctx.fillRect(ox - 12, oy - 8, 24, 16);
-            ctx.font = 'bold 9px "Be Vietnam Pro", sans-serif';
-            ctx.fillStyle = "#FFFBEB";
-            ctx.textAlign = "center";
-            ctx.fillText("⇄PHÁO", ox, oy + 3);
+            ctx.translate(ox, oy); ctx.rotate(tickCount * 0.15);
+            ctx.fillStyle = "#7C2D12"; ctx.beginPath(); ctx.arc(0, 0, 18, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = "#FACC15"; ctx.lineWidth = 3; ctx.stroke();
+            ctx.strokeStyle = "#FB923C"; ctx.lineWidth = 3;
+            for (let k = 0; k < 6; k++) { ctx.rotate(Math.PI / 3); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(15, 0); ctx.stroke(); }
+            ctx.fillStyle = "#FEF08A"; ctx.beginPath(); ctx.arc(0, 0, 4, 0, Math.PI * 2); ctx.fill();
+            ctx.rotate(-tickCount * 0.15 - Math.PI * 2); ctx.translate(-ox, -oy);
+            chip("⇄ PHÁO", ox, oy - 32, "#FB923C", "#431407");
           } else {
-            ctx.fillStyle = "#1E293B";
-            ctx.fillRect(ox - 20, oy - 12, 40, 14);
-            ctx.fillStyle = "#FB7185";
-            ctx.fillRect(ox - 16, oy - 10, 32, 10);
-            ctx.font = 'bold 10px "Be Vietnam Pro", sans-serif';
-            ctx.fillStyle = "#FFFBEB";
-            ctx.textAlign = "center";
-            ctx.fillText("▼TRƯỢT", ox, oy - 2);
+            ctx.fillStyle = "#1E293B"; ctx.fillRect(ox - 27, oy - 20, 54, 6);
+            ctx.fillStyle = "#E11D48"; ctx.beginPath(); ctx.moveTo(ox - 24, oy - 14); ctx.lineTo(ox + 24, oy - 14); ctx.lineTo(ox + 24, oy + 10); ctx.lineTo(ox, oy + 17); ctx.lineTo(ox - 24, oy + 10); ctx.closePath(); ctx.fill();
+            ctx.strokeStyle = "#FBBF24"; ctx.lineWidth = 2; ctx.stroke();
+            chip("▼ TRƯỢT", ox, oy - 34, "#1E293B", "#FDE68A");
           }
+          ctx.restore();
         }
 
         for (let i = bursts.length - 1; i >= 0; i--) {
@@ -11892,14 +11988,26 @@
           ft.alpha -= 0.022;
           if (ft.alpha <= 0) { floatingTexts.splice(i, 1); continue; }
           ctx.globalAlpha = ft.alpha;
-          ctx.font = 'bold 13px "Be Vietnam Pro", sans-serif';
-          ctx.fillStyle = ft.color;
+          ctx.font = '900 16px "Be Vietnam Pro", sans-serif';
           ctx.textAlign = "center";
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = "rgba(20,5,30,.85)";
+          ctx.strokeText(ft.text, Math.round(ft.x), Math.round(ft.y));
+          ctx.fillStyle = ft.color;
           ctx.fillText(ft.text, Math.round(ft.x), Math.round(ft.y));
           ctx.globalAlpha = 1;
         }
 
+        const gg = ctx.createRadialGradient(visualLaneX, geo.runnerY + 10, 2, visualLaneX, geo.runnerY + 10, 36);
+        gg.addColorStop(0, "rgba(253,224,71,.55)"); gg.addColorStop(1, "rgba(253,224,71,0)");
+        ctx.fillStyle = gg; ctx.fillRect(visualLaneX - 36, geo.runnerY - 26, 72, 72);
+        ctx.save();
+        ctx.translate(visualLaneX, geo.runnerY); ctx.scale(1.3, 1.3); ctx.translate(-visualLaneX, -geo.runnerY);
         drawChibiVillagerPixel(visualLaneX, geo.runnerY, player.zJump, player.sliding);
+        ctx.restore();
+        const vg = ctx.createRadialGradient(geo.w / 2, geo.h * 0.55, geo.h * 0.35, geo.w / 2, geo.h * 0.55, geo.h * 0.95);
+        vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(10,0,20,.5)");
+        ctx.fillStyle = vg; ctx.fillRect(0, 0, geo.w, geo.h);
         activeAnimFrame = requestAnimationFrame(loop);
       }
 
