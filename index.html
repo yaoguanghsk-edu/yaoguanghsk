@@ -17521,6 +17521,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         "(Sắp ra mắt)": "（即将上线）",
         "⛔ Khu vực này chỉ dành riêng cho Quản trị viên (Admin)!": "⛔ 此区域仅限管理员（Admin）访问！",
         "Tập Thượng": "上册", "Tập Hạ": "下册",
+        "⚠️ Phản hồi của AI bị ngắt giữa chừng. Hãy gửi lại hoặc đổi cách nói nhé.": "⚠️ AI的回复被中途截断了，请重新发送或换一种说法。", "Góp ý:": "点评：", "💡 Góp ý:": "💡 点评：", "🔊 Nghe": "🔊 朗读", "Nghe": "朗读", "📋 Chép": "📋 复制", "Chép": "复制",
         "🟢 AI Trực Tuyến (Server lớp học)": "🟢 AI在线（课堂服务器）",
         "🟢 AI Trực Tuyến (Gemini)": "🟢 AI在线（Gemini）",
         "🟡 Chế độ Demo (Chưa gắn API Key)": "🟡 演示模式（未填写API Key）",
@@ -17586,7 +17587,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         [/Key được lưu cục bộ trên trình duyệt của bạn[^]*/g, "密钥仅保存在你的浏览器本地（若已在管理栏填写则共用）。若只想使用演示模式，请留空。"],
         [/(\d+)\s*lượt nói/g, "$1 轮对话"],
         [/Vận dụng từ mục tiêu:\s*/g, "运用目标词汇："],
-        [/Giao tiếp hằng ngày/g, "日常交流"], [/Gọi món & Ẩm thực/g, "点餐与美食"], [/Mua sắm & Hỏi giá/g, "购物与询价"],
+        [/Giao tiếp hằng ngày/g, "日常交流"], [/Thảo luận xã hội, văn hóa & AI/g, "社会、文化与AI讨论"], [/Gọi món & Ẩm thực/g, "点餐与美食"], [/Mua sắm & Hỏi giá/g, "购物与询价"],
         [/Du lịch & Hỏi đường/g, "旅游与问路"], [/Mô phỏng thi nói HSKK/g, "HSKK口语模拟"],
         [/Công sở & Thương mại/g, "职场与商务"], [/Thảo luận xã hội & Học thuật/g, "社会与学术深度讨论"]
       );
@@ -18860,13 +18861,23 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           `1. Trả lời bằng chữ Hán giản thể tự nhiên, độ khó từ vựng & cấu trúc câu PHÙ HỢP ĐÚNG cấp độ ${level}. Kết thúc bằng 1 câu hỏi mở để học viên trả lời tiếp.`,
           `2. Nếu câu của học viên có lỗi sai ngữ pháp/dùng từ, giải thích ngắn gọn bằng ${fbLang} trong "feedback" và gợi ý câu chuẩn hơn trong "better" (chữ Hán). Nếu câu đã tốt thì khen ngắn hoặc để trống.`,
           `3. Cung cấp 2 đến 3 câu trả lời gợi ý bằng tiếng Trung (phù hợp cấp độ ${level}) trong mảng "suggestions" để học viên tham khảo nếu bí ý.`,
-          `4. CHỈ trả về JSON hợp lệ đúng cấu trúc: {"hanzi":"...","pinyin":"...","vi":"...","feedback":"...","better":"...","suggestions":["...","..."]}. TUYỆT ĐỐI không dùng dấu nháy kép (") bên trong nội dung các trường; nếu cần trích dẫn hãy dùng dấu ‘ ’ hoặc 「 」.`
+          `4. CHỈ trả về JSON hợp lệ đúng cấu trúc: {"hanzi":"...","pinyin":"...","vi":"...","feedback":"...","better":"...","suggestions":["...","..."]}. TUYỆT ĐỐI không dùng dấu nháy kép (") bên trong nội dung các trường; nếu cần trích dẫn hãy dùng dấu ‘ ’ hoặc 「 」. Giữ phần hanzi ngắn gọn (khoảng 2–4 câu, tối đa ~90 chữ Hán) để người học dễ đọc và luyện nói.`
         ].filter(Boolean).join("\n");
       }
 
 
       // Làm sạch phản hồi: nhận chuỗi hoặc đối tượng; nếu JSON bị gói nhầm vào trường hanzi thì tách ra
       function ygAiFinalize(r) {
+        r = ygAiFinalize0(r);
+        if (r && typeof r === "object") {
+          let sug = Array.isArray(r.suggestions) ? r.suggestions : [];
+          sug = sug.map((x) => String(x == null ? "" : x).trim()).filter((x) => x.length >= 2).slice(0, 3);
+          if (!sug.length) sug = ["请再说一遍。", "你可以举个例子吗？", "这句话怎么说更地道？"];
+          r.suggestions = sug;
+        }
+        return r;
+      }
+      function ygAiFinalize0(r) {
         if (typeof r === "string") r = ygAiParseReply(r) || { hanzi: r, pinyin: "", vi: "", feedback: "", better: "", suggestions: [] };
         if (r && typeof r.hanzi === "string" && /^\s*[\{`]/.test(r.hanzi) && r.hanzi.indexOf('"hanzi"') >= 0) {
           const p = ygAiParseReply(r.hanzi.replace(/```json|```/g, ""));
@@ -18964,11 +18975,13 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           ],
           generationConfig: {
             temperature: 0.7,
+            maxOutputTokens: 4096,
             responseMimeType: "application/json"
           }
         };
 
         let lastErr = serverErr || "Khong goi duoc Gemini API";
+        let retried = false;
         for (let i = 0; i < models.length; i++) {
           const model = models[i];
           const url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(apiKey);
@@ -18982,10 +18995,28 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             const raw = (json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts && json.candidates[0].content.parts[0].text) || "";
             const fence = String.fromCharCode(96).repeat(3);
             const cleaned = raw.split(fence + "json").join("").split(fence).join("").trim();
+            const cand0 = json && json.candidates && json.candidates[0];
+            const finish = cand0 && cand0.finishReason;
             const parsed = ygAiParseReply(cleaned);
-            if (parsed) return parsed;
+            const incomplete = !parsed || !parsed.pinyin || !parsed.vi || (finish && finish !== "STOP");
+            if (incomplete && !retried) {
+              // Phản hồi bị cắt cụt: gọi lại 1 lần với giới hạn token lớn hơn
+              retried = true;
+              payload.generationConfig.maxOutputTokens = 8192;
+              payload.generationConfig.temperature = 0.5;
+              i--;
+              continue;
+            }
+            if (parsed) {
+              if (incomplete) {
+                parsed._incomplete = true;
+                parsed.feedback = parsed.feedback || "⚠️ Phản hồi của AI bị ngắt giữa chừng. Hãy gửi lại hoặc đổi cách nói nhé.";
+              }
+              return ygAiFinalize(parsed);
+            }
             {
               return {
+                _incomplete: true,
                 hanzi: cleaned || "抱歉，请再说一遍。",
                 pinyin: "",
                 vi: "",
@@ -19042,10 +19073,12 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         try {
           const reply = await requestAiReply(text);
           removeTypingIndicator();
-          ygAiState.history.push(
-            { role: "user", parts: [{ text }] },
-            { role: "model", parts: [{ text: JSON.stringify(reply) }] }
-          );
+          if (!reply._incomplete) {
+            ygAiState.history.push(
+              { role: "user", parts: [{ text }] },
+              { role: "model", parts: [{ text: JSON.stringify(reply) }] }
+            );
+          }
           ygAiState.transcript.push(`AI: ${reply.hanzi || ""}`);
           appendAiBubble(reply);
           renderSuggestions(reply.suggestions);
