@@ -590,6 +590,30 @@
       background: linear-gradient(180deg, #2a1410, #1c0f06) !important; border-top: 3px solid #3b1b05 !important;
     }
     #game-stage-wrapper[data-game="inkrun"] #game-stage-body > div:last-child.bg-paperWarm .text-stone-600 { color: #fde68a !important; }
+
+    /* ---- Tiểu Phu: khung & hộp thoại ---- */
+    #wc-arena-box.wc-hit { animation: wcHit .42s ease-out; }
+    @keyframes wcHit {
+      0% { box-shadow: inset 0 0 0 0 rgba(239, 68, 68, 0); transform: translate(0, 0); }
+      20% { box-shadow: inset 0 0 80px 20px rgba(239, 68, 68, .65); transform: translate(-5px, 3px); }
+      40% { transform: translate(5px, -3px); }
+      60% { transform: translate(-3px, 2px); }
+      100% { box-shadow: inset 0 0 0 0 rgba(239, 68, 68, 0); transform: none; }
+    }
+    #wc-revive-modal > div, #wc-clear-modal > div {
+      background: linear-gradient(180deg, #fff8e6, #fbe9c2) !important;
+      border: 3px solid #7c4214 !important;
+      box-shadow: 0 0 0 3px #fcd34d, 0 20px 40px rgba(0, 0, 0, .55) !important;
+    }
+    #wc-quiz-options button { border-radius: 14px; box-shadow: 0 4px 0 #b45309; transition: transform .12s ease; }
+    #wc-quiz-options button:hover { transform: translateY(-2px); }
+    #game-stage-wrapper[data-game="woodcutter"] #game-stage-body > div:last-child.bg-paperWarm {
+      background: linear-gradient(180deg, #2a1410, #1c0f06) !important; border-top: 3px solid #3b1b05 !important;
+    }
+    #game-stage-wrapper[data-game="woodcutter"] #game-stage-body > div:last-child.bg-paperWarm .text-stone-600 { color: #fde68a !important; }
+    #wc-btn-left, #wc-btn-right { width: 56px !important; height: 46px !important; box-shadow: 0 4px 0 #b45309; }
+    #wc-btn-jump { height: 46px !important; padding-left: 22px !important; padding-right: 22px !important; box-shadow: 0 4px 0 #7f1d1d; }
+    #wc-btn-left:active, #wc-btn-right:active, #wc-btn-jump:active { transform: translateY(3px); box-shadow: 0 1px 0 #7f1d1d; }
     @media (prefers-reduced-motion: reduce) {
       #game-stage-wrapper[data-game="mole"] #game-stage-body > div:nth-child(2)::after,
       #game-stage-wrapper[data-game="lantern"] #lantern-row button > div:nth-child(2),
@@ -9969,7 +9993,7 @@
 
         <div class="bg-paperWarm px-3 sm:px-4 py-2.5 border-t border-bambooLine flex flex-wrap items-center justify-between gap-2">
           <div class="text-[11px] sm:text-xs text-stone-600 font-semibold">
-            ⌨️ <b>A / D</b> hoặc <b>← / →</b> chạy • <b>W / ↑ / Space</b> nhảy • Cẩn thận <b>Rắn hổ mang</b>, <b>Heo rừng húc</b>, <b>Dơi quỷ</b>, <b>Tảng đá & Nhũ băng</b>!
+            ⌨️ <b>A / D</b> hoặc <b>← / →</b> chạy • <b>W / ↑ / Space</b> nhảy • Bẫy <b>ngụy trang</b>: sàn giả, gai ngầm, đá trên trần, tên từ bóng tối… Mỗi lần hồi sinh, <b>địa hình & bẫy đổi 100%</b>!
           </div>
           <div class="flex items-center gap-2">
             <button id="wc-btn-left" class="w-12 h-10 rounded-xl bg-white active:bg-amber-200 border-2 border-bambooLine font-black text-base text-inkCharcoal shadow-2xs">◀</button>
@@ -10070,6 +10094,9 @@
       let player = {};
       let platforms = [];
       let traps = [];
+      let prevZoneTypes = [];   // kiểu vùng bẫy của lần dựng trước (để lần sau khác 100%)
+      let shakeT = 0;
+      let dust = [];
       let goal = {};
       let frameTick = 0;
 
@@ -10141,13 +10168,23 @@
         let cursorX = 0;
         const zones = [];
         let zoneIdx = 0;
-        const zoneTypes = ["pit_jump", "boar_field", "snake_nest", "bat_canyon", "rockfall_pass"];
+        const classicTypes = ["pit_jump", "boar_field", "snake_nest", "bat_canyon", "rockfall_pass"];
+        const trickTypes = ["trapdoor_run", "spike_garden", "thwomp_hall", "arrow_gallery"];
+        const trickChance = 0.35 + 0.4 * difficulty;
+        const curTypes = [];
 
         while (cursorX < WORLD_W - 260) {
           const segLen = randInt(230, 310);
           const nextX = Math.min(WORLD_W - 150, cursorX + segLen);
-          let zType = zoneTypes[Math.floor(Math.random() * zoneTypes.length)];
-          if (zoneIdx === 0 && zType === "bat_canyon") zType = "pit_jump";
+          let zType = "pit_jump";
+          for (let tries = 0; tries < 14; tries++) {
+            const poolT = Math.random() < trickChance ? trickTypes : classicTypes;
+            zType = poolT[Math.floor(Math.random() * poolT.length)];
+            if (zoneIdx === 0 && zType === "bat_canyon") zType = "pit_jump";
+            if (zType !== prevZoneTypes[zoneIdx]) break;
+          }
+          curTypes.push(zType);
+          let zoneExtra = null;
 
           if (zType === "pit_jump" && cursorX > 130) {
             const solidBefore = randInt(55, 95);
@@ -10172,11 +10209,20 @@
               crumbleTimer: 0,
               broken: false
             });
+          } else if (zType === "trapdoor_run" && cursorX > 130) {
+            // SÀN GIẢ: nhìn như đất liền nhưng sụp xuống ngay khi đứng lên
+            const solidBefore = randInt(50, 80);
+            const fakeW = randInt(70, 105);
+            platforms.push({ x: cursorX, y: GROUND_Y, w: solidBefore, h: 46, type: "solid" });
+            platforms.push({ x: cursorX + solidBefore, y: GROUND_Y, w: fakeW, h: 46, type: "crumble", fake: true, crumbleTimer: 0, broken: false });
+            const afterStart = cursorX + solidBefore + fakeW;
+            if (nextX > afterStart) platforms.push({ x: afterStart, y: GROUND_Y, w: nextX - afterStart, h: 46, type: "solid" });
+            zoneExtra = { fakeX: cursorX + solidBefore, fakeW };
           } else {
             platforms.push({ x: cursorX, y: GROUND_Y, w: nextX - cursorX, h: 46, type: "solid" });
           }
 
-          zones.push({ startX: cursorX, endX: nextX, type: zType });
+          zones.push({ startX: cursorX, endX: nextX, type: zType, extra: zoneExtra });
           cursorX = nextX;
           zoneIdx++;
         }
@@ -10184,6 +10230,7 @@
         platforms.push({ x: cursorX, y: GROUND_Y, w: WORLD_W - cursorX, h: 46, type: "solid" });
 
         // Sinh quái vật & chướng ngại vật rõ nét trong từng Zone (chỉ xuất hiện khi nhân vật tiến tới!)
+        const hiddenSpike = (x) => ({ kind: "hidden_spike", x, y: GROUND_Y, w: 30, h: 14, triggerDist: randInt(50, 64), warn: 0, popped: false, pop: 0, msg: "Gai nhọn giấu dưới nền đất bật lên đâm tiểu phu!" });
         zones.forEach((z, idxZ) => {
           const midX = Math.round((z.startX + z.endX) / 2);
           if (z.startX < 130) return; // Vùng xuất phát an toàn
@@ -10249,10 +10296,29 @@
               triggered: false,
               msg: theme.season === "winter" ? "Tảng băng nhọn trên vách núi rơi trúng tiểu phu!" : "Tảng đá lớn trên vách núi lăn rơi trúng tiểu phu!"
             });
+          } else if (z.type === "trapdoor_run") {
+            // gai ngầm chờ sẵn ở chỗ tiếp đất sau sàn giả
+            if (z.extra && Math.random() < 0.6) {
+              const lx = z.extra.fakeX + z.extra.fakeW + randInt(14, 40);
+              if (lx + 30 < z.endX) traps.push(hiddenSpike(lx));
+            }
+          } else if (z.type === "spike_garden") {
+            const n = randInt(2, 3);
+            let sx = z.startX + randInt(50, 80);
+            for (let i = 0; i < n && sx + 30 < z.endX; i++) { traps.push(hiddenSpike(sx)); sx += randInt(110, 140); }
+          } else if (z.type === "thwomp_hall") {
+            const n = randInt(1, 2);
+            let tx = z.startX + randInt(70, 110);
+            for (let i = 0; i < n && tx + 34 < z.endX; i++) {
+              traps.push({ kind: "thwomp", x: tx, y: -50, w: 34, h: 30, vy: 0, accel: randRange(0.55, 0.7), triggerDist: randInt(22, 34), triggered: false, landed: false, rest: 0, gone: false, msg: "Khối đá ẩn trên trần giáng xuống đập trúng tiểu phu!" });
+              tx += randInt(90, 120);
+            }
+          } else if (z.type === "arrow_gallery") {
+            traps.push({ kind: "arrow_gallery", x: z.startX + randInt(50, 90), triggered: false, volleys: randInt(1, 3), arrows: [], msg: "Mũi tên từ bóng tối bắn xuyên tiểu phu!" });
           }
 
           // Xen kẽ Bẫy Gấu Sắt hoặc Nấm Độc Debuff ở các đoạn đường
-          if (idxZ % 2 === 1 && z.type !== "pit_jump") {
+          if (idxZ % 2 === 1 && z.type !== "pit_jump" && !trickTypes.includes(z.type)) {
             if (Math.random() < 0.55) {
               traps.push({
                 kind: "bear_trap",
@@ -10279,6 +10345,8 @@
           }
         });
 
+        prevZoneTypes = curTypes;
+
         // CỔNG ẢI / CÔNG CHÚA ở cuối bản đồ (khuất ngoài màn hình lúc đầu, đi hết đường mới thấy!)
         const gateMoves = idx >= 4 && Math.random() < 0.55;
         const baseGoalX = WORLD_W - 88;
@@ -10304,7 +10372,9 @@
         deathReason = reason;
         clearDebuff();
         updateGameHUD(score, quizSolved, `💀 ${deaths}`);
-        openReviveQuizModal();
+        const arenaBox = document.getElementById("wc-arena-box");
+        if (arenaBox) { arenaBox.classList.remove("wc-hit"); void arenaBox.offsetWidth; arenaBox.classList.add("wc-hit"); }
+        setTimeout(() => { if (isDead && activeGameId === "woodcutter") openReviveQuizModal(); }, 420);
       }
 
       function openReviveQuizModal() {
@@ -10342,7 +10412,7 @@
               quizSolved++;
               score += 15;
               addXP(10, "Điền câu HSK hồi sinh Tiểu Phu");
-              showToast(`✨ Chính xác! Địa hình & bẫy mới (#${runCounter + 1}) đã được tạo!`, "lantern");
+              showToast(`✨ Chính xác! Toàn bộ địa hình & bẫy đã đổi 100% (#${runCounter + 1})!`, "lantern");
               buildStage(stageIdx, true);
             } else {
               recordWordMistake(target.id);
@@ -10773,6 +10843,70 @@
         });
       }
 
+      function drawPixelHiddenSpike(tr) {
+        if (!tr.popped) {
+          ctx.fillStyle = "rgba(0,0,0,.16)";
+          ctx.fillRect(Math.round(tr.x) + 4, GROUND_Y + 2, tr.w - 8, 1);
+          if (tr.warn > 0) {
+            ctx.fillStyle = "rgba(0,0,0,.45)";
+            ctx.fillRect(Math.round(tr.x) + 2, GROUND_Y + 1, tr.w - 4, 2);
+            ctx.fillStyle = "#E7D8B1";
+            for (let k = 0; k < 4; k++) ctx.fillRect(Math.round(tr.x) + 3 + k * 8 + ((tr.warn + k) % 3), GROUND_Y - 2 - ((tr.warn * 2 + k * 3) % 7), 2, 2);
+          }
+          return;
+        }
+        const hh = 14 * tr.pop;
+        for (let i = 0; i < 3; i++) {
+          const bx = Math.round(tr.x) + i * 10;
+          ctx.fillStyle = "#CBD5E1";
+          ctx.beginPath(); ctx.moveTo(bx, GROUND_Y); ctx.lineTo(bx + 5, GROUND_Y - hh); ctx.lineTo(bx + 10, GROUND_Y); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#64748B";
+          ctx.beginPath(); ctx.moveTo(bx + 5, GROUND_Y - hh); ctx.lineTo(bx + 10, GROUND_Y); ctx.lineTo(bx + 5, GROUND_Y); ctx.closePath(); ctx.fill();
+        }
+      }
+
+      function drawPixelThwomp(tr) {
+        if (!tr.triggered || tr.gone || tr.y < -34) return;
+        const a = tr.landed ? Math.max(0, 1 - (tr.rest - 30) / 25) : 1;
+        const x = Math.round(tr.x), y = Math.round(tr.y);
+        ctx.save(); ctx.globalAlpha = a;
+        ctx.fillStyle = "#475569"; ctx.fillRect(x, y, tr.w, tr.h);
+        ctx.fillStyle = "#64748B"; ctx.fillRect(x + 2, y + 2, tr.w - 4, 5);
+        ctx.fillStyle = "#1E293B"; ctx.fillRect(x, y, tr.w, 2); ctx.fillRect(x, y + tr.h - 2, tr.w, 2); ctx.fillRect(x, y, 2, tr.h); ctx.fillRect(x + tr.w - 2, y, 2, tr.h);
+        ctx.fillStyle = "#F8FAFC"; ctx.fillRect(x + 6, y + 10, 8, 6); ctx.fillRect(x + tr.w - 14, y + 10, 8, 6);
+        ctx.fillStyle = "#DC2626"; ctx.fillRect(x + 9, y + 12, 4, 4); ctx.fillRect(x + tr.w - 13, y + 12, 4, 4);
+        ctx.fillStyle = "#1E293B"; ctx.fillRect(x + 5, y + 8, 10, 2); ctx.fillRect(x + tr.w - 15, y + 8, 10, 2);
+        ctx.fillStyle = "#F8FAFC";
+        for (let i = 0; i < 4; i++) ctx.fillRect(x + 6 + i * 6, y + tr.h - 8, 3, 6);
+        ctx.restore();
+      }
+
+      function drawPixelArrows(tr) {
+        for (const ar of tr.arrows) {
+          if (ar.dead || ar.x > camX + VIEW_W + 140) continue;
+          const x = Math.round(ar.x), y = Math.round(ar.y);
+          ctx.fillStyle = "rgba(255,255,255,.25)"; ctx.fillRect(x + ar.len, y + 1, 18, 2);
+          ctx.fillStyle = "#92400E"; ctx.fillRect(x + 6, y + 1, ar.len - 6, 3);
+          ctx.fillStyle = "#CBD5E1";
+          ctx.beginPath(); ctx.moveTo(x, y + 2.5); ctx.lineTo(x + 8, y - 2); ctx.lineTo(x + 8, y + 7); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#DC2626"; ctx.fillRect(x + ar.len - 5, y - 1, 5, 2); ctx.fillRect(x + ar.len - 5, y + 4, 5, 2);
+        }
+      }
+
+      function drawProgressHud() {
+        const bx = 16, bw = VIEW_W - 32, by = 9;
+        const pct = Math.min(1, Math.max(0, player.x / (WORLD_W - 100)));
+        ctx.fillStyle = "rgba(0,0,0,.45)";
+        ctx.beginPath(); ctx.roundRect(bx, by, bw, 8, 4); ctx.fill();
+        const pg = ctx.createLinearGradient(bx, 0, bx + bw, 0);
+        pg.addColorStop(0, "#FDE68A"); pg.addColorStop(1, "#F59E0B");
+        ctx.fillStyle = pg;
+        ctx.beginPath(); ctx.roundRect(bx, by, Math.max(8, bw * pct), 8, 4); ctx.fill();
+        ctx.font = "13px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("🚩", bx + bw, by + 4);
+        ctx.fillText("🪓", bx + bw * pct, by + 4);
+      }
+
       function updateAndRender() {
         if (activeGameId !== "woodcutter") {
           window.removeEventListener("keydown", onKeyDown);
@@ -10794,6 +10928,10 @@
 
         // Cập nhật bệ di chuyển ngang
         for (const plat of platforms) {
+          if (plat.broken && plat.fake) {
+            plat.fallV = (plat.fallV || 0) + 0.7;
+            plat.fallY = (plat.fallY || 0) + plat.fallV;
+          }
           if (plat.type === "moving" && !plat.broken) {
             plat.movePhase += plat.moveSpeed;
             const prevX = plat.x;
@@ -10862,7 +11000,7 @@
               if (plat.type === "moving") player.x += plat.dx;
               if (plat.type === "crumble") {
                 plat.crumbleTimer++;
-                if (plat.crumbleTimer > 14) plat.broken = true;
+                if (plat.crumbleTimer > (plat.fake ? 20 : 14)) plat.broken = true;
               }
             } else if (player.vy < 0) {
               player.y = plat.y + plat.h;
@@ -10940,8 +11078,44 @@
                 triggerPlayerDeath(tr.msg);
               }
             }
+          } else if (tr.kind === "hidden_spike") {
+            const pcx = player.x + player.w / 2;
+            if (!tr.popped && tr.warn === 0 && Math.abs(pcx - (tr.x + tr.w / 2)) < tr.triggerDist && player.y + player.h > GROUND_Y - 6) tr.warn = 1;
+            if (tr.warn > 0 && !tr.popped) { tr.warn++; if (tr.warn > 14) tr.popped = true; }
+            if (tr.popped && tr.pop < 1) tr.pop = Math.min(1, tr.pop + 0.16);
+            if (tr.pop > 0.45 && rectsOverlap(player, { x: tr.x + 4, y: GROUND_Y - 14 * tr.pop + 2, w: tr.w - 8, h: 14 * tr.pop - 2 })) {
+              triggerPlayerDeath(tr.msg);
+            }
+          } else if (tr.kind === "thwomp" && !tr.gone) {
+            if (!tr.triggered && player.x + player.w > tr.x - tr.triggerDist && player.x < tr.x + tr.w) tr.triggered = true;
+            if (tr.triggered && !tr.landed) {
+              tr.vy += tr.accel; tr.y += tr.vy;
+              if (tr.y >= GROUND_Y - tr.h) { tr.y = GROUND_Y - tr.h; tr.landed = true; shakeT = 9; }
+            } else if (tr.landed) {
+              tr.rest++;
+              if (tr.rest > 55) tr.gone = true;
+            }
+            if (tr.triggered && (!tr.landed || tr.rest < 12) && rectsOverlap(player, { x: tr.x + 2, y: tr.y + 2, w: tr.w - 4, h: tr.h - 4 })) {
+              triggerPlayerDeath(tr.msg);
+            }
+          } else if (tr.kind === "arrow_gallery") {
+            if (!tr.triggered && player.x > tr.x) {
+              tr.triggered = true;
+              for (let i = 0; i < tr.volleys; i++) tr.arrows.push({ x: camX + VIEW_W + 40 + i * 95, y: GROUND_Y - randInt(15, 24), len: 26, dead: false });
+            }
+            for (const ar of tr.arrows) {
+              if (ar.dead) continue;
+              ar.x -= 5.4;
+              if (rectsOverlap(player, { x: ar.x, y: ar.y, w: ar.len, h: 5 })) triggerPlayerDeath(tr.msg);
+              if (ar.x < camX - 60) ar.dead = true;
+            }
           }
         }
+
+        if (player.onGround && (moveLeft || moveRight) && frameTick % 5 === 0) {
+          dust.push({ x: player.x + player.w / 2, y: player.y + player.h, vx: -player.vx * 0.15 + (Math.random() - 0.5) * 0.6, vy: -0.3 - Math.random() * 0.4, life: 16 });
+        }
+        if (shakeT > 0.3) shakeT *= 0.85; else shakeT = 0;
 
         if (goal.moving) {
           goal.movePhase += goal.moveSpeed;
@@ -10960,21 +11134,58 @@
 
         // Dịch toàn bộ thế giới game theo tọa độ Camera (-camX)
         ctx.save();
-        ctx.translate(-Math.round(camX), 0);
+        ctx.translate(-Math.round(camX) + (shakeT > 0.3 ? (Math.random() - 0.5) * shakeT : 0), shakeT > 0.3 ? (Math.random() - 0.5) * shakeT : 0);
 
         for (const plat of platforms) {
-          if (plat.broken) continue;
+          if (plat.broken) {
+            if (plat.fake && (plat.fallY || 0) < VIEW_H) {
+              ctx.save(); ctx.globalAlpha = Math.max(0, 1 - plat.fallY / 160);
+              ctx.fillStyle = theme.dirt; ctx.fillRect(Math.round(plat.x), Math.round(plat.y + plat.fallY) + 7, plat.w, plat.h - 7);
+              ctx.fillStyle = theme.ground; ctx.fillRect(Math.round(plat.x), Math.round(plat.y + plat.fallY), plat.w, 7);
+              ctx.restore();
+            }
+            continue;
+          }
           if (plat.x + plat.w < camX - 40 || plat.x > camX + VIEW_W + 40) continue;
           const px = Math.round(plat.x), py = Math.round(plat.y);
-          ctx.fillStyle = theme.dirt;
+          const isWood = plat.type === "moving" || (plat.type === "crumble" && !plat.fake);
+          if (isWood) {
+            ctx.fillStyle = plat.type === "crumble" ? "#B45309" : "#A16207";
+            ctx.fillRect(px, py, plat.w, plat.h);
+            ctx.fillStyle = plat.type === "crumble" ? "#F97316" : "#EAB308";
+            ctx.fillRect(px, py, plat.w, 4);
+            ctx.fillStyle = "rgba(0,0,0,.25)";
+            for (let x = px + 14; x < px + plat.w - 4; x += 14) ctx.fillRect(x, py + 4, 1, plat.h - 4);
+            ctx.fillStyle = "#FDE68A";
+            ctx.fillRect(px + 3, py + 6, 2, 2); ctx.fillRect(px + plat.w - 5, py + 6, 2, 2);
+            if (plat.type === "crumble") { ctx.fillStyle = "rgba(0,0,0,.4)"; ctx.fillRect(px + plat.w / 2 - 1, py + 4, 2, 8); }
+            continue;
+          }
+          const dg = ctx.createLinearGradient(0, py, 0, py + plat.h);
+          dg.addColorStop(0, theme.dirt); dg.addColorStop(1, "#1c1209");
+          ctx.fillStyle = dg;
           ctx.fillRect(px, py + 7, plat.w, plat.h - 7);
-          ctx.fillStyle = plat.type === "crumble" ? "#F97316" : plat.type === "moving" ? "#EAB308" : theme.ground;
-          ctx.fillRect(px, py, plat.w, 7);
+          ctx.fillStyle = "rgba(0,0,0,.14)";
+          for (let ry = py + 17; ry < py + plat.h; ry += 10) ctx.fillRect(px, ry, plat.w, 1);
+          ctx.fillStyle = "rgba(255,255,255,.12)";
+          for (let k = 0; k < plat.w / 24; k++) ctx.fillRect(px + 6 + k * 24 + ((px * 7 + k * 13) % 9), py + 14 + ((k * 37 + px) % 22), 3, 2);
+          ctx.fillStyle = "rgba(0,0,0,.3)";
+          ctx.fillRect(px, py + 7, 2, plat.h - 7); ctx.fillRect(px + plat.w - 2, py + 7, 2, plat.h - 7);
+          ctx.fillStyle = theme.ground; ctx.fillRect(px, py, plat.w, 7);
+          ctx.fillStyle = "rgba(255,255,255,.22)"; ctx.fillRect(px, py, plat.w, 2);
+          ctx.fillStyle = theme.ground;
+          for (let x = px; x < px + plat.w - 2; x += 9) {
+            const bh = 2 + ((x * 13) % 3);
+            ctx.fillRect(x, py - bh, 2, bh);
+          }
         }
 
         for (const tr of traps) {
+          if (tr.kind === "arrow_gallery") { drawPixelArrows(tr); continue; }
           const tx = tr.x;
           if (tx < camX - 80 || tx > camX + VIEW_W + 80) continue;
+          if (tr.kind === "hidden_spike") { drawPixelHiddenSpike(tr); continue; }
+          if (tr.kind === "thwomp") { drawPixelThwomp(tr); continue; }
           if (tr.kind === "wild_boar") drawPixelWildBoar(tr);
           else if (tr.kind === "cobra_snake") drawPixelCobra(tr);
           else if (tr.kind === "giant_bat") drawPixelGiantBat(tr);
@@ -10989,9 +11200,21 @@
           drawPixelPrincessOrGate(goal.x, goal.y, stageIdx === 29, goal.moving);
         }
 
+        for (let i = dust.length - 1; i >= 0; i--) {
+          const d = dust[i];
+          d.x += d.vx; d.y += d.vy; d.life--;
+          if (d.life <= 0) { dust.splice(i, 1); continue; }
+          ctx.globalAlpha = d.life / 20;
+          ctx.fillStyle = "#E7D8B1";
+          ctx.beginPath(); ctx.arc(Math.round(d.x), Math.round(d.y), 1.5 + (16 - d.life) * 0.12, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = "rgba(0,0,0,.28)";
+        ctx.beginPath(); ctx.ellipse(Math.round(player.x + player.w / 2), Math.round(player.y + player.h) + 1, 11, 3, 0, 0, Math.PI * 2); ctx.fill();
         drawPixelWoodcutter(player.x, player.y, player.facing, player.walkFrame);
 
         ctx.restore();
+        drawProgressHud();
         ctx.restore();
 
         activeAnimFrame = requestAnimationFrame(updateAndRender);
