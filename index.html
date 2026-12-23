@@ -18860,8 +18860,51 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           `1. Trả lời bằng chữ Hán giản thể tự nhiên, độ khó từ vựng & cấu trúc câu PHÙ HỢP ĐÚNG cấp độ ${level}. Kết thúc bằng 1 câu hỏi mở để học viên trả lời tiếp.`,
           `2. Nếu câu của học viên có lỗi sai ngữ pháp/dùng từ, giải thích ngắn gọn bằng ${fbLang} trong "feedback" và gợi ý câu chuẩn hơn trong "better" (chữ Hán). Nếu câu đã tốt thì khen ngắn hoặc để trống.`,
           `3. Cung cấp 2 đến 3 câu trả lời gợi ý bằng tiếng Trung (phù hợp cấp độ ${level}) trong mảng "suggestions" để học viên tham khảo nếu bí ý.`,
-          `4. CHỈ trả về JSON hợp lệ đúng cấu trúc: {"hanzi":"...","pinyin":"...","vi":"...","feedback":"...","better":"...","suggestions":["...","..."]}`
+          `4. CHỈ trả về JSON hợp lệ đúng cấu trúc: {"hanzi":"...","pinyin":"...","vi":"...","feedback":"...","better":"...","suggestions":["...","..."]}. TUYỆT ĐỐI không dùng dấu nháy kép (") bên trong nội dung các trường; nếu cần trích dẫn hãy dùng dấu ‘ ’ hoặc 「 」.`
         ].filter(Boolean).join("\n");
+      }
+
+
+      // Làm sạch phản hồi: nhận chuỗi hoặc đối tượng; nếu JSON bị gói nhầm vào trường hanzi thì tách ra
+      function ygAiFinalize(r) {
+        if (typeof r === "string") r = ygAiParseReply(r) || { hanzi: r, pinyin: "", vi: "", feedback: "", better: "", suggestions: [] };
+        if (r && typeof r.hanzi === "string" && /^\s*[\{`]/.test(r.hanzi) && r.hanzi.indexOf('"hanzi"') >= 0) {
+          const p = ygAiParseReply(r.hanzi.replace(/```json|```/g, ""));
+          if (p) r = p;
+        }
+        return r;
+      }
+
+      // Đọc phản hồi của AI: ưu tiên JSON chuẩn; nếu AI viết sai (vd. dấu nháy kép trong nội dung) thì tách từng trường
+      function ygAiParseReply(text) {
+        const s = String(text || "").trim();
+        if (!s) return null;
+        const tryParse = (x) => { try { const o = JSON.parse(x); return (o && typeof o === "object" && o.hanzi) ? o : null; } catch (_) { return null; } };
+        const tryParseArr = (v) => { try { const x = JSON.parse(v); return Array.isArray(x) ? x : null; } catch (_) { return null; } };
+        let r = tryParse(s);
+        if (r) return r;
+        const a = s.indexOf("{"), b = s.lastIndexOf("}");
+        if (a >= 0 && b > a) { r = tryParse(s.slice(a, b + 1)); if (r) return r; }
+        const keys = ["hanzi", "pinyin", "vi", "feedback", "better", "suggestions"];
+        const pos = keys.map((k) => {
+          const m = new RegExp('"' + k + '"\\s*:\\s*').exec(s);
+          return m ? { k, start: m.index, valStart: m.index + m[0].length } : null;
+        }).filter(Boolean).sort((x, y) => x.start - y.start);
+        if (!pos.some((p) => p.k === "hanzi")) return null;
+        const out = { hanzi: "", pinyin: "", vi: "", feedback: "", better: "", suggestions: [] };
+        pos.forEach((p, i) => {
+          let end = i + 1 < pos.length ? pos[i + 1].start : s.lastIndexOf("}");
+          if (end < p.valStart) end = s.length;
+          let v = s.slice(p.valStart, end).trim().replace(/,\s*$/, "").trim();
+          if (p.k === "suggestions") {
+            out.suggestions = tryParseArr(v) || (v.match(/[\u4e00-\u9fff][^"\]]*/g) || []).slice(0, 3);
+          } else {
+            if (v.charAt(0) === '"') v = v.slice(1);
+            if (v.charAt(v.length - 1) === '"') v = v.slice(0, -1);
+            out[p.k] = v.replace(/\\n/g, "\n").replace(/\\"/g, '"').trim();
+          }
+        });
+        return out.hanzi ? out : null;
       }
 
       async function requestAiReply(userText) {
@@ -18884,7 +18927,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             });
             if (!res.ok) throw new Error("Server HTTP " + res.status);
             const data = await res.json();
-            if (data && data.ok && data.reply) return data.reply;
+            if (data && data.ok && data.reply) return ygAiFinalize(data.reply);
             serverErr = (data && data.error) ? data.error : "Server chua cap nhat action ai_chat";
             if (!apiKey) throw new Error(serverErr);
           } catch (err) {
@@ -18939,9 +18982,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             const raw = (json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts && json.candidates[0].content.parts[0].text) || "";
             const fence = String.fromCharCode(96).repeat(3);
             const cleaned = raw.split(fence + "json").join("").split(fence).join("").trim();
-            try {
-              return JSON.parse(cleaned);
-            } catch (_) {
+            const parsed = ygAiParseReply(cleaned);
+            if (parsed) return parsed;
+            {
               return {
                 hanzi: cleaned || "抱歉，请再说一遍。",
                 pinyin: "",
