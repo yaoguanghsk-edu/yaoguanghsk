@@ -23732,7 +23732,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             }
             if (fbEl) {
               fbEl.className = "p-3 rounded-2xl text-xs font-bold leading-relaxed bg-amber-50 border border-amber-300 text-amber-950";
-              fbEl.textContent = `⏳ Bài viết đã được gửi vào hàng chờ thầy duyệt trước khi hiển thị công khai.${res.reason ? " (" + res.reason + ")" : ""}`;
+              fbEl.textContent = "⏳ Bài viết đang chờ duyệt trước khi hiển thị công khai.";
             }
             await refreshCommunityFeed(false);
           } else if (res.decision === "ERROR") {
