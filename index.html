@@ -17955,6 +17955,240 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         });
       }
 
+      function drawNightGuqinScholar() {
+        const s = Math.max(0.76, Math.min(1.18, W / 1280));
+        const baseX = W - Math.max(88, Math.min(165, W * 0.12));
+        const baseY = Math.min(H - 94, H * 0.815);
+        const breeze = Math.sin(tick * 1.15);
+        const playBob = Math.sin(tick * 2.5);
+        const slideX = Math.sin(tick * 1.35) * 3.5;
+
+        ctx.save();
+        ctx.translate(baseX, baseY);
+        ctx.scale(s, s);
+
+        // 1. Quầng sáng trăng mờ nhẹ phía sau đỉnh núi giúp dáng người đánh đàn nổi bật thanh thoát
+        const aura = ctx.createRadialGradient(-8, -26, 8, -8, -22, 128);
+        aura.addColorStop(0, "rgba(254, 249, 195, 0.14)");
+        aura.addColorStop(0.45, "rgba(52, 211, 153, 0.07)");
+        aura.addColorStop(1, "rgba(2, 44, 34, 0)");
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(-8, -22, 128, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 2. Mỏm núi đá sơn thủy vươn lên từ dãy đồi đêm
+        const rockGrad = ctx.createLinearGradient(0, -10, 0, 145);
+        rockGrad.addColorStop(0, "#042f26");
+        rockGrad.addColorStop(0.55, "#02201b");
+        rockGrad.addColorStop(1, "#011512");
+        ctx.fillStyle = rockGrad;
+        ctx.beginPath();
+        ctx.moveTo(-165, 165);
+        ctx.quadraticCurveTo(-118, 52, -74, 22);
+        ctx.quadraticCurveTo(-52, 10, -34, 14);
+        ctx.lineTo(44, 14);
+        ctx.quadraticCurveTo(68, 12, 92, -6);
+        ctx.quadraticCurveTo(118, 22, 175, 165);
+        ctx.closePath();
+        ctx.fill();
+
+        // Đường ánh trăng mảnh viền trên mỏm đá
+        ctx.strokeStyle = "rgba(254, 240, 138, 0.22)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(-74, 22);
+        ctx.quadraticCurveTo(-52, 10, -34, 14);
+        ctx.lineTo(44, 14);
+        ctx.stroke();
+
+        // 3. Cành tùng cổ thụ vươn nhẹ từ vách đá bên phải khẽ đung đưa trong gió đêm
+        ctx.save();
+        ctx.translate(64, 8);
+        ctx.rotate(breeze * 0.022);
+        ctx.strokeStyle = "#031c18";
+        ctx.lineWidth = 6.5;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(14, 18);
+        ctx.quadraticCurveTo(18, -38, -2, -78);
+        ctx.quadraticCurveTo(-24, -102, -66, -94);
+        ctx.stroke();
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(4, -52);
+        ctx.quadraticCurveTo(-24, -64, -52, -56);
+        ctx.stroke();
+
+        // Tán lá tùng thủy mặc
+        const pineClusters = [
+          [-68, -94, 26, 8], [-44, -98, 24, 8], [-22, -88, 22, 7.5],
+          [-54, -58, 21, 7], [-28, -62, 19, 6.5], [4, -76, 22, 7.5]
+        ];
+        pineClusters.forEach(([px, py, rx, ry]) => {
+          ctx.fillStyle = "rgba(3, 35, 28, 0.9)";
+          ctx.beginPath();
+          ctx.ellipse(px, py, rx, ry, -0.08, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "rgba(254, 249, 195, 0.08)";
+          ctx.beginPath();
+          ctx.ellipse(px, py - ry * 0.35, rx * 0.72, ry * 0.42, -0.08, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+
+        // 4. Bàn đá thấp & cây Cổ Cầm (古琴) 7 dây
+        ctx.fillStyle = "#06211c";
+        ctx.fillRect(-52, 4, 48, 4.5);
+        ctx.fillRect(-46, 8, 5, 8);
+        ctx.fillRect(-15, 8, 5, 8);
+
+        // Thân đàn cổ cầm thuôn dài sơn mài tối ánh vàng nhẹ
+        ctx.fillStyle = "#1c120d";
+        ctx.beginPath();
+        ctx.moveTo(-55, 2.5);
+        ctx.quadraticCurveTo(-30, -1, -2, 1.5);
+        ctx.lineTo(-1, 5.2);
+        ctx.quadraticCurveTo(-30, 5.5, -55, 5.2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "rgba(253, 224, 71, 0.45)";
+        ctx.lineWidth = 0.85;
+        ctx.beginPath();
+        ctx.moveTo(-53, 2.2);
+        ctx.lineTo(-3, 2.2);
+        ctx.stroke();
+        // Dây đàn ánh trăng khẽ rung
+        ctx.strokeStyle = `rgba(254, 249, 195, ${0.32 + 0.25 * Math.abs(playBob)})`;
+        ctx.lineWidth = 0.6;
+        ctx.beginPath();
+        ctx.moveTo(-52, 0.9);
+        ctx.quadraticCurveTo(-28, 0.9 + playBob * 0.6, -4, 0.9);
+        ctx.stroke();
+
+        // 5. Lư hương nhỏ trên mỏm đá & làn khói trầm bay lững lờ
+        ctx.fillStyle = "#0b241f";
+        ctx.beginPath();
+        ctx.arc(-62, 11, 4.5, 0, Math.PI);
+        ctx.fill();
+        ctx.fillRect(-66, 9, 8, 2.5);
+        ctx.fillStyle = `rgba(251, 146, 60, ${0.55 + 0.35 * Math.sin(tick * 2.2)})`;
+        ctx.beginPath();
+        ctx.arc(-62, 8.2, 1.3, 0, Math.PI * 2);
+        ctx.fill();
+        // Làn khói trầm mảnh uốn lượn
+        ctx.strokeStyle = "rgba(226, 232, 240, 0.22)";
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(-62, 6);
+        ctx.bezierCurveTo(-66 + breeze * 4, -8, -56 - breeze * 4, -22, -63 + breeze * 6, -38);
+        ctx.stroke();
+
+        // 6. Nhân vật cổ trang ngồi xếp bằng gảy cổ cầm (dáng thanh tao có viền ánh trăng)
+        ctx.save();
+        ctx.translate(14, 14);
+
+        // Tà áo Hán phục trải rộng trên phiến đá
+        ctx.fillStyle = "#071a24";
+        ctx.beginPath();
+        ctx.moveTo(-22, 0);
+        ctx.quadraticCurveTo(-18, -14, -4, -26);
+        ctx.quadraticCurveTo(6, -34, 16, -24);
+        ctx.quadraticCurveTo(28, -10, 34, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        // Dải lụa thắt lưng & tà áo bay nhẹ trong gió đêm
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.32)";
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(18, -12);
+        ctx.quadraticCurveTo(32 + breeze * 4, -10, 44 + breeze * 7, -14 + Math.cos(tick * 1.4) * 3);
+        ctx.stroke();
+
+        // Thân trên hơi cúi nhẹ nhập tâm vào tiếng đàn
+        const sway = Math.sin(tick * 0.9) * 1.2;
+        ctx.fillStyle = "#081d29";
+        ctx.beginPath();
+        ctx.moveTo(-10, -8);
+        ctx.quadraticCurveTo(-10 + sway, -34, 2 + sway, -42);
+        ctx.quadraticCurveTo(15 + sway, -38, 16, -8);
+        ctx.closePath();
+        ctx.fill();
+
+        // Viền ánh trăng bạc chạy dọc sống lưng & vai áo
+        ctx.strokeStyle = "rgba(254, 249, 195, 0.32)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(16, -8);
+        ctx.quadraticCurveTo(15 + sway, -36, 4 + sway, -43);
+        ctx.stroke();
+
+        // Tay áo rộng & hai bàn tay gảy đàn chuyển động mềm mại
+        ctx.fillStyle = "#071a24";
+        ctx.beginPath();
+        ctx.moveTo(-4 + sway, -34);
+        ctx.quadraticCurveTo(-18, -24, -34 + slideX, -15 + playBob * 0.8);
+        ctx.quadraticCurveTo(-24, -6, -10, -14);
+        ctx.closePath();
+        ctx.fill();
+        // Bàn tay phải khẽ khảy dây đàn
+        ctx.strokeStyle = "rgba(254, 240, 138, 0.48)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(-26, -15);
+        ctx.lineTo(-34 + slideX * 0.5, -13 + playBob * 1.1);
+        ctx.stroke();
+
+        // Đầu, búi tóc cổ trang, trâm cài & dải lụa tóc bay gió
+        ctx.fillStyle = "#06151f";
+        ctx.beginPath();
+        ctx.arc(1 + sway, -51, 8.2, 0, Math.PI * 2);
+        ctx.fill();
+        // Búi tóc đỉnh đầu
+        ctx.beginPath();
+        ctx.arc(4 + sway, -60, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+        // Trâm ngọc mảnh ánh vàng
+        ctx.strokeStyle = "rgba(253, 224, 71, 0.65)";
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(-2 + sway, -61);
+        ctx.lineTo(11 + sway, -59);
+        ctx.stroke();
+        // Dải lụa buộc tóc bay nhẹ ra phía sau
+        ctx.strokeStyle = "rgba(226, 232, 240, 0.45)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(8 + sway, -58);
+        ctx.quadraticCurveTo(22 + breeze * 4, -55, 36 + breeze * 8, -59 + Math.sin(tick * 1.8) * 3);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(8 + sway, -56);
+        ctx.quadraticCurveTo(19 + breeze * 3, -50, 30 + breeze * 6, -52 + Math.cos(tick * 1.6) * 2.5);
+        ctx.stroke();
+
+        ctx.restore();
+
+        // 7. Âm ba cổ cầm (những gợn sóng nhạc ánh vàng ngọc mờ ảo lan nhẹ vào không trung giữa đom đóm)
+        for (let w = 0; w < 3; w++) {
+          const phase = (tick * 0.32 + w * 0.33) % 1;
+          const alpha = Math.sin(phase * Math.PI) * 0.34;
+          const rx = -34 - phase * 42 + Math.sin(tick + w * 2) * 5;
+          const ry = -6 - phase * 58;
+          ctx.strokeStyle = w % 2 === 0
+            ? `rgba(254, 240, 138, ${alpha})`
+            : `rgba(110, 231, 183, ${alpha})`;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.arc(rx, ry, 5 + phase * 10, -Math.PI * 0.75, Math.PI * 0.15);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
       let tick = 0;
       function animateSky() {
         tick += 0.02;
@@ -18027,6 +18261,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         });
 
         drawHills(isNight, isSunset, wx);
+        if (isNight) drawNightGuqinScholar();
         const leafColor = isSunset ? "rgba(234, 88, 12, 0.78)" : "rgba(16, 185, 129, 0.65)";
         leaves.forEach(lf => {
           lf.swayPhase += 0.03;
