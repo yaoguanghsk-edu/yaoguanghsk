@@ -24568,6 +24568,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         items: [],
         unreadCount: 0,
         lastKnownUnread: null,
+        currentEmail: "",
         pollTimer: null,
         loading: false
       };
@@ -24578,9 +24579,11 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       function nt(vi, zh) { return isNotifZh() ? zh : vi; }
 
       function getNotifGasUrl() {
-        if (typeof getAuthGasUrl === "function") return getAuthGasUrl();
+        if (typeof serverWebAppUrl !== "undefined" && serverWebAppUrl) return String(serverWebAppUrl).trim();
+        const inp = document.getElementById("admin-server-url");
+        if (inp && inp.value && inp.value.trim()) return inp.value.trim();
         try {
-          return localStorage.getItem("yaoguang_auth_gas_url_v1") || (typeof DEFAULT_AUTH_GAS_URL !== "undefined" ? DEFAULT_AUTH_GAS_URL : "");
+          return localStorage.getItem("yaoguang_server_webapp_url_v1") || localStorage.getItem("yaoguang_auth_gas_url_v1") || "";
         } catch (e) { return ""; }
       }
 
@@ -24770,8 +24773,13 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       window.refreshNotifications = async function (manual = false, silentInitial = false) {
         if (!currentAuthUser || !currentAuthUser.email) return;
         const me = String(currentAuthUser.email).trim().toLowerCase();
+        if (notifState.currentEmail !== me) {
+          notifState.currentEmail = me;
+          notifState.items = [];
+          notifState.lastKnownUnread = null;
+        }
         notifState.loading = true;
-        if (manual) renderNotifList();
+        if (manual || notifState.items.length === 0) renderNotifList();
         try {
           const res = await callNotifServer({ action: "community_get_notifications", email: me });
           notifState.items = Array.isArray(res.notifications) ? res.notifications : [];
@@ -24804,6 +24812,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const willOpen = panel.classList.contains("hidden");
         if (willOpen) {
           panel.classList.remove("hidden");
+          if (notifState.items.length === 0) notifState.loading = true;
           renderNotifList();
           refreshNotifications(false, true);
         } else {
