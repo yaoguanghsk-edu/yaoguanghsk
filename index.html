@@ -2569,7 +2569,7 @@
       <div id="auth-member-view" class="hidden p-5 space-y-4 text-xs sm:text-sm">
         <div class="bg-paperWarm p-4 rounded-2xl border border-bambooLine space-y-2">
           <div class="flex items-center justify-between">
-            <span class="font-extrabold text-base text-inkCharcoal" id="member-profile-name">—</span>
+            <span class="font-extrabold text-base text-inkCharcoal" id="member-profile-name" data-keep-vi="true">—</span>
             <span id="member-profile-role" class="px-2.5 py-0.5 rounded-full bg-lanternRed text-white text-[10px] font-extrabold">STUDENT</span>
           </div>
           <div class="text-xs text-stone-600 space-y-1">
@@ -18117,13 +18117,110 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         "🎯 Kinh nghiệm luyện thi HSK": "🎯 HSK备考经验",
         "📚 Chia sẻ tài liệu học": "📚 学习资料分享",
         "📊 Đính kèm thẻ tiến độ hôm nay": "📊 附带今日学习进度卡",
-        "Thêm ảnh học tập": "添加学习图片",
-        "🚀 Kiểm duyệt & Đăng lên Tường": "🚀 AI审核并发布到动态墙",
+        "Chia sẻ từ mới, điểm ngữ pháp, kinh nghiệm ôn thi hoặc tiến trình học tiếng Trung hôm nay của bạn...": "分享你今天学到的新词、语法点、备考心得或汉语学习进度……",
+        "🚀 Đăng lên Tường": "🚀 发布到动态墙",
+        "⏳ Đang đăng bài...": "⏳ 正在发布……",
         "🌍 Cộng đồng": "🌍 全部社区",
         "⭐ Đang theo dõi": "⭐ 正在关注",
         "🏡 Tường của tôi": "🏡 我的主页",
+        "🛡️ Chờ duyệt (": "🛡️ 待审核 (",
         "Tất cả chủ đề": "全部主题",
         "Mọi trình độ": "全部级别",
+        "Cộng Đồng & Tường Học Tập": "学习社区与动态墙",
+        "Cộng đồng & Tường học tập": "学习社区与动态墙",
+        "Cổng Chọn Chương Trình Học": "课程选择中心",
+        "Phân Khu 1 • Học & Khảo thí HSK 1–9": "专区一 • HSK 1–9级学习与考试",
+        "Phân Khu 2 • Tiếng Trung Chuyên Ngành": "专区二 • 专业汉语",
+        "Nhật ký học hằng ngày": "每日学习日记",
+        "Mẹo nhớ chữ & ngữ pháp": "汉字与语法记忆技巧",
+        "Kinh nghiệm luyện thi HSK": "HSK备考经验",
+        "Tiếng Trung chuyên ngành": "专业中文",
+        "Chia sẻ tài liệu học": "学习资料分享",
+        "Hoàn thành": "已完成",
+        "✅ Điểm danh học hôm nay": "✅ 今日学习打卡",
+        "📤 Chia sẻ lên Tường học tập": "📤 分享到学习动态墙",
+        "✅ Tuyệt vời! Hôm nay bạn đã giữ vững chuỗi học — chia sẻ tiến trình lên Tường nhà nhé!": "✅ 太棒了！你今天已保持连续学习记录——快到动态墙分享你的进度吧！",
+        "⏳ Mục tiêu hôm nay: học ít nhất 3 từ mới hoặc đạt 15 XP để giữ chuỗi & mở khóa HSK 4–9.": "⏳ 今日目标：至少学会 3 个新词或获得 15 XP，即可保持连学记录并解锁 HSK 4–9。",
+        "🔥 Hôm nay bạn đã hoàn thành điểm danh học tập rồi!": "🔥 你今天已经完成学习打卡啦！",
+        "🔥 Điểm danh ngày học thành công! (+15 XP)": "🔥 今日学习打卡成功！（+15 XP）",
+        "Chưa mở khóa": "未解锁",
+        "⚡ Bấm để xem điều kiện / thi mở khóa →": "⚡ 点击查看解锁条件 / 快速测评 →",
+        "Bạn có thể mở khóa": "解锁",
+        "bằng": "可采用以下",
+        "1 trong 2 cách": "2种方式之一",
+        "sau:": "：",
+        "Cách 1: Tích lũy đều đặn mỗi ngày": "方式一：每日坚持积累",
+        "Số ngày học hoàn thành mục tiêu": "完成每日目标天数",
+        "Hoàn thành 10 câu hỏi trắc nghiệm ngẫu nhiên từ kho từ": "随机完成 10 道选择题，范围：",
+        ". Đạt từ": "。答对至少",
+        "8/10 câu đúng": "8/10 题",
+        "sẽ mở khóa ngay": "即可立即解锁",
+        "và nhận": "并获得",
+        "⚡ Bắt đầu bài kiểm tra mở khóa (10 câu)": "⚡ 开始解锁测评（10题）",
+        "Kết quả kiểm tra:": "测评结果：",
+        "📤 Chia sẻ thành tích lên Tường": "📤 分享成绩到动态墙",
+        "Bạn đạt": "你答对了",
+        "🔄 Làm lại bài kiểm tra": "🔄 重新测评",
+        "Lưu": "保存",
+        "Mỗi học viên có thể tự cập nhật trình độ 1 lần mỗi 30 ngày.": "每位学员每 30 天可自助更新一次当前水平。",
+        "Cập nhật trình độ (mỗi 30 ngày/lần)": "更新当前水平（每30天一次）",
+        "⏳ Bạn chỉ có thể cập nhật trình độ mỗi 30 ngày một lần. Lần cập nhật tiếp theo sau": "⏳ 每 30 天仅可更新一次水平。下次可更新时间为",
+        "← Quay về tường của tôi": "← 返回我的主页",
+        "👑 GV": "👑 老师",
+        "👑 Giáo viên": "👑 教师",
+        "👑 QUẢN TRỊ VIÊN (ADMIN)": "👑 管理员（ADMIN）",
+        "HỌC VIÊN": "学员",
+        "Từ đã thuộc": "已掌握词汇",
+        "Người theo dõi": "粉丝",
+        "Đang theo dõi": "正在关注",
+        "📅 7 ngày học gần nhất của bạn": "📅 最近 7 天学习记录",
+        "✓ Đang theo dõi hành trình học": "✓ 已关注学习动态",
+        "+ Theo dõi hành trình học": "+ 关注学习动态",
+        "Chế độ học tập thuần túy: chỉ theo dõi tiến trình, không nhắn tin riêng.": "纯净学习模式：仅关注学习进度，不设私信聊天。",
+        "Khi có thêm học viên đăng ký & chia sẻ tiến trình, hệ thống sẽ tự động gợi ý các bạn cùng trình độ tại đây.": "待更多学员注册并分享进度后，系统将在此自动推荐同级别学友。",
+        "• Cùng trình độ": "• 同级别",
+        "+ Theo dõi": "+ 关注",
+        "✓ Đang theo dõi": "✓ 已关注",
+        "Chưa có bài chia sẻ nào trong mục này": "该栏目暂无动态分享",
+        "Hãy bấm '+ Theo dõi' các bạn cùng trình độ ở cột bên trái để theo dõi tiến trình học của nhau nhé!": "点击左侧栏同级别学友旁的“+ 关注”，一起追踪彼此的学习进度吧！",
+        "Hãy là người đầu tiên chia sẻ nhật ký học tiếng Trung hôm nay lên tường nhà!": "快来发布今天的第一条汉语学习日记吧！",
+        "⏳ Chờ thầy duyệt": "⏳ 待老师审核",
+        "🚫 Đã từ chối": "🚫 已拒绝",
+        "Xóa bài viết": "删除动态",
+        "📊 Tiến độ học tập:": "📊 学习进度：",
+        "📊 Thẻ tiến độ sẽ đính kèm:": "📊 将附带进度卡：",
+        "Vừa xong": "刚刚",
+        "Cố lên": "加油",
+        "Tuyệt vời": "太棒了",
+        "Hay quá": "真精彩",
+        "Cần giáo viên duyệt": "需老师审核",
+        "✅ Duyệt đăng": "✅ 通过发布",
+        "✅ Duyệt": "✅ 通过",
+        "❌ Từ chối": "❌ 拒绝",
+        "🤖 Đã kiểm duyệt nội dung học tập": "🤖 已完成学习内容审核",
+        "🛡️ Cộng đồng: Không có bài viết nào đang chờ duyệt.": "🛡️ 社区：暂无待审核动态。",
+        "🟢 Đồng bộ Server & AI Gemini": "🟢 已同步服务器与 Gemini AI",
+        "🟡 Chế độ thử nghiệm cục bộ (Cập nhật Apps Script để đồng bộ chung)": "🟡 本地预览模式（更新 Apps Script 后即可全员同步）",
+        "Vui lòng đăng nhập để đăng bài lên Tường học tập.": "请先登录再发布到学习动态墙。",
+        "⚠️ Hãy viết ít nhất 8 ký tự chia sẻ về việc học tiếng Trung của bạn nhé!": "⚠️ 请至少输入 8 个字来分享你的汉语学习心得哦！",
+        "✅ Đã đăng bài lên Tường học tập thành công!": "✅ 已成功发布到学习动态墙！",
+        "Nội dung chưa liên quan trực tiếp đến học tiếng Trung / chia sẻ kinh nghiệm học tiếng.": "内容尚未直接涉及汉语学习或学习经验分享。",
+        "⚠️ Có lỗi kết nối khi kiểm duyệt bài viết. Vui lòng thử lại sau.": "⚠️ 审核连接出错，请稍后重试。",
+        "Đã bỏ theo dõi.": "已取消关注。",
+        "✓ Đã theo dõi hành trình học!": "✓ 已关注学习动态！",
+        "Đã xóa bài viết.": "已删除动态。",
+        "✅ Đã duyệt bài đăng lên Cộng đồng!": "✅ 已通过并发布到社区！",
+        "Đã từ chối bài viết.": "已拒绝该动态。",
+        "🔄 Đã làm mới bảng tin Cộng đồng!": "🔄 已刷新社区动态！",
+        "Chia sẻ nhật ký học tiếng Trung": "分享汉语学习日记",
+        "Thuộc từ mới": "掌握新词",
+        "Họ tên": "姓名",
+        "Quyền": "权限",
+        "Trạng thái": "状态",
+        "Đề thi": "试卷",
+        "Điểm": "成绩",
+        "Thời gian": "时间",
+        "Đang tải dữ liệu từ Server...": "正在从服务器加载数据……",
         "📤 Chia sẻ tiến trình hôm nay": "📤 分享今日进度",
         "HSK 1–3 mở tự do; từ HSK 4 trở lên cần học đều mỗi ngày & ôn nhớ cấp trước (hoặc vượt bài kiểm tra nhanh 10 câu) để mở khóa.": "HSK 1–3 自由开放；HSK 4 及以上需坚持每日学习并复习前一级词汇（或通过10题快速测评）解锁。",
         "Mở Khóa Cấp Độ HSK": "解锁 HSK 级别",
@@ -18344,7 +18441,48 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         [/📊 Trạng thái\s*(\d+)\s*tab Google Sheet đã kết nối/g, "📊 已连接的 Google 表格标签页状态（$1 个）"],
         [/Mật khẩu \(tối thiểu\s*(\d+)\s*ký tự\):/g, "密码（至少 $1 个字符）："],
         [/Đồng Sinh/g, "童生"], [/Tú Tài Hán Ngữ/g, "汉语秀才"], [/Tú Tài/g, "秀才"], [/Cử Nhân/g, "举人"],
-        [/Tiến Sĩ/g, "进士"], [/Trạng Nguyên/g, "状元"]
+        [/Tiến Sĩ/g, "进士"], [/Trạng Nguyên/g, "状元"],
+        // Chuỗi ngày học, Mở khóa HSK 4-9, Đổi trình độ 30 ngày & Cộng đồng
+        [/🔥 Chuỗi học:\s*(\d+)\s*ngày liên tiếp/g, "🔥 连续学习：$1 天"],
+        [/🔥 Chuỗi\s*(\d+)\s*ngày\b/g, "🔥 连学 $1 天"],
+        [/🎯 Trình độ:\s*/g, "🎯 水平："],
+        [/📅 Tổng\s*(\d+)\s*ngày học/g, "📅 累计学习 $1 天"],
+        [/📜\s*(\d+)\s*từ đã thuộc/g, "📜 已掌握 $1 词"],
+        [/(\d+)\s*XP\s*\((\d+)\s*từ đã thuộc\)/g, "$1 XP（已掌握 $2 词）"],
+        [/Thuộc\s*(\d+\/\d+)\s*từ\s*(HSK\s*[\d–-]+)\s*&\s*(\d+\/\d+)\s*ngày học\s*—\s*hoặc thi mở khóa nhanh\./g, "掌握 $2 词汇 $1 且学习 $3 天——或参加快速测评解锁。"],
+        [/🔓 Mở Khóa Chương Trình\s*(HSK\s*[\d–-]+)/g, "🔓 解锁 $1 课程"],
+        [/Để học sâu hơn ở\s*(HSK\s*[\d–-]+),\s*bạn cần củng cố nền tảng\s*(HSK\s*[\d–-]+)/g, "为了更深入学习 $1，请先巩固 $2 基础"],
+        [/Từ vựng\s*(HSK\s*[\d–-]+)\s*đã thuộc/g, "已掌握 $1 词汇"],
+        [/📚 Về học\s*&\s*ôn từ vựng\s*(HSK\s*[\d–-]+)/g, "📚 返回复习 $1 词汇"],
+        [/Cách 2:\s*Kiểm tra nhanh năng lực\s*(HSK\s*[\d–-]+)\s*\(mở khóa ngay\)/g, "方式二：$1 快速水平测评（立即解锁）"],
+        [/Chúc mừng!\s*Bạn đã mở khóa\s*(HSK\s*[\d–-]+)!/g, "恭喜！你已成功解锁 $1！"],
+        [/Chưa đủ điểm mở khóa\s*(HSK\s*[\d–-]+)/g, "暂未达到 $1 解锁分数"],
+        [/\(cần tối thiểu\s*(\d+\/\d+)\)\.\s*Hãy ôn lại từ vựng\s*(HSK\s*[\d–-]+)\s*rồi thử lại nhé!/g, "（至少需答对 $1）。请复习 $2 词汇后再试哦！"],
+        [/🚀 Vào học\s*(HSK\s*[\d–-]+)\s*ngay\s*→/g, "🚀 立即学习 $1 →"],
+        [/📚 Ôn lại\s*(HSK\s*[\d–-]+)/g, "📚 复习 $1"],
+        [/Mở khóa thành công\s*(HSK\s*[\d–-]+)/g, "成功解锁 $1"],
+        [/Câu\s*(\d+)\s*\/\s*(\d+)/g, "第 $1 / $2 题"],
+        [/Đúng:\s*(\d+)/g, "答对：$1"],
+        [/(\d+)\s*\/\s*(\d+)\s*câu đúng/g, "答对 $1 / $2 题"],
+        [/(\d+)\s*\/\s*(\d+)\s*từ(?=\s|$|[.,!?)])/g, "$1 / $2 词"],
+        [/(\d+)\s*\/\s*(\d+)\s*ngày\b/g, "$1 / $2 天"],
+        [/⏳ Bạn có thể cập nhật lại trình độ sau\s*(\d+)\s*ngày\s*\(từ\s*([\d\/]+)\)\./g, "⏳ 你可在 $1 天后再次更新水平（自 $2 起）。"],
+        [/\(từ\s*([\d\/]+)\)\./g, "后（自 $1 起）。"],
+        [/Trình độ hiện tại của bạn đang là\s*(HSK\s*[\d–-]+)\./g, "你当前的水平已经是 $1。"],
+        [/✅ Đã cập nhật trình độ hiện tại thành\s*(HSK\s*[\d–-]+)!/g, "✅ 已将当前水平更新为 $1！"],
+        [/Vừa xong/g, "刚刚"],
+        [/(\d+)\s*phút trước/g, "$1 分钟前"],
+        [/(\d+)\s*giờ trước/g, "$1 小时前"],
+        [/(\d+)\s*ngày trước/g, "$1 天前"],
+        [/🔥\s*(\d+)\s*ngày\b/g, "🔥 $1 天"],
+        [/(\d+)\s*ngày\b/g, "$1 天"],
+        [/🤖 Ghi chú AI:\s*/g, "🤖 AI备注："],
+        [/🛡️ Bài viết Cộng đồng chờ duyệt\s*\((\d+)\)/g, "🛡️ 待审核社区动态（$1）"],
+        [/✅ Đã đăng lên Tường học tập!/g, "✅ 已发布到学习动态墙！"],
+        [/⏳ Bài viết đã được gửi vào hàng chờ thầy duyệt trước khi hiển thị công khai\./g, "⏳ 动态已进入待审核队列，老师审核通过后将公开显示。"],
+        [/🚫 Hệ thống chưa duyệt bài này:\s*/g, "🚫 系统暂未通过该内容："],
+        [/👥 Danh sách tài khoản\s*\((\d+)\)/g, "👥 账号列表（$1）"],
+        [/📝 Bảng điểm thi\s*\((\d+)\)/g, "📝 考试成绩表（$1）"]
       );
 
       function isMeaningOrTranslationNode(node) {
@@ -18390,7 +18528,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           }
           for (const attr of ["placeholder", "title", "aria-label"]) {
             const val = el.getAttribute(attr);
-            if (val && /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(val)) {
+            if (!val) continue;
+            const normAttr = val.replace(/\s+/g, " ").trim();
+            if (EXACT_VI_TO_ZH[normAttr] || /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(val)) {
               el.setAttribute(attr, translateTextToZh(val));
             }
           }
@@ -18414,7 +18554,8 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
 
         for (const tn of textNodes) {
           const val = tn.nodeValue;
-          if (!/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(val)) {
+          const normVal = val.replace(/\s+/g, " ").trim();
+          if (!EXACT_VI_TO_ZH[normVal] && !/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(val)) {
             continue;
           }
           if (!originalTextSnapshot.has(tn)) {
@@ -20181,7 +20322,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                 <h4 class="text-lg font-black text-emerald-800">Chúc mừng! Bạn đã mở khóa ${escapeHtml(st.targetLvl)}!</h4>
                 <p class="text-xs sm:text-sm text-stone-700">Kết quả kiểm tra: <b class="text-emerald-700">${st.correctCount} / ${total} câu đúng</b> (+30 XP).</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
-                  <button type="button" onclick="closeHskUnlockModal(); openDailyShareToWall('Mình vừa vượt qua bài kiểm tra nhanh (${st.correctCount}/${total}) và chính thức mở khóa chương trình ${st.targetLvl} trên YaoguangHSK! 🔥')"
+                  <button type="button" onclick="closeHskUnlockModal(); openDailyShareToWall(localStorage.getItem('yaoguang_site_lang_v1') === 'zh' ? '我刚刚通过了快速测评（${st.correctCount}/${total}），正式解锁了耀光HSK的 ${st.targetLvl} 课程！🔥' : 'Mình vừa vượt qua bài kiểm tra nhanh (${st.correctCount}/${total}) và chính thức mở khóa chương trình ${st.targetLvl} trên YaoguangHSK! 🔥')"
                     class="py-2.5 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-extrabold text-xs transition cursor-pointer">
                     📤 Chia sẻ thành tích lên Tường
                   </button>
@@ -20861,7 +21002,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <h3 class="font-black text-base text-inkCharcoal truncate">${escapeHtml(profile.fullName)}</h3>
+                <h3 class="font-black text-base text-inkCharcoal truncate" data-keep-vi="true">${escapeHtml(profile.fullName)}</h3>
                 ${profile.role === "ADMIN" ? `<span class="px-1.5 py-0.5 rounded bg-amber-200 text-amber-950 text-[10px] font-extrabold">👑 GV</span>` : ""}
               </div>
               <div class="flex items-center gap-1.5 flex-wrap mt-1">
@@ -20947,7 +21088,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                   ${escapeHtml(getAvatarInitials(u.fullName))}
                 </div>
                 <div class="min-w-0">
-                  <div class="font-extrabold text-xs text-inkCharcoal group-hover:text-lanternRed truncate">${escapeHtml(u.fullName)}</div>
+                  <div class="font-extrabold text-xs text-inkCharcoal group-hover:text-lanternRed truncate" data-keep-vi="true">${escapeHtml(u.fullName)}</div>
                   <div class="text-[10px] font-bold text-stone-600 truncate">${escapeHtml(u.level || "HSK 1")} • 🔥 ${u.streak || 0} ngày ${sameTag}</div>
                 </div>
               </button>
@@ -21080,7 +21221,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                   </button>
                   <div class="min-w-0">
                     <div class="flex items-center gap-1.5 flex-wrap">
-                      <button type="button" onclick="openLearnerWall('${escapeHtml(pAuthor)}')" class="font-extrabold text-sm text-inkCharcoal hover:text-lanternRed cursor-pointer truncate">
+                      <button type="button" onclick="openLearnerWall('${escapeHtml(pAuthor)}')" class="font-extrabold text-sm text-inkCharcoal hover:text-lanternRed cursor-pointer truncate" data-keep-vi="true">
                         ${escapeHtml(post.authorName || "Học viên")}
                       </button>
                       ${post.authorRole === "ADMIN" ? `<span class="px-1.5 py-0.5 rounded bg-amber-200 text-amber-950 text-[10px] font-extrabold">👑 Giáo viên</span>` : ""}
@@ -21118,7 +21259,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                 </div>
               ` : ""}
 
-              <div class="text-xs sm:text-sm text-inkCharcoal leading-relaxed whitespace-pre-line">${escapeHtml(post.content || "")}</div>
+              <div class="text-xs sm:text-sm text-inkCharcoal leading-relaxed whitespace-pre-line" data-keep-vi="true">${escapeHtml(post.content || "")}</div>
 
               ${isAdmin && post.status === "PENDING" ? `
                 <div class="p-3 rounded-2xl bg-amber-100/80 border border-amber-300 flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -21194,7 +21335,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       };
 
       window.deleteCommunityPost = async function (postId) {
-        if (!confirm("Bạn có chắc muốn xóa bài viết này khỏi Tường học tập?")) return;
+        let isZh = false;
+        try { isZh = localStorage.getItem("yaoguang_site_lang_v1") === "zh"; } catch (e) {}
+        if (!confirm(isZh ? "确定要从学习动态墙删除这条动态吗？" : "Bạn có chắc muốn xóa bài viết này khỏi Tường học tập?")) return;
         await CommunityAPI.deletePost(postId);
         commState.posts = commState.posts.filter(p => p.id !== postId);
         renderCommunityFeedList();
@@ -21232,7 +21375,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                     <button type="button" onclick="moderateCommunityPost('${escapeHtml(p.id)}', 'REJECTED')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold text-[11px] cursor-pointer">❌ Từ chối</button>
                   </div>
                 </div>
-                <div class="text-xs text-stone-700">${escapeHtml(p.content)}</div>
+                <div class="text-xs text-stone-700" data-keep-vi="true">${escapeHtml(p.content)}</div>
                 ${p.aiReason ? `<div class="text-[10px] text-amber-900 italic">AI: ${escapeHtml(p.aiReason)}</div>` : ""}
               </div>
             `).join("")}
@@ -21300,7 +21443,11 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             if (prefillText) {
               ta.value = prefillText;
             } else if (!ta.value.trim()) {
-              ta.value = `Hôm nay mình tiếp tục hành trình học tiếng Trung (${snap.level}) — chuỗi ${snap.streak} ngày liên tiếp, đã thuộc ${snap.mastered} từ vựng! Chia sẻ cùng mọi người để giữ động lực học đều mỗi ngày nhé 🔥`;
+              let isZh = false;
+              try { isZh = localStorage.getItem("yaoguang_site_lang_v1") === "zh"; } catch (e) {}
+              ta.value = isZh
+                ? `今天继续坚持学习中文（${snap.level}）——已连续学习 ${snap.streak} 天，累计掌握 ${snap.mastered} 个词汇！分享出来和大家一起保持每天学习的动力 🔥`
+                : `Hôm nay mình tiếp tục hành trình học tiếng Trung (${snap.level}) — chuỗi ${snap.streak} ngày liên tiếp, đã thuộc ${snap.mastered} từ vựng! Chia sẻ cùng mọi người để giữ động lực học đều mỗi ngày nhé 🔥`;
             }
             ta.focus();
           }
