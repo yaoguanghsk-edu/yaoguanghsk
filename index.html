@@ -1155,6 +1155,13 @@
           <span id="header-lang-label">中文</span>
         </button>
 
+        <button id="header-bgm-btn" type="button" onclick="toggleGuqinBgmManual()"
+          class="relative flex items-center justify-center bg-black/25 hover:bg-black/40 text-amber-100 px-2.5 py-1.5 rounded-xl text-xs font-bold transition shadow-sm border border-amber-300/40 whitespace-nowrap shrink-0 cursor-pointer"
+          title="Nhạc nền cổ cầm (Tự tắt khi vào học — Bấm để bật/tắt)">
+          <span id="header-bgm-icon">🎵</span>
+          <span id="header-bgm-dot" class="hidden absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 border border-emerald-950 animate-pulse"></span>
+        </button>
+
         <button onclick="openVoiceModal()" class="flex items-center justify-center bg-black/25 hover:bg-black/40 text-amber-100 px-2.5 py-1.5 rounded-xl text-xs font-bold transition shadow-sm border border-amber-300/40 whitespace-nowrap shrink-0" title="Cài đặt giọng đọc tiếng Trung">
           <span>🎙️</span>
         </button>
@@ -17994,8 +18001,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       }
 
       function drawNightGuqinScholar() {
+        // Giữ nguyên kích thước thanh thoát ban đầu và đặt sang bên trái màn hình (lật gương để cành tùng tựa vách trái, người gảy đàn hướng sang phải)
         const s = Math.max(0.76, Math.min(1.18, W / 1280));
-        const baseX = W - Math.max(88, Math.min(165, W * 0.12));
+        const baseX = Math.max(78, Math.min(135, W * 0.092));
         const baseY = Math.min(H - 94, H * 0.815);
         const breeze = Math.sin(tick * 1.15);
         const playBob = Math.sin(tick * 2.5);
@@ -18003,7 +18011,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
 
         ctx.save();
         ctx.translate(baseX, baseY);
-        ctx.scale(s, s);
+        ctx.scale(-s, s);
 
         // 1. Quầng sáng trăng mờ nhẹ phía sau đỉnh núi giúp dáng người đánh đàn nổi bật thanh thoát
         const aura = ctx.createRadialGradient(-8, -26, 8, -8, -22, 128);
@@ -18015,7 +18023,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         ctx.arc(-8, -22, 128, 0, Math.PI * 2);
         ctx.fill();
 
-        // 2. Mỏm núi đá sơn thủy vươn lên từ dãy đồi đêm
+        // 2. Mỏm núi đá sơn thủy vươn lên từ dãy đồi đêm bên trái
         const rockGrad = ctx.createLinearGradient(0, -10, 0, 145);
         rockGrad.addColorStop(0, "#042f26");
         rockGrad.addColorStop(0.55, "#02201b");
@@ -18040,7 +18048,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         ctx.lineTo(44, 14);
         ctx.stroke();
 
-        // 3. Cành tùng cổ thụ vươn nhẹ từ vách đá bên phải khẽ đung đưa trong gió đêm
+        // 3. Cành tùng cổ thụ vươn nhẹ từ vách đá bên trái khẽ đung đưa trong gió đêm
         ctx.save();
         ctx.translate(64, 8);
         ctx.rotate(breeze * 0.022);
@@ -25867,6 +25875,488 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           }
         }, 550);
       });
+    })();
+  </script>
+
+  <script>
+    // ==================== NHẠC NỀN CỔ CẦM THẬT (GUQIN AMBIENT BGM) ====================
+    // Phát cả ngày ở Trang chủ & Cộng đồng, lặp vô hạn mượt mà có fade-in/fade-out,
+    // tự động tắt ngay khi vào bất kỳ phần học / thi / luyện tập / phát âm nào, và có nút bật/tắt thủ công.
+    (function () {
+      const STORAGE_MUTE_KEY = "yaoguang_guqin_bgm_muted_v1";
+      const TARGET_VOL = 0.28;
+
+      // Danh sách 3 bản thu âm cổ cầm thật (CC-BY-SA Wikimedia Commons — Charlie Huang).
+      // Sau này bạn muốn đổi bài riêng chỉ cần thả file MP3 vào thư mục ./audio/bgm/guqin1.mp3 (guqin2.mp3, guqin3.mp3)
+      // — hệ thống sẽ tự ưu tiên phát file local của bạn trước!
+      const GUQIN_PLAYLIST = [
+        {
+          id: "pingsha",
+          vi: "Bình Sa Lạc Nhạn (平沙落雁)",
+          zh: "《平沙落雁》",
+          local: "./audio/bgm/guqin1.mp3",
+          remoteMp3: "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5a/Pingsha_Luoyan.ogg/Pingsha_Luoyan.ogg.mp3",
+          remoteOgg: "https://upload.wikimedia.org/wikipedia/commons/5/5a/Pingsha_Luoyan.ogg"
+        },
+        {
+          id: "yangguan",
+          vi: "Dương Quan Tam Điệp (阳关三叠)",
+          zh: "《阳关三叠》",
+          local: "./audio/bgm/guqin2.mp3",
+          remoteMp3: "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/60/Guqin-Yangguan_Sandie.ogg/Guqin-Yangguan_Sandie.ogg.mp3",
+          remoteOgg: "https://upload.wikimedia.org/wikipedia/commons/6/60/Guqin-Yangguan_Sandie.ogg"
+        },
+        {
+          id: "zuiyu",
+          vi: "Túy Ngư Xướng Vãn (醉渔唱晚)",
+          zh: "《醉渔唱晚》",
+          local: "./audio/bgm/guqin3.mp3",
+          remoteMp3: "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/52/Guqin-Zuiyu_Changwan.ogg/Guqin-Zuiyu_Changwan.ogg.mp3",
+          remoteOgg: "https://upload.wikimedia.org/wikipedia/commons/5/52/Guqin-Zuiyu_Changwan.ogg"
+        }
+      ];
+
+      const ALLOWED_TABS = new Set(["track_hub", "community"]);
+
+      const state = {
+        userMuted: false,
+        activeTab: "track_hub",
+        trackIdx: 0,
+        sourceStep: 0,
+        localAvailable: new Set(),
+        failedTracks: 0,
+        wantPlay: false,
+        isPlaying: false,
+        unlockedByGesture: false,
+        duckingForSpeech: false,
+        speechResumeTimer: null,
+        betweenTrackTimer: null,
+        fadeRaf: null,
+        endingFadeStarted: false
+      };
+
+      try {
+        state.userMuted = localStorage.getItem(STORAGE_MUTE_KEY) === "1";
+      } catch (e) {}
+
+      const audio = document.createElement("audio");
+      audio.preload = "none";
+      audio.playsInline = true;
+      audio.volume = 0;
+
+      const supportsOgg = Boolean(audio.canPlayType && audio.canPlayType('audio/ogg; codecs="vorbis"'));
+
+      // Tự kiểm tra ngầm xem repo đã có file nhạc riêng trong ./audio/bgm/ chưa (trên web server/GitHub Pages)
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        GUQIN_PLAYLIST.forEach((tr) => {
+          if (!tr.local) return;
+          fetch(tr.local, { method: "HEAD" }).then((res) => {
+            if (res && res.ok) state.localAvailable.add(tr.id);
+          }).catch(() => {});
+        });
+      }
+
+      function isZh() {
+        return typeof siteLangZh !== "undefined" && Boolean(siteLangZh);
+      }
+
+      function currentTrack() {
+        return GUQIN_PLAYLIST[state.trackIdx % GUQIN_PLAYLIST.length];
+      }
+
+      function getCandidateUrls(track) {
+        const list = [];
+        if (track.local && state.localAvailable.has(track.id)) list.push({ url: track.local, isLocal: true });
+        if (track.remoteMp3) list.push({ url: track.remoteMp3, isLocal: false });
+        if (supportsOgg && track.remoteOgg) list.push({ url: track.remoteOgg, isLocal: false });
+        return list;
+      }
+
+      function isElementVisible(id) {
+        const el = document.getElementById(id);
+        return Boolean(el && !el.classList.contains("hidden"));
+      }
+
+      function detectCurrentTabFromDom() {
+        if (isElementVisible("view-track-hub")) return "track_hub";
+        if (isElementVisible("view-community")) return "community";
+        return state.activeTab || "other";
+      }
+
+      function isAllowedContext() {
+        if (document.visibilityState === "hidden") return false;
+        // Nếu đang mở bài kiểm tra mở khóa cấp độ thì tự tắt ngay
+        if (isElementVisible("level-unlock-quiz-modal")) return false;
+        // Cổng chào đăng nhập trước khi vào hệ thống
+        if (isElementVisible("home-landing-screen")) return true;
+        // Trong hệ thống: chỉ cho phép phát ở Trang chủ & Cộng đồng; vào bất kỳ mục học nào là tự tắt
+        const tab = state.activeTab || detectCurrentTabFromDom();
+        if (!ALLOWED_TABS.has(tab)) return false;
+        if (tab === "track_hub" && !isElementVisible("view-track-hub")) return false;
+        if (tab === "community" && !isElementVisible("view-community")) return false;
+        return true;
+      }
+
+      function cancelFade() {
+        if (state.fadeRaf) {
+          cancelAnimationFrame(state.fadeRaf);
+          state.fadeRaf = null;
+        }
+      }
+
+      function fadeVolumeTo(targetVol, durationMs, onDone) {
+        cancelFade();
+        const startVol = Math.max(0, Math.min(1, audio.volume));
+        const clampedTarget = Math.max(0, Math.min(1, targetVol));
+        if (durationMs <= 0 || Math.abs(startVol - clampedTarget) < 0.004) {
+          audio.volume = clampedTarget;
+          if (typeof onDone === "function") onDone();
+          return;
+        }
+        const t0 = performance.now();
+        function step(now) {
+          const p = Math.min(1, (now - t0) / durationMs);
+          // Smooth ease-in-out
+          const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+          audio.volume = Math.max(0, Math.min(1, startVol + (clampedTarget - startVol) * eased));
+          if (p < 1) {
+            state.fadeRaf = requestAnimationFrame(step);
+          } else {
+            state.fadeRaf = null;
+            audio.volume = clampedTarget;
+            if (typeof onDone === "function") onDone();
+          }
+        }
+        state.fadeRaf = requestAnimationFrame(step);
+      }
+
+      function updateHeaderBgmButton() {
+        const btn = document.getElementById("header-bgm-btn");
+        const icon = document.getElementById("header-bgm-icon");
+        const dot = document.getElementById("header-bgm-dot");
+        if (!btn || !icon) return;
+
+        const zh = isZh();
+        const tr = currentTrack();
+        const trName = zh ? tr.zh : tr.vi;
+
+        if (state.userMuted) {
+          icon.textContent = "🔇";
+          if (dot) dot.classList.add("hidden");
+          btn.classList.remove("bg-emerald-800/70", "border-emerald-300/70", "opacity-70");
+          btn.classList.add("bg-black/25", "border-amber-300/40", "opacity-75");
+          btn.title = zh
+            ? "古琴背景音乐已关闭（点击开启）"
+            : "Nhạc nền cổ cầm đang tắt (Bấm để bật)";
+        } else if (state.isPlaying && !audio.paused) {
+          icon.textContent = "🎵";
+          if (dot) dot.classList.remove("hidden");
+          btn.classList.remove("bg-black/25", "border-amber-300/40", "opacity-75", "opacity-70");
+          btn.classList.add("bg-emerald-800/70", "border-emerald-300/70");
+          btn.title = zh
+            ? `正在播放古琴：${trName}（进入学习将自动暂停 · 点击关闭）`
+            : `Đang phát cổ cầm: ${trName} (Tự tắt khi vào học · Bấm để tắt)`;
+        } else {
+          icon.textContent = "🎵";
+          if (dot) dot.classList.add("hidden");
+          btn.classList.remove("bg-emerald-800/70", "border-emerald-300/70", "opacity-75");
+          btn.classList.add("bg-black/25", "border-amber-300/40", "opacity-70");
+          btn.title = isAllowedContext()
+            ? (zh ? `古琴背景音乐已就绪：${trName}（点击开启/关闭）` : `Nhạc cổ cầm sẵn sàng: ${trName} (Bấm để bật/tắt)`)
+            : (zh ? "学习模式已自动暂停古琴音乐（返回首页自动继续 · 点击彻底关闭）" : "Đã tự tạm tắt nhạc cổ cầm để tập trung học (Về Trang chủ sẽ tự phát lại · Bấm để tắt hẳn)");
+        }
+      }
+
+      function loadCurrentTrackSource(autoPlay) {
+        const tr = currentTrack();
+        const candidates = getCandidateUrls(tr);
+        if (!candidates.length) {
+          advanceToNextTrack(autoPlay, true);
+          return;
+        }
+        const cand = candidates[Math.min(state.sourceStep, candidates.length - 1)];
+        state.endingFadeStarted = false;
+        if (audio.src !== new URL(cand.url, window.location.href).href) {
+          audio.src = cand.url;
+          audio.load();
+        }
+        if (autoPlay) attemptPlay();
+      }
+
+      function detachUnlockListeners() {
+        document.removeEventListener("pointerdown", onFirstUserGesture, true);
+        document.removeEventListener("keydown", onFirstUserGesture, true);
+      }
+
+      function attemptPlay() {
+        if (state.userMuted || state.duckingForSpeech || !isAllowedContext()) return;
+        if (state.betweenTrackTimer) {
+          clearTimeout(state.betweenTrackTimer);
+          state.betweenTrackTimer = null;
+        }
+        if (!audio.src) {
+          loadCurrentTrackSource(false);
+        }
+        state.wantPlay = true;
+        const p = audio.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            state.unlockedByGesture = true;
+            state.isPlaying = true;
+            state.failedTracks = 0;
+            detachUnlockListeners();
+            fadeVolumeTo(TARGET_VOL, 1150);
+            updateHeaderBgmButton();
+          }).catch(() => {
+            // Trình duyệt chặn autoplay trước khi có tương tác hợp lệ — giữ listener để tự phát ngay ở cú chạm tiếp theo
+            state.isPlaying = false;
+            updateHeaderBgmButton();
+          });
+        }
+      }
+
+      function pauseSmoothly(durationMs = 750) {
+        state.wantPlay = false;
+        if (state.betweenTrackTimer) {
+          clearTimeout(state.betweenTrackTimer);
+          state.betweenTrackTimer = null;
+        }
+        if (audio.paused) {
+          state.isPlaying = false;
+          updateHeaderBgmButton();
+          return;
+        }
+        fadeVolumeTo(0, durationMs, () => {
+          if (!state.wantPlay) {
+            audio.pause();
+            state.isPlaying = false;
+            updateHeaderBgmButton();
+          }
+        });
+      }
+
+      function advanceToNextTrack(shouldPlay, wasError = false) {
+        if (wasError) {
+          state.failedTracks += 1;
+          if (state.failedTracks >= GUQIN_PLAYLIST.length) {
+            state.isPlaying = false;
+            updateHeaderBgmButton();
+            return;
+          }
+        }
+        state.trackIdx = (state.trackIdx + 1) % GUQIN_PLAYLIST.length;
+        state.sourceStep = 0;
+        audio.src = "";
+        if (shouldPlay && !state.userMuted && !state.duckingForSpeech && isAllowedContext()) {
+          loadCurrentTrackSource(true);
+        } else {
+          updateHeaderBgmButton();
+        }
+      }
+
+      // Xử lý fallback tự động: local MP3 (nếu có) -> Wikimedia MP3 -> OGG -> bài tiếp theo
+      audio.addEventListener("error", () => {
+        const tr = currentTrack();
+        const candidates = getCandidateUrls(tr);
+        const curCand = candidates[Math.min(state.sourceStep, candidates.length - 1)];
+        if (curCand && curCand.isLocal) {
+          state.localAvailable.delete(tr.id);
+          state.sourceStep = 0;
+          loadCurrentTrackSource(state.wantPlay);
+          return;
+        }
+        if (state.sourceStep + 1 < candidates.length) {
+          state.sourceStep += 1;
+          loadCurrentTrackSource(state.wantPlay);
+        } else {
+          advanceToNextTrack(state.wantPlay, true);
+        }
+      });
+
+      // Gần cuối mỗi bản cổ cầm (còn ~2.4s) tự nhỏ dần êm ái để chuyển bài mượt mà vô hạn
+      audio.addEventListener("timeupdate", () => {
+        if (!state.isPlaying || audio.paused || !isFinite(audio.duration) || audio.duration < 8) return;
+        const remain = audio.duration - audio.currentTime;
+        if (remain <= 2.4 && !state.endingFadeStarted) {
+          state.endingFadeStarted = true;
+          fadeVolumeTo(0.015, Math.max(400, remain * 900));
+        }
+      });
+
+      // Hết bài -> nghỉ dịu 1.1 giây rồi tự chuyển bài kế tiếp xoay vòng vô tận
+      audio.addEventListener("ended", () => {
+        state.isPlaying = false;
+        state.endingFadeStarted = false;
+        if (state.userMuted || !isAllowedContext()) {
+          updateHeaderBgmButton();
+          return;
+        }
+        state.betweenTrackTimer = setTimeout(() => {
+          state.betweenTrackTimer = null;
+          advanceToNextTrack(true, false);
+        }, 1100);
+      });
+
+      audio.addEventListener("playing", () => {
+        state.isPlaying = true;
+        updateHeaderBgmButton();
+      });
+
+      audio.addEventListener("pause", () => {
+        if (!state.wantPlay) {
+          state.isPlaying = false;
+          updateHeaderBgmButton();
+        }
+      });
+
+      function syncPlayback(tabOverride) {
+        if (typeof tabOverride === "string" && tabOverride) {
+          state.activeTab = tabOverride;
+        }
+        if (state.userMuted || state.duckingForSpeech || !isAllowedContext()) {
+          pauseSmoothly(650);
+        } else if (state.unlockedByGesture) {
+          attemptPlay();
+        } else {
+          updateHeaderBgmButton();
+        }
+      }
+
+      // Tạm dừng nhạc nền mỗi khi có phát âm tiếng Trung (TTS hoặc audio Pinyin) để không bao giờ chồng tiếng
+      function duckForSpeech(ms = 4200) {
+        state.duckingForSpeech = true;
+        if (state.speechResumeTimer) clearTimeout(state.speechResumeTimer);
+        if (!audio.paused) pauseSmoothly(250);
+        state.speechResumeTimer = setTimeout(() => {
+          state.speechResumeTimer = null;
+          if (typeof window.speechSynthesis !== "undefined" && window.speechSynthesis.speaking) {
+            duckForSpeech(1800);
+            return;
+          }
+          state.duckingForSpeech = false;
+          syncPlayback();
+        }, ms);
+      }
+
+      // Nút bật / tắt thủ công trên Header
+      window.toggleGuqinBgmManual = function () {
+        state.unlockedByGesture = true;
+        state.userMuted = !state.userMuted;
+        try { localStorage.setItem(STORAGE_MUTE_KEY, state.userMuted ? "1" : "0"); } catch (e) {}
+
+        const zh = isZh();
+        const tr = currentTrack();
+        const trName = zh ? tr.zh : tr.vi;
+
+        if (state.userMuted) {
+          pauseSmoothly(450);
+          if (typeof showToast === "function") {
+            showToast(zh ? "🔇 已关闭古琴背景音乐" : "🔇 Đã tắt nhạc nền cổ cầm", "gold");
+          }
+        } else {
+          state.failedTracks = 0;
+          if (isAllowedContext()) {
+            attemptPlay();
+            if (typeof showToast === "function") {
+              showToast(zh ? `🎵 古琴轻音：${trName}` : `🎵 Nhạc cổ cầm: ${trName}`, "gold");
+            }
+          } else {
+            updateHeaderBgmButton();
+            if (typeof showToast === "function") {
+              showToast(
+                zh ? "🎵 已开启古琴背景音（返回首页或社区时自动播放，学习时自动静音）"
+                   : "🎵 Đã bật nhạc cổ cầm (Tự phát ở Trang chủ & Cộng đồng, tự tắt khi vào học)",
+                "gold"
+              );
+            }
+          }
+        }
+        updateHeaderBgmButton();
+      };
+
+      // Tự kích hoạt êm ái ngay trong cú chạm / click đầu tiên (gọi đồng bộ để tương thích 100% với Safari & Chrome)
+      function onFirstUserGesture(ev) {
+        if (ev && ev.target && ev.target.closest) {
+          if (ev.target.closest("#header-bgm-btn")) return;
+          // Nếu cú click đầu tiên bấm thẳng vào nút mở phân khu học thì không phát nhạc ngay
+          const clickedBtn = ev.target.closest("button, a");
+          const oc = clickedBtn ? (clickedBtn.getAttribute("onclick") || "") : "";
+          if (/selectLearningTrack\(['"](hsk|specialized)['"]|openSpecializedMajor|openFoundationSection|openLevelUnlockQuiz|speakChinese|playPinyinAudio/.test(oc)) {
+            return;
+          }
+        }
+        if (state.userMuted || state.duckingForSpeech || !isAllowedContext()) return;
+        attemptPlay();
+      }
+      document.addEventListener("pointerdown", onFirstUserGesture, true);
+      document.addEventListener("keydown", onFirstUserGesture, true);
+
+      // Tạm dừng khi ẩn tab trình duyệt, phát lại dịu dàng khi quay lại Trang chủ / Cộng đồng
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") {
+          pauseSmoothly(350);
+        } else {
+          setTimeout(() => syncPlayback(), 250);
+        }
+      });
+
+      // Hook switchMainTab để tự tắt ngay khi vào bất kỳ phân khu học tập nào & tự phát lại khi về Trang chủ / Cộng đồng
+      const prevSwitchMainTab = window.switchMainTab;
+      if (typeof prevSwitchMainTab === "function") {
+        window.switchMainTab = function (tabName) {
+          const res = prevSwitchMainTab.apply(this, arguments);
+          syncPlayback(tabName);
+          return res;
+        };
+      }
+
+      // Hook mở bài kiểm tra mở khóa cấp độ để tự tắt nhạc ngay
+      const prevOpenUnlockQuiz = window.openLevelUnlockQuiz;
+      if (typeof prevOpenUnlockQuiz === "function") {
+        window.openLevelUnlockQuiz = function () {
+          pauseSmoothly(350);
+          return prevOpenUnlockQuiz.apply(this, arguments);
+        };
+      }
+
+      // Hook speakChinese & playPinyinAudio để tránh chồng âm thanh
+      const prevSpeakZh = window.speakChinese;
+      if (typeof prevSpeakZh === "function") {
+        window.speakChinese = function () {
+          duckForSpeech(4200);
+          return prevSpeakZh.apply(this, arguments);
+        };
+      }
+      const prevPlayPinyin = window.playPinyinAudio;
+      if (typeof prevPlayPinyin === "function") {
+        window.playPinyinAudio = function () {
+          duckForSpeech(2600);
+          return prevPlayPinyin.apply(this, arguments);
+        };
+      }
+
+      // Đồng bộ tooltip nút nhạc khi chuyển ngôn ngữ VI ⇄ ZH
+      const prevToggleLangForBgm = window.toggleSiteLanguageZh;
+      if (typeof prevToggleLangForBgm === "function") {
+        window.toggleSiteLanguageZh = function () {
+          const r = prevToggleLangForBgm.apply(this, arguments);
+          updateHeaderBgmButton();
+          return r;
+        };
+      }
+
+      // Theo dõi đóng/mở cổng chào đăng nhập & modal học để luôn đồng bộ chính xác
+      document.addEventListener("DOMContentLoaded", () => {
+        state.activeTab = detectCurrentTabFromDom();
+        updateHeaderBgmButton();
+      });
+
+      window.GuqinBgm = {
+        sync: syncPlayback,
+        pause: () => pauseSmoothly(500),
+        toggle: window.toggleGuqinBgmManual,
+        playlist: GUQIN_PLAYLIST
+      };
     })();
   </script>
 
