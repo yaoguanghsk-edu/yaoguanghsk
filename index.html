@@ -1215,7 +1215,13 @@
     </div>
 
     <!-- Thanh công cụ con của Phân Khu 1: Học HSK -->
-    <div id="nav-subtabs-hsk" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5 sm:gap-2 bg-paperWarm p-1.5 rounded-2xl border border-bambooLine">
+    <div id="nav-subtabs-hsk" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-1.5 sm:gap-2 bg-paperWarm p-1.5 rounded-2xl border border-bambooLine">
+      <button type="button" onclick="switchMainTab('foundation')" id="tab-btn-foundation"
+        class="main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-stone-400 bg-stone-100/90 opacity-60 grayscale cursor-not-allowed"
+        title="Sắp ra mắt">
+        <i id="tab-icon-foundation" class="fa-solid fa-lock text-stone-400"></i>
+        <span id="tab-label-foundation">Nhập Môn</span>
+      </button>
       <button onclick="switchMainTab('hsk_index')" id="tab-btn-hsk_index"
         class="main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition bg-lanternRed text-white shadow border border-amber-300/30">
         <i class="fa-solid fa-book-open"></i>
@@ -1311,6 +1317,10 @@
               Chương trình luyện thi HSK 9 bậc toàn diện từ sơ cấp đến cao cấp, kết hợp kho từ vựng chuẩn, phòng thi IBT mô phỏng thật, 10 chế độ luyện tập, 10 trò chơi Hán ngữ và chuyên mục Hán cổ.
             </p>
             <div class="grid grid-cols-2 gap-2 pt-1 text-xs font-bold">
+              <button type="button" id="hub-hsk-foundation-btn" onclick="openFoundationSubTab('pinyin')"
+                class="p-2.5 rounded-xl bg-stone-100/90 border border-bambooLine/60 text-left text-stone-400 opacity-60 grayscale cursor-not-allowed transition" title="Đang hoàn thiện (Sắp ra mắt)">
+                <span id="hub-hsk-foundation-btn-label">🔒 Nhập môn Pinyin &amp; Chữ Hán (Sắp ra mắt)</span>
+              </button>
               <button onclick="selectLearningTrack('hsk', 'hsk_index')" class="p-2.5 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-lanternDark transition">
                 📚 Từ vựng HSK 1–9
               </button>
@@ -1323,8 +1333,8 @@
               <button onclick="selectLearningTrack('hsk', 'wenyan')" class="p-2.5 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-lanternDark transition">
                 🪶 Học Hán Cổ & Văn Ngôn
               </button>
-              <button onclick="selectLearningTrack('hsk', 'ai_chat')" class="col-span-2 p-2.5 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-lanternDark transition">
-                🤖 Trò Chuyện AI Tiếng Trung (HSK 1–9)
+              <button onclick="selectLearningTrack('hsk', 'ai_chat')" class="p-2.5 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-lanternDark transition">
+                🤖 Trò Chuyện AI (HSK 1–9)
               </button>
             </div>
           </div>
@@ -1399,6 +1409,31 @@
           <span>📤 Chia sẻ tiến trình hôm nay</span>
         </button>
       </div>
+
+      <!-- Thẻ Chặng 0: Nhập Môn Phiên Âm & Chữ Hán nằm ngay trong Phân Khu 1 Học HSK (Chỉ Admin xem trước; Học viên thấy xám Sắp ra mắt) -->
+      <div id="hsk-foundation-card" class="scroll-card rounded-3xl p-4 sm:p-5 border-2 border-stone-300 bg-stone-100/80 opacity-65 grayscale select-none flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition">
+        <div class="space-y-1.5 max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="hsk-foundation-badge" class="px-3 py-1 rounded-xl bg-stone-500 text-white text-[11px] font-black">🔒 CHẶNG 0 • SẮP RA MẮT</span>
+            <span id="hsk-foundation-admin-tag" class="hidden px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[10px] font-extrabold">👑 Bản xem trước chỉ hiển thị cho Admin</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-black text-inkCharcoal">🔤 Nhập Môn Phiên Âm (Pinyin) &amp; Chữ Hán (Nét Viết Động)</h3>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            Bước đệm trước HSK 1: 6 bài Phiên âm (thanh mẫu, vận mẫu, 4 thanh điệu, biến điệu) và 3 bài Chữ Hán nhập môn cùng bảng chạy nét tự động &amp; tập viết tương tác (Hanzi Stroke).
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" id="hsk-foundation-btn-pinyin" onclick="openFoundationSubTab('pinyin')" disabled
+            class="px-4 py-2 rounded-xl bg-stone-200 text-stone-500 font-extrabold text-xs border border-stone-300 cursor-not-allowed transition">
+            🎵 Phiên âm (6 bài)
+          </button>
+          <button type="button" id="hsk-foundation-btn-hanzi" onclick="openFoundationSubTab('hanzi')" disabled
+            class="px-4 py-2 rounded-xl bg-stone-200 text-stone-500 font-extrabold text-xs border border-stone-300 cursor-not-allowed transition">
+            ✍️ Chữ Hán &amp; Nét viết
+          </button>
+        </div>
+      </div>
+
       <div id="hsk-index-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
     </section>
 
@@ -2205,6 +2240,140 @@
           <div id="community-feed-list" class="space-y-4">
             <!-- Populated by JS -->
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHẶNG 0: NHẬP MÔN PHIÊN ÂM & CHỮ HÁN (ADMIN PREVIEW) ==================== -->
+    <section id="view-foundation" class="hidden space-y-5">
+      <div class="bg-[#059669] text-paper p-5 sm:p-6 rounded-3xl border-2 border-amber-200 shadow-md flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-1 max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-400/25 border border-amber-300 text-amber-200 text-[11px] font-extrabold">CHẶNG 0 • NHẬP MÔN HÁN NGỮ</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[10px] font-black">👑 Chế độ xem trước Admin (Học viên đang thấy Sắp ra mắt)</span>
+          </div>
+          <h2 class="text-lg sm:text-2xl font-black text-white">🔤 Nhập Môn Phiên Âm (Pinyin) &amp; Chữ Hán</h2>
+          <p class="text-xs text-emerald-50 leading-relaxed">
+            Học phát âm Pinyin bài bản theo 6 bài kèm cấu trúc chờ gắn file audio chuẩn, và luyện viết chữ Hán qua bảng chạy nét tự động &amp; tô nét tương tác (Hanzi Stroke).
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="switchMainTab('hsk_index')" class="px-3.5 py-2 rounded-xl bg-black/30 hover:bg-black/45 text-amber-100 border border-amber-300/45 text-xs font-extrabold transition cursor-pointer">
+            ← Về Mục Lục HSK 1–9
+          </button>
+        </div>
+      </div>
+
+      <!-- Chuyển giữa Phần 1 (Phiên âm) và Phần 2 (Chữ Hán & Nét viết) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-paperWarm p-2 rounded-2xl border-2 border-amber-200">
+        <button type="button" id="fnd-tab-pinyin" onclick="setFoundationMainTab('pinyin')"
+          class="py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-lanternRed text-white shadow transition cursor-pointer flex items-center justify-center gap-2">
+          <span>🎵 Phần 1: Nhập Môn Phiên Âm (6 bài)</span>
+        </button>
+        <button type="button" id="fnd-tab-hanzi" onclick="setFoundationMainTab('hanzi')"
+          class="py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-white text-inkCharcoal border border-bambooLine hover:bg-amber-50 transition cursor-pointer flex items-center justify-center gap-2">
+          <span>✍️ Phần 2: Chữ Hán &amp; Nét Viết Động (Hanzi Stroke)</span>
+        </button>
+      </div>
+
+      <!-- KHU VỰC PHẦN 1: PHIÊN ÂM PINYIN -->
+      <div id="fnd-panel-pinyin" class="space-y-4">
+        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="font-bold text-amber-950">
+            🎙️ <b>Ghi chú Audio Pinyin (Admin):</b> Đã để sẵn khung phát file giọng người thật tại thư mục <code class="px-1.5 py-0.5 rounded bg-white border border-amber-300">./audio/pinyin/*.mp3</code>. Hiện chưa gắn file audio nên bấm vào thẻ sẽ báo tên file dự kiến để sau này bạn chép audio chuẩn vào là tự phát ngay.
+          </div>
+          <button type="button" onclick="togglePinyinAudioManifest()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-400 text-amber-950 font-extrabold text-[11px] cursor-pointer shrink-0">
+            📋 Xem danh sách file .mp3
+          </button>
+        </div>
+
+        <div id="fnd-audio-manifest-box" class="hidden p-4 rounded-2xl bg-white border-2 border-amber-300 space-y-2 text-xs"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <!-- Danh sách 6 bài học Pinyin -->
+          <aside class="lg:col-span-4 space-y-2" id="fnd-pinyin-lesson-list"></aside>
+          <!-- Chi tiết bài học Pinyin -->
+          <div class="lg:col-span-8 space-y-4" id="fnd-pinyin-lesson-detail"></div>
+        </div>
+      </div>
+
+      <!-- KHU VỰC PHẦN 2: CHỮ HÁN & HANZI STROKE -->
+      <div id="fnd-panel-hanzi" class="hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Cột trái: 4 bài học Chữ Hán + Tra cứu tự do -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex flex-wrap gap-1.5" id="fnd-hanzi-lesson-tabs"></div>
+            <div id="fnd-hanzi-lesson-content" class="scroll-card rounded-3xl p-4 sm:p-5 border-2 border-amber-200 space-y-4"></div>
+          </div>
+
+          <!-- Cột phải: Bảng chạy nét tự động & Tập viết tương tác (Hanzi Writer) -->
+          <aside class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class="scroll-card rounded-3xl p-5 border-2 border-amber-300 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[11px] font-extrabold text-emerald-800 uppercase">Bảng Chạy Nét &amp; Tập Viết</div>
+                  <div class="flex items-baseline gap-2">
+                    <span id="hw-active-char-label" class="font-hanzi text-2xl font-black text-inkCharcoal">丶</span>
+                    <span id="hw-active-pinyin" class="text-sm font-extrabold text-lanternRed">diǎn</span>
+                  </div>
+                </div>
+                <button type="button" onclick="speakFoundationHanzi()"
+                  class="px-3 py-1.5 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-xs font-extrabold text-lanternDark cursor-pointer">
+                  🔊 Nghe đọc
+                </button>
+              </div>
+              <div id="hw-active-meaning" class="text-xs font-bold text-stone-600 bg-paperWarm/80 px-3 py-2 rounded-xl border border-bambooLine">
+                Nét Chấm (点) — đặt bút nhẹ rồi ấn chéo xuống dưới phải
+              </div>
+
+              <!-- Ô nhập chữ Hán bất kỳ để tra nét viết -->
+              <div class="flex items-center gap-1.5">
+                <input id="hw-custom-char-input" type="text" maxlength="4" placeholder="Nhập 1 chữ Hán bất kỳ để xem nét (vd: 耀)..."
+                  class="flex-1 px-3 py-2 rounded-xl bg-white border border-bambooLine focus:border-lanternRed font-hanzi text-sm font-bold text-inkCharcoal focus:outline-none" />
+                <button type="button" onclick="loadCustomHanziStroke()"
+                  class="px-3.5 py-2 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs cursor-pointer shrink-0">
+                  Xem nét
+                </button>
+              </div>
+
+              <!-- Khung ô điền tự 米字格 chứa Hanzi Writer -->
+              <div class="flex flex-col items-center justify-center">
+                <div class="relative w-[240px] h-[240px] rounded-2xl bg-[#FFFDF7] border-2 border-amber-400 shadow-inner overflow-hidden select-none">
+                  <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 240 240" aria-hidden="true">
+                    <line x1="0" y1="120" x2="240" y2="120" stroke="#FCD34D" stroke-width="1.2" stroke-dasharray="5,5" />
+                    <line x1="120" y1="0" x2="120" y2="240" stroke="#FCD34D" stroke-width="1.2" stroke-dasharray="5,5" />
+                    <line x1="0" y1="0" x2="240" y2="240" stroke="#FDE68A" stroke-width="1" stroke-dasharray="4,5" />
+                    <line x1="240" y1="0" x2="0" y2="240" stroke="#FDE68A" stroke-width="1" stroke-dasharray="4,5" />
+                    <rect x="6" y="6" width="228" height="228" fill="none" stroke="#F59E0B" stroke-opacity="0.35" stroke-width="1.2" rx="10" />
+                  </svg>
+                  <div id="hanzi-writer-target" class="relative z-10 w-[240px] h-[240px] touch-none"></div>
+                </div>
+                <div id="hw-status-msg" class="mt-2 text-xs font-extrabold text-emerald-800 text-center min-h-[1.25rem]">
+                  Bấm "▶ Chạy nét" để xem bút thuận hoặc "✍️ Tập viết" để tự tô bằng chuột/tay.
+                </div>
+              </div>
+
+              <!-- Bộ điều khiển chạy nét & tập viết -->
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="animateHanziStroke(false)"
+                  class="py-2 px-3 rounded-xl bg-lanternRed hover:bg-lanternDark text-white font-extrabold text-xs shadow cursor-pointer">
+                  ▶ Chạy nét tự động
+                </button>
+                <button type="button" onclick="animateHanziStroke(true)"
+                  class="py-2 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-extrabold text-xs cursor-pointer">
+                  🐢 Chạy nét chậm
+                </button>
+                <button type="button" onclick="startHanziPracticeQuiz()"
+                  class="py-2 px-3 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs shadow cursor-pointer">
+                  ✍️ Tập viết bằng tay
+                </button>
+                <button type="button" onclick="toggleHanziOutline()"
+                  class="py-2 px-3 rounded-xl bg-paperWarm hover:bg-amber-100 text-inkCharcoal border border-bambooLine font-bold text-xs cursor-pointer">
+                  👁️ Bật/tắt khung mờ
+                </button>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -7332,6 +7501,7 @@
         ["ai_chat", "view-ai_chat"],
         ["progress", "view-progress"],
         ["community", "view-community"],
+        ["foundation", "view-foundation"],
         ["specialized_index", "view-specialized-index"],
         ["hsk_index", "view-hsk-index"],
         ["exam_index", "view-exam-index"],
@@ -7494,6 +7664,14 @@
         return [
           homeStep,
           { ...homeStep, view: "community", track: "community", label: "Cộng đồng & Tường học tập" }
+        ];
+      }
+
+      if (tabName === "foundation") {
+        return [
+          homeStep,
+          { ...homeStep, view: "hsk_index", track: "hsk", label: "Học HSK 1–9" },
+          { ...homeStep, view: "foundation", track: "hsk", label: "Nhập môn Pinyin & Chữ Hán" }
         ];
       }
 
@@ -8076,6 +8254,11 @@
     window.setModernChinaCategory = window.setModernChinaCategory || function() {};
     window.MODERN_CHINA_STATE = window.MODERN_CHINA_STATE || { category: "all" };
     function switchMainTab(tabName, skipHistory = false) {
+      if (tabName === "foundation" && !isCurrentUserAdmin()) {
+        const isZh = (localStorage.getItem("yaoguang_site_lang_v1") === "zh");
+        showToast(isZh ? "🔒 拼音与汉字入门模块即将上线！" : "🔒 Mục Nhập môn Pinyin & Chữ Hán sắp ra mắt!", "gold");
+        return;
+      }
       if (!skipHistory && !isCurrentUserAdmin()) {
         pushStudentHistoryStep();
       }
@@ -8083,7 +8266,7 @@
       stopPracticeTimers();
 
       const allViews = [
-        "track_hub", "specialized_index", "community",
+        "track_hub", "specialized_index", "community", "foundation",
         "hsk_index", "exam_index", "games_hub", "wenyan", "modern_china", "ai_chat",
         "vocab", "practice", "games", "exam", "progress",
         "soon_ai", "soon_club"
@@ -8113,7 +8296,9 @@
             (tabName === "exam" && t === "exam_index") ||
             ((tabName === "practice" || tabName === "games") && t === "games_hub");
 
-          if (isSelected) {
+          if (t === "foundation" && !isCurrentUserAdmin()) {
+            btn.className = "main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-stone-400 bg-stone-100/90 opacity-60 grayscale cursor-not-allowed";
+          } else if (isSelected) {
             btn.className = "main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition bg-lanternRed text-white shadow border border-amber-300/30";
           } else {
             const isSoon = t === "soon_ai" || t === "soon_club";
@@ -8151,6 +8336,8 @@
       if (tabName === "progress") renderProgressDashboard();
       if (tabName === "track_hub" && typeof renderHubDailyStreakCard === "function") renderHubDailyStreakCard();
       if (tabName === "community" && typeof initCommunityView === "function") initCommunityView();
+      if (tabName === "foundation" && typeof initFoundationView === "function") initFoundationView();
+      if (typeof syncFoundationAccessUI === "function") syncFoundationAccessUI();
 
       applyStudentFocusUiState(tabName);
     }
@@ -16403,6 +16590,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         rebuildFiltersAndRender();
         renderExamIndexGrid();
         selectLearningTrack('hub');
+        if (typeof syncFoundationAccessUI === "function") syncFoundationAccessUI();
       } else {
         if (landing) landing.classList.remove("hidden");
         if (appShell) appShell.classList.add("hidden");
@@ -16410,6 +16598,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           lbl.textContent = "Đăng nhập / Đăng ký";
           btn.className = "flex items-center gap-1.5 bg-black/35 hover:bg-black/55 border border-amber-300/60 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-extrabold text-amber-200 transition shadow-sm";
         }
+        if (typeof syncFoundationAccessUI === "function") syncFoundationAccessUI();
       }
     }
 
@@ -18493,7 +18682,42 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         "Luyện hội thoại AI": "AI对话练习",
         "Trò Chuyện AI": "AI对话",
         "Trò chuyện AI": "AI对话",
-        "🤖 Trò Chuyện AI Tiếng Trung (HSK 1–9)": "🤖 中文AI对话（HSK 1–9）"
+        "🤖 Trò Chuyện AI Tiếng Trung (HSK 1–9)": "🤖 中文AI对话（HSK 1–9）",
+        "🤖 Trò Chuyện AI (HSK 1–9)": "🤖 AI中文对话（HSK 1–9）",
+        "Nhập Môn": "入门",
+        "Nhập môn Pinyin & Chữ Hán": "拼音与汉字入门",
+        "Sắp ra mắt": "即将上线",
+        "Đang hoàn thiện (Sắp ra mắt)": "正在完善中（即将上线）",
+        "Chế độ xem trước dành riêng cho Admin": "仅管理员可见预览模式",
+        "🔒 Nhập môn Pinyin & Chữ Hán (Sắp ra mắt)": "🔒 拼音与汉字入门（即将上线）",
+        "👑 Nhập môn Pinyin & Chữ Hán (Xem trước)": "👑 拼音与汉字入门（管理员预览）",
+        "🔒 CHẶNG 0 • SẮP RA MẮT": "🔒 第0阶段 • 即将上线",
+        "🌱 CHẶNG 0 • NHẬP MÔN (ADMIN PREVIEW)": "🌱 第0阶段 • 汉语入门（管理员预览）",
+        "👑 Bản xem trước chỉ hiển thị cho Admin": "👑 仅对管理员显示的预览版",
+        "🔤 Nhập Môn Phiên Âm (Pinyin) & Chữ Hán (Nét Viết Động)": "🔤 拼音与汉字笔顺入门",
+        "Bước đệm trước HSK 1: 6 bài Phiên âm (thanh mẫu, vận mẫu, 4 thanh điệu, biến điệu) và 3 bài Chữ Hán nhập môn cùng bảng chạy nét tự động & tập viết tương tác (Hanzi Stroke).": "HSK 1 学前基础：6 节汉语拼音课（声母、韵母、四声、变调）与 3 节汉字入门课，配套动态笔顺演示与手写描红练习（Hanzi Stroke）。",
+        "🎵 Phiên âm (6 bài)": "🎵 汉语拼音（6课）",
+        "✍️ Chữ Hán & Nét viết": "✍️ 汉字与动态笔顺",
+        "CHẶNG 0 • NHẬP MÔN HÁN NGỮ": "第0阶段 • 汉语基础入门",
+        "👑 Chế độ xem trước Admin (Học viên đang thấy Sắp ra mắt)": "👑 管理员预览模式（学员端显示即将上线）",
+        "🔤 Nhập Môn Phiên Âm (Pinyin) & Chữ Hán": "🔤 汉语拼音与汉字笔顺入门",
+        "Học phát âm Pinyin bài bản theo 6 bài kèm cấu trúc chờ gắn file audio chuẩn, và luyện viết chữ Hán qua bảng chạy nét tự động & tô nét tương tác (Hanzi Stroke).": "系统学习 6 节汉语拼音课程（已预留真人标准音频接口），并通过动态笔顺演示与交互式手写描红（Hanzi Stroke）掌握汉字书写。",
+        "← Về Mục Lục HSK 1–9": "← 返回 HSK 1–9 目录",
+        "🎵 Phần 1: Nhập Môn Phiên Âm (6 bài)": "🎵 第一部分：汉语拼音入门（6课）",
+        "✍️ Phần 2: Chữ Hán & Nét Viết Động (Hanzi Stroke)": "✍️ 第二部分：汉字与动态笔顺（Hanzi Stroke）",
+        "Ghi chú Audio Pinyin (Admin):": "拼音音频说明（管理员）：",
+        "📋 Xem danh sách file .mp3": "📋 查看 .mp3 文件清单",
+        "Bảng Chạy Nét & Tập Viết": "动态笔顺与手写练习板",
+        "🔊 Nghe chữ": "🔊 听发音",
+        "🔊 Nghe đọc": "🔊 听发音",
+        "Nhập 1 chữ Hán bất kỳ để xem nét (vd: 耀)...": "输入任意一个汉字查看笔顺（如：耀）…",
+        "Xem nét": "查看笔顺",
+        "▶ Chạy nét tự động": "▶ 自动演示笔顺",
+        "🐢 Chạy nét chậm": "🐢 慢速演示",
+        "✍️ Tập viết bằng tay": "✍️ 手写描红测试",
+        "👁️ Bật/tắt khung mờ": "👁️ 显示/隐藏字影",
+        "Nét Chấm (点) — đặt bút nhẹ rồi ấn chéo xuống dưới phải": "点画（diǎn）— 轻落笔向右下方顿笔收尾",
+        "Bấm \"▶ Chạy nét\" để xem bút thuận hoặc \"✍️ Tập viết\" để tự tô bằng chuột/tay.": "点击“▶ 自动演示笔顺”观看笔画顺序，或点击“✍️ 手写描红测试”用鼠标/手指描红。"
       });
       PHRASE_REPLACEMENTS.push(
         [/Luyện phản xạ giao tiếp tiếng Trung theo đúng trình độ HSK 1–9[^]*/g, "按HSK 1–9对应水平练习中文交际反应，自动纠正语法错误、提示地道说法，并评估目标词汇的运用。"],
@@ -18558,7 +18782,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         [/👥 Danh sách tài khoản\s*\((\d+)\)/g, "👥 账号列表（$1）"],
         [/📝 Bảng điểm thi\s*\((\d+)\)/g, "📝 考试成绩表（$1）"],
         [/🤖 Ghi chú AI:\s*/g, "🤖 AI备注："],
-        [/Gợi ý ngữ cảnh:\s*/g, "语境提示："]
+        [/Gợi ý ngữ cảnh:\s*/g, "语境提示："],
+        [/Đã để sẵn khung phát file giọng người thật tại thư mục/g, "已预留真人标准音频播放框架，目录为"],
+        [/\. Hiện chưa gắn file audio nên bấm vào thẻ sẽ báo tên file dự kiến để sau này bạn chép audio chuẩn vào là tự phát ngay\./g, "。目前尚未放入音频文件，点击拼音卡片将提示对应文件名，日后放入标准音频即可自动播放。"]
       );
       PHRASE_REPLACEMENTS.push(
         [/Câu\s*(\d+)\s*\/\s*(\d+)/g, "第 $1 / $2 题"],
@@ -22581,6 +22807,1616 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           refreshStreakState();
           renderHubDailyStreakCard();
         }, 200);
+      });
+    })();
+  </script>
+
+  <!-- ==================== MODULE CHẶNG 0: NHẬP MÔN PHIÊN ÂM (PINYIN) & CHỮ HÁN (HANZI STROKE) ==================== -->
+  <script>
+    (function () {
+      const fndState = {
+        subTab: "pinyin",
+        pinyinLessonIdx: 0,
+        hanziLessonIdx: 0,
+        activeChar: "丶",
+        activePinyin: "diǎn",
+        activeSpeak: "点",
+        activeMeaningVi: "Nét Chấm (点) — đặt bút nhẹ rồi ấn chéo xuống dưới phải",
+        activeMeaningZh: "点画（diǎn）— 轻落笔向右下方顿笔收尾",
+        outlineVisible: true,
+        writer: null,
+        customStrokeMode: false,
+        customAnimTimer: null,
+        customQuizState: null,
+        writerLoading: false,
+        quizAnswers: {},
+        currentAudio: null
+      };
+
+      function isZhLang() {
+        try { return localStorage.getItem("yaoguang_site_lang_v1") === "zh"; } catch (e) { return false; }
+      }
+      function ft(vi, zh) {
+        return isZhLang() ? zh : vi;
+      }
+
+      // ---- DỮ LIỆU 6 BÀI PHIÊN ÂM (PINYIN) ----
+      const PINYIN_LESSONS = [
+        {
+          id: "py1", num: 1,
+          titleVi: "Bài 1: 4 Thanh điệu, 6 Vận mẫu đơn & Nhóm môi",
+          titleZh: "第1课：四声、6个单韵母与唇音（b, p, m, f）",
+          subVi: "a, o, e, i, u, ü • b, p, m, f • 4 thanh điệu + thanh nhẹ",
+          subZh: "a, o, e, i, u, ü • b, p, m, f • 四声与轻声",
+          hasToneChart: true,
+          sections: [
+            {
+              titleVi: "1. 6 Vận mẫu đơn (单韵母)",
+              titleZh: "1. 六个单韵母",
+              items: [
+                { sym: "a", key: "v_a", tipVi: "Mở rộng miệng, âm rõ như 'a' tiếng Việt", tipZh: "嘴巴张大，舌位低，发清晰洪亮的 a", ex: "mā (妈 · mẹ)", exZh: "mā（妈）" },
+                { sym: "o", key: "v_o", tipVi: "Tròn môi vừa, hơi giống 'uô/ô' nhẹ", tipZh: "圆唇，舌位后半高，注意不要读成扁唇", ex: "bō (波 · sóng)", exZh: "bō（波）" },
+                { sym: "e", key: "v_e", tipVi: "Kéo nhẹ khóe miệng sang hai bên, giữa 'ơ' và 'ưa'", tipZh: "不圆唇，嘴角微展，舌根后缩", ex: "hē (喝 · uống)", exZh: "hē（喝）" },
+                { sym: "i", key: "v_i", tipVi: "Khóe miệng kéo ngang như mỉm cười, đọc 'i'", tipZh: "嘴角向两边展开，舌尖抵下齿背", ex: "bǐ (笔 · bút)", exZh: "bǐ（笔）" },
+                { sym: "u", key: "v_u", tipVi: "Chu tròn môi nhỏ ra trước, đọc 'u'", tipZh: "双唇拢圆向前突出，发纯正的 u", ex: "bù (不 · không)", exZh: "bù（不）" },
+                { sym: "ü", key: "v_yu", tipVi: "Miệng giữ tròn như 'u' nhưng lưỡi phát âm 'i'", tipZh: "先发 i 的舌位，同时双唇拢圆如发 u", ex: "nǚ (女 · nữ)", exZh: "nǚ（女）" }
+              ]
+            },
+            {
+              titleVi: "2. 4 Thanh mẫu môi (双唇音 & 唇齿音)",
+              titleZh: "2. 唇音声母（b, p, m, f）",
+              cols: 2,
+              items: [
+                { sym: "b", key: "i_b", tipVi: "Khép 2 môi rồi mở nhẹ, KHÔNG bật hơi (giống 'p' không hơi)", tipZh: "双唇紧闭后轻开，不送气清塞音", ex: "bàba (爸爸 · bố)", exZh: "bàba（爸爸）" },
+                { sym: "p", key: "i_p", tipVi: "Khép 2 môi rồi BẬT MẠNH luồng hơi ra ngoài (giấy trước miệng phải bay)", tipZh: "双唇紧闭后强力送气，气流明显冲出", ex: "pà (怕 · sợ)", exZh: "pà（怕）" },
+                { sym: "m", key: "i_m", tipVi: "Khép 2 môi, hơi đi qua mũi như 'm' tiếng Việt", tipZh: "双唇闭拢，软腭下降，气流从鼻腔透出", ex: "māma (妈妈 · mẹ)", exZh: "māma（妈妈）" },
+                { sym: "f", key: "i_f", tipVi: "Răng trên chạm nhẹ môi dưới thổi hơi như 'ph'", tipZh: "上齿轻触下唇内缘，气流摩擦而出", ex: "fā (发 · phát)", exZh: "fā（发）" }
+              ]
+            }
+          ],
+          rulesVi: [
+            "Cặp dễ nhầm nhất cho người Việt: <b>b</b> (KHÔNG bật hơi) vs <b>p</b> (BẬT HƠI mạnh). Hãy đặt tờ giấy mỏng trước miệng khi luyện đọc p!",
+            "Thanh 3 (v) khi đọc một mình xuống thấp rồi mới vút lên (214), nhưng trong câu thường chỉ đọc nửa thanh 3 (xuống trầm).",
+            "Âm <b>ü</b> không có trong tiếng Việt: bí quyết là chu tròn môi như huýt sáo rồi cố đọc chữ 'i'.",
+            "<b>Lưu ý cách viết khi đứng độc lập (không có thanh mẫu):</b> <b>i → yi</b> (一 yī), <b>u → wu</b> (五 wǔ), <b>ü → yu</b> (鱼 yú — thêm y và bỏ 2 dấu chấm). Xem bảng đầy đủ cho các vận mẫu bắt đầu bằng i, u, ü ở <b>Bài 5</b>."
+          ],
+          rulesZh: [
+            "最易混淆的对立：<b>b</b>（不送气）与 <b>p</b>（强送气），练习 p 时可在嘴前放一张薄纸检验气流。",
+            "第三声（上声 214）单念先降后升，在语流中常读成“半上”（只降不升）。",
+            "韵母 <b>ü</b> 需保持圆唇姿势同时发前高元音 i 的舌位。",
+            "<b>自成音节拼写提示：</b>单韵母 <b>i → yi</b>（一 yī）、<b>u → wu</b>（五 wǔ）、<b>ü → yu</b>（鱼 yú，加 y 并去掉两点）。完整规则见<b>第5课</b>。"
+          ],
+          quiz: [
+            {
+              qVi: "Trong cặp thanh mẫu b và p, âm nào phải BẬT HƠI mạnh?",
+              qZh: "声母 b 和 p 中，哪一个是送气音？",
+              optsVi: ["b (bật hơi)", "p (bật hơi mạnh)", "Cả hai đều không bật hơi"],
+              optsZh: ["b（送气）", "p（强送气）", "两者都不送气"],
+              ans: 1
+            },
+            {
+              qVi: "Để phát âm chuẩn vận mẫu ü, khẩu hình miệng đúng là gì?",
+              qZh: "发韵母 ü 时，正确的口型要领是什么？",
+              optsVi: ["Mở rộng miệng như a", "Kéo dẹt khóe miệng như i", "Chu tròn môi như u nhưng lưỡi đặt vị trí phát âm i"],
+              optsZh: ["像 a 一样张大嘴", "像 i 一样展唇", "双唇拢圆如 u，同时舌位保持在 i"],
+              ans: 2
+            },
+            {
+              qVi: "Thanh 1 (mā) có đường nét cao độ như thế nào?",
+              qZh: "第一声（阴平 mā）的调值走向是怎样的？",
+              optsVi: ["Cao và phẳng đều (55)", "Đi lên từ trung bình đến cao (35)", "Đi xuống dứt khoát (51)"],
+              optsZh: ["高而平（55）", "由中升到高（35）", "全降到底（51）"],
+              ans: 0
+            }
+          ]
+        },
+        {
+          id: "py2", num: 2,
+          titleVi: "Bài 2: Nhóm đầu lưỡi & Cuống lưỡi",
+          titleZh: "第2课：舌尖中音与舌根音（d, t, n, l & g, k, h）",
+          subVi: "d, t, n, l • g, k, h (Phân biệt bật hơi & không bật hơi)",
+          subZh: "d, t, n, l • g, k, h（送气与不送气对比）",
+          sections: [
+            {
+              titleVi: "1. Nhóm đầu lưỡi giữa (d, t, n, l)",
+              titleZh: "1. 舌尖中音（d, t, n, l）",
+              cols: 2,
+              items: [
+                { sym: "d", key: "i_d", tipVi: "Đọc gần giống 't' tiếng Việt, KHÔNG bật hơi", tipZh: "舌尖抵上齿龈，不送气清塞音", ex: "dà (大 · to)", exZh: "dà（大）" },
+                { sym: "t", key: "i_t", tipVi: "Giống 'th' tiếng Việt nhưng BẬT HƠI mạnh rõ", tipZh: "舌尖抵上齿龈，强送气清塞音", ex: "tā (他 · anh ấy)", exZh: "tā（他）" },
+                { sym: "n", key: "i_n", tipVi: "Âm mũi đầu lưỡi, giống 'n' tiếng Việt", tipZh: "舌尖抵上齿龈，气流从鼻腔出来", ex: "nǐ (你 · bạn)", exZh: "nǐ（你）" },
+                { sym: "l", key: "i_l", tipVi: "Âm bên đầu lưỡi, giống 'l' tiếng Việt", tipZh: "舌尖抵上齿龈，气流从舌头两边透出", ex: "lái (来 · đến)", exZh: "lái（来）" }
+              ]
+            },
+            {
+              titleVi: "2. Nhóm cuống lưỡi (g, k, h)",
+              titleZh: "2. 舌根音（g, k, h）",
+              items: [
+                { sym: "g", key: "i_g", tipVi: "Đọc như 'c/k' tiếng Việt, KHÔNG bật hơi", tipZh: "舌根抵软腭，不送气清塞音", ex: "gēge (哥哥 · anh trai)", exZh: "gēge（哥哥）" },
+                { sym: "k", key: "i_k", tipVi: "Giống 'kh' nhưng BẬT HƠI dứt khoát từ cuống lưỡi", tipZh: "舌根抵软腭，强送气清塞音", ex: "kāfēi (咖啡 · cà phê)", exZh: "kāfēi（咖啡）" },
+                { sym: "h", key: "i_h", tipVi: "Ma sát nhẹ cuống lưỡi (giữa 'h' và 'kh' nhẹ)", tipZh: "舌根接近软腭，气流轻摩擦而出", ex: "hǎo (好 · tốt)", exZh: "hǎo（好）" }
+              ]
+            }
+          ],
+          rulesVi: [
+            "Đừng đọc <b>d</b> thành 'đ' hữu thanh và đừng đọc <b>g</b> thành 'gờ' hữu thanh — cả <b>d</b> lẫn <b>g</b> đều là âm vô thanh không bật hơi (nghe gần 't' và 'c').",
+            "Âm <b>h</b> trong tiếng Trung ma sát nhẹ hơn chữ 'kh' tiếng Việt nhưng rõ hơn chữ 'h' thuần túy."
+          ],
+          rulesZh: [
+            "注意区分不送气清音 <b>d / g</b> 与送气清音 <b>t / k</b>。",
+            "声母 <b>h</b> 是舌根清擦音，发音时舌根靠近软腭产生轻度摩擦。"
+          ],
+          quiz: [
+            {
+              qVi: "Chữ Pinyin 'gē' (哥) đọc gần giống âm nào của tiếng Việt nhất?",
+              qZh: "拼音 gē（哥）中的声母 g 属于哪类音？",
+              optsVi: ["'cơ' không bật hơi", "'gơ' rung thanh quản mạnh", "'khơ' bật hơi"],
+              optsZh: ["不送气舌根清塞音", "送气舌根清塞音", "舌根清擦音"],
+              ans: 0
+            },
+            {
+              qVi: "Cặp nào sau đây là cặp ĐỐI LẬP (không bật hơi – bật hơi)?",
+              qZh: "以下哪组是不送气与送气的对应声母？",
+              optsVi: ["n – l", "d – t", "h – l"],
+              optsZh: ["n – l", "d – t", "h – l"],
+              ans: 1
+            }
+          ]
+        },
+        {
+          id: "py3", num: 3,
+          titleVi: "Bài 3: Nhóm mặt lưỡi (j, q, x) & Quy tắc ü",
+          titleZh: "第3课：舌面音（j, q, x）与 ü 的省写规则",
+          subVi: "j, q, x • Quy tắc ghép với ü & bỏ 2 dấu chấm",
+          subZh: "j, q, x • 与 ü 相拼的省写规则",
+          sections: [
+            {
+              titleVi: "1. Nhóm mặt lưỡi (j, q, x)",
+              titleZh: "1. 舌面音（j, q, x）",
+              cols: 3,
+              items: [
+                { sym: "j", key: "i_j", tipVi: "Mặt lưỡi chạm vòm cứng, giống 'ch' nhẹ KHÔNG bật hơi", tipZh: "舌面前部抵硬腭前部，不送气塞擦音", ex: "jiā (家 · nhà)", exZh: "jiā（家）" },
+                { sym: "q", key: "i_q", tipVi: "Vị trí lưỡi như j nhưng BẬT HƠI mạnh rõ", tipZh: "与 j 同部位，但强送气塞擦音", ex: "qù (去 · đi)", exZh: "qù（去）" },
+                { sym: "x", key: "i_x", tipVi: "Mặt lưỡi nâng sát vòm cứng, thổi hơi mềm như 'x' nhẹ", tipZh: "舌面前部接近硬腭，气流轻摩擦（勿卷舌）", ex: "xièxie (谢谢 · cảm ơn)", exZh: "xièxie（谢谢）" }
+              ]
+            }
+          ],
+          specialNoteVi: {
+            title: "📌 Ghi chú riêng: Cách viết khi j, q, x ghép với ü (ju, qu, xu, yu)",
+            lines: [
+              "<b>j, q, x</b> và <b>y</b> KHÔNG BAO GIỜ ghép với <b>u</b>. Do đó khi ghép với <b>ü</b> (hoặc vận mẫu bắt đầu bằng ü như <b>üe, üan, ün</b>), bắt buộc <b>bỏ 2 dấu chấm</b> nhưng miệng vẫn tròn môi đọc <b>ü</b>:",
+              "• <b>j + ü → ju</b> (jùzi 句子), <b>q + ü → qu</b> (qù 去), <b>x + ü → xu</b> (xuéxí 学习), <b>ü đứng độc lập → yu</b> (yú 鱼, yuè 月, yuǎn 远, yún 云).",
+              "• Riêng <b>n</b> và <b>l</b> ghép được với cả u lẫn ü nên <b>nü, lü, nüe, lüe</b> phải <b>giữ nguyên 2 dấu chấm</b> để phân biệt nghĩa (vd: <b>lù</b> 路 đường ≠ <b>lǜ</b> 绿 xanh lá)."
+            ]
+          },
+          specialNoteZh: {
+            title: "📌 特别说明：j, q, x 与 ü 相拼的省写规律（ju, qu, xu, yu）",
+            lines: [
+              "声母 <b>j, q, x</b> 和 <b>y</b> 从不与 u 相拼，因此与 <b>ü</b>（以及 <b>üe, üan, ün</b>）相拼时必须<b>省去两点</b>，但发音仍保持圆唇 <b>ü</b>：",
+              "• <b>j + ü → ju</b>（jùzi 句子）、<b>q + ü → qu</b>（qù 去）、<b>x + ü → xu</b>（xuéxí 学习）、<b>ü 自成音节 → yu</b>（yú 鱼、yuè 月、yuǎn 远、yún 云）。",
+              "• 只有 <b>n, l</b> 可同时拼 u 和 ü，因此 <b>nü, lü, nüe, lüe</b> 必须<b>保留两点</b>以区分字义（如 <b>lù</b> 路 ≠ <b>lǜ</b> 绿）。"
+            ]
+          },
+          rulesVi: [
+            "Nhóm <b>j, q, x</b> chỉ ghép với vận mẫu bắt đầu bằng <b>i</b> hoặc <b>ü</b> (không bao giờ ghép với a, o, e, u trực tiếp).",
+            "Khi phát âm <b>j, q, x</b>, đầu lưỡi đặt sau răng cửa dưới, tuyệt đối KHÔNG uốn lưỡi lên."
+          ],
+          rulesZh: [
+            "声母 <b>j, q, x</b> 只能与 <b>i、ü</b> 开头的韵母相拼，不能直接拼 a, o, e, u。",
+            "发 <b>j, q, x</b> 时舌尖轻抵下齿背，切勿卷舌。"
+          ],
+          quiz: [
+            {
+              qVi: "Trong âm tiết 'qù' (去 - đi), nguyên âm thực chất được đọc là gì?",
+              qZh: "音节 qù（去）中，实际的韵母发音是什么？",
+              optsVi: ["u", "ü (tròn môi)", "i"],
+              optsZh: ["u", "ü（圆唇前高元音）", "i"],
+              ans: 1
+            },
+            {
+              qVi: "Cách viết Pinyin nào sau đây là ĐÚNG chính tả?",
+              qZh: "下列哪个拼音拼写完全符合《汉语拼音方案》？",
+              optsVi: ["jù và lǜ", "jǜ và lǜ", "jù và lu (cho chữ 绿)"],
+              optsZh: ["jù 和 lǜ", "jǜ 和 lǜ", "jù 和 lu（表示“绿”）"],
+              ans: 0
+            }
+          ]
+        },
+        {
+          id: "py4", num: 4,
+          titleVi: "Bài 4: Đầu lưỡi thẳng (z, c, s) vs Uốn lưỡi (zh, ch, sh, r)",
+          titleZh: "第4课：平舌音（z, c, s）与翘舌音（zh, ch, sh, r）",
+          subVi: "z, c, s vs zh, ch, sh, r • Cách đọc âm 'i' sau 7 thanh mẫu này",
+          subZh: "平翘舌核心对比 • 整体认读音节 zi–ri",
+          sections: [
+            {
+              titleVi: "1. Nhóm đầu lưỡi thẳng — 平舌音 (z, c, s)",
+              titleZh: "1. 平舌音（舌尖前音 z, c, s）",
+              items: [
+                { sym: "z", key: "i_z", tipVi: "Đầu lưỡi thẳng chạm mặt sau răng cửa, KHÔNG bật hơi (gần 'ch/tr' nhẹ không hơi)", tipZh: "舌尖平伸抵住上齿背，不送气塞擦音", ex: "zǎo (早 · sớm)", exZh: "zǎo（早）" },
+                { sym: "c", key: "i_c", tipVi: "Vị trí như z nhưng BẬT HƠI mạnh qua kẽ răng ('x-th' bật hơi)", tipZh: "与 z 同部位，强送气塞擦音", ex: "cài (菜 · món ăn)", exZh: "cài（菜）" },
+                { sym: "s", key: "i_s", tipVi: "Đầu lưỡi sát mặt sau răng cửa, xì hơi nhẹ như 'x'", tipZh: "舌尖接近上齿背，清擦音", ex: "sān (三 · ba)", exZh: "sān（三）" }
+              ]
+            },
+            {
+              titleVi: "2. Nhóm uốn lưỡi — 翘舌音 (zh, ch, sh, r)",
+              titleZh: "2. 翘舌音（舌尖后音 zh, ch, sh, r）",
+              cols: 2,
+              items: [
+                { sym: "zh", key: "i_zh", tipVi: "Cong đầu lưỡi lên chạm vòm cứng, KHÔNG bật hơi (gần 'tr' nặng)", tipZh: "舌尖上翘抵硬腭前部，不送气塞擦音", ex: "zhōng (中 · trung)", exZh: "zhōng（中）" },
+                { sym: "ch", key: "i_ch", tipVi: "Cong đầu lưỡi như zh nhưng BẬT HƠI mạnh", tipZh: "与 zh 同部位，强送气塞擦音", ex: "chī (吃 · ăn)", exZh: "chī（吃）" },
+                { sym: "sh", key: "i_sh", tipVi: "Cong đầu lưỡi thổi hơi ma sát (như 's' uốn lưỡi miền Trung/Nam)", tipZh: "舌尖上翘接近硬腭，清擦音", ex: "shū (书 · sách)", exZh: "shū（书）" },
+                { sym: "r", key: "i_r", tipVi: "Cong đầu lưỡi như sh nhưng RUNG dây thanh quản (không rung đầu lưỡi kiểu r Việt)", tipZh: "与 sh 同部位，浊擦音（声带振动，舌尖不颤动）", ex: "rén (人 · người)", exZh: "rén（人）" }
+              ]
+            }
+          ],
+          rulesVi: [
+            "<b>Cực kỳ quan trọng:</b> Trong 7 âm tiết chỉnh thể <b>zi, ci, si, zhi, chi, shi, ri</b>, chữ <b>i</b> KHÔNG đọc là 'i' mà chỉ kéo dài âm vị của thanh mẫu (người Việt hay nghe gần giống 'ư' ngắn).",
+            "Phân biệt cặp tối giản: <b>sì (4)</b> ≠ <b>shí (10)</b>; <b>zǎo (sớm)</b> ≠ <b>zhǎo (tìm)</b>; <b>cài (món ăn)</b> ≠ <b>chài (tháo)</b>."
+          ],
+          rulesZh: [
+            "<b>重点提醒：</b>整体认读音节 <b>zi, ci, si, zhi, chi, shi, ri</b> 中的 <b>i</b> 是舌尖元音，不读作前高元音 i。",
+            "绕口令精练：四是四（sì），十是十（shí），十四是十四（shísì），四十是四十（sìshí）。"
+          ],
+          quiz: [
+            {
+              qVi: "Trong âm tiết 'shì' (是 - là), âm 'i' được phát âm như thế nào?",
+              qZh: "音节 shì（是）中的 i 应该怎么读？",
+              optsVi: ["Đọc tròn rõ là 'i' như 'xì'", "Giữ nguyên lưỡi uốn của sh rồi kéo dài (gần 'ư' ngắn)", "Đọc thành 'u'"],
+              optsZh: ["读成前高元音 i", "保持翘舌舌位自然延长（舌尖后元音）", "读成 u"],
+              ans: 1
+            },
+            {
+              qVi: "Nhóm nào sau đây là nhóm UỐN LƯỠI (翘舌音)?",
+              qZh: "下列哪一组全是翘舌音？",
+              optsVi: ["z, c, s", "j, q, x", "zh, ch, sh, r"],
+              optsZh: ["z, c, s", "j, q, x", "zh, ch, sh, r"],
+              ans: 2
+            }
+          ]
+        },
+        {
+          id: "py5", num: 5,
+          titleVi: "Bài 5: Vận mẫu kép, Vận mẫu mũi & Quy tắc i, u, ü",
+          titleZh: "第5课：复韵母、鼻韵母与 i, u, ü 拼写规则",
+          subVi: "Tách riêng từng vận mẫu kép, mũi trước (-n), mũi sau (-ng) & cách viết khi đứng độc lập",
+          subZh: "独立拆解复韵母、前鼻韵母（-n）、后鼻韵母（-ng）与零声母拼写规则",
+          hasZeroInitialTable: true,
+          sections: [
+            {
+              titleVi: "1. Vận mẫu kép & âm uốn lưỡi er (复韵母)",
+              titleZh: "1. 复韵母与卷舌韵母 er",
+              cols: 3,
+              items: [
+                { sym: "ai", key: "v_ai", tipVi: "Lướt mượt từ a sang i (như 'ai')", tipZh: "由 a 滑向 i，前响后轻", ex: "ài (爱 · yêu)", exZh: "ài（爱）" },
+                { sym: "ei", key: "v_ei", tipVi: "Lướt từ ê sang i (như 'ây')", tipZh: "由 e 滑向 i，口型略收", ex: "hēi (黑 · đen)", exZh: "hēi（黑）" },
+                { sym: "ao", key: "v_ao", tipVi: "Lướt từ a sang o tròn môi (như 'ao')", tipZh: "由 a 滑向 u/o，尾音圆唇", ex: "hǎo (好 · tốt)", exZh: "hǎo（好）" },
+                { sym: "ou", key: "v_ou", tipVi: "Lướt từ ô sang u (như 'âu')", tipZh: "由 o 滑向 u，双唇逐渐拢圆", ex: "yǒu (有 · có)", exZh: "yǒu（有）" },
+                { sym: "ia", key: "v_ia", tipVi: "Lướt nhanh từ i sang a (như 'i-a')", tipZh: "由 i 轻滑向响亮的 a", ex: "jiā (家 · nhà)", exZh: "jiā（家）" },
+                { sym: "ie", key: "v_ie", tipVi: "Lướt từ i sang 'ê' nhẹ (không đọc 'i-ơ')", tipZh: "由 i 滑向半低前元音 ê", ex: "xièxie (谢谢 · cảm ơn)", exZh: "xièxie（谢谢）" },
+                { sym: "ua", key: "v_ua", tipVi: "Tròn môi u rồi mở sang a (như 'oa')", tipZh: "由圆唇 u 滑向开口 a", ex: "huā (花 · hoa)", exZh: "huā（花）" },
+                { sym: "uo", key: "v_uo", tipVi: "Tròn môi u rồi lướt sang o (như 'uô')", tipZh: "由 u 滑向圆唇 o", ex: "guó (国 · nước)", exZh: "guó（国）" },
+                { sym: "üe", key: "v_yue", tipVi: "Tròn môi ü rồi lướt sang 'ê' nhẹ", tipZh: "由圆唇 ü 滑向前元音 ê", ex: "yuè (月 · tháng)", exZh: "yuè（月）" },
+                { sym: "iao", key: "v_iao", tipVi: "Lướt liền 3 âm i → a → o (như 'eo/i-ao')", tipZh: "由 i 经响亮的 a 滑向 o", ex: "xiǎo (小 · nhỏ)", exZh: "xiǎo（小）" },
+                { sym: "uai", key: "v_uai", tipVi: "Tròn môi u → a → i (như 'oai')", tipZh: "由 u 经 a 滑向 i", ex: "kuài (快 · nhanh)", exZh: "kuài（快）" },
+                { sym: "iu", key: "v_iu", tipVi: "Viết tắt của iou, đọc lướt i → ô → u", tipZh: "iou 的省写，读作 i + ou", ex: "liù (六 · sáu)", exZh: "liù（六）" },
+                { sym: "ui", key: "v_ui", tipVi: "Viết tắt của uei, đọc lướt u → ê → i", tipZh: "uei 的省写，读作 u + ei", ex: "shuǐ (水 · nước)", exZh: "shuǐ（水）" },
+                { sym: "er", key: "v_er", tipVi: "Đọc 'ơ' đồng thời cong đầu lưỡi lên (đứng độc lập)", tipZh: "卷舌韵母，发 e 时舌尖自然卷起", ex: "èr (二 · hai)", exZh: "èr（二）" }
+              ]
+            },
+            {
+              titleVi: "2. Vận mẫu mũi trước -n (前鼻韵母)",
+              titleZh: "2. 前鼻韵母（-n 收尾）",
+              cols: 3,
+              items: [
+                { sym: "an", key: "v_an", tipVi: "Âm 'an' gọn, đầu lưỡi chạm lợi trên để kết âm", tipZh: "a 接前鼻尾 -n，舌尖抵上齿龈收音", ex: "màn (慢 · chậm)", exZh: "màn（慢）" },
+                { sym: "en", key: "v_en", tipVi: "Đọc gần 'ân' nhẹ, kết gọn ở đầu lưỡi", tipZh: "e 接前鼻尾 -n，收音干脆清晰", ex: "hěn (很 · rất)", exZh: "hěn（很）" },
+                { sym: "in", key: "v_in", tipVi: "Đọc gọn như 'in' tiếng Việt", tipZh: "i 接前鼻尾 -n，舌位高而靠前", ex: "xīn (新 · mới)", exZh: "xīn（新）" },
+                { sym: "un", key: "v_un", tipVi: "Viết tắt của uen, đọc lướt u → ân", tipZh: "uen 的省写，读作 u + en", ex: "chūn (春 · xuân)", exZh: "chūn（春）" },
+                { sym: "ün", key: "v_yun", tipVi: "Giữ miệng tròn ü rồi khép đầu lưỡi -n", tipZh: "圆唇 ü 接前鼻尾 -n", ex: "yún (云 · mây)", exZh: "yún（云）" },
+                { sym: "ian", key: "v_ian", tipVi: "Đọc gần 'i-en' (nguyên âm a nâng gần e)", tipZh: "i + an，中间 a 偏前接近 ê", ex: "tiān (天 · trời)", exZh: "tiān（天）" },
+                { sym: "uan", key: "v_uan", tipVi: "Tròn môi u rồi mở sang an (như 'oan')", tipZh: "u 滑向 an，前鼻收尾", ex: "guān (关 · đóng)", exZh: "guān（关）" },
+                { sym: "üan", key: "v_yuan", tipVi: "Tròn môi ü rồi lướt sang 'en' nhẹ", tipZh: "圆唇 ü 滑向 an（偏前）", ex: "yuǎn (远 · xa)", exZh: "yuǎn（远）" }
+              ]
+            },
+            {
+              titleVi: "3. Vận mẫu mũi sau -ng (后鼻韵母)",
+              titleZh: "3. 后鼻韵母（-ng 收尾）",
+              cols: 3,
+              items: [
+                { sym: "ang", key: "v_ang", tipVi: "Mở rộng họng, vang sâu ở cuống lưỡi (-ng)", tipZh: "开口度大，舌根后缩发后鼻共鸣", ex: "máng (忙 · bận)", exZh: "máng（忙）" },
+                { sym: "eng", key: "v_eng", tipVi: "Đọc mở hơn en (gần 'âng/ơng' vang mũi sau)", tipZh: "e 接后鼻尾 -ng，共鸣浑厚", ex: "fēng (风 · gió)", exZh: "fēng（风）" },
+                { sym: "ing", key: "v_ing", tipVi: "Đọc i rồi ngân nhẹ mũi sau (gần 'i-ơng' gọn)", tipZh: "i 接后鼻尾 -ng，舌根抬高收尾", ex: "xīng (星 · sao)", exZh: "xīng（星）" },
+                { sym: "ong", key: "v_ong", tipVi: "Tròn môi giống 'ung/ông' vang mũi sau", tipZh: "圆唇起音，后鼻韵尾收音", ex: "zhōng (中 · trung)", exZh: "zhōng（中）" },
+                { sym: "iang", key: "v_iang", tipVi: "Lướt i sang ang vang mũi sau", tipZh: "i 滑向响亮的后鼻韵母 ang", ex: "xiǎng (想 · nghĩ)", exZh: "xiǎng（想）" },
+                { sym: "uang", key: "v_uang", tipVi: "Tròn môi u sang ang (như 'oang')", tipZh: "圆唇 u 滑向后鼻韵母 ang", ex: "guāng (光 · ánh sáng)", exZh: "guāng（光）" },
+                { sym: "iong", key: "v_iong", tipVi: "Lướt i sang ong tròn môi vang mũi sau", tipZh: "i/ü 滑向后鼻韵母 ong", ex: "xióng (熊 · gấu)", exZh: "xióng（熊）" }
+              ]
+            }
+          ],
+          rulesVi: [
+            "<b>3 dạng viết tắt bắt buộc khi ghép thanh mẫu:</b> <b>iou → iu</b> (liù 六), <b>uei → ui</b> (shuǐ 水), <b>uen → un</b> (chūn 春).",
+            "<b>Thứ tự đặt dấu thanh điệu:</b> Ưu tiên <b>a → o → e → i/u/ü</b>. Riêng <b>iu</b> và <b>ui</b> luôn đánh dấu lên chữ cái đứng SAU (liù, shuǐ)."
+          ],
+          rulesZh: [
+            "<b>三大省写规则（与声母相拼时）：</b><b>iou → iu</b>（liù），<b>uei → ui</b>（shuǐ），<b>uen → un</b>（chūn）。",
+            "<b>标调口诀：</b>有 a 不放过，无 a 找 o e，i u 并列标在后（如 liù、shuǐ）。"
+          ],
+          quiz: [
+            {
+              qVi: "Theo quy tắc đặt dấu thanh điệu, chữ 'shuǐ' (水) đánh dấu thanh lên chữ nào?",
+              qZh: "根据标调规则，音节 shui（水，第三声）声调应标在哪个字母上？",
+              optsVi: ["Chữ u (shǔi)", "Chữ i (shuǐ — iu/ui đánh lên nguyên âm đứng sau)", "Chữ h"],
+              optsZh: ["u 上（shǔi）", "i 上（shuǐ，i u 并列标在后）", "h 上"],
+              ans: 1
+            },
+            {
+              qVi: "Khi vận mẫu 'iou' đứng độc lập làm phiên âm của một từ (chữ 有 - có), cách viết đúng là gì?",
+              qZh: "韵母 iou 独立成音节（如“有”）时，正确的拼写形式是？",
+              optsVi: ["iǒu", "yǒu (đổi i thành y)", "yǐu"],
+              optsZh: ["iǒu", "yǒu（将 i 改为 y）", "yǐu"],
+              ans: 1
+            },
+            {
+              qVi: "Khi vận mẫu 'üan' đứng độc lập (chữ 远 - xa), cách viết Pinyin đúng là gì?",
+              qZh: "韵母 üan 独立成音节（如“远”）时，正确的拼写形式是？",
+              optsVi: ["yüǎn", "yuǎn (thêm y và bỏ 2 dấu chấm)", "wǎn"],
+              optsZh: ["yüǎn", "yuǎn（前加 y 并去掉两点）", "wǎn"],
+              ans: 1
+            }
+          ]
+        },
+        {
+          id: "py6", num: 6,
+          titleVi: "Bài 6: Biến điệu (Thanh 3, 一, 不) & Thanh nhẹ",
+          titleZh: "第6课：变调规则（三声、一、不）与轻声",
+          subVi: "3+3 → 2+3 • Biến điệu của 不 và 一 • Cách đọc thanh nhẹ tự nhiên",
+          subZh: "上声变调 • “一/不”变调 • 轻声读法",
+          sections: [
+            {
+              titleVi: "1. 4 Quy tắc biến điệu cốt lõi (核心变调规律)",
+              titleZh: "1. 口语核心四大变调规律",
+              cols: 2,
+              items: [
+                { sym: "3 + 3 → 2 + 3", key: "r_tone3_double", tipVi: "Hai thanh 3 đi liền: chữ trước đọc thành thanh 2 (khi viết Pinyin vẫn giữ nguyên thanh 3)", tipZh: "两个第三声相连，前字变读第二声（书面标调仍标原调）", ex: "nǐ hǎo → ní hǎo (你好 · xin chào)", exZh: "nǐ hǎo → ní hǎo（你好）" },
+                { sym: "不 + 4 → bú", key: "r_bu_tone2", tipVi: "不 (bù) đứng trước âm tiết thanh 4 biến thành thanh 2 (bú)", tipZh: "“不”在第四声前变读第二声 bú", ex: "bù shì → bú shì (不是 · không phải)", exZh: "bù shì → bú shì（不是）" },
+                { sym: "一 + 4 → yí", key: "r_yi_tone2", tipVi: "一 (yī) đứng trước âm tiết thanh 4 biến thành thanh 2 (yí)", tipZh: "“一”在第四声前变读第二声 yí", ex: "yī gè → yí gè (一个 · một cái)", exZh: "yī gè → yí gè（一个）" },
+                { sym: "一 + 1/2/3 → yì", key: "r_yi_tone4", tipVi: "一 (yī) đứng trước thanh 1, 2, 3 biến thành thanh 4 (yì)", tipZh: "“一”在第一、二、三声前变读第四声 yì", ex: "yī tiān → yì tiān (一天 · một ngày)", exZh: "yī tiān → yì tiān（一天）" }
+              ]
+            },
+            {
+              titleVi: "2. Thanh nhẹ (轻声)",
+              titleZh: "2. 轻声读法",
+              cols: 2,
+              items: [
+                { sym: "Thanh nhẹ từ láy", symZh: "叠词轻声", key: "r_neutral_redup", tipVi: "Âm tiết lặp lại phía sau đọc ngắn, nhẹ, thả lỏng hoàn toàn", tipZh: "称谓或动词重叠的后字读得又轻又短", ex: "māma (妈妈) · bàba (爸爸) · kànkan (看看)", exZh: "māma（妈妈）· bàba（爸爸）· kànkan（看看）" },
+                { sym: "Trợ từ & từ ghép", symZh: "助词与常用轻声词", key: "r_neutral_word", tipVi: "Các trợ từ ngữ khí/kết cấu và một số từ 2 âm tiết không đánh dấu thanh", tipZh: "结构/语气助词及部分双音节词尾不标声调", ex: "wǒ de (我的) · hǎo ma (好吗) · xǐhuan (喜欢)", exZh: "wǒ de（我的）· hǎo ma（好吗）· xǐhuan（喜欢）" }
+              ]
+            }
+          ],
+          rulesVi: [
+            "Khi đếm số (yī, èr, sān) hoặc số thứ tự (dì-yī 第一), chữ <b>一</b> giữ nguyên thanh 1 <b>yī</b>.",
+            "Ba thanh 3 liên tiếp (vd: wǒ hěn hǎo 我很好) thường ngắt nhịp theo nghĩa: <b>wǒ / hěn hǎo → wǒ hén hǎo</b> hoặc <b>wó hén hǎo</b>."
+          ],
+          rulesZh: [
+            "单念、数数或作序数词（第一 dì-yī）时，“一”读本调第一声 <b>yī</b>。",
+            "三个三声相连按语义分组变调，如“我/很好”常读作 <b>wǒ hén hǎo</b>。"
+          ],
+          quiz: [
+            {
+              qVi: "Cụm từ 'bù duì' (不对 - không đúng) khi đọc tự nhiên sẽ biến điệu thành gì?",
+              qZh: "“不对”（bù duì）在口语中应如何变调？",
+              optsVi: ["bú duì (thanh 2 + thanh 4)", "bù duì (giữ nguyên)", "bǔ duì"],
+              optsZh: ["bú duì（第二声 + 第四声）", "bù duì（不变调）", "bǔ duì"],
+              ans: 0
+            },
+            {
+              qVi: "Cụm từ 'yī bēi' (一杯 - một cốc, thanh 1) đọc biến điệu là gì?",
+              qZh: "“一杯”（yī bēi）中“一”应读作第几声？",
+              optsVi: ["yí bēi (thanh 2)", "yì bēi (thanh 4)", "yī bēi (thanh 1)"],
+              optsZh: ["yí bēi（第二声）", "yì bēi（第四声）", "yī bēi（第一声）"],
+              ans: 1
+            }
+          ]
+        }
+      ];
+
+      // ---- DỮ LIỆU 3 BÀI CHỮ HÁN & HANZI STROKE (TẬP TRUNG ĐÚNG 8 NÉT & BỘ THỦ) ----
+      const HANZI_LESSONS = [
+        {
+          id: "hz1",
+          tabVi: "Bài 1: 8 Nét cơ bản",
+          tabZh: "第1课：基本八画",
+          titleVi: "Bài 1: 8 Nét Cơ Bản Của Chữ Hán (基本笔画)",
+          titleZh: "第1课：汉字八种基本笔画",
+          descVi: "Tập trung làm quen và luyện đúng hướng bút của 8 nét cơ bản trước khi ghép chữ. Bấm từng nét để xem chạy nét và tự tập tô ngay bên phải.",
+          descZh: "先专注掌握以下 8 种基本笔画的起笔与运笔方向。点击任意笔画，即可在右侧田字格观看演示并手写描红。",
+          groups: [
+            {
+              headingVi: "8 Nét cơ bản (bấm vào từng nét để luyện viết)",
+              headingZh: "八大基本笔画（点击练习）",
+              cols: 2,
+              items: [
+                { char: "丶", py: "diǎn", speak: "点", forceCustom: true, tagVi: "Nét Chấm (点)", tagZh: "点", mVi: "Đặt bút nhẹ rồi ấn chéo ngắn từ trên trái xuống dưới phải", mZh: "轻落笔，向右下方渐重顿笔收尾" },
+                { char: "一", py: "héng", speak: "横", forceCustom: true, tagVi: "Nét Ngang (横)", tagZh: "横", mVi: "Kéo thẳng từ trái sang phải, hơi chếch nhẹ lên trên", mZh: "从左到右平稳行笔，略微向上倾斜" },
+                { char: "丨", py: "shù", speak: "竖", forceCustom: true, tagVi: "Nét Sổ (竖)", tagZh: "竖", mVi: "Kéo thẳng đứng từ trên xuống dưới, giữ nét vững", mZh: "从上到下垂直行笔，挺拔有力" },
+                { char: "丿", py: "piě", speak: "撇", forceCustom: true, tagVi: "Nét Phẩy (撇)", tagZh: "撇", mVi: "Từ trên phải vuốt cong nhẹ sang dưới trái, nhọn dần cuối nét", mZh: "从右上向左下方弧形撇出，收笔出锋" },
+                { char: "㇏", py: "nà", speak: "捺", forceCustom: true, tagVi: "Nét Mác (捺)", tagZh: "捺", mVi: "Từ trên trái kéo chéo xuống dưới phải, đậm dần rồi vuốt nhẹ ra", mZh: "从左上向右下方渐重行笔，顿笔后向右平出" },
+                { char: "㇀", py: "tí", speak: "提", forceCustom: true, tagVi: "Nét Hất (提)", tagZh: "提", mVi: "Nhấn nhẹ ở dưới trái rồi hất nhanh chếch lên trên phải", mZh: "左下起笔顿按，迅速向右上方挑出" },
+                { char: "亅", py: "shùgōu", speak: "竖钩", forceCustom: true, tagVi: "Nét Sổ móc (竖钩)", tagZh: "竖钩", mVi: "Kéo sổ thẳng xuống đáy rồi dừng nhẹ móc ngược lên bên trái", mZh: "竖画直下到底部顿笔，向左上方轻快出钩" },
+                { char: "乛", py: "héngzhé", speak: "横折", forceCustom: true, tagVi: "Nét Ngang gập (横折)", tagZh: "横折", mVi: "Kéo ngang sang phải, dừng nhẹ ở góc rồi kéo sổ thẳng xuống (1 nét liền)", mZh: "先写横，至转折处顿笔向下写竖（一笔连成）" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "hz2",
+          tabVi: "Bài 2: 7 Quy tắc bút thuận",
+          tabZh: "第2课：七大笔顺规则",
+          titleVi: "Bài 2: 7 Quy Tắc Bút Thuận Chuẩn (笔顺规则)",
+          titleZh: "第2课：汉字七大基本笔顺规则",
+          descVi: "Viết đúng thứ tự nét giúp chữ cân đối và viết tay nhận diện chính xác. Bấm từng chữ mẫu tối giản để quan sát đúng quy tắc!",
+          descZh: "掌握正确笔顺能让字形端正美观，也有助于提高手写识别率。点击例字观看动画！",
+          groups: [
+            {
+              headingVi: "7 Quy tắc vàng & chữ mẫu đơn giản",
+              headingZh: "七大核心规则与代表例字",
+              cols: 2,
+              items: [
+                { char: "十", py: "shí", speak: "十", tagVi: "1. Ngang trước Sổ sau", tagZh: "1. 先横后竖", mVi: "Viết nét Ngang trước, nét Sổ sau", mZh: "先写横，再写竖" },
+                { char: "人", py: "rén", speak: "人", tagVi: "2. Phẩy trước Mác sau", tagZh: "2. 先撇后捺", mVi: "Viết nét Phẩy sang trái trước, nét Mác sang phải sau", mZh: "先写撇，再写捺" },
+                { char: "早", py: "zǎo", speak: "早", tagVi: "3. Trên trước Dưới sau", tagZh: "3. 从上到下", mVi: "Viết phần 日 ở trên trước, phần 十 ở dưới sau", mZh: "先写上部“日”，再写下部“十”" },
+                { char: "好", py: "hǎo", speak: "好", tagVi: "4. Trái trước Phải sau", tagZh: "4. 从左到右", mVi: "Viết bộ 女 bên trái trước, bộ 子 bên phải sau", mZh: "先写左边“女”，再写右边“子”" },
+                { char: "问", py: "wèn", speak: "问", tagVi: "5. Ngoài trước Trong sau", tagZh: "5. 从外到内", mVi: "Viết khung 门 bên ngoài trước, 口 bên trong sau", mZh: "先写外框“门”，再写里面“口”" },
+                { char: "国", py: "guó", speak: "国", tagVi: "6. Vào trước Đóng sau", tagZh: "6. 先里头后封口", mVi: "Viết hết phần 玉 bên trong rồi mới đóng nét ngang đáy", mZh: "写完里面“玉”，最后封底横" },
+                { char: "水", py: "shuǐ", speak: "水", spanFull: true, tagVi: "7. Giữa trước Hai bên sau", tagZh: "7. 先中间后两边", mVi: "Viết nét sổ móc giữa trước, hai bên trái phải sau", mZh: "先写中间竖钩，再写左右两翼" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "hz3",
+          tabVi: "Bài 3: 24 Bộ thủ hay gặp",
+          tabZh: "第3课：24个常用部首",
+          titleVi: "Bài 3: 24 Bộ Thủ Hay Gặp Nhất (常用部首)",
+          titleZh: "第3课：高频核心 24 部首",
+          descVi: "Tập trung nhận diện và viết chuẩn đúng 24 bộ thủ cốt lõi — không kèm chữ phức tạp để học viên nhớ chắc từng bộ thủ trước khi học từ vựng.",
+          descZh: "专注识记并规范书写以下 24 个高频部首，不混杂整字，帮助初学者打牢偏旁基础。",
+          groups: [
+            {
+              headingVi: "24 Bộ thủ thường gặp (bấm vào bộ thủ để xem chạy nét & tập viết)",
+              headingZh: "24 个常用部首（点击练习部首笔顺）",
+              cols: 3,
+              items: [
+                { char: "亻", py: "dānrénpáng", speak: "单人旁", tagVi: "Bộ Nhân đứng", tagZh: "单人旁", mVi: "Liên quan đến con người", mZh: "表示与“人”有关" },
+                { char: "氵", py: "sāndiǎnshuǐ", speak: "三点水", tagVi: "Ba chấm thủy", tagZh: "三点水", mVi: "Liên quan đến nước, chất lỏng", mZh: "表示与“水、液体”有关" },
+                { char: "木", py: "mùzìpáng", speak: "木字旁", tagVi: "Bộ Mộc", tagZh: "木字旁", mVi: "Liên quan đến cây cối, gỗ", mZh: "表示与“树木、木材”有关" },
+                { char: "口", py: "kǒuzìpáng", speak: "口字旁", tagVi: "Bộ Khẩu", tagZh: "口字旁", mVi: "Liên quan đến miệng, ăn uống, lời nói", mZh: "表示与“嘴、吃喝、说话”有关" },
+                { char: "心", py: "xīnzìdǐ", speak: "心字底", tagVi: "Bộ Tâm", tagZh: "心字底", mVi: "Liên quan đến tâm lý, suy nghĩ, tình cảm", mZh: "表示与“心理、思考、情感”有关" },
+                { char: "忄", py: "shùxīnpáng", speak: "竖心旁", tagVi: "Bộ Tâm đứng", tagZh: "竖心旁", mVi: "Liên quan đến cảm xúc, trạng thái tâm lý", mZh: "表示与“心情、情绪”有关" },
+                { char: "讠", py: "yánzìpáng", speak: "言字旁", tagVi: "Bộ Ngôn", tagZh: "言字旁", mVi: "Liên quan đến ngôn ngữ, lời nói", mZh: "表示与“语言、说话”有关" },
+                { char: "女", py: "nǚzìpáng", speak: "女字旁", tagVi: "Bộ Nữ", tagZh: "女字旁", mVi: "Liên quan đến phụ nữ, họ hàng nữ", mZh: "表示与“女性、亲属”有关" },
+                { char: "日", py: "rìzìpáng", speak: "日字旁", tagVi: "Bộ Nhật", tagZh: "日字旁", mVi: "Liên quan đến mặt trời, ánh sáng, thời gian", mZh: "表示与“太阳、时间”有关" },
+                { char: "月", py: "yuèzìpáng", speak: "月字旁", tagVi: "Bộ Nguyệt", tagZh: "月字旁", mVi: "Liên quan đến mặt trăng hoặc bộ phận cơ thể", mZh: "表示与“月亮”或“人体部位”有关" },
+                { char: "火", py: "huǒzìpáng", speak: "火字旁", tagVi: "Bộ Hỏa", tagZh: "火字旁", mVi: "Liên quan đến lửa, nhiệt độ, nấu nướng", mZh: "表示与“火、热量”有关" },
+                { char: "土", py: "títǔpáng", speak: "提土旁", tagVi: "Bộ Thổ", tagZh: "提土旁", mVi: "Liên quan đến đất đai, công trình", mZh: "表示与“土地、建筑”有关" },
+                { char: "艹", py: "cǎozìtóu", speak: "草字头", tagVi: "Bộ Thảo đầu", tagZh: "草字头", mVi: "Liên quan đến cỏ cây, hoa lá, thực vật", mZh: "表示与“花草、植物”有关" },
+                { char: "竹", py: "zhúzìtóu", speak: "竹字头", tagVi: "Bộ Trúc", tagZh: "竹字头", mVi: "Liên quan đến tre trúc, vật dụng làm từ tre", mZh: "表示与“竹子、竹制品”有关" },
+                { char: "钅", py: "jīnzìpáng", speak: "金字旁", tagVi: "Bộ Kim", tagZh: "金字旁", mVi: "Liên quan đến kim loại, tiền bạc", mZh: "表示与“金属、钱财”有关" },
+                { char: "纟", py: "jiǎosīpáng", speak: "绞丝旁", tagVi: "Bộ Mịch (tơ)", tagZh: "绞丝旁", mVi: "Liên quan đến sợi tơ, vải vóc, màu sắc", mZh: "表示与“丝织、绳线”有关" },
+                { char: "阝", py: "zuǒěrdāo", speak: "左耳刀", tagVi: "Bộ Phụ / Ấp", tagZh: "左耳刀 / 右耳刀", mVi: "Liên quan đến địa thế, nơi chốn, thành thị", mZh: "表示与“地势、城镇”有关" },
+                { char: "辶", py: "zǒuzhīdǐ", speak: "走之底", tagVi: "Bộ Quai xước", tagZh: "走之底", mVi: "Liên quan đến đi lại, khoảng cách (luôn viết sau cùng)", mZh: "表示与“行走、距离”有关（最后写）" },
+                { char: "宀", py: "bǎogàitóu", speak: "宝盖头", tagVi: "Bộ Miên (mái nhà)", tagZh: "宝盖头", mVi: "Liên quan đến mái nhà, nhà cửa, che chở", mZh: "表示与“房屋、居住”有关" },
+                { char: "广", py: "guǎngzìtóu", speak: "广字头", tagVi: "Bộ Nghiễm", tagZh: "广字头", mVi: "Liên quan đến công trình, cửa hàng, nơi ở", mZh: "表示与“房舍、场所”有关" },
+                { char: "门", py: "ménzìkuàng", speak: "门字框", tagVi: "Bộ Môn", tagZh: "门字框", mVi: "Liên quan đến cánh cửa, không gian bên trong", mZh: "表示与“门户、空间”有关" },
+                { char: "目", py: "mùzìpáng", speak: "目字旁", tagVi: "Bộ Mục", tagZh: "目字旁", mVi: "Liên quan đến đôi mắt, nhìn ngắm", mZh: "表示与“眼睛、观看”有关" },
+                { char: "扌", py: "tíshǒupáng", speak: "提手旁", tagVi: "Bộ Tài gẩy (tay)", tagZh: "提手旁", mVi: "Liên quan đến động tác bàn tay", mZh: "表示与“手部动作”有关" },
+                { char: "足", py: "zúzìpáng", speak: "足字旁", tagVi: "Bộ Túc (chân)", tagZh: "足字旁", mVi: "Liên quan đến động tác bàn chân, di chuyển", mZh: "表示与“脚部动作”有关" }
+              ]
+            }
+          ]
+        }
+      ];
+
+      // ---- DỮ LIỆU NÉT VẼ SVG TÍCH HỢP SẴN CHO 8 NÉT CƠ BẢN & CÁC BỘ THỦ BIẾN THỂ (ĐẢM BẢO CHẠY NÉT & TẬP VIẾT 100% KHÔNG LỖI) ----
+      const CUSTOM_STROKE_DATA = {
+        // 8 nét cơ bản (mỗi nét là 1 path rõ nét giữa ô 240x240)
+        "丶": { strokes: ["M 96 86 Q 124 108 144 152"], width: 17 },
+        "一": { strokes: ["M 40 124 Q 120 118 200 116"], width: 16 },
+        "丨": { strokes: ["M 120 38 L 120 202"], width: 16 },
+        "丿": { strokes: ["M 158 44 Q 142 128 74 198"], width: 16 },
+        "㇏": { strokes: ["M 72 52 Q 118 134 188 188"], width: 16 },
+        "㇀": { strokes: ["M 64 166 Q 122 134 182 88"], width: 16 },
+        "亅": { strokes: ["M 134 40 L 134 196 L 100 172"], width: 16 },
+        "乛": { strokes: ["M 54 74 L 176 74 L 172 192"], width: 16 },
+        // Fallback nét chuẩn cho các bộ thủ biến thể nếu CDN không có dữ liệu
+        "亻": { strokes: ["M 148 36 Q 116 88 74 132", "M 118 92 L 118 206"], width: 14 },
+        "氵": { strokes: ["M 96 48 Q 112 58 124 70", "M 82 100 Q 100 110 114 124", "M 86 196 L 136 144"], width: 14 },
+        "忄": { strokes: ["M 92 92 Q 86 112 78 130", "M 134 86 Q 144 98 154 112", "M 120 34 L 120 210"], width: 14 },
+        "讠": { strokes: ["M 108 42 Q 120 54 132 68", "M 82 104 L 126 104 L 126 188 L 160 158"], width: 14 },
+        "艹": { strokes: ["M 38 116 L 202 116", "M 90 74 L 90 154", "M 154 72 L 146 156"], width: 14 },
+        "钅": { strokes: ["M 120 38 Q 98 78 72 114", "M 102 78 L 162 78", "M 90 114 L 158 114", "M 80 148 L 160 148", "M 120 114 L 120 196 L 164 172"], width: 12 },
+        "纟": { strokes: ["M 128 42 L 88 102 L 142 96", "M 144 80 L 92 144 L 148 134", "M 82 188 L 158 164"], width: 13 },
+        "阝": { strokes: ["M 92 50 L 154 50 L 124 96 Q 162 124 140 148 L 116 144", "M 94 48 L 94 206"], width: 14 },
+        "辶": { strokes: ["M 64 56 Q 78 66 90 78", "M 52 116 L 84 116 L 72 144 Q 90 162 66 186", "M 42 186 Q 76 178 136 196 L 202 198"], width: 13 },
+        "宀": { strokes: ["M 114 54 Q 122 68 128 84", "M 56 102 L 46 140", "M 56 104 L 192 104 L 176 134"], width: 14 },
+        "扌": { strokes: ["M 74 90 L 158 90", "M 122 36 L 122 204 L 96 184", "M 70 156 L 162 122"], width: 14 }
+      };
+
+      // ---- 1. ĐỒNG BỘ QUYỀN XEM TRƯỚC ADMIN vs SẮP RA MẮT CỦA HỌC VIÊN ----
+      window.syncFoundationAccessUI = function () {
+        const isAdmin = typeof isCurrentUserAdmin === "function" && isCurrentUserAdmin();
+        const zh = isZhLang();
+
+        // 1) Tab con trong Phân Khu 1: Học HSK (#nav-subtabs-hsk)
+        const tabBtn = document.getElementById("tab-btn-foundation");
+        const tabIcon = document.getElementById("tab-icon-foundation");
+        const tabLbl = document.getElementById("tab-label-foundation");
+        const viewEl = document.getElementById("view-foundation");
+        const isFoundationActive = viewEl && !viewEl.classList.contains("hidden");
+
+        if (tabBtn) {
+          if (isAdmin) {
+            tabBtn.title = zh ? "仅管理员可见预览模式" : "Chế độ xem trước dành riêng cho Admin";
+            if (isFoundationActive) {
+              tabBtn.className = "main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition bg-lanternRed text-white shadow border border-amber-300/30 cursor-pointer";
+              if (tabIcon) tabIcon.className = "fa-solid fa-crown text-amber-200";
+            } else {
+              tabBtn.className = "main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-amber-950 bg-amber-100/80 hover:bg-amber-200/80 border border-amber-300 cursor-pointer";
+              if (tabIcon) tabIcon.className = "fa-solid fa-crown text-amber-600";
+            }
+            if (tabLbl) tabLbl.textContent = zh ? "入门" : "Nhập Môn";
+          } else {
+            tabBtn.title = zh ? "即将上线" : "Sắp ra mắt";
+            tabBtn.className = "main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-stone-400 bg-stone-100/90 opacity-60 grayscale cursor-not-allowed";
+            if (tabIcon) tabIcon.className = "fa-solid fa-lock text-stone-400";
+            if (tabLbl) tabLbl.textContent = zh ? "入门" : "Nhập Môn";
+            if (isFoundationActive && viewEl) viewEl.classList.add("hidden");
+          }
+        }
+
+        // 2) Nút lối tắt trong thẻ Phân Khu 1 ở Cổng chọn chương trình
+        const hubBtn = document.getElementById("hub-hsk-foundation-btn");
+        const hubLbl = document.getElementById("hub-hsk-foundation-btn-label");
+        if (hubBtn) {
+          if (isAdmin) {
+            hubBtn.className = "p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-400 text-left text-emerald-900 transition cursor-pointer";
+            hubBtn.title = zh ? "仅管理员可见预览模式" : "Chế độ xem trước dành riêng cho Admin";
+            if (hubLbl) hubLbl.textContent = zh ? "👑 拼音与汉字入门（管理员预览）" : "👑 Nhập môn Pinyin & Chữ Hán (Xem trước)";
+          } else {
+            hubBtn.className = "p-2.5 rounded-xl bg-stone-100/90 border border-bambooLine/60 text-left text-stone-400 opacity-60 grayscale cursor-not-allowed transition";
+            hubBtn.title = zh ? "正在完善中（即将上线）" : "Đang hoàn thiện (Sắp ra mắt)";
+            if (hubLbl) hubLbl.textContent = zh ? "🔒 拼音与汉字入门（即将上线）" : "🔒 Nhập môn Pinyin & Chữ Hán (Sắp ra mắt)";
+          }
+        }
+
+        // 3) Thẻ Chặng 0 ở đầu Mục Lục HSK 1–9 (#hsk-foundation-card)
+        const card = document.getElementById("hsk-foundation-card");
+        const badge = document.getElementById("hsk-foundation-badge");
+        const adminTag = document.getElementById("hsk-foundation-admin-tag");
+        const btnPy = document.getElementById("hsk-foundation-btn-pinyin");
+        const btnHz = document.getElementById("hsk-foundation-btn-hanzi");
+
+        if (card) {
+          if (isAdmin) {
+            card.className = "scroll-card rounded-3xl p-4 sm:p-5 border-2 border-emerald-400 bg-emerald-50/50 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition";
+            if (badge) {
+              badge.className = "px-3 py-1 rounded-xl bg-[#059669] text-white text-[11px] font-black";
+              badge.textContent = zh ? "🌱 第0阶段 • 汉语入门（管理员预览）" : "🌱 CHẶNG 0 • NHẬP MÔN (ADMIN PREVIEW)";
+            }
+            if (adminTag) {
+              adminTag.classList.remove("hidden");
+              adminTag.textContent = zh ? "👑 仅对管理员显示的预览版" : "👑 Bản xem trước chỉ hiển thị cho Admin";
+            }
+            if (btnPy) {
+              btnPy.disabled = false;
+              btnPy.className = "px-4 py-2.5 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs shadow cursor-pointer transition";
+              btnPy.textContent = zh ? "🎵 汉语拼音（6课）" : "🎵 Phiên âm (6 bài)";
+            }
+            if (btnHz) {
+              btnHz.disabled = false;
+              btnHz.className = "px-4 py-2.5 rounded-xl bg-lanternRed hover:bg-lanternDark text-white font-extrabold text-xs shadow cursor-pointer transition";
+              btnHz.textContent = zh ? "✍️ 汉字与动态笔顺" : "✍️ Chữ Hán & Nét viết";
+            }
+          } else {
+            card.className = "scroll-card rounded-3xl p-4 sm:p-5 border-2 border-stone-300 bg-stone-100/80 opacity-65 grayscale select-none flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition";
+            if (badge) {
+              badge.className = "px-3 py-1 rounded-xl bg-stone-500 text-white text-[11px] font-black";
+              badge.textContent = zh ? "🔒 第0阶段 • 即将上线" : "🔒 CHẶNG 0 • SẮP RA MẮT";
+            }
+            if (adminTag) adminTag.classList.add("hidden");
+            if (btnPy) {
+              btnPy.disabled = true;
+              btnPy.className = "px-4 py-2.5 rounded-xl bg-stone-200 text-stone-500 font-extrabold text-xs border border-stone-300 cursor-not-allowed transition";
+              btnPy.textContent = zh ? "🎵 汉语拼音（6课）" : "🎵 Phiên âm (6 bài)";
+            }
+            if (btnHz) {
+              btnHz.disabled = true;
+              btnHz.className = "px-4 py-2.5 rounded-xl bg-stone-200 text-stone-500 font-extrabold text-xs border border-stone-300 cursor-not-allowed transition";
+              btnHz.textContent = zh ? "✍️ 汉字与动态笔顺" : "✍️ Chữ Hán & Nét viết";
+            }
+          }
+        }
+      };
+
+      // ---- 2. ĐIỀU HƯỚNG MỞ PHẦN 1 / PHẦN 2 TRONG PHÂN KHU 1 ----
+      window.openFoundationSubTab = function (subTab) {
+        if (typeof isCurrentUserAdmin !== "function" || !isCurrentUserAdmin()) {
+          showToast(ft("🔒 Mục Nhập môn Pinyin & Chữ Hán sắp ra mắt!", "🔒 拼音与汉字入门模块即将上线！"), "gold");
+          return;
+        }
+        fndState.subTab = subTab === "hanzi" ? "hanzi" : "pinyin";
+        if (typeof selectLearningTrack === "function") {
+          selectLearningTrack("hsk", "foundation");
+        } else if (typeof switchMainTab === "function") {
+          switchMainTab("foundation");
+        }
+      };
+
+      window.setFoundationMainTab = function (subTab) {
+        fndState.subTab = subTab === "hanzi" ? "hanzi" : "pinyin";
+        const tabPy = document.getElementById("fnd-tab-pinyin");
+        const tabHz = document.getElementById("fnd-tab-hanzi");
+        const panPy = document.getElementById("fnd-panel-pinyin");
+        const panHz = document.getElementById("fnd-panel-hanzi");
+
+        const activeCls = "py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-lanternRed text-white shadow transition cursor-pointer flex items-center justify-center gap-2";
+        const idleCls = "py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-white text-inkCharcoal border border-bambooLine hover:bg-amber-50 transition cursor-pointer flex items-center justify-center gap-2";
+
+        if (fndState.subTab === "pinyin") {
+          if (tabPy) tabPy.className = activeCls;
+          if (tabHz) tabHz.className = idleCls;
+          if (panPy) panPy.classList.remove("hidden");
+          if (panHz) panHz.classList.add("hidden");
+          renderPinyinLessonList();
+          renderPinyinLessonDetail();
+        } else {
+          if (tabPy) tabPy.className = idleCls;
+          if (tabHz) tabHz.className = activeCls;
+          if (panPy) panPy.classList.add("hidden");
+          if (panHz) panHz.classList.remove("hidden");
+          renderHanziLessonTabs();
+          renderHanziLessonContent();
+          ensureHanziWriterAndMount(fndState.activeChar, false);
+        }
+      };
+
+      window.initFoundationView = function () {
+        if (typeof isCurrentUserAdmin !== "function" || !isCurrentUserAdmin()) {
+          if (typeof switchMainTab === "function") switchMainTab("hsk_index", true);
+          return;
+        }
+        bindCustomCharEnterKey();
+        setFoundationMainTab(fndState.subTab || "pinyin");
+      };
+
+      // ---- 3. PHẦN 1: PHIÊN ÂM PINYIN (6 BÀI + KHUNG AUDIO NGƯỜI THẬT) ----
+      function renderPinyinLessonList() {
+        const box = document.getElementById("fnd-pinyin-lesson-list");
+        if (!box) return;
+        const zh = isZhLang();
+        box.innerHTML = PINYIN_LESSONS.map((l, idx) => {
+          const active = idx === fndState.pinyinLessonIdx;
+          return `
+            <button type="button" onclick="selectPinyinLesson(${idx})"
+              class="w-full text-left p-3.5 rounded-2xl border-2 transition cursor-pointer ${active ? 'bg-[#059669] text-white border-amber-300 shadow' : 'bg-white hover:bg-amber-50 text-inkCharcoal border-bambooLine'}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-black uppercase ${active ? 'text-amber-200' : 'text-emerald-700'}">${zh ? `第 ${l.num} 课 / 共 6 课` : `Bài ${l.num} / 6`}</span>
+                <span class="text-xs">${active ? '📖' : '🎵'}</span>
+              </div>
+              <div class="text-xs sm:text-sm font-extrabold mt-0.5 leading-snug">${zh ? l.titleZh : l.titleVi}</div>
+              <div class="text-[11px] mt-1 ${active ? 'text-emerald-50' : 'text-stone-500'}">${zh ? l.subZh : l.subVi}</div>
+            </button>
+          `;
+        }).join("");
+      }
+
+      window.selectPinyinLesson = function (idx) {
+        fndState.pinyinLessonIdx = Math.max(0, Math.min(PINYIN_LESSONS.length - 1, Number(idx) || 0));
+        renderPinyinLessonList();
+        renderPinyinLessonDetail();
+      };
+
+      window.playPinyinSampleAudio = function (fileKey, label) {
+        const audioPath = `./audio/pinyin/${fileKey}.mp3`;
+        if (fndState.currentAudio) {
+          try { fndState.currentAudio.pause(); } catch (e) {}
+          fndState.currentAudio = null;
+        }
+        const audio = new Audio(audioPath);
+        fndState.currentAudio = audio;
+        let handledErr = false;
+        const notifyMissing = () => {
+          if (handledErr) return;
+          handledErr = true;
+          showToast(
+            ft(
+              `🎙️ Chưa có file "${audioPath}" (${label}) — chép file thu âm chuẩn vào thư mục audio/pinyin/ để tự động phát.`,
+              `🎙️ 暂未找到音频文件“${audioPath}”（${label}）——将标准真人录音放入 audio/pinyin/ 目录后即可自动播放。`
+            ),
+            "gold"
+          );
+        };
+        audio.addEventListener("error", notifyMissing);
+        const p = audio.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(notifyMissing);
+        }
+      };
+
+      window.answerPinyinQuiz = function (lessonId, qIdx, optIdx) {
+        fndState.quizAnswers[`${lessonId}_${qIdx}`] = optIdx;
+        renderPinyinLessonDetail();
+      };
+
+      function buildToneChartHtml() {
+        const zh = isZhLang();
+        const tones = [
+          { sym: "mā", key: "ma1", name: zh ? "第一声（阴平 55）" : "Thanh 1 (55 · Cao đều)", desc: zh ? "高平不降" : "Cao, phẳng, đều", ex: zh ? "妈（妈妈）" : "妈 (mẹ)", path: "M12,18 L88,18", color: "#059669" },
+          { sym: "má", key: "ma2", name: zh ? "第二声（阳平 35）" : "Thanh 2 (35 · Đi lên)", desc: zh ? "由中升到高" : "Lên cao như dấu sắc", ex: zh ? "麻（芝麻）" : "麻 (vừng/tê)", path: "M12,48 L88,18", color: "#D97706" },
+          { sym: "mǎ", key: "ma3", name: zh ? "第三声（上声 214）" : "Thanh 3 (214 · Xuống rồi lên)", desc: zh ? "先降后升" : "Hạ trầm rồi vút lên", ex: zh ? "马（白马）" : "马 (con ngựa)", path: "M12,50 Q42,74 88,28", color: "#DC2626" },
+          { sym: "mà", key: "ma4", name: zh ? "第四声（去声 51）" : "Thanh 4 (51 · Đi xuống)", desc: zh ? "全降到底" : "Rơi nhanh dứt khoát", ex: zh ? "骂（批评）" : "骂 (mắng)", path: "M12,16 L88,68", color: "#7C3AED" }
+        ];
+        return `
+          <div class="p-4 rounded-2xl bg-paperWarm/80 border border-amber-300 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm font-black text-inkCharcoal">🎶 ${zh ? "四声调值曲线图（点击卡片试听预留音频）" : "Biểu đồ cao độ 4 Thanh điệu (bấm vào thẻ để nghe file audio khi đã gắn)"}</div>
+              <span class="text-[11px] font-bold text-stone-500">${zh ? "五度标记法：5最高 → 1最低" : "Thang 5 bậc: 5 cao nhất → 1 thấp nhất"}</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              ${tones.map(t => `
+                <button type="button" onclick="playPinyinSampleAudio('${t.key}', '${t.sym}')"
+                  class="p-3 rounded-2xl bg-white hover:bg-amber-50 border border-bambooLine text-left space-y-1.5 transition cursor-pointer group">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xl font-black text-lanternRed">${t.sym}</span>
+                    <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-stone-100 text-stone-600 group-hover:bg-amber-200">🔊 ${t.key}.mp3</span>
+                  </div>
+                  <svg viewBox="0 0 100 80" class="w-full h-12 bg-[#FFFDF7] rounded-lg border border-amber-200/70">
+                    <line x1="8" y1="16" x2="92" y2="16" stroke="#E5E7EB" stroke-dasharray="3,3" />
+                    <line x1="8" y1="44" x2="92" y2="44" stroke="#E5E7EB" stroke-dasharray="3,3" />
+                    <line x1="8" y1="70" x2="92" y2="70" stroke="#E5E7EB" stroke-dasharray="3,3" />
+                    <path d="${t.path}" fill="none" stroke="${t.color}" stroke-width="4.5" stroke-linecap="round" />
+                  </svg>
+                  <div class="text-[11px] font-extrabold text-inkCharcoal">${t.name}</div>
+                  <div class="text-[10px] text-stone-500">${t.desc} • <b class="font-hanzi text-inkCharcoal">${t.ex}</b></div>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function buildZeroInitialTableHtml() {
+        const zh = isZhLang();
+        return `
+          <div class="p-4 rounded-2xl bg-amber-50/90 border-2 border-amber-300 space-y-3">
+            <div class="text-xs sm:text-sm font-black text-amber-950">
+              ✍️ ${zh ? "重要规则：i、u、ü 及其开头韵母自成音节（零声母）时的拼写变化" : "Lưu ý quan trọng: Thay đổi cách viết khi i, u, ü và các âm bắt đầu bằng i, u, ü đứng độc lập (không có thanh mẫu)"}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-white border border-amber-200 space-y-1.5">
+                <div class="font-black text-lanternRed">${zh ? "1. i 及 i 开头韵母" : "1. Nhóm i & bắt đầu bằng i"}</div>
+                <div class="text-[11px] text-stone-700 leading-relaxed">
+                  ${zh
+                    ? "• <b>i, in, ing</b> 前加 <b>y</b> → <b>yi, yin, ying</b>（一 yī、音 yīn、英 yīng）<br>• 其余将 <b>i</b> 改为 <b>y</b>：ia→<b>ya</b>, ie→<b>ye</b>, iao→<b>yao</b>, iou→<b>you</b>, ian→<b>yan</b>, iang→<b>yang</b>, iong→<b>yong</b>"
+                    : "• <b>i, in, ing</b> thêm <b>y</b> phía trước → <b>yi, yin, ying</b> (一 yī, 音 yīn, 英 yīng)<br>• Còn lại đổi <b>i</b> thành <b>y</b>: ia→<b>ya</b>, ie→<b>ye</b>, iao→<b>yao</b>, iou→<b>you</b>, ian→<b>yan</b>, iang→<b>yang</b>, iong→<b>yong</b>"}
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-amber-200 space-y-1.5">
+                <div class="font-black text-emerald-800">${zh ? "2. u 及 u 开头韵母" : "2. Nhóm u & bắt đầu bằng u"}</div>
+                <div class="text-[11px] text-stone-700 leading-relaxed">
+                  ${zh
+                    ? "• 单韵母 <b>u</b> 前加 <b>w</b> → <b>wu</b>（五 wǔ）<br>• 其余将 <b>u</b> 改为 <b>w</b>：ua→<b>wa</b>, uo→<b>wo</b>, uai→<b>wai</b>, uei→<b>wei</b>, uan→<b>wan</b>, uen→<b>wen</b>, uang→<b>wang</b>, ueng→<b>weng</b>"
+                    : "• Riêng <b>u</b> đứng một mình thêm <b>w</b> → <b>wu</b> (五 wǔ)<br>• Còn lại đổi <b>u</b> thành <b>w</b>: ua→<b>wa</b>, uo→<b>wo</b>, uai→<b>wai</b>, uei→<b>wei</b>, uan→<b>wan</b>, uen→<b>wen</b>, uang→<b>wang</b>, ueng→<b>weng</b>"}
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-amber-200 space-y-1.5">
+                <div class="font-black text-amber-800">${zh ? "3. ü 及 ü 开头韵母" : "3. Nhóm ü & bắt đầu bằng ü"}</div>
+                <div class="text-[11px] text-stone-700 leading-relaxed">
+                  ${zh
+                    ? "• 全部前加 <b>y</b> 并<b>去掉两点</b>：<br>ü→<b>yu</b>（鱼 yú）、üe→<b>yue</b>（月 yuè）、üan→<b>yuan</b>（远 yuǎn）、ün→<b>yun</b>（云 yún）<br>• 拼读时嘴唇仍保持圆唇 <b>ü</b>！"
+                    : "• Tất cả thêm <b>y</b> phía trước và <b>bỏ 2 dấu chấm</b>:<br>ü→<b>yu</b> (鱼 yú), üe→<b>yue</b> (月 yuè), üan→<b>yuan</b> (远 yuǎn), ün→<b>yun</b> (云 yún)<br>• Khi đọc vẫn giữ tròn môi <b>ü</b>!"}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderPinyinLessonDetail() {
+        const box = document.getElementById("fnd-pinyin-lesson-detail");
+        if (!box) return;
+        const l = PINYIN_LESSONS[fndState.pinyinLessonIdx];
+        const zh = isZhLang();
+        if (!l) return;
+
+        const sectionsHtml = l.sections.map(sec => {
+          const gridCls = sec.cols === 2
+            ? "grid grid-cols-1 sm:grid-cols-2 gap-3"
+            : "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5";
+          return `
+          <div class="space-y-2.5">
+            <h4 class="text-xs sm:text-sm font-black text-emerald-900">${zh ? sec.titleZh : sec.titleVi}</h4>
+            <div class="${gridCls}">
+              ${sec.items.map(it => {
+                const displaySym = (zh && it.symZh) ? it.symZh : it.sym;
+                const symSizeCls = displaySym.length > 6 ? "text-base sm:text-lg" : "text-xl";
+                return `
+                <button type="button" onclick="playPinyinSampleAudio('${it.key}', '${displaySym.replace(/'/g, "\\'")}')"
+                  class="p-3.5 rounded-2xl bg-white hover:bg-amber-50 border border-bambooLine hover:border-amber-400 text-left flex flex-col justify-between gap-1.5 transition cursor-pointer group">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="${symSizeCls} font-black text-lanternRed leading-tight">${displaySym}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-stone-100 text-stone-600 group-hover:bg-amber-200 group-hover:text-amber-950 whitespace-nowrap shrink-0">🎙️ ${it.key}.mp3</span>
+                  </div>
+                  <div class="text-[11px] text-stone-700 leading-snug">${zh ? it.tipZh : it.tipVi}</div>
+                  <div class="text-[11px] font-bold text-emerald-800 pt-0.5 font-hanzi">${zh ? it.exZh : it.ex}</div>
+                </button>
+              `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+        }).join("");
+
+        const specNote = zh ? l.specialNoteZh : l.specialNoteVi;
+        const specialNoteHtml = specNote ? `
+          <div class="p-4 rounded-2xl bg-amber-50/90 border-2 border-amber-300 space-y-1.5">
+            <div class="text-xs sm:text-sm font-black text-amber-950">${specNote.title}</div>
+            <div class="space-y-1 text-xs text-stone-700 leading-relaxed">
+              ${specNote.lines.map(line => `<p>${line}</p>`).join("")}
+            </div>
+          </div>
+        ` : "";
+
+        const rules = zh ? l.rulesZh : l.rulesVi;
+        const quizHtml = l.quiz.map((q, qi) => {
+          const picked = fndState.quizAnswers[`${l.id}_${qi}`];
+          const opts = zh ? q.optsZh : q.optsVi;
+          return `
+            <div class="p-3.5 rounded-2xl bg-white border border-bambooLine space-y-2">
+              <div class="text-xs font-extrabold text-inkCharcoal">${zh ? `测验 ${qi + 1}：` : `Câu ${qi + 1}: `}${zh ? q.qZh : q.qVi}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+                ${opts.map((o, oi) => {
+                  let cls = "bg-paperWarm hover:bg-amber-100 text-inkCharcoal border-bambooLine";
+                  if (picked !== undefined) {
+                    if (oi === q.ans) cls = "bg-emerald-600 text-white border-emerald-700";
+                    else if (oi === picked) cls = "bg-rose-600 text-white border-rose-700";
+                    else cls = "bg-stone-100 text-stone-400 border-stone-200";
+                  }
+                  return `
+                    <button type="button" onclick="answerPinyinQuiz('${l.id}', ${qi}, ${oi})"
+                      class="p-2 rounded-xl border text-left text-[11px] font-bold transition cursor-pointer ${cls}">
+                      ${o}
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const prevDisabled = fndState.pinyinLessonIdx === 0;
+        const nextDisabled = fndState.pinyinLessonIdx === PINYIN_LESSONS.length - 1;
+
+        box.innerHTML = `
+          <div class="scroll-card rounded-3xl p-4 sm:p-5 border-2 border-amber-200 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-bambooLine">
+              <div>
+                <h3 class="text-base sm:text-lg font-black text-inkCharcoal">${zh ? l.titleZh : l.titleVi}</h3>
+                <p class="text-xs text-stone-500 mt-0.5">${zh ? l.subZh : l.subVi}</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" ${prevDisabled ? "disabled" : ""} onclick="selectPinyinLesson(${fndState.pinyinLessonIdx - 1})"
+                  class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${prevDisabled ? 'bg-stone-100 text-stone-400 border-stone-200 cursor-not-allowed' : 'bg-paperWarm hover:bg-amber-100 text-inkCharcoal border-bambooLine cursor-pointer'}">
+                  ← ${zh ? "上一课" : "Bài trước"}
+                </button>
+                <button type="button" ${nextDisabled ? "disabled" : ""} onclick="selectPinyinLesson(${fndState.pinyinLessonIdx + 1})"
+                  class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${nextDisabled ? 'bg-stone-100 text-stone-400 border-stone-200 cursor-not-allowed' : 'bg-[#059669] hover:bg-emerald-700 text-white border-emerald-700 cursor-pointer'}">
+                  ${zh ? "下一课" : "Bài tiếp"} →
+                </button>
+              </div>
+            </div>
+
+            ${l.hasToneChart ? buildToneChartHtml() : ""}
+            ${sectionsHtml}
+            ${specialNoteHtml}
+            ${l.hasZeroInitialTable ? buildZeroInitialTableHtml() : ""}
+
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-300 space-y-1.5">
+              <div class="text-xs font-black text-emerald-900">💡 ${zh ? "发音与拼写重点" : "Lưu ý phát âm & quy tắc dễ nhầm"}</div>
+              <ul class="list-disc pl-5 space-y-1 text-xs text-stone-700 leading-relaxed">
+                ${rules.map(r => `<li>${r}</li>`).join("")}
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-paperWarm/70 border border-amber-300 space-y-2.5">
+              <div class="text-xs font-black text-amber-950">🎯 ${zh ? "本课小测（不依赖机器朗读）" : "Kiểm tra nhanh kiến thức bài học"}</div>
+              ${quizHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      window.togglePinyinAudioManifest = function () {
+        const box = document.getElementById("fnd-audio-manifest-box");
+        if (!box) return;
+        if (!box.classList.contains("hidden")) {
+          box.classList.add("hidden");
+          return;
+        }
+        renderAudioManifestBox();
+        box.classList.remove("hidden");
+      };
+
+      function renderAudioManifestBox() {
+        const box = document.getElementById("fnd-audio-manifest-box");
+        if (!box) return;
+        const zh = isZhLang();
+        const files = ["ma1.mp3", "ma2.mp3", "ma3.mp3", "ma4.mp3"];
+        PINYIN_LESSONS.forEach(l => l.sections.forEach(s => s.items.forEach(it => files.push(`${it.key}.mp3`))));
+        const uniqueFiles = Array.from(new Set(files));
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-black text-amber-950">📂 ${zh ? `共需准备 ${uniqueFiles.length} 个标准录音文件（放入 ./audio/pinyin/ 目录）：` : `Danh sách ${uniqueFiles.length} file thu âm dự kiến trong thư mục ./audio/pinyin/:`}</div>
+            <button type="button" onclick="copyPinyinAudioManifest()" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-extrabold text-[11px] cursor-pointer">
+              📋 ${zh ? "复制清单" : "Chép danh sách"}
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            ${uniqueFiles.map(f => `<code class="px-2 py-0.5 rounded-lg bg-paperWarm border border-bambooLine text-[11px] font-bold text-inkCharcoal">${f}</code>`).join("")}
+          </div>
+        `;
+      }
+
+      window.copyPinyinAudioManifest = function () {
+        const files = ["ma1.mp3", "ma2.mp3", "ma3.mp3", "ma4.mp3"];
+        PINYIN_LESSONS.forEach(l => l.sections.forEach(s => s.items.forEach(it => files.push(`${it.key}.mp3`))));
+        const text = Array.from(new Set(files)).map(f => `audio/pinyin/${f}`).join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(ft("📋 Đã sao chép danh sách file audio Pinyin!", "📋 已复制拼音音频文件清单！"), "dark");
+          });
+        }
+      };
+
+      // ---- 4. PHẦN 2: CHỮ HÁN NHẬP MÔN & HANZI WRITER (CHẠY NÉT ĐỘNG + TẬP VIẾT) ----
+      function renderHanziLessonTabs() {
+        const box = document.getElementById("fnd-hanzi-lesson-tabs");
+        if (!box) return;
+        const zh = isZhLang();
+        box.innerHTML = HANZI_LESSONS.map((l, idx) => {
+          const active = idx === fndState.hanziLessonIdx;
+          return `
+            <button type="button" onclick="selectHanziLesson(${idx})"
+              class="px-3 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${active ? 'bg-[#059669] text-white border-emerald-700 shadow' : 'bg-white hover:bg-amber-50 text-inkCharcoal border-bambooLine'}">
+              ${zh ? l.tabZh : l.tabVi}
+            </button>
+          `;
+        }).join("");
+      }
+
+      window.selectHanziLesson = function (idx) {
+        fndState.hanziLessonIdx = Math.max(0, Math.min(HANZI_LESSONS.length - 1, Number(idx) || 0));
+        renderHanziLessonTabs();
+        renderHanziLessonContent();
+      };
+
+      function renderHanziLessonContent() {
+        const box = document.getElementById("fnd-hanzi-lesson-content");
+        if (!box) return;
+        const l = HANZI_LESSONS[fndState.hanziLessonIdx];
+        const zh = isZhLang();
+        if (!l) return;
+
+        box.innerHTML = `
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-inkCharcoal">${zh ? l.titleZh : l.titleVi}</h3>
+            <p class="text-xs text-stone-600 mt-1 leading-relaxed">${zh ? l.descZh : l.descVi}</p>
+          </div>
+          ${l.groups.map(g => {
+            const gridCls = g.cols === 2 ? "grid grid-cols-2 gap-2.5" : "grid grid-cols-2 sm:grid-cols-3 gap-2.5";
+            return `
+            <div class="space-y-2.5">
+              <div class="text-xs font-black text-emerald-900">${zh ? g.headingZh : g.headingVi}</div>
+              <div class="${gridCls}">
+                ${g.items.map(it => {
+                  const isSelected = it.char === fndState.activeChar;
+                  const speakArg = JSON.stringify(it.speak || it.char).replace(/"/g, '&quot;');
+                  if (it.spanFull) {
+                    return `
+                      <button type="button" onclick="selectFoundationHanzi('${it.char}', '${it.py}', ${JSON.stringify(it.mVi).replace(/"/g, '&quot;')}, ${JSON.stringify(it.mZh).replace(/"/g, '&quot;')}, ${speakArg}, ${Boolean(it.forceCustom)})"
+                        class="col-span-2 p-3.5 rounded-2xl border-2 text-left transition cursor-pointer flex items-center gap-4 ${isSelected ? 'bg-amber-50 border-lanternRed shadow-sm' : 'bg-white hover:bg-amber-50/60 border-bambooLine'}">
+                        <div class="flex flex-col items-center justify-center shrink-0 min-w-[3.25rem]">
+                          <span class="font-hanzi text-3xl font-black text-inkCharcoal leading-none">${it.char}</span>
+                          <span class="text-[11px] font-extrabold text-lanternRed mt-1">${it.py}</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                          <div class="text-xs font-extrabold text-emerald-800 leading-snug">${zh ? it.tagZh : it.tagVi}</div>
+                          <div class="mt-0.5 text-[11px] text-stone-500 leading-snug">${zh ? it.mZh : it.mVi}</div>
+                        </div>
+                      </button>
+                    `;
+                  }
+                  return `
+                    <button type="button" onclick="selectFoundationHanzi('${it.char}', '${it.py}', ${JSON.stringify(it.mVi).replace(/"/g, '&quot;')}, ${JSON.stringify(it.mZh).replace(/"/g, '&quot;')}, ${speakArg}, ${Boolean(it.forceCustom)})"
+                      class="p-3 rounded-2xl border-2 text-left transition cursor-pointer ${isSelected ? 'bg-amber-50 border-lanternRed shadow-sm' : 'bg-white hover:bg-amber-50/60 border-bambooLine'}">
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="font-hanzi text-3xl font-black text-inkCharcoal leading-none">${it.char}</span>
+                        <span class="text-[11px] font-extrabold text-lanternRed truncate">${it.py}</span>
+                      </div>
+                      <div class="mt-2 text-[11px] font-extrabold text-emerald-800 leading-snug">${zh ? it.tagZh : it.tagVi}</div>
+                      <div class="mt-0.5 text-[10px] text-stone-500 line-clamp-2">${zh ? it.mZh : it.mVi}</div>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+          }).join("")}
+        `;
+      }
+
+      function setHwStatus(viMsg, zhMsg, isError = false) {
+        const el = document.getElementById("hw-status-msg");
+        if (!el) return;
+        el.textContent = ft(viMsg, zhMsg);
+        el.className = `mt-2 text-xs font-extrabold text-center min-h-[1.25rem] ${isError ? 'text-rose-700' : 'text-emerald-800'}`;
+      }
+
+      function updateActiveHanziHeaderUI() {
+        const charEl = document.getElementById("hw-active-char-label");
+        const pyEl = document.getElementById("hw-active-pinyin");
+        const meanEl = document.getElementById("hw-active-meaning");
+        if (charEl) charEl.textContent = fndState.activeChar;
+        if (pyEl) pyEl.textContent = fndState.activePinyin || "";
+        if (meanEl) meanEl.textContent = ft(fndState.activeMeaningVi, fndState.activeMeaningZh);
+      }
+
+      // ---- BỘ CHẠY NÉT & TẬP VIẾT SVG TÍCH HỢP SẴN (CHO 8 NÉT CƠ BẢN & BỘ THỦ BIẾN THỂ) ----
+      function clearCustomStrokeTimers() {
+        if (fndState.customAnimTimer) {
+          clearTimeout(fndState.customAnimTimer);
+          fndState.customAnimTimer = null;
+        }
+        fndState.customQuizState = null;
+      }
+
+      function mountCustomStrokeCanvas(char, autoPlay = true, slow = false) {
+        clearCustomStrokeTimers();
+        const target = document.getElementById("hanzi-writer-target");
+        const data = CUSTOM_STROKE_DATA[char];
+        if (!target || !data) return false;
+        fndState.customStrokeMode = true;
+        fndState.writer = null;
+
+        const sw = data.width || 15;
+        const svgNS = "http://www.w3.org/2000/svg";
+        target.innerHTML = "";
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("viewBox", "0 0 240 240");
+        svg.setAttribute("class", "w-[240px] h-[240px] select-none touch-none");
+
+        const outlineGroup = document.createElementNS(svgNS, "g");
+        outlineGroup.setAttribute("id", "custom-hw-outline-group");
+        outlineGroup.style.opacity = fndState.outlineVisible ? "1" : "0";
+
+        const animGroup = document.createElementNS(svgNS, "g");
+        animGroup.setAttribute("id", "custom-hw-anim-group");
+
+        const drawGroup = document.createElementNS(svgNS, "g");
+        drawGroup.setAttribute("id", "custom-hw-draw-group");
+
+        const hintDot = document.createElementNS(svgNS, "circle");
+        hintDot.setAttribute("r", "7");
+        hintDot.setAttribute("fill", "#DC2626");
+        hintDot.setAttribute("opacity", "0");
+
+        const strokeEls = [];
+        data.strokes.forEach((d) => {
+          const outP = document.createElementNS(svgNS, "path");
+          outP.setAttribute("d", d);
+          outP.setAttribute("fill", "none");
+          outP.setAttribute("stroke", "#D6D3D1");
+          outP.setAttribute("stroke-width", String(sw));
+          outP.setAttribute("stroke-linecap", "round");
+          outP.setAttribute("stroke-linejoin", "round");
+          outlineGroup.appendChild(outP);
+
+          const p = document.createElementNS(svgNS, "path");
+          p.setAttribute("d", d);
+          p.setAttribute("fill", "none");
+          p.setAttribute("stroke", "#1F2937");
+          p.setAttribute("stroke-width", String(sw));
+          p.setAttribute("stroke-linecap", "round");
+          p.setAttribute("stroke-linejoin", "round");
+          animGroup.appendChild(p);
+          strokeEls.push(p);
+        });
+
+        svg.appendChild(outlineGroup);
+        svg.appendChild(animGroup);
+        svg.appendChild(drawGroup);
+        svg.appendChild(hintDot);
+        target.appendChild(svg);
+
+        if (autoPlay) {
+          playCustomStrokeAnimation(char, slow);
+        } else {
+          setHwStatus(
+            `Bấm "▶ Chạy nét tự động" để xem hướng bút hoặc "✍️ Tập viết bằng tay" để tự tô.`,
+            `点击“▶ 自动演示笔顺”观看运笔方向，或点击“✍️ 手写描红测试”进行描红。`
+          );
+        }
+        return true;
+      }
+
+      function playCustomStrokeAnimation(char, slow = false) {
+        clearCustomStrokeTimers();
+        const data = CUSTOM_STROKE_DATA[char];
+        const animGroup = document.getElementById("custom-hw-anim-group");
+        const drawGroup = document.getElementById("custom-hw-draw-group");
+        if (!data || !animGroup) {
+          mountCustomStrokeCanvas(char, true, slow);
+          return;
+        }
+        if (drawGroup) drawGroup.innerHTML = "";
+        const paths = Array.from(animGroup.querySelectorAll("path"));
+        const svg = animGroup.closest("svg");
+        const hintDot = svg ? svg.querySelector("circle") : null;
+
+        paths.forEach(p => {
+          const len = p.getTotalLength();
+          p.style.transition = "none";
+          p.style.strokeDasharray = `${len}`;
+          p.style.strokeDashoffset = `${len}`;
+          p.setAttribute("stroke", "#1F2937");
+        });
+
+        setHwStatus(
+          slow ? `🐢 Đang chạy nét chậm "${char}"...` : `▶ Đang chạy nét "${char}"...`,
+          slow ? `🐢 正在慢速演示“${char}”…` : `▶ 正在演示“${char}”…`
+        );
+
+        const durMs = slow ? 1250 : 620;
+        const gapMs = slow ? 360 : 220;
+
+        function animateIdx(idx) {
+          if (idx >= paths.length) {
+            if (hintDot) hintDot.setAttribute("opacity", "0");
+            setHwStatus(
+              `✅ Hoàn tất chạy nét "${char}"! Bấm "✍️ Tập viết bằng tay" để tự tô nhé.`,
+              `✅ “${char}”笔顺演示完成！点击“✍️ 手写描红测试”练习书写。`
+            );
+            return;
+          }
+          const p = paths[idx];
+          const len = p.getTotalLength();
+          const startTime = performance.now();
+          p.setAttribute("stroke", "#059669");
+
+          function frame(now) {
+            const prog = Math.min(1, (now - startTime) / durMs);
+            p.style.strokeDashoffset = `${len * (1 - prog)}`;
+            if (hintDot) {
+              const pt = p.getPointAtLength(len * prog);
+              hintDot.setAttribute("cx", String(pt.x));
+              hintDot.setAttribute("cy", String(pt.y));
+              hintDot.setAttribute("opacity", "1");
+            }
+            if (prog < 1) {
+              fndState.customAnimTimer = setTimeout(() => requestAnimationFrame(frame), 16);
+            } else {
+              p.setAttribute("stroke", "#1F2937");
+              fndState.customAnimTimer = setTimeout(() => animateIdx(idx + 1), gapMs);
+            }
+          }
+          requestAnimationFrame(frame);
+        }
+        animateIdx(0);
+      }
+
+      function startCustomStrokeQuiz(char) {
+        if (!document.getElementById("custom-hw-anim-group")) {
+          mountCustomStrokeCanvas(char, false, false);
+        }
+        clearCustomStrokeTimers();
+        const data = CUSTOM_STROKE_DATA[char];
+        const animGroup = document.getElementById("custom-hw-anim-group");
+        const drawGroup = document.getElementById("custom-hw-draw-group");
+        const svg = animGroup ? animGroup.closest("svg") : null;
+        if (!data || !animGroup || !svg) return;
+
+        const paths = Array.from(animGroup.querySelectorAll("path"));
+        const hintDot = svg.querySelector("circle");
+        if (drawGroup) drawGroup.innerHTML = "";
+
+        paths.forEach(p => {
+          const len = p.getTotalLength();
+          p.style.strokeDasharray = `${len}`;
+          p.style.strokeDashoffset = `${len}`;
+          p.setAttribute("stroke", "#1F2937");
+        });
+
+        const qState = { idx: 0, mistakes: 0, drawing: false, points: [], activePath: null };
+        fndState.customQuizState = qState;
+
+        function showStartMarker() {
+          if (!hintDot) return;
+          if (qState.idx >= paths.length) {
+            hintDot.setAttribute("opacity", "0");
+            return;
+          }
+          const pt = paths[qState.idx].getPointAtLength(0);
+          hintDot.setAttribute("cx", String(pt.x));
+          hintDot.setAttribute("cy", String(pt.y));
+          hintDot.setAttribute("opacity", "0.9");
+        }
+        showStartMarker();
+
+        setHwStatus(
+          `✍️ Hãy tô theo chấm đỏ bắt đầu nét 1/${paths.length} của "${char}"!`,
+          `✍️ 请从红点起笔，描红“${char}”的第 1/${paths.length} 画！`
+        );
+
+        function getSvgPt(e) {
+          const rect = svg.getBoundingClientRect();
+          return {
+            x: ((e.clientX - rect.left) / rect.width) * 240,
+            y: ((e.clientY - rect.top) / rect.height) * 240
+          };
+        }
+
+        function onDown(e) {
+          if (fndState.customQuizState !== qState || qState.idx >= paths.length) return;
+          e.preventDefault();
+          qState.drawing = true;
+          const pt = getSvgPt(e);
+          qState.points = [pt];
+          const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          p.setAttribute("d", `M ${pt.x} ${pt.y}`);
+          p.setAttribute("fill", "none");
+          p.setAttribute("stroke", "#B91C1C");
+          p.setAttribute("stroke-width", "12");
+          p.setAttribute("stroke-linecap", "round");
+          p.setAttribute("stroke-linejoin", "round");
+          drawGroup.innerHTML = "";
+          drawGroup.appendChild(p);
+          qState.activePath = p;
+        }
+
+        function onMove(e) {
+          if (!qState.drawing || !qState.activePath) return;
+          e.preventDefault();
+          const pt = getSvgPt(e);
+          qState.points.push(pt);
+          const d = qState.points.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+          qState.activePath.setAttribute("d", d);
+        }
+
+        function onUp() {
+          if (!qState.drawing) return;
+          qState.drawing = false;
+          drawGroup.innerHTML = "";
+          if (qState.points.length < 2) return;
+
+          const exp = paths[qState.idx];
+          const expLen = exp.getTotalLength();
+          const expStart = exp.getPointAtLength(0);
+          const expEnd = exp.getPointAtLength(expLen);
+
+          const uStart = qState.points[0];
+          const uEnd = qState.points[qState.points.length - 1];
+          const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+          const uSpan = dist(uStart, uEnd);
+
+          const startOk = dist(uStart, expStart) <= 62;
+          const endOk = dist(uEnd, expEnd) <= 68;
+          const vExpX = expEnd.x - expStart.x;
+          const vExpY = expEnd.y - expStart.y;
+          const vUX = uEnd.x - uStart.x;
+          const vUY = uEnd.y - uStart.y;
+          const expMag = Math.hypot(vExpX, vExpY) || 1;
+          const uMag = Math.hypot(vUX, vUY) || 1;
+          const cosSim = (vExpX * vUX + vExpY * vUY) / (expMag * uMag);
+
+          if (uSpan >= 16 && startOk && endOk && cosSim >= 0.25) {
+            exp.style.strokeDashoffset = "0";
+            exp.setAttribute("stroke", "#1F2937");
+            qState.idx += 1;
+            showStartMarker();
+            const left = paths.length - qState.idx;
+            if (left > 0) {
+              setHwStatus(
+                `✨ Chuẩn nét! Tô tiếp nét ${qState.idx + 1}/${paths.length} (còn ${left} nét).`,
+                `✨ 写对了！继续描红第 ${qState.idx + 1}/${paths.length} 画（还剩 ${left} 画）。`
+              );
+            } else {
+              svg.onpointerdown = null;
+              svg.onpointermove = null;
+              window.removeEventListener("pointerup", onUp);
+              setHwStatus(
+                `🎉 Xuất sắc! Bạn đã viết chuẩn "${char}" (${qState.mistakes} lỗi).`,
+                `🎉 太棒了！你已准确写出“${char}”（失误 ${qState.mistakes} 次）。`
+              );
+              if (typeof addXP === "function") addXP(5);
+              showToast(ft(`✍️ Tuyệt vời! Viết chuẩn "${char}" (+5 XP)`, `✍️ 太棒了！准确写出“${char}”（+5 XP）`), "gold");
+            }
+          } else {
+            qState.mistakes += 1;
+            setHwStatus(
+              `Chưa đúng hướng hoặc vị trí nét ${qState.idx + 1}! Bắt đầu từ chấm đỏ nhé.`,
+              `第 ${qState.idx + 1} 画起笔或方向不对，请从红点处起笔重试！`,
+              true
+            );
+          }
+        }
+
+        svg.onpointerdown = onDown;
+        svg.onpointermove = onMove;
+        window.addEventListener("pointerup", onUp);
+      }
+
+      function loadHanziWriterScript(cb) {
+        if (window.HanziWriter) { cb(true); return; }
+        if (fndState.writerLoading) {
+          setTimeout(() => loadHanziWriterScript(cb), 180);
+          return;
+        }
+        fndState.writerLoading = true;
+        setHwStatus("⏳ Đang tải thư viện nét viết Hanzi Writer...", "⏳ 正在加载汉字笔顺引擎 Hanzi Writer…");
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js";
+        s.async = true;
+        s.onload = () => { fndState.writerLoading = false; cb(true); };
+        s.onerror = () => {
+          fndState.writerLoading = false;
+          setHwStatus("⚠️ Không tải được dữ liệu nét viết (cần kết nối mạng).", "⚠️ 无法加载笔顺数据（需要网络连接）。", true);
+          cb(false);
+        };
+        document.head.appendChild(s);
+      }
+
+      function ensureHanziWriterAndMount(char, autoPlay = true, forceCustom = false) {
+        updateActiveHanziHeaderUI();
+        clearCustomStrokeTimers();
+        const target = document.getElementById("hanzi-writer-target");
+        if (!target) return;
+
+        // 8 nét cơ bản luôn dùng bộ vẽ nét SVG tích hợp sẵn (chuẩn xác 100%, không cần chữ mẫu)
+        const isBasicStroke = "丶一丨丿㇏㇀亅乛".indexOf(char) !== -1;
+        if ((forceCustom || isBasicStroke) && CUSTOM_STROKE_DATA[char]) {
+          mountCustomStrokeCanvas(char, autoPlay, false);
+          return;
+        }
+
+        fndState.customStrokeMode = false;
+        loadHanziWriterScript((ok) => {
+          if (!ok || !window.HanziWriter) {
+            if (CUSTOM_STROKE_DATA[char]) mountCustomStrokeCanvas(char, autoPlay, false);
+            return;
+          }
+          target.innerHTML = "";
+          try {
+            let fellBack = false;
+            fndState.writer = window.HanziWriter.create(target, char, {
+              width: 240,
+              height: 240,
+              padding: 16,
+              showOutline: fndState.outlineVisible,
+              showCharacter: true,
+              strokeAnimationSpeed: 1,
+              delayBetweenStrokes: 260,
+              strokeColor: "#1F2937",
+              radicalColor: "#059669",
+              outlineColor: "#D6D3D1",
+              drawingColor: "#B91C1C",
+              highlightColor: "#DC2626",
+              onLoadCharDataError: () => {
+                fellBack = true;
+                if (CUSTOM_STROKE_DATA[char]) {
+                  mountCustomStrokeCanvas(char, autoPlay, false);
+                } else {
+                  setHwStatus(`⚠️ Không tìm thấy dữ liệu nét viết cho "${char}".`, `⚠️ 未找到“${char}”的笔顺数据。`, true);
+                }
+              }
+            });
+            if (autoPlay && !fellBack) {
+              setHwStatus(`▶ Đang chạy nét "${char}"...`, `▶ 正在演示“${char}”的笔顺…`);
+              fndState.writer.animateCharacter({
+                onComplete: () => {
+                  if (!fellBack) {
+                    setHwStatus(`✅ Xong nét "${char}"! Bấm "✍️ Tập viết bằng tay" để tự tô nhé.`, `✅ “${char}”笔顺演示完成！点击“✍️ 手写描红测试”练习书写。`);
+                  }
+                }
+              });
+            } else if (!fellBack) {
+              setHwStatus(
+                `Bấm "▶ Chạy nét tự động" để xem bút thuận hoặc "✍️ Tập viết bằng tay" để tự tô.`,
+                `点击“▶ 自动演示笔顺”观看笔画顺序，或点击“✍️ 手写描红测试”进行描红。`
+              );
+            }
+          } catch (e) {
+            if (CUSTOM_STROKE_DATA[char]) mountCustomStrokeCanvas(char, autoPlay, false);
+            else setHwStatus("⚠️ Lỗi khởi tạo bảng nét viết.", "⚠️ 笔顺板初始化失败。", true);
+          }
+        });
+      }
+
+      window.selectFoundationHanzi = function (char, py, mVi, mZh, speakText, forceCustom) {
+        fndState.activeChar = char;
+        fndState.activePinyin = py || "";
+        fndState.activeSpeak = speakText || char;
+        fndState.activeMeaningVi = mVi || `Chữ Hán: ${char}`;
+        fndState.activeMeaningZh = mZh || `汉字：${char}`;
+        renderHanziLessonContent();
+        ensureHanziWriterAndMount(char, true, Boolean(forceCustom));
+      };
+
+      window.loadCustomHanziStroke = function () {
+        const inp = document.getElementById("hw-custom-char-input");
+        const raw = inp ? String(inp.value || "").trim() : "";
+        const match = raw.match(/[\u4e00-\u9fff\u31c0-\u31ef]/);
+        if (!match) {
+          showToast(ft("Vui lòng nhập 1 chữ Hán hoặc bộ thủ (ví dụ: 耀, 学, 氵).", "请输入一个汉字或部首（例如：耀、学、氵）。"), "gold");
+          return;
+        }
+        const ch = match[0];
+        let py = "";
+        let mVi = `Tra cứu nét viết tự do cho "${ch}"`;
+        let mZh = `自由查询“${ch}”的笔顺`;
+        if (typeof HSK_VOCAB !== "undefined" && Array.isArray(HSK_VOCAB)) {
+          const found = HSK_VOCAB.find(w => w && w.hanzi === ch);
+          if (found) {
+            py = found.pinyin || "";
+            mVi = found.meaning ? `${found.meaning} (${found.level || "HSK"})` : mVi;
+            mZh = `HSK 词库收录（${found.level || "HSK"}）`;
+          }
+        }
+        selectFoundationHanzi(ch, py, mVi, mZh, ch, Boolean(CUSTOM_STROKE_DATA[ch] && /[\u31c0-\u31ef丶一丨丿亅乛]/.test(ch)));
+      };
+
+      window.animateHanziStroke = function (slow) {
+        const ch = fndState.activeChar;
+        if (fndState.customStrokeMode && CUSTOM_STROKE_DATA[ch]) {
+          playCustomStrokeAnimation(ch, slow);
+          return;
+        }
+        if (!fndState.writer) {
+          ensureHanziWriterAndMount(ch, true, Boolean(CUSTOM_STROKE_DATA[ch] && /[\u31c0-\u31ef丶一丨丿亅乛]/.test(ch)));
+          return;
+        }
+        const target = document.getElementById("hanzi-writer-target");
+        if (target && window.HanziWriter) {
+          target.innerHTML = "";
+          fndState.writer = window.HanziWriter.create(target, ch, {
+            width: 240,
+            height: 240,
+            padding: 16,
+            showOutline: fndState.outlineVisible,
+            showCharacter: true,
+            strokeAnimationSpeed: slow ? 0.45 : 1.0,
+            delayBetweenStrokes: slow ? 460 : 250,
+            strokeColor: "#1F2937",
+            radicalColor: "#059669",
+            outlineColor: "#D6D3D1",
+            drawingColor: "#B91C1C",
+            highlightColor: "#DC2626"
+          });
+        }
+        setHwStatus(
+          slow ? `🐢 Đang chạy nét chậm "${ch}"...` : `▶ Đang chạy nét "${ch}"...`,
+          slow ? `🐢 正在慢速演示“${ch}”的笔顺…` : `▶ 正在演示“${ch}”的笔顺…`
+        );
+        fndState.writer.animateCharacter({
+          onComplete: () => {
+            setHwStatus(`✅ Hoàn tất chạy nét "${ch}"!`, `✅ “${ch}”笔顺演示完成！`);
+          }
+        });
+      };
+
+      window.startHanziPracticeQuiz = function () {
+        const ch = fndState.activeChar;
+        if (fndState.customStrokeMode && CUSTOM_STROKE_DATA[ch]) {
+          startCustomStrokeQuiz(ch);
+          return;
+        }
+        if (!fndState.writer) {
+          ensureHanziWriterAndMount(ch, false, Boolean(CUSTOM_STROKE_DATA[ch] && /[\u31c0-\u31ef丶一丨丿亅乛]/.test(ch)));
+          return;
+        }
+        setHwStatus(`✍️ Hãy dùng chuột hoặc ngón tay tô theo từng nét "${ch}"!`, `✍️ 请用鼠标或手指按正确笔顺描红“${ch}”！`);
+        fndState.writer.quiz({
+          showHintAfterMisses: 2,
+          highlightOnComplete: true,
+          onMistake: (strokeData) => {
+            const left = strokeData.strokesRemaining;
+            setHwStatus(`Chưa đúng nét! Thử lại nhé (còn ${left} nét).`, `笔画顺序或方向不对，请重试（还剩 ${left} 画）。`, true);
+          },
+          onCorrectStroke: (strokeData) => {
+            const left = strokeData.strokesRemaining;
+            if (left > 0) {
+              setHwStatus(`✨ Chuẩn rồi! Còn ${left} nét nữa.`, `✨ 写对了！还剩 ${left} 画。`);
+            }
+          },
+          onComplete: (summary) => {
+            setHwStatus(
+              `🎉 Xuất sắc! Bạn đã viết xong "${ch}" (${summary.totalMistakes} lỗi).`,
+              `🎉 太棒了！你已完成“${ch}”的手写描红（失误 ${summary.totalMistakes} 次）。`
+            );
+            if (typeof addXP === "function") addXP(5);
+            showToast(ft(`✍️ Tuyệt vời! Viết chuẩn "${ch}" (+5 XP)`, `✍️ 太棒了！准确写出“${ch}”（+5 XP）`), "gold");
+          }
+        });
+      };
+
+      window.toggleHanziOutline = function () {
+        fndState.outlineVisible = !fndState.outlineVisible;
+        if (fndState.customStrokeMode) {
+          const grp = document.getElementById("custom-hw-outline-group");
+          if (grp) grp.style.opacity = fndState.outlineVisible ? "1" : "0";
+        } else if (fndState.writer) {
+          if (fndState.outlineVisible) fndState.writer.showOutline();
+          else fndState.writer.hideOutline();
+        }
+        showToast(
+          fndState.outlineVisible
+            ? ft("👁️ Đã bật khung nét mờ", "👁️ 已显示字影轮廓")
+            : ft("🙈 Đã ẩn khung nét mờ (tự viết không nhìn mẫu)", "🙈 已隐藏字影轮廓（无提示默写）"),
+          "dark"
+        );
+      };
+
+      window.speakFoundationHanzi = function () {
+        const textToSpeak = fndState.activeSpeak || fndState.activeChar;
+        if (typeof speakChinese === "function" && textToSpeak) {
+          speakChinese(textToSpeak);
+        }
+      };
+
+      function bindCustomCharEnterKey() {
+        const inp = document.getElementById("hw-custom-char-input");
+        if (inp && !inp.dataset.boundEnter) {
+          inp.dataset.boundEnter = "1";
+          inp.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              loadCustomHanziStroke();
+            }
+          });
+        }
+      }
+
+      // ---- 5. ĐỒNG BỘ CHUYỂN NGÔN NGỮ VI ⇄ ZH TỨC THỜI ----
+      const origToggleLang = window.toggleSiteLanguageZh;
+      if (typeof origToggleLang === "function") {
+        window.toggleSiteLanguageZh = function () {
+          const res = origToggleLang.apply(this, arguments);
+          syncFoundationAccessUI();
+          const viewEl = document.getElementById("view-foundation");
+          if (viewEl && !viewEl.classList.contains("hidden")) {
+            if (fndState.subTab === "pinyin") {
+              renderPinyinLessonList();
+              renderPinyinLessonDetail();
+              const mf = document.getElementById("fnd-audio-manifest-box");
+              if (mf && !mf.classList.contains("hidden")) renderAudioManifestBox();
+            } else {
+              renderHanziLessonTabs();
+              renderHanziLessonContent();
+              updateActiveHanziHeaderUI();
+              setHwStatus(
+                `Bấm "▶ Chạy nét tự động" để xem bút thuận hoặc "✍️ Tập viết bằng tay" để tự tô.`,
+                `点击“▶ 自动演示笔顺”观看笔画顺序，或点击“✍️ 手写描红测试”进行描红。`
+              );
+            }
+          }
+          return res;
+        };
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        setTimeout(() => {
+          syncFoundationAccessUI();
+        }, 180);
       });
     })();
   </script>
