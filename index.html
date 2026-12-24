@@ -2469,10 +2469,10 @@
       <!-- Nội dung chính + Linh vật Ong mật nổi lên -->
       <div class="px-5 pb-5 -mt-12 relative z-10 space-y-3.5 text-center">
         <div class="flex justify-center">
-          <button type="button" id="bee-mascot-btn" onclick="pokeDailyBeeMascot()" title="Chạm vào Tiểu Ong để đổi lời chào!"
+          <button type="button" id="bee-mascot-btn" onclick="pokeDailyBeeMascot()" title="Chạm vào Diệu Diệu để đổi lời chào!"
             class="relative w-28 h-28 rounded-full bg-gradient-to-b from-amber-50 to-amber-100/90 border-4 border-white shadow-lg flex items-center justify-center cursor-pointer hover:scale-105 transition focus:outline-none">
             <div id="bee-mascot-svg-wrap" class="yg-bee-float w-24 h-24 flex items-center justify-center"></div>
-            <span id="bee-mood-chip" class="absolute -bottom-1.5 right-0 px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 border-2 border-white text-[10px] font-black shadow-xs">🐝 Tiểu Ong</span>
+            <span id="bee-mood-chip" class="absolute -bottom-1.5 right-0 px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 border-2 border-white text-[10px] font-black shadow-xs">🐝 Diệu Diệu</span>
           </button>
         </div>
 
@@ -2481,7 +2481,7 @@
             Chào mừng bạn trở lại! 🍯
           </h3>
           <p id="bee-greeting-body" class="text-xs sm:text-sm text-stone-600 leading-relaxed">
-            Hôm nay cùng Tiểu Ong gom thêm thật nhiều mật ngọt Hán ngữ nhé!
+            Hôm nay cùng Diệu Diệu gom thêm thật nhiều mật ngọt Hán ngữ nhé!
           </p>
           <p id="bee-greeting-subtip" class="text-[11px] font-bold text-emerald-800 bg-emerald-50/90 border border-emerald-200 rounded-xl px-3 py-1.5 inline-block"></p>
         </div>
@@ -18858,8 +18858,10 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         "Thông báo nhận xét & tương tác": "点评与互动通知",
         "✓ Đọc hết": "✓ 全部已读",
         "Làm mới thông báo": "刷新通知",
-        "🐝 Tiểu Ong": "🐝 小蜂",
+        "🐝 Diệu Diệu": "🐝 小耀耀",
         "🐝 Lời chào hôm nay": "🐝 今日问候",
+        "Chạm vào Diệu Diệu để đổi lời chào!": "戳一戳小耀耀换一句问候！",
+        "Mở lời chào hôm nay từ linh vật Diệu Diệu": "打开来自吉祥物小耀耀的今日问候",
         "Bấm \"▶ Chạy nét\" để xem bút thuận hoặc \"✍️ Tập viết\" để tự tô bằng chuột/tay.": "点击“▶ 自动演示笔顺”观看笔画顺序，或点击“✍️ 手写描红测试”用鼠标/手指描红。"
       });
       PHRASE_REPLACEMENTS.push(
@@ -20649,7 +20651,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
             <button type="button" onclick="openDailyBeeWelcome(true)"
               class="px-3 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-extrabold text-xs transition cursor-pointer"
-              title="Mở lời chào hôm nay từ linh vật Tiểu Ong">
+              title="Mở lời chào hôm nay từ linh vật Diệu Diệu">
               🐝 Lời chào hôm nay
             </button>
             ${!snap.todayDone ? `
@@ -25168,9 +25170,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             <ellipse cx="51" cy="85" rx="6.5" ry="3.8" fill="#FDA4AF" opacity="0.85"/>
             <ellipse cx="100" cy="85" rx="6.5" ry="3.8" fill="#FDA4AF" opacity="0.85"/>
             <path d="M71,84 Q76,90 81,84" fill="none" stroke="#451A03" stroke-width="2.6" stroke-linecap="round"/>
-            <!-- Huy hiệu chữ Học nhỏ xinh trước ngực -->
+            <!-- Huy hiệu chữ Diệu (耀) nhỏ xinh trước ngực -->
             <circle cx="76" cy="107" r="11" fill="#059669" stroke="#FEF08A" stroke-width="2.2"/>
-            <text x="76" y="111.5" text-anchor="middle" font-size="11.5" font-weight="900" fill="#FFFFFF">学</text>
+            <text x="76" y="111.5" text-anchor="middle" font-size="11.5" font-weight="900" fill="#FFFFFF">耀</text>
             <!-- Sao lấp lánh -->
             <circle cx="24" cy="72" r="3.2" fill="#FBBF24" class="yg-bee-sparkle"/>
             <circle cx="30" cy="108" r="2.2" fill="#34D399" class="yg-bee-sparkle"/>
@@ -25196,12 +25198,12 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const headlinesByMood = {
           dawn: {
             vi: [
-              `Đón bình minh cùng Tiểu Ong nhé, ${shortName}! 🌅`,
+              `Đón bình minh cùng Diệu Diệu nhé, ${shortName}! 🌅`,
               `Sương mai chưa tan mà ${shortName} đã chăm chỉ rồi nè! 🐝`,
               `Khởi động ngày mới siêu sớm, ${shortName} đỉnh quá! ✨`
             ],
             zh: [
-              `清晨好呀 ${shortName}，和小蜂一起迎接第一缕阳光！🌅`,
+              `清晨好呀 ${shortName}，和小耀耀一起迎接第一缕阳光！🌅`,
               `早起的蜜蜂采最甜的蜜，${shortName} 今天也超自律！🐝`,
               `晨光微露，${shortName} 已经开启今日汉语之旅啦！✨`
             ]
@@ -25214,7 +25216,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             ],
             zh: [
               `能量满格！${shortName}，今天一起采集汉语新词吧！🍯`,
-              `早安 ${shortName}，小蜂已经备好今日学习任务啦！🐝`,
+              `早安 ${shortName}，小耀耀已经备好今日学习任务啦！🐝`,
               `祝 ${shortName} 元气满满，词汇记得又快又牢！☀️`
             ]
           },
@@ -25222,23 +25224,23 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             vi: [
               `Giờ nghỉ trưa nạp mật ngọt nhé, ${shortName}! 🍜`,
               `Trưa nay ${shortName} đã ăn gì ngon chưa? Ghé ôn nhẹ 5 phút nha! 🐝`,
-              `Nắng trưa rực rỡ, cùng Tiểu Ong tỉnh táo với vài chữ Hán nhé! 🌻`
+              `Nắng trưa rực rỡ, cùng Diệu Diệu tỉnh táo với vài chữ Hán nhé! 🌻`
             ],
             zh: [
               `午间好呀 ${shortName}，吃饱喝足顺便充点汉语电吧！🍜`,
               `中午小憩片刻，${shortName} 来刷几张词卡提提神吧！🐝`,
-              `午间阳光正好，和小蜂轻松巩固几个汉字！🌻`
+              `午间阳光正好，和小耀耀轻松巩固几个汉字！🌻`
             ]
           },
           afternoon: {
             vi: [
               `Chiều vàng bền bỉ, ${shortName} giữ nhịp cực tốt luôn! 🌤️`,
-              `Vượt cơn buồn ngủ xế chiều cùng Tiểu Ong nha, ${shortName}! 🐝`,
+              `Vượt cơn buồn ngủ xế chiều cùng Diệu Diệu nha, ${shortName}! 🐝`,
               `Góc chiều chill chill — học thêm chút Hán ngữ cho vui nào ${shortName}! 🍵`
             ],
             zh: [
-              `下午好 ${shortName}，来杯茶配上小蜂的汉语充电时刻！🍵`,
-              `午后容易犯困？和小蜂玩局汉字小游戏醒醒神吧，${shortName}！🐝`,
+              `下午好 ${shortName}，来杯茶配上小耀耀的汉语充电时刻！🍵`,
+              `午后容易犯困？和小耀耀玩局汉字小游戏醒醒神吧，${shortName}！🐝`,
               `金色的午后，正是 ${shortName} 稳步积累的好时光！🌤️`
             ]
           },
@@ -25246,22 +25248,22 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             vi: [
               `Tối ấm áp rồi, cảm ơn ${shortName} hôm nay đã nỗ lực! 🏮`,
               `Khép lại một ngày bận rộn bằng vài phút gom chữ nhé ${shortName}! 🐝`,
-              `Đèn lồng lên rồi — vào giữ chuỗi ngày học cùng Tiểu Ong nào ${shortName}! ✨`
+              `Đèn lồng lên rồi — vào giữ chuỗi ngày học cùng Diệu Diệu nào ${shortName}! ✨`
             ],
             zh: [
               `晚上好 ${shortName}，忙碌一天辛苦啦，来轻松学几分钟吧！🏮`,
-              `夜幕降临，别忘了和小蜂一起守住今天的连学记录哦，${shortName}！🐝`,
+              `夜幕降临，别忘了和小耀耀一起守住今天的连学记录哦，${shortName}！🐝`,
               `温暖的夜晚，适合 ${shortName} 静下心来温故知新！✨`
             ]
           },
           late_night: {
             vi: [
-              `Cú đêm chăm chỉ ${shortName} ơi, Tiểu Ong thức cùng bạn nè! 🌙`,
+              `Cú đêm chăm chỉ ${shortName} ơi, Diệu Diệu thức cùng bạn nè! 🌙`,
               `Khuya rồi mà ${shortName} vẫn miệt mài, nể thật sự luôn! ⭐`,
               `Ôn nhanh một lượt rồi đi ngủ sớm giữ sức khỏe nha ${shortName}! 💤`
             ],
             zh: [
-              `夜猫子学霸 ${shortName}，小蜂陪你一起熬夜打卡啦！🌙`,
+              `夜猫子学霸 ${shortName}，小耀耀陪你一起熬夜打卡啦！🌙`,
               `夜深了 ${shortName} 还在坚持学习，这份毅力太赞了！⭐`,
               `快速复习一轮就早点休息哦，${shortName} 注意保护眼睛！💤`
             ]
@@ -25275,54 +25277,54 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         if (cc === "VN") {
           const c = city || "Việt Nam";
           locBodiesVi = [
-            `Tín hiệu mật ngọt từ ${c} đã kết nối! Ở ${c} hôm nay thời tiết có dễ chịu không? Dành 10 phút cùng Tiểu Ong chinh phục vài từ Hán ngữ mới nhé.`,
-            `Tiểu Ong bay vù tới ${c} để gửi tiếp sức cho bạn nè! Chỉ cần học đều mỗi ngày một chút, trình độ tiếng Trung của bạn sẽ tăng vèo vèo cho xem.`,
+            `Tín hiệu mật ngọt từ ${c} đã kết nối! Ở ${c} hôm nay thời tiết có dễ chịu không? Dành 10 phút cùng Diệu Diệu chinh phục vài từ Hán ngữ mới nhé.`,
+            `Diệu Diệu bay vù tới ${c} để gửi tiếp sức cho bạn nè! Chỉ cần học đều mỗi ngày một chút, trình độ tiếng Trung của bạn sẽ tăng vèo vèo cho xem.`,
             `Từ tổ ong Yaoguang gửi một cái ôm năng lượng tới ${c}! Hôm nay mình ôn lại từ hay nhầm hay thử một ván game phản xạ nha?`
           ];
           locBodiesZh = [
-            `来自 ${c} 的学习信号已接通！今天在 ${c} 过得开心吗？抽出 10 分钟和小蜂一起拿下几个新词吧。`,
-            `小蜂一路飞到 ${c} 为你加油打气！每天坚持一点点，你的中文水平很快就会肉眼可见地提升。`,
+            `来自 ${c} 的学习信号已接通！今天在 ${c} 过得开心吗？抽出 10 分钟和小耀耀一起拿下几个新词吧。`,
+            `小耀耀一路飞到 ${c} 为你加油打气！每天坚持一点点，你的中文水平很快就会肉眼可见地提升。`,
             `耀光蜂巢向 ${c} 发送满满元气！今天先复习易错词，还是来一局中文互动小游戏呢？`
           ];
         } else if (["CN", "TW", "HK", "MO"].includes(cc)) {
           const c = city || country || "Trung Quốc";
           locBodiesVi = [
-            `Ồ, bạn đang kết nối từ ${c} luôn nè! Sống giữa môi trường chữ Hán mỗi ngày là lợi thế cực lớn — hôm nay ra đường nhớ để ý biển hiệu để luyện mắt cùng Tiểu Ong nhé.`,
+            `Ồ, bạn đang kết nối từ ${c} luôn nè! Sống giữa môi trường chữ Hán mỗi ngày là lợi thế cực lớn — hôm nay ra đường nhớ để ý biển hiệu để luyện mắt cùng Diệu Diệu nhé.`,
             `Gửi làn gió thân quen từ tổ ong Yaoguang tới tận ${c}! Học thêm vài mẫu câu thực tế trên web rồi áp dụng ngay ngoài đời thực là nhớ mãi không quên luôn.`,
             `Tín hiệu từ ${c} siêu nét! Dù học tập hay làm việc tại ${c} có bận rộn, giữ nhịp 10 phút mỗi ngày vẫn là bí quyết lên trình bền nhất đó.`
           ];
           locBodiesZh = [
             `哇，检测到你正在 ${c} 呢！身处中文环境是绝佳优势，今天在网页学完新词记得顺便在生活中用起来哦。`,
-            `小蜂从耀光蜂巢飞来 ${c} 陪伴你啦！每天花 10 分钟巩固核心词句，表达会越来越地道。`,
+            `小耀耀从耀光蜂巢飞来 ${c} 陪伴你啦！每天花 10 分钟巩固核心词句，表达会越来越地道。`,
             `来自 ${c} 的打卡信号超清晰！再忙也别忘了给今天的中文进度添上一滴甜蜜收获。`
           ];
         } else if (["JP", "KR", "SG"].includes(cc)) {
           const c = city || country;
           locBodiesVi = [
-            `Tín hiệu bay từ ${c} xa xôi! Dù nhịp sống ở ${c} rất bận rộn, chỉ cần vài phút mỗi ngày cùng Tiểu Ong là hành trình Hán ngữ vẫn tiến đều đặn.`,
+            `Tín hiệu bay từ ${c} xa xôi! Dù nhịp sống ở ${c} rất bận rộn, chỉ cần vài phút mỗi ngày cùng Diệu Diệu là hành trình Hán ngữ vẫn tiến đều đặn.`,
             `Chào bạn từ ${c}! Giữa khung cảnh nhộn nhịp nơi đó, hãy để YaoguangHSK trở thành góc nạp năng lượng tiếng Trung thật nhẹ nhàng cho bạn hôm nay.`
           ];
           locBodiesZh = [
-            `收到来自 ${c} 的学习信号！即使在 ${c} 生活节奏紧凑，每天跟着小蜂学 10 分钟也能稳步精进中文。`,
+            `收到来自 ${c} 的学习信号！即使在 ${c} 生活节奏紧凑，每天跟着小耀耀学 10 分钟也能稳步精进中文。`,
             `向远在 ${c} 的你问好！愿耀光HSK 成为你今天轻松高效的中文充电角。`
           ];
         } else if (["US", "CA", "GB", "AU", "NZ", "DE", "FR", "NL", "ES", "IT"].includes(cc)) {
           const c = city ? `${city}, ${country}` : country;
           locBodiesVi = [
-            `Tiểu Ong bay vượt nửa vòng trái đất tới tận ${c} để cổ vũ bạn nè! Chênh múi giờ cũng không làm khó được tinh thần chinh phục tiếng Trung đâu nha.`,
+            `Diệu Diệu bay vượt nửa vòng trái đất tới tận ${c} để cổ vũ bạn nè! Chênh múi giờ cũng không làm khó được tinh thần chinh phục tiếng Trung đâu nha.`,
             `Kết nối xuyên lục địa từ ${c}! Dù bạn đang ở bất kỳ múi giờ nào, mỗi từ vựng tích góp hôm nay đều là viên gạch quý cho chặng đường sắp tới.`
           ];
           locBodiesZh = [
-            `小蜂跨越半个地球飞到 ${c} 为你加油啦！时差再远，也挡不住你精进中文的热情。`,
+            `小耀耀跨越半个地球飞到 ${c} 为你加油啦！时差再远，也挡不住你精进中文的热情。`,
             `跨洲学习信号来自 ${c}！无论身处哪个时区，今天积累的每一个汉字都在悄悄点亮你的未来。`
           ];
         } else if (cityText) {
           locBodiesVi = [
-            `Gửi lời chào mật ngọt từ tổ ong Yaoguang bay tới tận ${placeLabel}! Ở bất cứ đâu trên bản đồ thế giới, Tiểu Ong vẫn luôn đồng hành học tiếng Trung cùng bạn.`,
+            `Gửi lời chào mật ngọt từ tổ ong Yaoguang bay tới tận ${placeLabel}! Ở bất cứ đâu trên bản đồ thế giới, Diệu Diệu vẫn luôn đồng hành học tiếng Trung cùng bạn.`,
             `Tín hiệu từ ${placeLabel} đã sẵn sàng! Hôm nay mình cùng mở khóa thêm kiến thức mới và giữ vững chuỗi ngày học thật đẹp nhé.`
           ];
           locBodiesZh = [
-            `耀光蜂巢向 ${placeLabel} 发送今日份问候！无论你在世界哪个角落，小蜂都陪你一起学中文。`,
+            `耀光蜂巢向 ${placeLabel} 发送今日份问候！无论你在世界哪个角落，小耀耀都陪你一起学中文。`,
             `来自 ${placeLabel} 的学习打卡已就绪！今天继续稳扎稳打，保持超棒的连学节奏吧。`
           ];
         } else {
@@ -25358,8 +25360,8 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             zh: "💡 晚间小贴士：睡前回顾一遍易错词本，睡眠会帮你把记忆锁得更牢哦！"
           },
           late_night: {
-            vi: "💡 Nhắn nhỏ từ Tiểu Ong: Chăm chỉ là rất tốt nhưng nhớ đi ngủ sớm để mai có sức học tiếp nha!",
-            zh: "💡 小蜂温馨提醒：努力很棒，但别熬太晚，好好睡一觉明天效率更高哦！"
+            vi: "💡 Nhắn nhỏ từ Diệu Diệu: Chăm chỉ là rất tốt nhưng nhớ đi ngủ sớm để mai có sức học tiếp nha!",
+            zh: "💡 小耀耀温馨提醒：努力很棒，但别熬太晚，好好睡一觉明天效率更高哦！"
           }
         };
 
@@ -25410,7 +25412,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         if (svgWrap) svgWrap.innerHTML = buildCuteBeeSvg(data.mood);
 
         const chip = document.getElementById("bee-mood-chip");
-        if (chip) chip.textContent = zh ? "🐝 小蜂" : "🐝 Tiểu Ong";
+        if (chip) chip.textContent = zh ? "🐝 小耀耀" : "🐝 Diệu Diệu";
 
         const hl = document.getElementById("bee-greeting-headline");
         if (hl) {
