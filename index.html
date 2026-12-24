@@ -1113,6 +1113,43 @@
           <span id="header-streak">0 ngày</span>
         </button>
 
+        <!-- Chuông Thông Báo (hiển thị cho cả Admin & Học viên sau khi đăng nhập) -->
+        <div id="header-notif-wrap" class="relative hidden">
+          <button type="button" id="header-notif-btn" onclick="toggleNotifPanel(event)"
+            class="relative flex items-center gap-1.5 bg-black/30 hover:bg-black/45 border border-amber-300/55 px-2.5 py-1.5 rounded-xl text-xs font-extrabold text-amber-100 transition shadow-sm cursor-pointer"
+            title="Thông báo nhận xét & tương tác">
+            <span>🔔</span>
+            <span class="hidden lg:inline">Thông báo</span>
+            <span id="header-notif-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-black flex items-center justify-center border border-white shadow">0</span>
+          </button>
+
+          <div id="notif-popover-panel" class="hidden fixed sm:absolute right-3 sm:right-0 top-[68px] sm:top-full sm:mt-2 w-[calc(100vw-24px)] sm:w-96 max-h-[72vh] flex flex-col rounded-3xl bg-white text-inkCharcoal border-2 border-amber-300 shadow-2xl z-50 overflow-hidden">
+            <div class="px-4 py-3 bg-[#059669] text-white flex items-center justify-between gap-2 border-b border-amber-200">
+              <div class="font-black text-sm flex items-center gap-1.5">
+                <span>🔔</span>
+                <span id="notif-panel-title">Thông báo</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="notif-mark-all-btn" onclick="markAllNotificationsRead()"
+                  class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-extrabold text-amber-100 transition cursor-pointer">
+                  ✓ Đọc hết
+                </button>
+                <button type="button" onclick="refreshNotifications(true)" title="Làm mới thông báo"
+                  class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 text-xs flex items-center justify-center transition cursor-pointer">
+                  🔄
+                </button>
+                <button type="button" onclick="closeNotifPanel()"
+                  class="w-7 h-7 rounded-lg bg-black/20 hover:bg-black/35 text-xs font-black flex items-center justify-center transition cursor-pointer">
+                  ✕
+                </button>
+              </div>
+            </div>
+            <div id="notif-list-body" class="overflow-y-auto divide-y divide-bambooLine/60 flex-1 bg-[#FFFDF7]">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
         <button id="header-sync-btn" onclick="syncAllSheets(true)" class="hidden items-center gap-1.5 bg-amber-500/25 hover:bg-amber-500/40 text-amber-100 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold transition shadow-sm border border-amber-300/45" title="Tải dữ liệu mới nhất từ Google Sheet">
           <i id="sync-icon" class="fa-solid fa-arrows-rotate"></i>
           <span class="hidden md:inline">Đồng bộ Sheet</span>
@@ -1415,7 +1452,6 @@
         <div class="space-y-1.5 max-w-3xl">
           <div class="flex flex-wrap items-center gap-2">
             <span id="hsk-foundation-badge" class="px-3 py-1 rounded-xl bg-stone-500 text-white text-[11px] font-black">🔒 CHẶNG 0 • SẮP RA MẮT</span>
-            <span id="hsk-foundation-admin-tag" class="hidden px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[10px] font-extrabold">👑 Bản xem trước chỉ hiển thị cho Admin</span>
           </div>
           <h3 class="text-base sm:text-lg font-black text-inkCharcoal">🔤 Nhập Môn Phiên Âm (Pinyin) &amp; Chữ Hán (Nét Viết Động)</h3>
           <p class="text-xs text-stone-600 leading-relaxed">
@@ -2250,7 +2286,6 @@
         <div class="space-y-1 max-w-2xl">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2.5 py-0.5 rounded-full bg-amber-400/25 border border-amber-300 text-amber-200 text-[11px] font-extrabold">CHẶNG 0 • NHẬP MÔN HÁN NGỮ</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[10px] font-black">👑 Chế độ xem trước Admin (Học viên đang thấy Sắp ra mắt)</span>
           </div>
           <h2 class="text-lg sm:text-2xl font-black text-white">🔤 Nhập Môn Phiên Âm (Pinyin) &amp; Chữ Hán</h2>
           <p class="text-xs text-emerald-50 leading-relaxed">
@@ -2382,6 +2417,106 @@
 
 
   </div> <!-- /#logged-in-app-shell -->
+
+  <!-- ==================== MODAL CHÀO MỪNG MỖI NGÀY CÙNG LINH VẬT TIỂU ONG ==================== -->
+  <style>
+    @keyframes ygBeeFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-9px) rotate(2deg); }
+    }
+    @keyframes ygBeeWingL {
+      0%, 100% { transform: rotate(0deg) scaleY(1); }
+      50% { transform: rotate(-16deg) scaleY(0.84); }
+    }
+    @keyframes ygBeeWingR {
+      0%, 100% { transform: rotate(0deg) scaleY(1); }
+      50% { transform: rotate(16deg) scaleY(0.84); }
+    }
+    @keyframes ygBeeSparkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.82); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    @keyframes ygBeeWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-11deg) scale(1.08); }
+      55% { transform: rotate(10deg) scale(1.08); }
+      80% { transform: rotate(-5deg) scale(1.03); }
+    }
+    .yg-bee-float { animation: ygBeeFloat 2.8s ease-in-out infinite; }
+    .yg-bee-wing-l { transform-origin: 68px 54px; animation: ygBeeWingL 0.24s ease-in-out infinite; }
+    .yg-bee-wing-r { transform-origin: 96px 54px; animation: ygBeeWingR 0.24s ease-in-out infinite; }
+    .yg-bee-sparkle { animation: ygBeeSparkle 2.1s ease-in-out infinite; }
+    .yg-bee-wiggle { animation: ygBeeWiggle 0.45s ease-in-out 1 !important; }
+  </style>
+  <div id="daily-bee-welcome-modal" class="hidden fixed inset-0 z-[72] bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div id="daily-bee-welcome-card" class="relative bg-[#FFFDF5] border-2 border-amber-300 rounded-[28px] max-w-md w-full shadow-2xl overflow-hidden animate-pop">
+      <!-- Dải tiêu đề mềm theo khung giờ -->
+      <div id="bee-welcome-banner" class="relative px-5 pt-4 pb-12 bg-gradient-to-br from-[#059669] via-emerald-600 to-amber-500 text-white overflow-hidden">
+        <div class="flex items-center justify-between gap-2 relative z-10">
+          <span id="bee-location-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/25 border border-amber-200/50 text-[11px] font-extrabold text-amber-100 backdrop-blur-xs">
+            📍 Đang xác định vị trí...
+          </span>
+          <button type="button" onclick="closeDailyBeeWelcome()" aria-label="Đóng"
+            class="w-8 h-8 rounded-full bg-black/20 hover:bg-black/35 text-white text-xs font-black flex items-center justify-center transition cursor-pointer">
+            ✕
+          </button>
+        </div>
+        <!-- Chấm trang trí tổ ong mờ -->
+        <div class="pointer-events-none absolute -right-5 -bottom-6 w-28 h-28 rounded-full bg-amber-300/20 blur-xl"></div>
+        <div class="pointer-events-none absolute left-4 bottom-1 text-amber-200/40 text-xs font-black select-none">✦ 🍯 ✦</div>
+      </div>
+
+      <!-- Nội dung chính + Linh vật Ong mật nổi lên -->
+      <div class="px-5 pb-5 -mt-12 relative z-10 space-y-3.5 text-center">
+        <div class="flex justify-center">
+          <button type="button" id="bee-mascot-btn" onclick="pokeDailyBeeMascot()" title="Chạm vào Tiểu Ong để đổi lời chào!"
+            class="relative w-28 h-28 rounded-full bg-gradient-to-b from-amber-50 to-amber-100/90 border-4 border-white shadow-lg flex items-center justify-center cursor-pointer hover:scale-105 transition focus:outline-none">
+            <div id="bee-mascot-svg-wrap" class="yg-bee-float w-24 h-24 flex items-center justify-center"></div>
+            <span id="bee-mood-chip" class="absolute -bottom-1.5 right-0 px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 border-2 border-white text-[10px] font-black shadow-xs">🐝 Tiểu Ong</span>
+          </button>
+        </div>
+
+        <div class="space-y-1.5">
+          <h3 id="bee-greeting-headline" class="text-lg sm:text-xl font-black text-inkCharcoal leading-snug">
+            Chào mừng bạn trở lại! 🍯
+          </h3>
+          <p id="bee-greeting-body" class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            Hôm nay cùng Tiểu Ong gom thêm thật nhiều mật ngọt Hán ngữ nhé!
+          </p>
+          <p id="bee-greeting-subtip" class="text-[11px] font-bold text-emerald-800 bg-emerald-50/90 border border-emerald-200 rounded-xl px-3 py-1.5 inline-block"></p>
+        </div>
+
+        <!-- Câu châm ngôn Hán ngữ hôm nay -->
+        <div class="p-3.5 rounded-2xl bg-amber-50/90 border border-amber-300/90 text-left space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span id="bee-quote-label" class="text-[10px] font-black uppercase tracking-wide text-amber-900">🍯 Mật ngọt Hán ngữ hôm nay</span>
+            <button type="button" onclick="speakDailyBeeQuote()"
+              class="px-2 py-0.5 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-[10px] font-extrabold text-amber-950 cursor-pointer">
+              🔊 Nghe
+            </button>
+          </div>
+          <div id="bee-quote-hanzi" class="font-hanzi text-base sm:text-lg font-black text-lanternDark leading-snug">千里之行，始于足下</div>
+          <div id="bee-quote-pinyin" class="text-[11px] font-bold text-lanternRed">Qiānlǐ zhī xíng, shǐ yú zúxià</div>
+          <div id="bee-quote-meaning" class="text-[11px] text-stone-600 leading-snug">Hành trình vạn dặm bắt đầu từ bước chân đầu tiên.</div>
+        </div>
+
+        <!-- Dải thống kê nhanh của người học -->
+        <div id="bee-user-stats-strip" class="flex flex-wrap items-center justify-center gap-1.5 text-[11px] font-extrabold"></div>
+
+        <!-- Nút hành động -->
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" id="bee-shuffle-btn" onclick="pokeDailyBeeMascot()"
+            class="px-3.5 py-2.5 rounded-2xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-inkCharcoal font-extrabold text-xs transition cursor-pointer shrink-0">
+            🎲 Đổi câu chào
+          </button>
+          <button type="button" id="bee-start-btn" onclick="closeDailyBeeWelcome()"
+            class="flex-1 py-2.5 px-4 rounded-2xl bg-[#059669] hover:bg-emerald-700 text-white font-black text-xs sm:text-sm shadow transition cursor-pointer">
+            🍯 Bắt đầu học hôm nay!
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== MODAL MỞ KHÓA CẤP ĐỘ HSK 4–9 & BÀI KIỂM TRA NĂNG LỰC ĐA KỸ NĂNG ==================== -->
   <div id="hsk-unlock-modal" class="hidden fixed inset-0 z-[65] bg-black/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
@@ -16591,6 +16726,8 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         renderExamIndexGrid();
         selectLearningTrack('hub');
         if (typeof syncFoundationAccessUI === "function") syncFoundationAccessUI();
+        if (typeof syncNotificationBellVisibility === "function") syncNotificationBellVisibility();
+        if (typeof maybeShowDailyBeeWelcome === "function") maybeShowDailyBeeWelcome();
       } else {
         if (landing) landing.classList.remove("hidden");
         if (appShell) appShell.classList.add("hidden");
@@ -16599,6 +16736,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           btn.className = "flex items-center gap-1.5 bg-black/35 hover:bg-black/55 border border-amber-300/60 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-extrabold text-amber-200 transition shadow-sm";
         }
         if (typeof syncFoundationAccessUI === "function") syncFoundationAccessUI();
+        if (typeof syncNotificationBellVisibility === "function") syncNotificationBellVisibility();
       }
     }
 
@@ -18690,10 +18828,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         "Đang hoàn thiện (Sắp ra mắt)": "正在完善中（即将上线）",
         "Chế độ xem trước dành riêng cho Admin": "仅管理员可见预览模式",
         "🔒 Nhập môn Pinyin & Chữ Hán (Sắp ra mắt)": "🔒 拼音与汉字入门（即将上线）",
-        "👑 Nhập môn Pinyin & Chữ Hán (Xem trước)": "👑 拼音与汉字入门（管理员预览）",
+        "🔤 Nhập môn Pinyin & Chữ Hán": "🔤 拼音与汉字入门",
         "🔒 CHẶNG 0 • SẮP RA MẮT": "🔒 第0阶段 • 即将上线",
-        "🌱 CHẶNG 0 • NHẬP MÔN (ADMIN PREVIEW)": "🌱 第0阶段 • 汉语入门（管理员预览）",
-        "👑 Bản xem trước chỉ hiển thị cho Admin": "👑 仅对管理员显示的预览版",
+        "🌱 CHẶNG 0 • NHẬP MÔN": "🌱 第0阶段 • 汉语入门",
         "🔤 Nhập Môn Phiên Âm (Pinyin) & Chữ Hán (Nét Viết Động)": "🔤 拼音与汉字笔顺入门",
         "Bước đệm trước HSK 1: 6 bài Phiên âm (thanh mẫu, vận mẫu, 4 thanh điệu, biến điệu) và 3 bài Chữ Hán nhập môn cùng bảng chạy nét tự động & tập viết tương tác (Hanzi Stroke).": "HSK 1 学前基础：6 节汉语拼音课（声母、韵母、四声、变调）与 3 节汉字入门课，配套动态笔顺演示与手写描红练习（Hanzi Stroke）。",
         "🎵 Phiên âm (6 bài)": "🎵 汉语拼音（6课）",
@@ -18717,6 +18854,12 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         "✍️ Tập viết bằng tay": "✍️ 手写描红测试",
         "👁️ Bật/tắt khung mờ": "👁️ 显示/隐藏字影",
         "Nét Chấm (点) — đặt bút nhẹ rồi ấn chéo xuống dưới phải": "点画（diǎn）— 轻落笔向右下方顿笔收尾",
+        "Thông báo": "通知",
+        "Thông báo nhận xét & tương tác": "点评与互动通知",
+        "✓ Đọc hết": "✓ 全部已读",
+        "Làm mới thông báo": "刷新通知",
+        "🐝 Tiểu Ong": "🐝 小蜂",
+        "🐝 Lời chào hôm nay": "🐝 今日问候",
         "Bấm \"▶ Chạy nét\" để xem bút thuận hoặc \"✍️ Tập viết\" để tự tô bằng chuột/tay.": "点击“▶ 自动演示笔顺”观看笔画顺序，或点击“✍️ 手写描红测试”用鼠标/手指描红。"
       });
       PHRASE_REPLACEMENTS.push(
@@ -20504,6 +20647,11 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             </div>
           </div>
           <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+            <button type="button" onclick="openDailyBeeWelcome(true)"
+              class="px-3 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-extrabold text-xs transition cursor-pointer"
+              title="Mở lời chào hôm nay từ linh vật Tiểu Ong">
+              🐝 Lời chào hôm nay
+            </button>
             ${!snap.todayDone ? `
               <button type="button" onclick="manualDailyCheckIn()"
                 class="px-3.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-extrabold text-xs transition cursor-pointer">
@@ -21702,6 +21850,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             });
             if (res && res.ok && Array.isArray(res.posts)) {
               commState.mode = "server";
+              if (typeof res.unreadNotifCount === "number" && typeof window.updateNotifBadgeCount === "function") {
+                window.updateNotifBadgeCount(res.unreadNotifCount);
+              }
               return {
                 mode: "server",
                 posts: res.posts,
@@ -21773,8 +21924,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
 
         async toggleReaction(postId, reactionKey) {
           const me = String((currentAuthUser && currentAuthUser.email) || "").trim().toLowerCase();
+          const fullName = (currentAuthUser && currentAuthUser.fullName) || "";
           try {
-            const res = await postToAppsScript({ action: "community_react", postId, email: me, reaction: reactionKey });
+            const res = await postToAppsScript({ action: "community_react", postId, email: me, fullName, reaction: reactionKey });
             if (res && res.ok) return res;
           } catch (err) {}
 
@@ -21784,9 +21936,13 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             target.reactions = target.reactions || { fire: [], clap: [], idea: [] };
             if (!Array.isArray(target.reactions[reactionKey])) target.reactions[reactionKey] = [];
             const idx = target.reactions[reactionKey].indexOf(me);
-            if (idx === -1) target.reactions[reactionKey].push(me);
+            let added = false;
+            if (idx === -1) { target.reactions[reactionKey].push(me); added = true; }
             else target.reactions[reactionKey].splice(idx, 1);
             writeLocalPosts(posts);
+            if (added && typeof window.pushLocalCommunityNotif === "function") {
+              window.pushLocalCommunityNotif(target.authorEmail, me, fullName, isCurrentUserAdmin() ? "ADMIN" : "STUDENT", "react_" + reactionKey, postId, target.content || "");
+            }
             return { ok: true, reactions: target.reactions };
           }
           return { ok: false };
@@ -21794,10 +21950,11 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
 
         async toggleFollow(targetEmail) {
           const me = String((currentAuthUser && currentAuthUser.email) || "").trim().toLowerCase();
+          const followerName = (currentAuthUser && currentAuthUser.fullName) || "";
           const target = String(targetEmail || "").toLowerCase();
           if (!me || !target || me === target) return { ok: false };
           try {
-            const res = await postToAppsScript({ action: "community_follow", followerEmail: me, targetEmail: target });
+            const res = await postToAppsScript({ action: "community_follow", followerEmail: me, followerName, targetEmail: target });
             if (res && res.ok) return res;
           } catch (err) {}
 
@@ -21807,6 +21964,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             follows = follows.filter(f => !(f.follower === me && f.following === target));
           } else {
             follows.push({ follower: me, following: target, createdAt: new Date().toISOString() });
+            if (typeof window.pushLocalCommunityNotif === "function") {
+              window.pushLocalCommunityNotif(target, me, followerName, isCurrentUserAdmin() ? "ADMIN" : "STUDENT", "follow", "", "");
+            }
           }
           writeLocalFollows(follows);
           return { ok: true, following: !exists };
@@ -21826,8 +21986,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
 
         async moderatePost(postId, decision) {
           const me = String((currentAuthUser && currentAuthUser.email) || "").trim().toLowerCase();
+          const adminName = (currentAuthUser && currentAuthUser.fullName) || "Giáo viên";
           try {
-            const res = await postToAppsScript({ action: "community_moderate", postId, decision, adminEmail: me });
+            const res = await postToAppsScript({ action: "community_moderate", postId, decision, adminEmail: me, adminName });
             if (res && res.ok) return res;
           } catch (err) {}
 
@@ -21836,6 +21997,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           if (target) {
             target.status = decision;
             writeLocalPosts(posts);
+            if (typeof window.pushLocalCommunityNotif === "function") {
+              window.pushLocalCommunityNotif(target.authorEmail, me, adminName, "ADMIN", decision === "APPROVED" ? "post_approved" : "post_rejected", postId, target.content || "");
+            }
           }
           return { ok: true };
         },
@@ -21872,6 +22036,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             if (!Array.isArray(target.comments)) target.comments = [];
             target.comments.push(newComment);
             writeLocalPosts(posts);
+            if (typeof window.pushLocalCommunityNotif === "function") {
+              window.pushLocalCommunityNotif(target.authorEmail, me, fullName, "ADMIN", "teacher_comment", postId, content);
+            }
             return { ok: true, comment: newComment, comments: target.comments };
           }
           return { ok: false };
@@ -21907,12 +22074,14 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         async togglePinPost(postId) {
           if (!isCurrentUserAdmin()) return { ok: false };
           const me = String((currentAuthUser && currentAuthUser.email) || "").trim().toLowerCase();
+          const fullName = (currentAuthUser && currentAuthUser.fullName) || "Giáo viên";
           const wasServerMode = commState.mode === "server";
           try {
             const res = await postToAppsScript({
               action: "community_toggle_pin",
               postId,
-              email: me
+              email: me,
+              fullName
             });
             if (res && res.ok) return res;
             if (wasServerMode) return { ok: false, error: (res && res.error) || "SERVER_ERROR" };
@@ -21925,6 +22094,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           if (target) {
             target.pinned = !target.pinned;
             writeLocalPosts(posts);
+            if (target.pinned && typeof window.pushLocalCommunityNotif === "function") {
+              window.pushLocalCommunityNotif(target.authorEmail, me, fullName, "ADMIN", "post_pinned", postId, target.content || "");
+            }
             return { ok: true, pinned: target.pinned };
           }
           return { ok: false };
@@ -22430,7 +22602,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             : "";
 
           return `
-            <article class="scroll-card rounded-3xl p-4 sm:p-5 border-2 ${
+            <article id="comm-post-${escapeHtml(post.id)}" class="scroll-card rounded-3xl p-4 sm:p-5 border-2 transition ${
               post.status === 'PENDING'
                 ? 'border-amber-400 bg-amber-50/40'
                 : isPinned
@@ -22807,6 +22979,394 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           refreshStreakState();
           renderHubDailyStreakCard();
         }, 200);
+      });
+    })();
+  </script>
+
+  <!-- ==================== MODULE CHUÔNG THÔNG BÁO (CẢ ADMIN & HỌC VIÊN) ==================== -->
+  <script>
+    (function () {
+      const LOCAL_NOTIF_KEY = "yaoguang_comm_notifs_v1";
+      const notifState = {
+        items: [],
+        unreadCount: 0,
+        lastKnownUnread: null,
+        pollTimer: null,
+        loading: false
+      };
+
+      function isNotifZh() {
+        try { return localStorage.getItem("yaoguang_site_lang_v1") === "zh"; } catch (e) { return false; }
+      }
+      function nt(vi, zh) { return isNotifZh() ? zh : vi; }
+
+      function getNotifGasUrl() {
+        if (typeof getAuthGasUrl === "function") return getAuthGasUrl();
+        try {
+          return localStorage.getItem("yaoguang_auth_gas_url_v1") || (typeof DEFAULT_AUTH_GAS_URL !== "undefined" ? DEFAULT_AUTH_GAS_URL : "");
+        } catch (e) { return ""; }
+      }
+
+      async function callNotifServer(payload) {
+        const url = getNotifGasUrl();
+        if (!url) throw new Error("NO_SERVER");
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const data = await resp.json();
+        if (!data || data.ok === false) throw new Error((data && data.error) || "SERVER_ERROR");
+        return data;
+      }
+
+      function readLocalNotifs() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(LOCAL_NOTIF_KEY) || "[]");
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) { return []; }
+      }
+      function writeLocalNotifs(arr) {
+        try { localStorage.setItem(LOCAL_NOTIF_KEY, JSON.stringify((arr || []).slice(0, 120))); } catch (e) {}
+      }
+
+      window.pushLocalCommunityNotif = function (recipientEmail, actorEmail, actorName, actorRole, type, postId, preview) {
+        const rec = String(recipientEmail || "").trim().toLowerCase();
+        const act = String(actorEmail || "").trim().toLowerCase();
+        if (!rec || !act || rec === act) return;
+        const list = readLocalNotifs();
+        list.unshift({
+          id: "ntf_local_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+          recipientEmail: rec,
+          actorEmail: act,
+          actorName: actorName || act.split("@")[0],
+          actorRole: actorRole || "STUDENT",
+          type: type || "",
+          postId: postId || "",
+          preview: String(preview || "").replace(/\s+/g, " ").trim().slice(0, 110),
+          isRead: false,
+          createdAt: new Date().toISOString()
+        });
+        writeLocalNotifs(list);
+      };
+
+      function formatNotifTime(isoStr) {
+        const zh = isNotifZh();
+        const ts = Date.parse(isoStr || "");
+        if (isNaN(ts)) return zh ? "刚刚" : "Vừa xong";
+        const sec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+        if (sec < 60) return zh ? "刚刚" : "Vừa xong";
+        const min = Math.floor(sec / 60);
+        if (min < 60) return zh ? `${min} 分钟前` : `${min} phút trước`;
+        const hr = Math.floor(min / 60);
+        if (hr < 24) return zh ? `${hr} 小时前` : `${hr} giờ trước`;
+        const day = Math.floor(hr / 24);
+        if (day < 7) return zh ? `${day} 天前` : `${day} ngày trước`;
+        const d = new Date(ts);
+        return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
+      }
+
+      function describeNotif(n) {
+        const zh = isNotifZh();
+        const actorHtml = `<b class="text-inkCharcoal" data-keep-vi="true">${escapeHtml(n.actorName || (zh ? "成员" : "Thành viên"))}</b>${n.actorRole === "ADMIN" ? ` <span class="px-1 py-0.5 rounded bg-amber-200 text-amber-950 text-[9px] font-black">${zh ? "👑 老师" : "👑 GV"}</span>` : ""}`;
+        switch (n.type) {
+          case "teacher_comment":
+            return {
+              icon: "💬",
+              badgeBg: "bg-emerald-100 text-emerald-800 border-emerald-300",
+              text: zh ? `${actorHtml} 点评了你的学习动态` : `${actorHtml} đã nhận xét bài viết của bạn`
+            };
+          case "react_fire":
+            return {
+              icon: "🔥",
+              badgeBg: "bg-orange-100 text-orange-700 border-orange-300",
+              text: zh ? `${actorHtml} 为你的动态点了 🔥 加油` : `${actorHtml} đã thả cảm xúc 🔥 cho bài viết của bạn`
+            };
+          case "react_clap":
+            return {
+              icon: "👏",
+              badgeBg: "bg-amber-100 text-amber-800 border-amber-300",
+              text: zh ? `${actorHtml} 为你的动态点了 👏 鼓掌` : `${actorHtml} đã thả cảm xúc 👏 cổ vũ bài viết của bạn`
+            };
+          case "react_idea":
+            return {
+              icon: "💡",
+              badgeBg: "bg-yellow-100 text-yellow-800 border-yellow-300",
+              text: zh ? `${actorHtml} 觉得你的动态 💡 很有启发` : `${actorHtml} đã thả cảm xúc 💡 cho bài viết của bạn`
+            };
+          case "follow":
+            return {
+              icon: "⭐",
+              badgeBg: "bg-emerald-100 text-emerald-800 border-emerald-300",
+              text: zh ? `${actorHtml} 开始关注你的学习进度` : `${actorHtml} đã bắt đầu theo dõi hành trình học của bạn`
+            };
+          case "post_pinned":
+            return {
+              icon: "📌",
+              badgeBg: "bg-amber-200 text-amber-950 border-amber-400",
+              text: zh ? `${actorHtml} 将你的动态置顶到了社区顶部` : `${actorHtml} đã ghim bài viết của bạn lên đầu bảng tin`
+            };
+          case "post_approved":
+            return {
+              icon: "✅",
+              badgeBg: "bg-emerald-100 text-emerald-800 border-emerald-300",
+              text: zh ? `${actorHtml} 已审核通过你的学习动态` : `${actorHtml} đã duyệt bài viết của bạn lên Cộng đồng`
+            };
+          case "post_rejected":
+            return {
+              icon: "⚠️",
+              badgeBg: "bg-rose-100 text-rose-700 border-rose-300",
+              text: zh ? `${actorHtml} 暂未通过你的动态审核` : `${actorHtml} chưa duyệt bài viết của bạn`
+            };
+          case "pending_post":
+            return {
+              icon: "🛡️",
+              badgeBg: "bg-amber-100 text-amber-900 border-amber-300",
+              text: zh ? `${actorHtml} 提交了 1 条待审核动态` : `${actorHtml} vừa gửi 1 bài viết mới đang chờ duyệt`
+            };
+          default:
+            return {
+              icon: "🔔",
+              badgeBg: "bg-stone-100 text-stone-700 border-stone-300",
+              text: zh ? `${actorHtml} 与你产生了新互动` : `${actorHtml} có tương tác mới với bạn`
+            };
+        }
+      }
+
+      window.updateNotifBadgeCount = function (count) {
+        const c = Math.max(0, Number(count) || 0);
+        notifState.unreadCount = c;
+        const badge = document.getElementById("header-notif-badge");
+        if (!badge) return;
+        if (c > 0) {
+          badge.textContent = c > 99 ? "99+" : String(c);
+          badge.classList.remove("hidden");
+        } else {
+          badge.classList.add("hidden");
+        }
+      };
+
+      function renderNotifList() {
+        const body = document.getElementById("notif-list-body");
+        if (!body) return;
+        const zh = isNotifZh();
+        const titleEl = document.getElementById("notif-panel-title");
+        const markBtn = document.getElementById("notif-mark-all-btn");
+        if (titleEl) titleEl.textContent = zh ? "消息通知" : "Thông báo";
+        if (markBtn) markBtn.textContent = zh ? "✓ 全部已读" : "✓ Đọc hết";
+
+        if (notifState.loading && notifState.items.length === 0) {
+          body.innerHTML = `<div class="p-6 text-center text-xs font-bold text-stone-500">⏳ ${zh ? "正在加载通知…" : "Đang tải thông báo..."}</div>`;
+          return;
+        }
+        if (notifState.items.length === 0) {
+          body.innerHTML = `
+            <div class="p-8 text-center space-y-1.5">
+              <div class="text-3xl">🔔</div>
+              <div class="text-xs font-extrabold text-inkCharcoal">${zh ? "暂无新通知" : "Chưa có thông báo nào"}</div>
+              <div class="text-[11px] text-stone-500">${zh ? "当老师点评或有人点赞、关注你的动态时，通知会显示在这里。" : "Khi có giáo viên nhận xét, thả cảm xúc hoặc theo dõi, thông báo sẽ hiện ngay tại đây."}</div>
+            </div>
+          `;
+          return;
+        }
+
+        body.innerHTML = notifState.items.map(n => {
+          const info = describeNotif(n);
+          const unreadCls = !n.isRead ? "bg-emerald-50/75 hover:bg-emerald-100/70" : "bg-white hover:bg-amber-50/60";
+          return `
+            <button type="button" onclick="openNotificationTarget('${escapeHtml(n.id)}')"
+              class="w-full p-3.5 text-left flex items-start gap-3 transition cursor-pointer ${unreadCls}">
+              <div class="w-9 h-9 rounded-xl border ${info.badgeBg} flex items-center justify-center text-base shrink-0">
+                ${info.icon}
+              </div>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="text-xs text-stone-700 leading-snug">${info.text}</div>
+                ${n.preview ? `<div class="text-[11px] text-stone-500 italic line-clamp-2 bg-paperWarm/80 px-2 py-1 rounded-lg border border-bambooLine/60" data-keep-vi="true">“${escapeHtml(n.preview)}”</div>` : ""}
+                <div class="text-[10px] font-bold text-stone-400">${escapeHtml(formatNotifTime(n.createdAt))}</div>
+              </div>
+              ${!n.isRead ? `<span class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0 mt-1.5"></span>` : ""}
+            </button>
+          `;
+        }).join("");
+      }
+
+      window.refreshNotifications = async function (manual = false, silentInitial = false) {
+        if (!currentAuthUser || !currentAuthUser.email) return;
+        const me = String(currentAuthUser.email).trim().toLowerCase();
+        notifState.loading = true;
+        if (manual) renderNotifList();
+        try {
+          const res = await callNotifServer({ action: "community_get_notifications", email: me });
+          notifState.items = Array.isArray(res.notifications) ? res.notifications : [];
+          const newUnread = typeof res.unreadCount === "number"
+            ? res.unreadCount
+            : notifState.items.filter(x => !x.isRead).length;
+          if (!silentInitial && notifState.lastKnownUnread !== null && newUnread > notifState.lastKnownUnread) {
+            showToast(nt("🔔 Bạn có thông báo tương tác mới!", "🔔 你有新的互动通知！"), "lantern");
+          }
+          notifState.lastKnownUnread = newUnread;
+          updateNotifBadgeCount(newUnread);
+        } catch (err) {
+          // Fallback đọc thông báo cục bộ khi chưa kết nối được server
+          const allLocal = readLocalNotifs().filter(x => String(x.recipientEmail || "").toLowerCase() === me);
+          notifState.items = allLocal;
+          const localUnread = allLocal.filter(x => !x.isRead).length;
+          notifState.lastKnownUnread = localUnread;
+          updateNotifBadgeCount(localUnread);
+        } finally {
+          notifState.loading = false;
+          renderNotifList();
+          if (manual) showToast(nt("🔄 Đã làm mới thông báo!", "🔄 已刷新通知！"), "dark");
+        }
+      };
+
+      window.toggleNotifPanel = function (e) {
+        if (e && e.stopPropagation) e.stopPropagation();
+        const panel = document.getElementById("notif-popover-panel");
+        if (!panel) return;
+        const willOpen = panel.classList.contains("hidden");
+        if (willOpen) {
+          panel.classList.remove("hidden");
+          renderNotifList();
+          refreshNotifications(false, true);
+        } else {
+          panel.classList.add("hidden");
+        }
+      };
+
+      window.closeNotifPanel = function () {
+        const panel = document.getElementById("notif-popover-panel");
+        if (panel) panel.classList.add("hidden");
+      };
+
+      window.markAllNotificationsRead = async function () {
+        if (!currentAuthUser || !currentAuthUser.email) return;
+        const me = String(currentAuthUser.email).trim().toLowerCase();
+        notifState.items.forEach(n => { n.isRead = true; });
+        notifState.lastKnownUnread = 0;
+        updateNotifBadgeCount(0);
+        renderNotifList();
+
+        const local = readLocalNotifs();
+        let changed = false;
+        local.forEach(n => {
+          if (String(n.recipientEmail || "").toLowerCase() === me && !n.isRead) {
+            n.isRead = true;
+            changed = true;
+          }
+        });
+        if (changed) writeLocalNotifs(local);
+
+        try {
+          await callNotifServer({ action: "community_mark_notifications_read", email: me });
+        } catch (e) {}
+      };
+
+      window.openNotificationTarget = async function (notifId) {
+        const n = notifState.items.find(x => String(x.id) === String(notifId));
+        if (!n) return;
+        const me = currentAuthUser && currentAuthUser.email ? String(currentAuthUser.email).trim().toLowerCase() : "";
+
+        if (!n.isRead) {
+          n.isRead = true;
+          const nextUnread = Math.max(0, notifState.items.filter(x => !x.isRead).length);
+          notifState.lastKnownUnread = nextUnread;
+          updateNotifBadgeCount(nextUnread);
+          renderNotifList();
+
+          const local = readLocalNotifs();
+          local.forEach(x => { if (String(x.id) === String(notifId)) x.isRead = true; });
+          writeLocalNotifs(local);
+
+          if (me) {
+            callNotifServer({ action: "community_mark_notifications_read", email: me, notifId: n.id }).catch(() => {});
+          }
+        }
+
+        closeNotifPanel();
+        if (typeof selectLearningTrack === "function") {
+          selectLearningTrack("community");
+        }
+
+        setTimeout(async () => {
+          if (typeof refreshCommunityFeed === "function") {
+            await refreshCommunityFeed(false);
+          }
+          if (n.type === "pending_post" && isCurrentUserAdmin() && typeof setCommunityFeedTab === "function") {
+            setCommunityFeedTab("pending");
+            return;
+          }
+          if (n.type === "follow" && n.actorEmail && typeof openLearnerWall === "function") {
+            openLearnerWall(n.actorEmail);
+            return;
+          }
+          if (n.postId) {
+            if (typeof setCommunityFeedTab === "function") setCommunityFeedTab("all");
+            setTimeout(() => {
+              let card = document.getElementById("comm-post-" + n.postId);
+              if (!card && typeof setCommunityFeedTab === "function") {
+                setCommunityFeedTab("mine");
+                card = document.getElementById("comm-post-" + n.postId);
+              }
+              if (card) {
+                card.scrollIntoView({ behavior: "smooth", block: "center" });
+                card.classList.add("ring-4", "ring-amber-400");
+                setTimeout(() => card.classList.remove("ring-4", "ring-amber-400"), 2600);
+              }
+            }, 140);
+          }
+        }, 120);
+      };
+
+      window.syncNotificationBellVisibility = function () {
+        const wrap = document.getElementById("header-notif-wrap");
+        if (notifState.pollTimer) {
+          clearInterval(notifState.pollTimer);
+          notifState.pollTimer = null;
+        }
+        if (currentAuthUser && currentAuthUser.email) {
+          if (wrap) wrap.classList.remove("hidden");
+          notifState.lastKnownUnread = null;
+          refreshNotifications(false, true);
+          notifState.pollTimer = setInterval(() => {
+            if (!document.hidden && currentAuthUser && currentAuthUser.email) {
+              refreshNotifications(false, false);
+            }
+          }, 60000);
+        } else {
+          if (wrap) wrap.classList.add("hidden");
+          closeNotifPanel();
+          notifState.items = [];
+          notifState.lastKnownUnread = null;
+          updateNotifBadgeCount(0);
+        }
+      };
+
+      // Đóng bảng thông báo khi bấm ra ngoài hoặc nhấn Esc
+      document.addEventListener("click", (e) => {
+        const wrap = document.getElementById("header-notif-wrap");
+        const panel = document.getElementById("notif-popover-panel");
+        if (!wrap || !panel || panel.classList.contains("hidden")) return;
+        if (!wrap.contains(e.target)) closeNotifPanel();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeNotifPanel();
+      });
+
+      // Đồng bộ đổi ngôn ngữ VI ⇄ ZH cho bảng thông báo
+      const prevToggleLang = window.toggleSiteLanguageZh;
+      if (typeof prevToggleLang === "function") {
+        window.toggleSiteLanguageZh = function () {
+          const r = prevToggleLang.apply(this, arguments);
+          renderNotifList();
+          return r;
+        };
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        setTimeout(() => {
+          syncNotificationBellVisibility();
+        }, 350);
       });
     })();
   </script>
@@ -23357,13 +23917,13 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
 
         if (tabBtn) {
           if (isAdmin) {
-            tabBtn.title = zh ? "仅管理员可见预览模式" : "Chế độ xem trước dành riêng cho Admin";
+            tabBtn.title = "";
             if (isFoundationActive) {
               tabBtn.className = "main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition bg-lanternRed text-white shadow border border-amber-300/30 cursor-pointer";
-              if (tabIcon) tabIcon.className = "fa-solid fa-crown text-amber-200";
+              if (tabIcon) tabIcon.className = "fa-solid fa-language";
             } else {
-              tabBtn.className = "main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-amber-950 bg-amber-100/80 hover:bg-amber-200/80 border border-amber-300 cursor-pointer";
-              if (tabIcon) tabIcon.className = "fa-solid fa-crown text-amber-600";
+              tabBtn.className = "main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-inkCharcoal hover:bg-white/80 cursor-pointer";
+              if (tabIcon) tabIcon.className = "fa-solid fa-language text-lanternRed";
             }
             if (tabLbl) tabLbl.textContent = zh ? "入门" : "Nhập Môn";
           } else {
@@ -23380,9 +23940,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const hubLbl = document.getElementById("hub-hsk-foundation-btn-label");
         if (hubBtn) {
           if (isAdmin) {
-            hubBtn.className = "p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-400 text-left text-emerald-900 transition cursor-pointer";
-            hubBtn.title = zh ? "仅管理员可见预览模式" : "Chế độ xem trước dành riêng cho Admin";
-            if (hubLbl) hubLbl.textContent = zh ? "👑 拼音与汉字入门（管理员预览）" : "👑 Nhập môn Pinyin & Chữ Hán (Xem trước)";
+            hubBtn.className = "p-2.5 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-lanternDark transition cursor-pointer";
+            hubBtn.title = "";
+            if (hubLbl) hubLbl.textContent = zh ? "🔤 拼音与汉字入门" : "🔤 Nhập môn Pinyin & Chữ Hán";
           } else {
             hubBtn.className = "p-2.5 rounded-xl bg-stone-100/90 border border-bambooLine/60 text-left text-stone-400 opacity-60 grayscale cursor-not-allowed transition";
             hubBtn.title = zh ? "正在完善中（即将上线）" : "Đang hoàn thiện (Sắp ra mắt)";
@@ -23393,20 +23953,15 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         // 3) Thẻ Chặng 0 ở đầu Mục Lục HSK 1–9 (#hsk-foundation-card)
         const card = document.getElementById("hsk-foundation-card");
         const badge = document.getElementById("hsk-foundation-badge");
-        const adminTag = document.getElementById("hsk-foundation-admin-tag");
         const btnPy = document.getElementById("hsk-foundation-btn-pinyin");
         const btnHz = document.getElementById("hsk-foundation-btn-hanzi");
 
         if (card) {
           if (isAdmin) {
-            card.className = "scroll-card rounded-3xl p-4 sm:p-5 border-2 border-emerald-400 bg-emerald-50/50 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition";
+            card.className = "scroll-card rounded-3xl p-4 sm:p-5 border-2 border-amber-300 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition";
             if (badge) {
               badge.className = "px-3 py-1 rounded-xl bg-[#059669] text-white text-[11px] font-black";
-              badge.textContent = zh ? "🌱 第0阶段 • 汉语入门（管理员预览）" : "🌱 CHẶNG 0 • NHẬP MÔN (ADMIN PREVIEW)";
-            }
-            if (adminTag) {
-              adminTag.classList.remove("hidden");
-              adminTag.textContent = zh ? "👑 仅对管理员显示的预览版" : "👑 Bản xem trước chỉ hiển thị cho Admin";
+              badge.textContent = zh ? "🌱 第0阶段 • 汉语入门" : "🌱 CHẶNG 0 • NHẬP MÔN";
             }
             if (btnPy) {
               btnPy.disabled = false;
@@ -23424,7 +23979,6 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
               badge.className = "px-3 py-1 rounded-xl bg-stone-500 text-white text-[11px] font-black";
               badge.textContent = zh ? "🔒 第0阶段 • 即将上线" : "🔒 CHẶNG 0 • SẮP RA MẮT";
             }
-            if (adminTag) adminTag.classList.add("hidden");
             if (btnPy) {
               btnPy.disabled = true;
               btnPy.className = "px-4 py-2.5 rounded-xl bg-stone-200 text-stone-500 font-extrabold text-xs border border-stone-300 cursor-not-allowed transition";
@@ -24417,6 +24971,591 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         setTimeout(() => {
           syncFoundationAccessUI();
         }, 180);
+      });
+    })();
+  </script>
+
+  <!-- ==================== MODULE POP-UP CHÀO MỪNG MỖI NGÀY THEO IP & LINH VẬT TIỂU ONG ==================== -->
+  <script>
+    (function () {
+      const BEE_GEO_CACHE_KEY = "yaoguang_ip_geo_v1";
+      const beeState = {
+        geo: null,
+        variantOffset: 0,
+        quoteIdx: 0,
+        opening: false
+      };
+
+      function isBeeZh() {
+        try { return localStorage.getItem("yaoguang_site_lang_v1") === "zh"; } catch (e) { return false; }
+      }
+
+      const DAILY_QUOTES = [
+        { hz: "千里之行，始于足下。", py: "Qiānlǐ zhī xíng, shǐ yú zúxià.", vi: "Hành trình vạn dặm bắt đầu từ bước chân đầu tiên.", zh: "再远的路程，都从今天的这一小步开始。" },
+        { hz: "日积月累，水滴石穿。", py: "Rìjī-yuèlěi, shuǐdī-shíchuān.", vi: "Tích lũy từng ngày, nước chảy đá cũng mòn.", zh: "每天积累一点点，坚持下去必有大收获。" },
+        { hz: "温故而知新。", py: "Wēn gù ér zhī xīn.", vi: "Ôn lại kiến thức cũ để thấu hiểu thêm điều mới.", zh: "复习旧知，总能领悟出新的体会与灵感。" },
+        { hz: "天道酬勤。", py: "Tiāndào chóuqín.", vi: "Trời xanh không bao giờ phụ lòng người chăm chỉ.", zh: "每一份默默的努力，终会化作甜美的收获。" },
+        { hz: "聚沙成塔，集腋成裘。", py: "Jù shā chéng tǎ, jí yè chéng qiú.", vi: "Góp từng hạt cát thành tháp cao — mỗi từ vựng hôm nay đều đáng giá.", zh: "一点一滴的词汇积累，终将筑起你的汉语高塔。" },
+        { hz: "学而不思则罔，思而不学则殆。", py: "Xué ér bù sī zé wǎng, sī ér bù xué zé dài.", vi: "Học đi đôi với suy ngẫm và thực hành sẽ nhớ sâu hơn gấp bội.", zh: "学习与思考并重，才能把知识真正化为己用。" },
+        { hz: "持之以恒，必有所成。", py: "Chí zhī yǐ héng, bì yǒu suǒ chéng.", vi: "Giữ vững nhịp học bền bỉ, chắc chắn sẽ chạm đích.", zh: "保持每日学习节奏，成功就在不远处等你。" },
+        { hz: "厚积薄发。", py: "Hòujī-bófā.", vi: "Tích lũy thật sâu dày rồi bùng nổ thật rực rỡ.", zh: "耐心沉淀积累，才能在关键时刻大放异彩。" },
+        { hz: "笃行致远。", py: "Dǔxíng zhìyuǎn.", vi: "Bước đi vững chắc mỗi ngày sẽ đưa bạn tới phương xa.", zh: "脚踏实地向前走，定能抵达心中的远方。" },
+        { hz: "百尺竿头，更进一步。", py: "Bǎichǐ gāntóu, gèng jìn yíbù.", vi: "Đã làm rất tốt rồi, hôm nay cùng tiến thêm một bậc nữa nhé!", zh: "已经很棒了，今天再向前迈进一小步吧！" }
+      ];
+
+      function getTodayDateStr() {
+        if (typeof getLocalDateKey === "function") return getLocalDateKey();
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
+
+      function getMoodByHour(hour) {
+        if (hour >= 5 && hour < 8) return "dawn";
+        if (hour >= 8 && hour < 11.5) return "morning";
+        if (hour >= 11.5 && hour < 14) return "noon";
+        if (hour >= 14 && hour < 18) return "afternoon";
+        if (hour >= 18 && hour < 22) return "evening";
+        return "late_night";
+      }
+
+      function getLocalTimeInfo(geo) {
+        const now = new Date();
+        let tz = (geo && geo.timezone) || "";
+        if (!tz) {
+          try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+        }
+        let hh = now.getHours();
+        let mm = now.getMinutes();
+        if (tz) {
+          try {
+            const parts = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(now);
+            const hPart = parts.find(p => p.type === "hour");
+            const mPart = parts.find(p => p.type === "minute");
+            if (hPart && mPart) {
+              hh = Number(hPart.value) % 24;
+              mm = Number(mPart.value);
+            }
+          } catch (e) {}
+        }
+        const timeStr = `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+        return { hour: hh + mm / 60, hh, mm, timeStr, tz };
+      }
+
+      function inferFallbackGeoFromTz() {
+        let tz = "";
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+        const tzMap = {
+          "Asia/Ho_Chi_Minh": { city: "Việt Nam", country: "Việt Nam", countryCode: "VN" },
+          "Asia/Saigon": { city: "TP. Hồ Chí Minh", country: "Việt Nam", countryCode: "VN" },
+          "Asia/Bangkok": { city: "Đông Nam Á", country: "Việt Nam", countryCode: "VN" },
+          "Asia/Shanghai": { city: "Trung Quốc", country: "Trung Quốc", countryCode: "CN" },
+          "Asia/Taipei": { city: "Đài Bắc", country: "Đài Loan", countryCode: "TW" },
+          "Asia/Hong_Kong": { city: "Hồng Kông", country: "Hồng Kông", countryCode: "HK" },
+          "Asia/Tokyo": { city: "Tokyo", country: "Nhật Bản", countryCode: "JP" },
+          "Asia/Seoul": { city: "Seoul", country: "Hàn Quốc", countryCode: "KR" },
+          "Asia/Singapore": { city: "Singapore", country: "Singapore", countryCode: "SG" }
+        };
+        const hit = tzMap[tz];
+        if (hit) return { ...hit, timezone: tz, source: "tz" };
+        const regCountry = (currentAuthUser && currentAuthUser.country) || "";
+        const cc = /việt nam|vietnam/i.test(regCountry) ? "VN" : /trung quốc|china/i.test(regCountry) ? "CN" : "";
+        return { city: "", country: regCountry, countryCode: cc, timezone: tz, source: "fallback" };
+      }
+
+      async function detectIpGeo() {
+        if (beeState.geo) return beeState.geo;
+        try {
+          const cached = JSON.parse(sessionStorage.getItem(BEE_GEO_CACHE_KEY) || "null");
+          if (cached && (cached.city || cached.country)) {
+            beeState.geo = cached;
+            return cached;
+          }
+        } catch (e) {}
+
+        const fetchJsonTimeout = async (url, ms) => {
+          const ctrl = new AbortController();
+          const tid = setTimeout(() => ctrl.abort(), ms);
+          try {
+            const r = await fetch(url, { signal: ctrl.signal });
+            if (!r.ok) throw new Error("HTTP_" + r.status);
+            return await r.json();
+          } finally {
+            clearTimeout(tid);
+          }
+        };
+
+        try {
+          const d = await fetchJsonTimeout("https://ipwho.is/", 2400);
+          if (d && d.success !== false && (d.city || d.country)) {
+            const geo = {
+              city: String(d.city || d.region || "").trim(),
+              country: String(d.country || "").trim(),
+              countryCode: String(d.country_code || "").trim().toUpperCase(),
+              timezone: String((d.timezone && d.timezone.id) || "").trim(),
+              source: "ipwho"
+            };
+            beeState.geo = geo;
+            try { sessionStorage.setItem(BEE_GEO_CACHE_KEY, JSON.stringify(geo)); } catch (e) {}
+            return geo;
+          }
+        } catch (e) {}
+
+        try {
+          const d2 = await fetchJsonTimeout("https://get.geojs.io/v1/ip/geo.json", 2400);
+          if (d2 && (d2.city || d2.country)) {
+            const geo = {
+              city: String(d2.city || d2.region || "").trim(),
+              country: String(d2.country || "").trim(),
+              countryCode: String(d2.country_code || "").trim().toUpperCase(),
+              timezone: String(d2.timezone || "").trim(),
+              source: "geojs"
+            };
+            beeState.geo = geo;
+            try { sessionStorage.setItem(BEE_GEO_CACHE_KEY, JSON.stringify(geo)); } catch (e) {}
+            return geo;
+          }
+        } catch (e) {}
+
+        const fb = inferFallbackGeoFromTz();
+        beeState.geo = fb;
+        return fb;
+      }
+
+      function buildCuteBeeSvg(mood) {
+        const extraTop = mood === "late_night"
+          ? `<path d="M56,42 Q76,12 104,34 L94,45 Q76,38 56,42 Z" fill="#3B82F6" stroke="#1E3A8A" stroke-width="2.5"/><circle cx="105" cy="33" r="5.5" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.5"/><text x="116" y="34" font-size="11" font-weight="900" fill="#6366F1">zZ</text>`
+          : mood === "dawn" || mood === "morning"
+            ? `<circle cx="128" cy="28" r="10" fill="#FDE047" opacity="0.9"/><path d="M128,12 L128,16 M128,40 L128,44 M112,28 L116,28 M140,28 L144,28" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>`
+            : mood === "evening"
+              ? `<path d="M124,20 A11,11 0 1,0 138,34 A8.5,8.5 0 1,1 124,20 Z" fill="#FDE047" stroke="#D97706" stroke-width="1.5"/>`
+              : `<path d="M126,20 L129,27 L136,30 L129,33 L126,40 L123,33 L116,30 L123,27 Z" fill="#FBBF24" class="yg-bee-sparkle"/>`;
+
+        const eyes = mood === "late_night"
+          ? `<path d="M56,77 Q62,82 68,77" fill="none" stroke="#3B1D0A" stroke-width="3" stroke-linecap="round"/><path d="M84,77 Q90,82 96,77" fill="none" stroke="#3B1D0A" stroke-width="3" stroke-linecap="round"/>`
+          : `<circle cx="62" cy="76" r="6.2" fill="#291509"/><circle cx="60" cy="73.5" r="2.2" fill="#FFFFFF"/><circle cx="64.5" cy="78" r="1.1" fill="#FFFFFF"/><circle cx="90" cy="76" r="6.2" fill="#291509"/><circle cx="88" cy="73.5" r="2.2" fill="#FFFFFF"/><circle cx="92.5" cy="78" r="1.1" fill="#FFFFFF"/>`;
+
+        return `
+          <svg viewBox="0 0 160 150" class="w-full h-full drop-shadow-sm" aria-hidden="true">
+            <defs>
+              <linearGradient id="ygBeeBodyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FEF08A"/>
+                <stop offset="55%" stop-color="#FACC15"/>
+                <stop offset="100%" stop-color="#F59E0B"/>
+              </linearGradient>
+              <linearGradient id="ygBeeWingGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+                <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.78"/>
+              </linearGradient>
+            </defs>
+            ${extraTop}
+            <!-- Đôi cánh phấp phới -->
+            <ellipse class="yg-bee-wing-l" cx="56" cy="46" rx="22" ry="14" transform="rotate(-24 56 46)" fill="url(#ygBeeWingGrad)" stroke="#7DD3FC" stroke-width="2.2"/>
+            <ellipse class="yg-bee-wing-r" cx="106" cy="46" rx="22" ry="14" transform="rotate(24 106 46)" fill="url(#ygBeeWingGrad)" stroke="#7DD3FC" stroke-width="2.2"/>
+            <!-- Râu ong dễ thương -->
+            <path d="M68,48 Q60,30 48,32" fill="none" stroke="#451A03" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="46" cy="32" r="4.5" fill="#F59E0B" stroke="#451A03" stroke-width="2"/>
+            <path d="M88,48 Q96,30 108,32" fill="none" stroke="#451A03" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="110" cy="32" r="4.5" fill="#F59E0B" stroke="#451A03" stroke-width="2"/>
+            <!-- Đuôi ong nhỏ xíu -->
+            <path d="M126,86 L139,92 L125,99 Z" fill="#451A03"/>
+            <!-- Thân ong tròn ú -->
+            <ellipse cx="82" cy="84" rx="46" ry="38" fill="url(#ygBeeBodyGrad)" stroke="#451A03" stroke-width="3.2"/>
+            <!-- Vằn nâu mềm mại ở phần lưng sau -->
+            <path d="M99,49 Q111,84 99,119" fill="none" stroke="#451A03" stroke-width="8.5" stroke-linecap="round"/>
+            <path d="M114,56 Q123,84 114,112" fill="none" stroke="#451A03" stroke-width="7.5" stroke-linecap="round"/>
+            <!-- Khuôn mặt kawaii -->
+            ${eyes}
+            <ellipse cx="51" cy="85" rx="6.5" ry="3.8" fill="#FDA4AF" opacity="0.85"/>
+            <ellipse cx="100" cy="85" rx="6.5" ry="3.8" fill="#FDA4AF" opacity="0.85"/>
+            <path d="M71,84 Q76,90 81,84" fill="none" stroke="#451A03" stroke-width="2.6" stroke-linecap="round"/>
+            <!-- Huy hiệu chữ Học nhỏ xinh trước ngực -->
+            <circle cx="76" cy="107" r="11" fill="#059669" stroke="#FEF08A" stroke-width="2.2"/>
+            <text x="76" y="111.5" text-anchor="middle" font-size="11.5" font-weight="900" fill="#FFFFFF">学</text>
+            <!-- Sao lấp lánh -->
+            <circle cx="24" cy="72" r="3.2" fill="#FBBF24" class="yg-bee-sparkle"/>
+            <circle cx="30" cy="108" r="2.2" fill="#34D399" class="yg-bee-sparkle"/>
+          </svg>
+        `;
+      }
+
+      function buildDailyGreetingPayload(geo, timeInfo, variantOffset) {
+        const zh = isBeeZh();
+        const rawName = (currentAuthUser && currentAuthUser.fullName) ? String(currentAuthUser.fullName).trim() : (zh ? "同学" : "bạn");
+        const nameParts = rawName.split(/\s+/);
+        const shortName = rawName.length <= 16 ? rawName : nameParts[nameParts.length - 1];
+        const mood = getMoodByHour(timeInfo.hour);
+
+        const city = (geo && geo.city) || "";
+        const country = (geo && geo.country) || "";
+        const cc = (geo && geo.countryCode) || "";
+
+        let placeLabel = city && country && city.toLowerCase() !== country.toLowerCase()
+          ? `${city}, ${country}`
+          : (city || country || (zh ? "地球村" : "Khắp thế giới"));
+
+        const headlinesByMood = {
+          dawn: {
+            vi: [
+              `Đón bình minh cùng Tiểu Ong nhé, ${shortName}! 🌅`,
+              `Sương mai chưa tan mà ${shortName} đã chăm chỉ rồi nè! 🐝`,
+              `Khởi động ngày mới siêu sớm, ${shortName} đỉnh quá! ✨`
+            ],
+            zh: [
+              `清晨好呀 ${shortName}，和小蜂一起迎接第一缕阳光！🌅`,
+              `早起的蜜蜂采最甜的蜜，${shortName} 今天也超自律！🐝`,
+              `晨光微露，${shortName} 已经开启今日汉语之旅啦！✨`
+            ]
+          },
+          morning: {
+            vi: [
+              `Năng lượng tổ ong đầy bình rồi, chiến thôi ${shortName}! 🍯`,
+              `Hế lô ${shortName}, sáng nay mình gom mấy từ mới nào? 🐝`,
+              `Chúc ${shortName} một ngày rực rỡ và nhớ từ siêu lâu! ☀️`
+            ],
+            zh: [
+              `能量满格！${shortName}，今天一起采集汉语新词吧！🍯`,
+              `早安 ${shortName}，小蜂已经备好今日学习任务啦！🐝`,
+              `祝 ${shortName} 元气满满，词汇记得又快又牢！☀️`
+            ]
+          },
+          noon: {
+            vi: [
+              `Giờ nghỉ trưa nạp mật ngọt nhé, ${shortName}! 🍜`,
+              `Trưa nay ${shortName} đã ăn gì ngon chưa? Ghé ôn nhẹ 5 phút nha! 🐝`,
+              `Nắng trưa rực rỡ, cùng Tiểu Ong tỉnh táo với vài chữ Hán nhé! 🌻`
+            ],
+            zh: [
+              `午间好呀 ${shortName}，吃饱喝足顺便充点汉语电吧！🍜`,
+              `中午小憩片刻，${shortName} 来刷几张词卡提提神吧！🐝`,
+              `午间阳光正好，和小蜂轻松巩固几个汉字！🌻`
+            ]
+          },
+          afternoon: {
+            vi: [
+              `Chiều vàng bền bỉ, ${shortName} giữ nhịp cực tốt luôn! 🌤️`,
+              `Vượt cơn buồn ngủ xế chiều cùng Tiểu Ong nha, ${shortName}! 🐝`,
+              `Góc chiều chill chill — học thêm chút Hán ngữ cho vui nào ${shortName}! 🍵`
+            ],
+            zh: [
+              `下午好 ${shortName}，来杯茶配上小蜂的汉语充电时刻！🍵`,
+              `午后容易犯困？和小蜂玩局汉字小游戏醒醒神吧，${shortName}！🐝`,
+              `金色的午后，正是 ${shortName} 稳步积累的好时光！🌤️`
+            ]
+          },
+          evening: {
+            vi: [
+              `Tối ấm áp rồi, cảm ơn ${shortName} hôm nay đã nỗ lực! 🏮`,
+              `Khép lại một ngày bận rộn bằng vài phút gom chữ nhé ${shortName}! 🐝`,
+              `Đèn lồng lên rồi — vào giữ chuỗi ngày học cùng Tiểu Ong nào ${shortName}! ✨`
+            ],
+            zh: [
+              `晚上好 ${shortName}，忙碌一天辛苦啦，来轻松学几分钟吧！🏮`,
+              `夜幕降临，别忘了和小蜂一起守住今天的连学记录哦，${shortName}！🐝`,
+              `温暖的夜晚，适合 ${shortName} 静下心来温故知新！✨`
+            ]
+          },
+          late_night: {
+            vi: [
+              `Cú đêm chăm chỉ ${shortName} ơi, Tiểu Ong thức cùng bạn nè! 🌙`,
+              `Khuya rồi mà ${shortName} vẫn miệt mài, nể thật sự luôn! ⭐`,
+              `Ôn nhanh một lượt rồi đi ngủ sớm giữ sức khỏe nha ${shortName}! 💤`
+            ],
+            zh: [
+              `夜猫子学霸 ${shortName}，小蜂陪你一起熬夜打卡啦！🌙`,
+              `夜深了 ${shortName} 还在坚持学习，这份毅力太赞了！⭐`,
+              `快速复习一轮就早点休息哦，${shortName} 注意保护眼睛！💤`
+            ]
+          }
+        };
+
+        const cityText = city || country;
+        let locBodiesVi = [];
+        let locBodiesZh = [];
+
+        if (cc === "VN") {
+          const c = city || "Việt Nam";
+          locBodiesVi = [
+            `Tín hiệu mật ngọt từ ${c} đã kết nối! Ở ${c} hôm nay thời tiết có dễ chịu không? Dành 10 phút cùng Tiểu Ong chinh phục vài từ Hán ngữ mới nhé.`,
+            `Tiểu Ong bay vù tới ${c} để gửi tiếp sức cho bạn nè! Chỉ cần học đều mỗi ngày một chút, trình độ tiếng Trung của bạn sẽ tăng vèo vèo cho xem.`,
+            `Từ tổ ong Yaoguang gửi một cái ôm năng lượng tới ${c}! Hôm nay mình ôn lại từ hay nhầm hay thử một ván game phản xạ nha?`
+          ];
+          locBodiesZh = [
+            `来自 ${c} 的学习信号已接通！今天在 ${c} 过得开心吗？抽出 10 分钟和小蜂一起拿下几个新词吧。`,
+            `小蜂一路飞到 ${c} 为你加油打气！每天坚持一点点，你的中文水平很快就会肉眼可见地提升。`,
+            `耀光蜂巢向 ${c} 发送满满元气！今天先复习易错词，还是来一局中文互动小游戏呢？`
+          ];
+        } else if (["CN", "TW", "HK", "MO"].includes(cc)) {
+          const c = city || country || "Trung Quốc";
+          locBodiesVi = [
+            `Ồ, bạn đang kết nối từ ${c} luôn nè! Sống giữa môi trường chữ Hán mỗi ngày là lợi thế cực lớn — hôm nay ra đường nhớ để ý biển hiệu để luyện mắt cùng Tiểu Ong nhé.`,
+            `Gửi làn gió thân quen từ tổ ong Yaoguang tới tận ${c}! Học thêm vài mẫu câu thực tế trên web rồi áp dụng ngay ngoài đời thực là nhớ mãi không quên luôn.`,
+            `Tín hiệu từ ${c} siêu nét! Dù học tập hay làm việc tại ${c} có bận rộn, giữ nhịp 10 phút mỗi ngày vẫn là bí quyết lên trình bền nhất đó.`
+          ];
+          locBodiesZh = [
+            `哇，检测到你正在 ${c} 呢！身处中文环境是绝佳优势，今天在网页学完新词记得顺便在生活中用起来哦。`,
+            `小蜂从耀光蜂巢飞来 ${c} 陪伴你啦！每天花 10 分钟巩固核心词句，表达会越来越地道。`,
+            `来自 ${c} 的打卡信号超清晰！再忙也别忘了给今天的中文进度添上一滴甜蜜收获。`
+          ];
+        } else if (["JP", "KR", "SG"].includes(cc)) {
+          const c = city || country;
+          locBodiesVi = [
+            `Tín hiệu bay từ ${c} xa xôi! Dù nhịp sống ở ${c} rất bận rộn, chỉ cần vài phút mỗi ngày cùng Tiểu Ong là hành trình Hán ngữ vẫn tiến đều đặn.`,
+            `Chào bạn từ ${c}! Giữa khung cảnh nhộn nhịp nơi đó, hãy để YaoguangHSK trở thành góc nạp năng lượng tiếng Trung thật nhẹ nhàng cho bạn hôm nay.`
+          ];
+          locBodiesZh = [
+            `收到来自 ${c} 的学习信号！即使在 ${c} 生活节奏紧凑，每天跟着小蜂学 10 分钟也能稳步精进中文。`,
+            `向远在 ${c} 的你问好！愿耀光HSK 成为你今天轻松高效的中文充电角。`
+          ];
+        } else if (["US", "CA", "GB", "AU", "NZ", "DE", "FR", "NL", "ES", "IT"].includes(cc)) {
+          const c = city ? `${city}, ${country}` : country;
+          locBodiesVi = [
+            `Tiểu Ong bay vượt nửa vòng trái đất tới tận ${c} để cổ vũ bạn nè! Chênh múi giờ cũng không làm khó được tinh thần chinh phục tiếng Trung đâu nha.`,
+            `Kết nối xuyên lục địa từ ${c}! Dù bạn đang ở bất kỳ múi giờ nào, mỗi từ vựng tích góp hôm nay đều là viên gạch quý cho chặng đường sắp tới.`
+          ];
+          locBodiesZh = [
+            `小蜂跨越半个地球飞到 ${c} 为你加油啦！时差再远，也挡不住你精进中文的热情。`,
+            `跨洲学习信号来自 ${c}！无论身处哪个时区，今天积累的每一个汉字都在悄悄点亮你的未来。`
+          ];
+        } else if (cityText) {
+          locBodiesVi = [
+            `Gửi lời chào mật ngọt từ tổ ong Yaoguang bay tới tận ${placeLabel}! Ở bất cứ đâu trên bản đồ thế giới, Tiểu Ong vẫn luôn đồng hành học tiếng Trung cùng bạn.`,
+            `Tín hiệu từ ${placeLabel} đã sẵn sàng! Hôm nay mình cùng mở khóa thêm kiến thức mới và giữ vững chuỗi ngày học thật đẹp nhé.`
+          ];
+          locBodiesZh = [
+            `耀光蜂巢向 ${placeLabel} 发送今日份问候！无论你在世界哪个角落，小蜂都陪你一起学中文。`,
+            `来自 ${placeLabel} 的学习打卡已就绪！今天继续稳扎稳打，保持超棒的连学节奏吧。`
+          ];
+        } else {
+          locBodiesVi = [
+            `Tổ ong Yaoguang đã sáng đèn đón bạn rồi nè! Không cần học quá áp lực — chỉ cần đều đặn mỗi ngày một chút như ong chăm gom mật là đủ tạo nên khác biệt lớn.`,
+            `Mỗi lần bạn đăng nhập là thêm một bước tiến gần hơn tới mục tiêu Hán ngữ! Hôm nay mình ôn vài từ mới rồi ghé Tường học tập chia sẻ tiến trình nha.`
+          ];
+          locBodiesZh = [
+            `耀光蜂巢已为你点亮温暖灯光！不必给自己太大压力，像勤劳的小蜜蜂一样每天积累一点点，就能收获惊喜蜕变。`,
+            `每一次登录，都是向中文目标迈进的扎实一步！今天先巩固几个词汇，再去动态墙记录一下吧。`
+          ];
+        }
+
+        const subtips = {
+          dawn: {
+            vi: "💡 Mẹo sáng sớm: Đầu óc lúc bình minh cực kỳ tỉnh táo, rất hợp học từ vựng mới & nghe chép!",
+            zh: "💡 晨间小贴士：清晨大脑最清醒，非常适合背诵新词和听力练习！"
+          },
+          morning: {
+            vi: "💡 Mẹo buổi sáng: Hoàn thành 3 từ mới hoặc 15 XP là đủ giữ vững chuỗi ngày học hôm nay rồi.",
+            zh: "💡 上午小贴士：掌握 3 个新词或获得 15 XP，就能轻松守住今日连学记录。"
+          },
+          noon: {
+            vi: "💡 Mẹo giờ trưa: Thử 1 ván Đố đèn lồng hoặc Lật thẻ 3D trong 3 phút để thư giãn cực vui.",
+            zh: "💡 午间小贴士：花 3 分钟玩一局3D词卡或猜灯笼，轻松提神又记词。"
+          },
+          afternoon: {
+            vi: "💡 Mẹo buổi chiều: Luyện phản xạ hội thoại AI hoặc làm 1 bài nghe ngắn sẽ xua tan cơn buồn ngủ ngay!",
+            zh: "💡 午后小贴士：和 AI 聊几句中文或做一组短听力，立刻赶走午后倦意！"
+          },
+          evening: {
+            vi: "💡 Mẹo buổi tối: Trước khi kết thúc ngày, lướt qua Sổ tay từ hay sai sẽ giúp não ghi nhớ sâu khi ngủ.",
+            zh: "💡 晚间小贴士：睡前回顾一遍易错词本，睡眠会帮你把记忆锁得更牢哦！"
+          },
+          late_night: {
+            vi: "💡 Nhắn nhỏ từ Tiểu Ong: Chăm chỉ là rất tốt nhưng nhớ đi ngủ sớm để mai có sức học tiếp nha!",
+            zh: "💡 小蜂温馨提醒：努力很棒，但别熬太晚，好好睡一觉明天效率更高哦！"
+          }
+        };
+
+        const bannerGrad = {
+          dawn: "from-amber-500 via-orange-400 to-emerald-600",
+          morning: "from-[#059669] via-emerald-600 to-amber-500",
+          noon: "from-emerald-600 via-teal-500 to-amber-400",
+          afternoon: "from-amber-600 via-orange-500 to-emerald-600",
+          evening: "from-emerald-800 via-teal-700 to-amber-600",
+          late_night: "from-slate-800 via-indigo-900 to-emerald-800"
+        }[mood];
+
+        const hPool = zh ? headlinesByMood[mood].zh : headlinesByMood[mood].vi;
+        const bPool = zh ? locBodiesZh : locBodiesVi;
+        const daySeed = Number(getTodayDateStr().replace(/-/g, "")) || 1;
+        const hIdx = (daySeed + variantOffset) % hPool.length;
+        const bIdx = (daySeed + variantOffset) % bPool.length;
+        const qIdx = (daySeed + variantOffset) % DAILY_QUOTES.length;
+        beeState.quoteIdx = qIdx;
+
+        return {
+          mood,
+          bannerGrad,
+          locationBadge: `📍 ${placeLabel} • ${timeInfo.timeStr}`,
+          headline: hPool[hIdx],
+          body: bPool[bIdx],
+          subtip: zh ? subtips[mood].zh : subtips[mood].vi,
+          quote: DAILY_QUOTES[qIdx]
+        };
+      }
+
+      function renderDailyBeeModal() {
+        const zh = isBeeZh();
+        const timeInfo = getLocalTimeInfo(beeState.geo);
+        const data = buildDailyGreetingPayload(beeState.geo, timeInfo, beeState.variantOffset);
+
+        const banner = document.getElementById("bee-welcome-banner");
+        if (banner) {
+          banner.className = `relative px-5 pt-4 pb-12 bg-gradient-to-br ${data.bannerGrad} text-white overflow-hidden`;
+        }
+        const locPill = document.getElementById("bee-location-pill");
+        if (locPill) {
+          locPill.setAttribute("data-keep-vi", "true");
+          locPill.textContent = data.locationBadge;
+        }
+
+        const svgWrap = document.getElementById("bee-mascot-svg-wrap");
+        if (svgWrap) svgWrap.innerHTML = buildCuteBeeSvg(data.mood);
+
+        const chip = document.getElementById("bee-mood-chip");
+        if (chip) chip.textContent = zh ? "🐝 小蜂" : "🐝 Tiểu Ong";
+
+        const hl = document.getElementById("bee-greeting-headline");
+        if (hl) {
+          hl.setAttribute("data-keep-vi", "true");
+          hl.textContent = data.headline;
+        }
+        const body = document.getElementById("bee-greeting-body");
+        if (body) {
+          body.setAttribute("data-keep-vi", "true");
+          body.textContent = data.body;
+        }
+        const subtip = document.getElementById("bee-greeting-subtip");
+        if (subtip) {
+          subtip.setAttribute("data-keep-vi", "true");
+          subtip.textContent = data.subtip;
+        }
+
+        const qLbl = document.getElementById("bee-quote-label");
+        if (qLbl) qLbl.textContent = zh ? "🍯 今日汉语金句" : "🍯 Mật ngọt Hán ngữ hôm nay";
+        const qHz = document.getElementById("bee-quote-hanzi");
+        if (qHz) qHz.textContent = data.quote.hz;
+        const qPy = document.getElementById("bee-quote-pinyin");
+        if (qPy) qPy.textContent = data.quote.py;
+        const qMean = document.getElementById("bee-quote-meaning");
+        if (qMean) {
+          qMean.setAttribute("data-keep-vi", "true");
+          qMean.textContent = zh ? data.quote.zh : data.quote.vi;
+        }
+
+        const statsStrip = document.getElementById("bee-user-stats-strip");
+        if (statsStrip) {
+          const streak = (typeof userProgress !== "undefined" && userProgress.streak && userProgress.streak.current) || 0;
+          const mastered = (typeof userProgress !== "undefined" && Array.isArray(userProgress.masteredIds)) ? userProgress.masteredIds.length : 0;
+          const lvl = (currentAuthUser && (currentAuthUser.currentLevel || currentAuthUser.level)) || "HSK 1";
+          statsStrip.innerHTML = `
+            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-950 border border-amber-300" data-keep-vi="true">🔥 ${zh ? `连学 ${streak} 天` : `Chuỗi ${streak} ngày`}</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200" data-keep-vi="true">🎯 ${escapeHtml(lvl)}</span>
+            <span class="px-2.5 py-1 rounded-full bg-paperWarm text-stone-700 border border-bambooLine" data-keep-vi="true">📜 ${zh ? `已掌握 ${mastered} 词` : `${mastered} từ đã thuộc`}</span>
+          `;
+        }
+
+        const shufBtn = document.getElementById("bee-shuffle-btn");
+        if (shufBtn) {
+          shufBtn.setAttribute("data-keep-vi", "true");
+          shufBtn.textContent = zh ? "🎲 换一句问候" : "🎲 Đổi câu chào";
+        }
+        const startBtn = document.getElementById("bee-start-btn");
+        if (startBtn) {
+          startBtn.setAttribute("data-keep-vi", "true");
+          startBtn.textContent = zh ? "🍯 开启今日采蜜学习！" : "🍯 Bắt đầu học hôm nay!";
+        }
+      }
+
+      window.openDailyBeeWelcome = async function (force = false) {
+        if (!currentAuthUser || !currentAuthUser.email) return;
+        const modal = document.getElementById("daily-bee-welcome-modal");
+        if (!modal) return;
+        if (beeState.opening) return;
+
+        const me = String(currentAuthUser.email).trim().toLowerCase();
+        const today = getTodayDateStr();
+        const seenKey = "yaoguang_daily_bee_greet_v1_" + me;
+        if (!force) {
+          try {
+            if (localStorage.getItem(seenKey) === today) return;
+          } catch (e) {}
+        }
+
+        beeState.opening = true;
+        try {
+          if (!beeState.geo) {
+            beeState.geo = await detectIpGeo();
+          }
+        } catch (e) {}
+        beeState.opening = false;
+
+        if (!currentAuthUser || !currentAuthUser.email) return;
+        try { localStorage.setItem(seenKey, today); } catch (e) {}
+
+        renderDailyBeeModal();
+        modal.classList.remove("hidden");
+      };
+
+      window.maybeShowDailyBeeWelcome = function () {
+        if (!currentAuthUser || !currentAuthUser.email) return;
+        setTimeout(() => {
+          openDailyBeeWelcome(false);
+        }, 420);
+      };
+
+      window.closeDailyBeeWelcome = function () {
+        const modal = document.getElementById("daily-bee-welcome-modal");
+        if (modal) modal.classList.add("hidden");
+      };
+
+      window.pokeDailyBeeMascot = function () {
+        beeState.variantOffset += 1;
+        renderDailyBeeModal();
+        const wrap = document.getElementById("bee-mascot-svg-wrap");
+        if (wrap) {
+          wrap.classList.remove("yg-bee-wiggle");
+          void wrap.offsetWidth;
+          wrap.classList.add("yg-bee-wiggle");
+          setTimeout(() => wrap.classList.remove("yg-bee-wiggle"), 480);
+        }
+      };
+
+      window.speakDailyBeeQuote = function () {
+        const q = DAILY_QUOTES[beeState.quoteIdx];
+        if (q && typeof speakChinese === "function") {
+          speakChinese(q.hz);
+        }
+      };
+
+      // Đóng khi bấm nền tối ngoài modal hoặc nhấn Esc
+      document.addEventListener("click", (e) => {
+        const modal = document.getElementById("daily-bee-welcome-modal");
+        if (modal && !modal.classList.contains("hidden") && e.target === modal) {
+          closeDailyBeeWelcome();
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeDailyBeeWelcome();
+      });
+
+      // Đồng bộ chuyển ngôn ngữ VI ⇄ ZH tức thì nếu popup đang mở
+      const prevToggleForBee = window.toggleSiteLanguageZh;
+      if (typeof prevToggleForBee === "function") {
+        window.toggleSiteLanguageZh = function () {
+          const r = prevToggleForBee.apply(this, arguments);
+          const modal = document.getElementById("daily-bee-welcome-modal");
+          if (modal && !modal.classList.contains("hidden")) {
+            renderDailyBeeModal();
+          }
+          return r;
+        };
+      }
+
+      // Tự kích hoạt lời chào ngày mới cả khi phiên đăng nhập được khôi phục sẵn lúc mở web
+      document.addEventListener("DOMContentLoaded", () => {
+        setTimeout(() => {
+          if (typeof currentAuthUser !== "undefined" && currentAuthUser && currentAuthUser.email) {
+            maybeShowDailyBeeWelcome();
+          }
+        }, 550);
       });
     })();
   </script>
