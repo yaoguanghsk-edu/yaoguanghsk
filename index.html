@@ -2095,7 +2095,7 @@
           </div>
           <h2 class="text-lg sm:text-2xl font-black text-white">🌱 Cộng Đồng &amp; Tường Học Tập YaoguangHSK</h2>
           <p class="text-xs text-emerald-50 leading-relaxed">
-            Ghi lại tiến trình học mỗi ngày, chia sẻ kinh nghiệm học tiếng Trung và theo dõi hành trình của các bạn cùng trình độ. Không nhắn tin riêng — chỉ tập trung học tập và cổ vũ lẫn nhau.
+            Ghi lại tiến trình học mỗi ngày, chia sẻ kinh nghiệm học tiếng Trung và theo dõi hành trình của các bạn học viên khác. Không nhắn tin riêng — chỉ tập trung học tập và cổ vũ lẫn nhau.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -2117,7 +2117,7 @@
 
           <div class="scroll-card rounded-3xl p-5 border-2 border-amber-200 space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="font-extrabold text-sm text-inkCharcoal">🎯 Gợi ý theo dõi cùng trình độ</h3>
+              <h3 class="font-extrabold text-sm text-inkCharcoal">🎯 Gợi ý theo dõi</h3>
             </div>
             <div id="community-recommended-list" class="space-y-2.5 text-xs">
               <!-- Populated by JS -->
@@ -18101,10 +18101,10 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         "🚀 Đăng lên Tường": "🚀 发布到动态墙",
         "✏️ Đổi trình độ": "✏️ 更新水平",
         "✏️ Cập nhật": "✏️ 更新",
-        "Ghi lại tiến trình học mỗi ngày, chia sẻ kinh nghiệm học tiếng Trung và theo dõi hành trình của các bạn cùng trình độ. Không nhắn tin riêng — chỉ tập trung học tập và cổ vũ lẫn nhau.": "记录每日学习进度，分享汉语学习心得，关注同级别学友的成长动态。不设私信，专注学习与互相鼓励。",
+        "Ghi lại tiến trình học mỗi ngày, chia sẻ kinh nghiệm học tiếng Trung và theo dõi hành trình của các bạn học viên khác. Không nhắn tin riêng — chỉ tập trung học tập và cổ vũ lẫn nhau.": "记录每日学习进度，分享汉语学习心得，关注其他学友的成长动态。不设私信，专注学习与互相鼓励。",
         "🔄 Làm mới bảng tin": "🔄 刷新动态",
         "← Cổng chọn chương trình": "← 返回课程中心",
-        "🎯 Gợi ý theo dõi cùng trình độ": "🎯 同级别学友推荐关注",
+        "🎯 Gợi ý theo dõi": "🎯 推荐关注",
         "Chỉ theo dõi tiến độ": "仅关注学习进度",
         "✍️ Chia sẻ tiến trình học tập của bạn": "✍️ 分享你的学习进度",
         "🤖 AI chỉ duyệt nội dung học tiếng Trung": "🤖 AI仅审核汉语学习相关内容",
@@ -18174,12 +18174,11 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         "✓ Đang theo dõi hành trình học": "✓ 已关注学习动态",
         "+ Theo dõi hành trình học": "+ 关注学习动态",
         "Chế độ học tập thuần túy: chỉ theo dõi tiến trình, không nhắn tin riêng.": "纯净学习模式：仅关注学习进度，不设私信聊天。",
-        "Khi có thêm học viên đăng ký & chia sẻ tiến trình, hệ thống sẽ tự động gợi ý các bạn cùng trình độ tại đây.": "待更多学员注册并分享进度后，系统将在此自动推荐同级别学友。",
-        "• Cùng trình độ": "• 同级别",
+        "Khi có thêm học viên đăng ký & chia sẻ tiến trình, hệ thống sẽ tự động gợi ý các bạn học viên tại đây.": "待更多学员注册并分享进度后，系统将在此自动推荐学友。",
         "+ Theo dõi": "+ 关注",
         "✓ Đang theo dõi": "✓ 已关注",
         "Chưa có bài chia sẻ nào trong mục này": "该栏目暂无动态分享",
-        "Hãy bấm '+ Theo dõi' các bạn cùng trình độ ở cột bên trái để theo dõi tiến trình học của nhau nhé!": "点击左侧栏同级别学友旁的“+ 关注”，一起追踪彼此的学习进度吧！",
+        "Hãy bấm '+ Theo dõi' các bạn học viên ở cột bên trái để theo dõi tiến trình học của nhau nhé!": "点击左侧栏学友旁的“+ 关注”，一起追踪彼此的学习进度吧！",
         "Hãy là người đầu tiên chia sẻ nhật ký học tiếng Trung hôm nay lên tường nhà!": "快来发布今天的第一条汉语学习日记吧！",
         "⏳ Chờ thầy duyệt": "⏳ 待老师审核",
         "🚫 Đã từ chối": "🚫 已拒绝",
@@ -21949,22 +21948,16 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
 
         const others = commState.profiles
           .filter(p => p.email && p.email !== me)
-          .sort((a, b) => {
-            const aSame = a.level === myLevel ? 1 : 0;
-            const bSame = b.level === myLevel ? 1 : 0;
-            if (bSame !== aSame) return bSame - aSame;
-            return (b.streak || 0) - (a.streak || 0) || (b.xp || 0) - (a.xp || 0);
-          })
+          .sort((a, b) => (b.streak || 0) - (a.streak || 0) || (b.xp || 0) - (a.xp || 0))
           .slice(0, 6);
 
         if (others.length === 0) {
-          listEl.innerHTML = `<div class="text-stone-500 italic text-xs">Khi có thêm học viên đăng ký &amp; chia sẻ tiến trình, hệ thống sẽ tự động gợi ý các bạn cùng trình độ tại đây.</div>`;
+          listEl.innerHTML = `<div class="text-stone-500 italic text-xs">Khi có thêm học viên đăng ký &amp; chia sẻ tiến trình, hệ thống sẽ tự động gợi ý các bạn học viên tại đây.</div>`;
           return;
         }
 
         listEl.innerHTML = others.map(u => {
           const isF = commState.followingSet.has(u.email);
-          const sameTag = u.level === myLevel ? `<span class="text-[10px] text-emerald-700 font-extrabold">• Cùng trình độ</span>` : "";
           return `
             <div class="p-2.5 rounded-2xl bg-paperWarm/80 border border-bambooLine flex items-center justify-between gap-2">
               <button type="button" onclick="openLearnerWall('${escapeHtml(u.email)}')" class="flex items-center gap-2.5 min-w-0 text-left cursor-pointer group">
@@ -21973,7 +21966,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                 </div>
                 <div class="min-w-0">
                   <div class="font-extrabold text-xs text-inkCharcoal group-hover:text-lanternRed truncate" data-keep-vi="true">${escapeHtml(u.fullName)}</div>
-                  <div class="text-[10px] font-bold text-stone-600 truncate">${escapeHtml(u.level || "HSK 1")} • 🔥 ${u.streak || 0} ngày ${sameTag}</div>
+                  <div class="text-[10px] font-bold text-stone-600 truncate">${escapeHtml(u.level || "HSK 1")} • 🔥 ${u.streak || 0} ngày</div>
                 </div>
               </button>
               <button type="button" onclick="toggleFollowLearner('${escapeHtml(u.email)}')"
@@ -22076,7 +22069,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
               <div class="font-extrabold text-sm text-inkCharcoal">Chưa có bài chia sẻ nào trong mục này</div>
               <p class="text-xs text-stone-600">
                 ${commState.activeTab === "following"
-                  ? "Hãy bấm '+ Theo dõi' các bạn cùng trình độ ở cột bên trái để theo dõi tiến trình học của nhau nhé!"
+                  ? "Hãy bấm '+ Theo dõi' các bạn học viên ở cột bên trái để theo dõi tiến trình học của nhau nhé!"
                   : "Hãy là người đầu tiên chia sẻ nhật ký học tiếng Trung hôm nay lên tường nhà!"}
               </p>
             </div>
