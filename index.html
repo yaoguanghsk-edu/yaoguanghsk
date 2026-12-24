@@ -18194,6 +18194,20 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         "✅ Duyệt": "✅ 通过",
         "❌ Từ chối": "❌ 拒绝",
         "🤖 Đã kiểm duyệt nội dung học tập": "🤖 已完成学习内容审核",
+        "📌 Đã ghim": "📌 已置顶",
+        "Ghim lên đầu bảng tin": "置顶到动态顶部",
+        "Bỏ ghim bài viết": "取消置顶",
+        "💬 Nhận xét": "💬 老师点评",
+        "👑 Nhận xét từ Giáo viên": "👑 教师点评",
+        "Viết nhận xét, góp ý hoặc chữa câu tiếng Trung cho học viên...": "写下给学员的点评、建议或中文纠错……",
+        "Gửi nhận xét": "发送点评",
+        "Xóa nhận xét": "删除点评",
+        "📌 Đã ghim bài viết lên đầu bảng tin!": "📌 已将动态置顶到顶部！",
+        "Đã bỏ ghim bài viết.": "已取消置顶。",
+        "💬 Đã đăng nhận xét của Giáo viên!": "💬 已发布教师点评！",
+        "Đã xóa nhận xét.": "已删除点评。",
+        "⚠️ Hãy nhập nội dung nhận xét trước khi gửi nhé!": "⚠️ 请先输入点评内容再发送哦！",
+        "⚠️ Chưa lưu được lên máy chủ. Hãy cập nhật CommunityAddon.gs và Deploy phiên bản mới nhé!": "⚠️ 尚未保存到服务器，请更新 CommunityAddon.gs 并重新部署新版本！",
         "🛡️ Cộng đồng: Không có bài viết nào đang chờ duyệt.": "🛡️ 社区：暂无待审核动态。",
         "🟢 Đồng bộ Server & AI Gemini": "🟢 已同步服务器与 Gemini AI",
         "🟡 Chế độ thử nghiệm cục bộ (Cập nhật Apps Script để đồng bộ chung)": "🟡 本地预览模式（更新 Apps Script 后即可全员同步）",
@@ -21598,6 +21612,96 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             writeLocalPosts(posts);
           }
           return { ok: true };
+        },
+
+        async addTeacherComment(postId, content) {
+          if (!isCurrentUserAdmin()) return { ok: false, error: "Chỉ Giáo viên mới có quyền bình luận." };
+          const me = String((currentAuthUser && currentAuthUser.email) || "").trim().toLowerCase();
+          const fullName = (currentAuthUser && currentAuthUser.fullName) || "Giáo viên";
+          const wasServerMode = commState.mode === "server";
+          try {
+            const res = await postToAppsScript({
+              action: "community_add_comment",
+              postId,
+              email: me,
+              fullName,
+              content
+            });
+            if (res && res.ok) return res;
+            if (wasServerMode) return { ok: false, error: (res && res.error) || "SERVER_ERROR" };
+          } catch (err) {
+            if (wasServerMode) return { ok: false, error: err && err.message ? err.message : "SERVER_ERROR" };
+          }
+
+          const newComment = {
+            id: "cmt_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+            authorEmail: me,
+            authorName: fullName,
+            content,
+            createdAt: new Date().toISOString()
+          };
+          const posts = readLocalPosts();
+          const target = posts.find(p => p.id === postId);
+          if (target) {
+            if (!Array.isArray(target.comments)) target.comments = [];
+            target.comments.push(newComment);
+            writeLocalPosts(posts);
+            return { ok: true, comment: newComment, comments: target.comments };
+          }
+          return { ok: false };
+        },
+
+        async deleteTeacherComment(postId, commentId) {
+          if (!isCurrentUserAdmin()) return { ok: false };
+          const me = String((currentAuthUser && currentAuthUser.email) || "").trim().toLowerCase();
+          const wasServerMode = commState.mode === "server";
+          try {
+            const res = await postToAppsScript({
+              action: "community_delete_comment",
+              postId,
+              commentId,
+              email: me
+            });
+            if (res && res.ok) return res;
+            if (wasServerMode) return { ok: false, error: (res && res.error) || "SERVER_ERROR" };
+          } catch (err) {
+            if (wasServerMode) return { ok: false, error: err && err.message ? err.message : "SERVER_ERROR" };
+          }
+
+          const posts = readLocalPosts();
+          const target = posts.find(p => p.id === postId);
+          if (target && Array.isArray(target.comments)) {
+            target.comments = target.comments.filter(c => String(c.id) !== String(commentId));
+            writeLocalPosts(posts);
+            return { ok: true, comments: target.comments };
+          }
+          return { ok: true };
+        },
+
+        async togglePinPost(postId) {
+          if (!isCurrentUserAdmin()) return { ok: false };
+          const me = String((currentAuthUser && currentAuthUser.email) || "").trim().toLowerCase();
+          const wasServerMode = commState.mode === "server";
+          try {
+            const res = await postToAppsScript({
+              action: "community_toggle_pin",
+              postId,
+              email: me
+            });
+            if (res && res.ok) return res;
+            if (wasServerMode) return { ok: false, error: (res && res.error) || "SERVER_ERROR" };
+          } catch (err) {
+            if (wasServerMode) return { ok: false, error: err && err.message ? err.message : "SERVER_ERROR" };
+          }
+
+          const posts = readLocalPosts();
+          const target = posts.find(p => p.id === postId);
+          if (target) {
+            target.pinned = !target.pinned;
+            writeLocalPosts(posts);
+            return { ok: true, pinned: target.pinned };
+          }
+          return { ok: false };
         }
       };
 
@@ -22062,6 +22166,11 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         if (topicFilter !== "ALL") visible = visible.filter(p => p.topic === topicFilter);
         if (levelFilter !== "ALL") visible = visible.filter(p => p.authorLevel === levelFilter);
 
+        // Bài được Giáo viên ghim luôn ưu tiên hiển thị đầu bảng tin
+        if (commState.activeTab === "all" || commState.activeTab === "following") {
+          visible = [...visible].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+        }
+
         if (visible.length === 0) {
           listEl.innerHTML = `
             <div class="scroll-card rounded-3xl p-8 text-center space-y-2 border border-bambooLine">
@@ -22083,14 +22192,25 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           const canDelete = isOwner || isAdmin;
           const isFollowing = commState.followingSet.has(pAuthor);
           const reactions = post.reactions || { fire: [], clap: [], idea: [] };
+          const comments = Array.isArray(post.comments) ? post.comments : [];
+          const isPinned = Boolean(post.pinned);
           const statusBadge = post.status === "PENDING"
             ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-extrabold">⏳ Chờ thầy duyệt</span>`
             : post.status === "REJECTED"
               ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-300 text-[10px] font-extrabold">🚫 Đã từ chối</span>`
               : "";
+          const pinBadge = isPinned
+            ? `<span class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 border border-amber-400 text-[10px] font-extrabold">📌 Đã ghim</span>`
+            : "";
 
           return `
-            <article class="scroll-card rounded-3xl p-4 sm:p-5 border-2 ${post.status === 'PENDING' ? 'border-amber-400 bg-amber-50/40' : 'border-bambooLine'} space-y-3">
+            <article class="scroll-card rounded-3xl p-4 sm:p-5 border-2 ${
+              post.status === 'PENDING'
+                ? 'border-amber-400 bg-amber-50/40'
+                : isPinned
+                  ? 'border-amber-400 ring-2 ring-amber-200/70'
+                  : 'border-bambooLine'
+            } space-y-3">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
                   <button type="button" onclick="openLearnerWall('${escapeHtml(pAuthor)}')" class="w-10 h-10 rounded-xl bg-[#059669] text-white font-black text-xs flex items-center justify-center shrink-0 cursor-pointer hover:opacity-90">
@@ -22103,6 +22223,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                       </button>
                       ${post.authorRole === "ADMIN" ? `<span class="px-1.5 py-0.5 rounded bg-amber-200 text-amber-950 text-[10px] font-extrabold">👑 Giáo viên</span>` : ""}
                       <span class="px-2 py-0.5 rounded-full bg-paperWarm border border-bambooLine text-[10px] font-extrabold text-lanternDark">${escapeHtml(post.authorLevel || "HSK 1")}</span>
+                      ${pinBadge}
                       ${statusBadge}
                     </div>
                     <div class="text-[11px] text-stone-500 font-semibold">
@@ -22117,6 +22238,16 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                         isFollowing ? 'bg-emerald-50 text-emerald-800 border border-emerald-300' : 'bg-paperWarm hover:bg-amber-100 text-lanternDark border border-bambooLine'
                       }">
                       ${isFollowing ? '✓ Đang theo dõi' : '+ Theo dõi'}
+                    </button>
+                  ` : ""}
+                  ${isAdmin ? `
+                    <button type="button" onclick="togglePinCommunityPost('${escapeHtml(post.id)}')"
+                      class="w-7 h-7 rounded-lg border text-xs flex items-center justify-center cursor-pointer transition ${
+                        isPinned
+                          ? 'bg-amber-200 border-amber-400 text-amber-950'
+                          : 'bg-white hover:bg-amber-50 border-bambooLine text-stone-500 hover:text-amber-700'
+                      }" title="${isPinned ? 'Bỏ ghim bài viết' : 'Ghim lên đầu bảng tin'}">
+                      <i class="fa-solid fa-thumbtack"></i>
                     </button>
                   ` : ""}
                   ${canDelete ? `
@@ -22164,9 +22295,56 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                       </button>
                     `;
                   }).join("")}
+                  ${isAdmin ? `
+                    <button type="button" onclick="toggleAdminCommentBox('${escapeHtml(post.id)}')"
+                      class="px-2.5 py-1 rounded-xl text-xs font-extrabold border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 transition cursor-pointer inline-flex items-center gap-1">
+                      <span>💬 Nhận xét</span>
+                      ${comments.length > 0 ? `<span class="text-[11px] font-black text-emerald-700">${comments.length}</span>` : ""}
+                    </button>
+                  ` : ""}
                 </div>
                 ${isAdmin ? `<span class="text-[10px] font-semibold text-stone-400">🤖 Đã kiểm duyệt nội dung học tập</span>` : ""}
               </div>
+
+              ${comments.length > 0 ? `
+                <div class="p-3 rounded-2xl bg-gradient-to-br from-amber-50/90 to-emerald-50/60 border border-amber-300/80 space-y-2">
+                  <div class="text-[11px] font-extrabold text-amber-950">👑 Nhận xét từ Giáo viên</div>
+                  <div class="space-y-2">
+                    ${comments.map(c => `
+                      <div class="p-2.5 rounded-xl bg-white/90 border border-amber-200/80 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                          <div class="flex items-center gap-1.5 flex-wrap text-[11px]">
+                            <span class="font-extrabold text-emerald-900" data-keep-vi="true">${escapeHtml(c.authorName || "Đặng Việt Toàn")}</span>
+                            <span class="px-1.5 py-0.5 rounded bg-amber-200 text-amber-950 text-[9px] font-extrabold">👑 Giáo viên</span>
+                            <span class="text-[10px] text-stone-400 font-semibold">${escapeHtml(formatRelativeTimeVi(c.createdAt))}</span>
+                          </div>
+                          ${isAdmin ? `
+                            <button type="button" onclick="deleteAdminComment('${escapeHtml(post.id)}', '${escapeHtml(c.id)}')"
+                              class="text-[10px] text-stone-400 hover:text-rose-600 cursor-pointer px-1" title="Xóa nhận xét">
+                              <i class="fa-solid fa-xmark"></i>
+                            </button>
+                          ` : ""}
+                        </div>
+                        <div class="text-xs text-inkCharcoal leading-relaxed whitespace-pre-line" data-keep-vi="true">${escapeHtml(c.content || "")}</div>
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+              ` : ""}
+
+              ${isAdmin ? `
+                <div id="admin-cmt-box-${escapeHtml(post.id)}" class="hidden p-2.5 rounded-2xl bg-paperWarm border border-emerald-300 space-y-2">
+                  <textarea id="admin-cmt-input-${escapeHtml(post.id)}" rows="2" maxlength="500"
+                    placeholder="Viết nhận xét, góp ý hoặc chữa câu tiếng Trung cho học viên..."
+                    class="w-full px-3 py-2 rounded-xl bg-white border border-bambooLine focus:border-lanternRed text-xs text-inkCharcoal focus:outline-none"></textarea>
+                  <div class="flex justify-end">
+                    <button type="button" onclick="submitAdminComment('${escapeHtml(post.id)}')"
+                      class="px-3.5 py-1.5 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs shadow cursor-pointer">
+                      Gửi nhận xét
+                    </button>
+                  </div>
+                </div>
+              ` : ""}
             </article>
           `;
         }).join("");
@@ -22230,6 +22408,72 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         renderCommunityFeedList();
         renderAdminCommunityPendingPanel();
         showToast(decision === "APPROVED" ? "✅ Đã duyệt bài đăng lên Cộng đồng!" : "Đã từ chối bài viết.", decision === "APPROVED" ? "lantern" : "dark");
+      };
+
+      window.toggleAdminCommentBox = function (postId) {
+        if (!isCurrentUserAdmin()) return;
+        const box = document.getElementById("admin-cmt-box-" + postId);
+        if (!box) return;
+        box.classList.toggle("hidden");
+        if (!box.classList.contains("hidden")) {
+          const inp = document.getElementById("admin-cmt-input-" + postId);
+          if (inp) inp.focus();
+        }
+      };
+
+      window.submitAdminComment = async function (postId) {
+        if (!isCurrentUserAdmin()) return;
+        const inp = document.getElementById("admin-cmt-input-" + postId);
+        const content = (inp && inp.value || "").trim();
+        if (content.length < 2) {
+          showToast("⚠️ Hãy nhập nội dung nhận xét trước khi gửi nhé!", "gold");
+          if (inp) inp.focus();
+          return;
+        }
+        const res = await CommunityAPI.addTeacherComment(postId, content);
+        if (!res || !res.ok) {
+          showToast("⚠️ Chưa lưu được lên máy chủ. Hãy cập nhật CommunityAddon.gs và Deploy phiên bản mới nhé!", "gold");
+          return;
+        }
+        const p = commState.posts.find(x => x.id === postId);
+        if (p) {
+          p.comments = Array.isArray(res.comments)
+            ? res.comments
+            : [...(Array.isArray(p.comments) ? p.comments : []), res.comment].filter(Boolean);
+        }
+        renderCommunityFeedList();
+        showToast("💬 Đã đăng nhận xét của Giáo viên!", "lantern");
+      };
+
+      window.deleteAdminComment = async function (postId, commentId) {
+        if (!isCurrentUserAdmin()) return;
+        let isZh = false;
+        try { isZh = localStorage.getItem("yaoguang_site_lang_v1") === "zh"; } catch (e) {}
+        if (!confirm(isZh ? "确定要删除这条教师点评吗？" : "Bạn có chắc muốn xóa nhận xét này?")) return;
+        const res = await CommunityAPI.deleteTeacherComment(postId, commentId);
+        if (!res || !res.ok) {
+          showToast("⚠️ Chưa lưu được lên máy chủ. Hãy cập nhật CommunityAddon.gs và Deploy phiên bản mới nhé!", "gold");
+          return;
+        }
+        const p = commState.posts.find(x => x.id === postId);
+        if (p && Array.isArray(p.comments)) {
+          p.comments = p.comments.filter(c => String(c.id) !== String(commentId));
+        }
+        renderCommunityFeedList();
+        showToast("Đã xóa nhận xét.", "dark");
+      };
+
+      window.togglePinCommunityPost = async function (postId) {
+        if (!isCurrentUserAdmin()) return;
+        const res = await CommunityAPI.togglePinPost(postId);
+        if (!res || !res.ok) {
+          showToast("⚠️ Chưa lưu được lên máy chủ. Hãy cập nhật CommunityAddon.gs và Deploy phiên bản mới nhé!", "gold");
+          return;
+        }
+        const p = commState.posts.find(x => x.id === postId);
+        if (p) p.pinned = Boolean(res.pinned);
+        renderCommunityFeedList();
+        showToast(res.pinned ? "📌 Đã ghim bài viết lên đầu bảng tin!" : "Đã bỏ ghim bài viết.", res.pinned ? "lantern" : "dark");
       };
 
       window.renderAdminCommunityPendingPanel = function () {
