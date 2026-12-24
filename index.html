@@ -1337,122 +1337,119 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
 
     <!-- ==================== CỔNG CHỌN CHƯƠNG TRÌNH HỌC (HỌC HSK vs TIẾNG TRUNG CHUYÊN NGÀNH) ==================== -->
-    <section id="view-track-hub" class="space-y-5">
-      <div class="bg-[#059669] text-paper p-6 rounded-3xl border-2 border-amber-200 shadow-md">
-        <span class="inline-block px-3 py-0.5 rounded-full bg-amber-400/25 border border-amber-300 text-amber-200 text-[11px] font-extrabold mb-1.5">
+    <section id="view-track-hub" class="space-y-3.5">
+      <div class="bg-[#059669] text-paper px-4 py-2.5 rounded-2xl border-2 border-amber-200 shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm sm:text-base font-black text-white">🧭 Bạn Muốn Học Chương Trình Nào Hôm Nay?</h2>
+        <span class="hidden sm:inline-block px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/70 text-amber-200 text-[10px] font-extrabold tracking-wide">
           HỆ THỐNG ĐÀO TẠO HÁN NGỮ TOÀN DIỆN YAOGUANG
         </span>
-        <h2 class="text-xl sm:text-2xl font-black text-white">🧭 Bạn Muốn Học Chương Trình Nào Hôm Nay?</h2>
-        <p class="text-xs sm:text-sm text-emerald-50 mt-1">
-          Chọn phân khu học tập phù hợp với mục tiêu của bạn: luyện thi chứng chỉ HSK tiêu chuẩn hoặc tiếng Trung ứng dụng theo từng chuyên ngành.
-        </p>
       </div>
 
       <!-- Thẻ Chuỗi Ngày Học & Lối Tắt Tường Học Tập -->
-      <div id="hub-daily-streak-card" class="scroll-card rounded-3xl p-4 sm:p-5 border-2 border-amber-300 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div id="hub-daily-streak-card" class="scroll-card rounded-3xl px-4 py-3 border-2 border-amber-300 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <!-- Populated by JS -->
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <!-- Thẻ Phân Khu 1: Học HSK -->
-        <div class="scroll-card rounded-3xl p-6 border-2 border-amber-300 flex flex-col justify-between space-y-5">
-          <div class="space-y-3">
+        <div class="scroll-card rounded-3xl p-4 sm:p-5 border-2 border-amber-300 flex flex-col justify-between space-y-3.5">
+          <div class="space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-xl bg-lanternRed text-white text-xs font-black">PHÂN KHU 1 • TIÊU CHUẨN QUỐC TẾ</span>
-              <span class="text-2xl">🎓</span>
+              <span class="px-2.5 py-0.5 rounded-xl bg-lanternRed text-white text-[11px] font-black">PHÂN KHU 1 • TIÊU CHUẨN QUỐC TẾ</span>
+              <span class="text-xl">🎓</span>
             </div>
-            <h3 class="text-xl sm:text-2xl font-black text-inkCharcoal">Học & Khảo Thí HSK (HSK 1 – HSK 7-9)</h3>
-            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
-              Chương trình luyện thi HSK 9 bậc toàn diện từ sơ cấp đến cao cấp, kết hợp kho từ vựng chuẩn, phòng thi IBT mô phỏng thật, 10 chế độ luyện tập, 10 trò chơi Hán ngữ và chuyên mục Hán cổ.
+            <h3 class="text-lg sm:text-xl font-black text-inkCharcoal">Học & Khảo Thí HSK (HSK 1 – HSK 7-9)</h3>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              Chương trình học và luyện thi HSK 9 bậc toàn diện từ sơ cấp đến cao cấp, tích hợp nền tảng nhập môn, kho từ vựng chuẩn, phòng thi thử IBT, hệ thống luyện tập – trò chơi tương tác, Hán cổ và luyện hội thoại AI.
             </p>
-            <div class="grid grid-cols-2 gap-2 pt-1 text-xs font-bold">
+            <div class="grid grid-cols-2 gap-1.5 pt-0.5 text-xs font-bold">
               <button type="button" id="hub-hsk-foundation-btn" onclick="openFoundationSubTab('pinyin')"
-                class="p-2.5 rounded-xl bg-stone-100/90 border border-bambooLine/60 text-left text-stone-400 opacity-60 grayscale cursor-not-allowed transition" title="Đang hoàn thiện (Sắp ra mắt)">
+                class="px-2.5 py-2 rounded-xl bg-stone-100/90 border border-bambooLine/60 text-left text-stone-400 opacity-60 grayscale cursor-not-allowed transition" title="Đang hoàn thiện (Sắp ra mắt)">
                 <span id="hub-hsk-foundation-btn-label">🔒 Nhập môn Pinyin &amp; Chữ Hán (Sắp ra mắt)</span>
               </button>
-              <button onclick="selectLearningTrack('hsk', 'hsk_index')" class="p-2.5 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-lanternDark transition">
+              <button onclick="selectLearningTrack('hsk', 'hsk_index')" class="px-2.5 py-2 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-lanternDark transition">
                 📚 Từ vựng HSK 1–9
               </button>
-              <button onclick="selectLearningTrack('hsk', 'exam_index')" class="p-2.5 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-lanternDark transition">
+              <button onclick="selectLearningTrack('hsk', 'exam_index')" class="px-2.5 py-2 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-lanternDark transition">
                 📜 Phòng Thi Thử IBT
               </button>
-              <button onclick="selectLearningTrack('hsk', 'games_hub')" class="p-2.5 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-lanternDark transition">
+              <button onclick="selectLearningTrack('hsk', 'games_hub')" class="px-2.5 py-2 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-lanternDark transition">
                 🎮 Luyện Tập & Game
               </button>
-              <button onclick="selectLearningTrack('hsk', 'wenyan')" class="p-2.5 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-lanternDark transition">
+              <button onclick="selectLearningTrack('hsk', 'wenyan')" class="px-2.5 py-2 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-lanternDark transition">
                 🪶 Học Hán Cổ & Văn Ngôn
               </button>
-              <button onclick="selectLearningTrack('hsk', 'ai_chat')" class="p-2.5 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-lanternDark transition">
+              <button onclick="selectLearningTrack('hsk', 'ai_chat')" class="px-2.5 py-2 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-lanternDark transition">
                 🤖 Trò Chuyện AI (HSK 1–9)
               </button>
             </div>
           </div>
           <button onclick="selectLearningTrack('hsk', 'hsk_index')"
-            class="w-full py-3 rounded-2xl bg-lanternRed hover:bg-lanternDark text-white font-extrabold text-xs sm:text-sm shadow transition">
+            class="w-full py-2.5 rounded-2xl bg-lanternRed hover:bg-lanternDark text-white font-extrabold text-xs sm:text-sm shadow transition">
             Vào Phân Khu Học HSK 1–9 →
           </button>
         </div>
 
         <!-- Thẻ Phân Khu 2: Học Tiếng Trung Chuyên Ngành -->
-        <div class="scroll-card rounded-3xl p-6 border-2 border-amber-300 flex flex-col justify-between space-y-5">
-          <div class="space-y-3">
+        <div class="scroll-card rounded-3xl p-4 sm:p-5 border-2 border-amber-300 flex flex-col justify-between space-y-3.5">
+          <div class="space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-xl bg-amber-600 text-white text-xs font-black">PHÂN KHU 2 • ỨNG DỤNG NGHỀ NGHIỆP</span>
-              <span class="text-2xl">💼</span>
+              <span class="px-2.5 py-0.5 rounded-xl bg-amber-600 text-white text-[11px] font-black">PHÂN KHU 2 • ỨNG DỤNG NGHỀ NGHIỆP</span>
+              <span class="text-xl">💼</span>
             </div>
-            <h3 class="text-xl sm:text-2xl font-black text-inkCharcoal">Học Tiếng Trung Chuyên Ngành</h3>
-            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            <h3 class="text-lg sm:text-xl font-black text-inkCharcoal">Học Tiếng Trung Chuyên Ngành</h3>
+            <p class="text-xs text-stone-600 leading-relaxed">
               Hệ thống học thuật ngữ, hội thoại thực chiến và giáo trình chuyên sâu tự biên soạn theo từng lĩnh vực nghề nghiệp như thương mại, logistics, hàng không và nhiều chuyên ngành khác.
             </p>
-            <div class="grid grid-cols-2 gap-2 pt-1 text-xs font-bold">
-              <button onclick="selectLearningTrack('specialized', 'specialized_index', 'business')" class="p-2.5 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-amber-900 transition">
+            <div class="grid grid-cols-2 gap-1.5 pt-0.5 text-xs font-bold">
+              <button onclick="selectLearningTrack('specialized', 'specialized_index', 'business')" class="px-2.5 py-2 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-amber-900 transition">
                 💼 Tiếng Trung Thương Mại
               </button>
-              <button type="button" disabled aria-disabled="true" class="p-2.5 rounded-xl bg-stone-100/90 border border-bambooLine/60 text-left text-stone-400 opacity-60 grayscale pointer-events-none select-none cursor-not-allowed transition" title="Đang tạm khóa, sắp mở">
+              <button type="button" disabled aria-disabled="true" class="px-2.5 py-2 rounded-xl bg-stone-100/90 border border-bambooLine/60 text-left text-stone-400 opacity-60 grayscale pointer-events-none select-none cursor-not-allowed transition" title="Đang tạm khóa, sắp mở">
                 🚢 Tiếng Trung Logistics
               </button>
-              <button type="button" disabled aria-disabled="true" class="p-2.5 rounded-xl bg-stone-100/90 border border-bambooLine/60 text-left text-stone-400 opacity-60 grayscale pointer-events-none select-none cursor-not-allowed transition" title="Đang tạm khóa, sắp mở">
+              <button type="button" disabled aria-disabled="true" class="px-2.5 py-2 rounded-xl bg-stone-100/90 border border-bambooLine/60 text-left text-stone-400 opacity-60 grayscale pointer-events-none select-none cursor-not-allowed transition" title="Đang tạm khóa, sắp mở">
                 🚀 Hàng Không – Vũ Trụ
               </button>
-              <button type="button" disabled aria-disabled="true" class="p-2.5 rounded-xl bg-stone-100/90 border border-bambooLine/60 text-left text-stone-400 opacity-60 grayscale pointer-events-none select-none cursor-not-allowed transition" title="Đang tạm khóa, sắp mở">
+              <button type="button" disabled aria-disabled="true" class="px-2.5 py-2 rounded-xl bg-stone-100/90 border border-bambooLine/60 text-left text-stone-400 opacity-60 grayscale pointer-events-none select-none cursor-not-allowed transition" title="Đang tạm khóa, sắp mở">
                 ➕ Ngành Khác (Sắp mở)
               </button>
             </div>
           </div>
           <button onclick="selectLearningTrack('specialized', 'specialized_index')"
-            class="w-full py-3 rounded-2xl bg-[#F59E0B] hover:bg-amber-500 text-slate-950 font-black text-xs sm:text-sm shadow transition">
+            class="w-full py-2.5 rounded-2xl bg-[#F59E0B] hover:bg-amber-500 text-slate-950 font-black text-xs sm:text-sm shadow transition">
             Vào Phân Khu Tiếng Trung Chuyên Ngành →
           </button>
         </div>
       </div>
 
       <!-- Thẻ Cộng Đồng & Tường Học Tập -->
-      <div class="scroll-card rounded-3xl p-5 sm:p-6 border-2 border-amber-300 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="space-y-2.5 max-w-3xl">
-          <div class="flex items-center gap-2">
-            <span class="px-3 py-1 rounded-xl bg-[#059669] text-white text-xs font-black">CỘNG ĐỒNG HỌC VIÊN • TƯỜNG HỌC TẬP</span>
+      <div class="scroll-card rounded-3xl px-4 py-3.5 sm:px-5 sm:py-4 border-2 border-amber-300 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="space-y-1.5 max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-xl bg-[#059669] text-white text-[11px] font-black">CỘNG ĐỒNG HỌC VIÊN • TƯỜNG HỌC TẬP</span>
+            <h3 class="text-base sm:text-lg font-black text-inkCharcoal">🌱 Cộng Đồng &amp; Tường Học Tập YaoguangHSK</h3>
           </div>
-          <h3 class="text-lg sm:text-xl font-black text-inkCharcoal">🌱 Cộng Đồng &amp; Tường Học Tập YaoguangHSK</h3>
-          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+          <p class="text-xs text-stone-600 leading-relaxed">
             Ghi lại nhật ký học tiếng Trung mỗi ngày, chia sẻ kinh nghiệm ôn thi, nhận nhận xét trực tiếp từ giáo viên và theo dõi hành trình học tập của các học viên khác.
           </p>
-          <div class="flex flex-wrap gap-2 pt-0.5 text-xs font-bold">
+          <div class="flex flex-wrap gap-1.5 pt-0.5 text-xs font-bold">
             <button type="button" onclick="selectLearningTrack('community'); setTimeout(() => { if (typeof setCommunityFeedTab === 'function') setCommunityFeedTab('all'); }, 120);"
-              class="px-3 py-1.5 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-lanternDark transition cursor-pointer">
+              class="px-2.5 py-1 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-lanternDark transition cursor-pointer">
               🌍 Bảng tin Cộng đồng
             </button>
             <button type="button" onclick="selectLearningTrack('community'); setTimeout(() => { if (typeof setCommunityFeedTab === 'function') setCommunityFeedTab('following'); }, 120);"
-              class="px-3 py-1.5 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-lanternDark transition cursor-pointer">
+              class="px-2.5 py-1 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-lanternDark transition cursor-pointer">
               ⭐ Đang theo dõi
             </button>
             <button type="button" onclick="selectLearningTrack('community'); setTimeout(() => { if (typeof setCommunityFeedTab === 'function') setCommunityFeedTab('mine'); }, 120);"
-              class="px-3 py-1.5 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-lanternDark transition cursor-pointer">
+              class="px-2.5 py-1 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-lanternDark transition cursor-pointer">
               🏡 Tường của tôi
             </button>
           </div>
         </div>
         <button type="button" onclick="selectLearningTrack('community')"
-          class="px-5 py-3 rounded-2xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow transition cursor-pointer shrink-0">
+          class="px-5 py-2.5 rounded-2xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow transition cursor-pointer shrink-0">
           Vào Cộng Đồng &amp; Tường Học Tập →
         </button>
       </div>
@@ -5987,7 +5984,7 @@
 
     const POA_LESSON_1_DATA = {
       title: "第一课：我是新来的销售助理",
-      book: "POA商务中文口语教材 • 初级·上（样例）",
+      book: "POA商务中文口语教材 • 初级·上",
       drivePrompt: {
         prompt: "请观看以下图片。图片中出现两个人物，左边一个是阮明月，右边一个是邓国豪。请代入阮明月的角色，身临其境地跟你带教导师（dàijiāo dǎoshī）—销售部门经理，邓国豪先生打招呼。这时候的你会怎么说？"
       },
@@ -7619,7 +7616,6 @@
         <div class="scroll-card rounded-3xl p-5 sm:p-6 border-2 border-amber-300 space-y-5">
           <div class="flex flex-wrap items-start justify-between gap-3 border-b border-bambooLine pb-4">
             <div class="space-y-1">
-              <span class="px-2.5 py-0.5 rounded-full bg-lanternRed text-white text-[11px] font-extrabold">SAMPLE BÀI 1 • LƯU TRÌNH POA</span>
               <h4 class="text-lg sm:text-xl font-black text-inkCharcoal">${escapeHtml(POA_LESSON_1_DATA.title)}</h4>
               <p class="text-xs text-stone-600">${escapeHtml(POA_LESSON_1_DATA.book)}</p>
             </div>
@@ -7697,6 +7693,7 @@
         ["hsk_index", "view-hsk-index"],
         ["exam_index", "view-exam-index"],
         ["games_hub", "view-games-hub"],
+        ["soon_ai", "view-coming-soon"],
         ["track_hub", "view-track-hub"]
       ];
       for (const [name, id] of checks) {
@@ -7707,7 +7704,7 @@
     }
 
     function getStudentBreadcrumbs(tabName) {
-      // Trả về chuỗi các mốc điều hướng từ gốc (màn hình chính / Cổng chọn chương trình) tới màn hiện tại
+      // Trả về chuỗi các mốc điều hướng từ gốc (Trang chủ) xuống từng cấp hiện tại — áp dụng chung cho cả Admin và Học viên
       const homeStep = {
         view: "track_hub",
         track: "hub",
@@ -7720,7 +7717,14 @@
         level: "ALL",
         unit: "ALL",
         page: 1,
-        label: "Màn hình chính"
+        label: "Trang chủ"
+      };
+
+      const hskHubStep = {
+        ...homeStep,
+        view: "hsk_index",
+        track: "hsk",
+        label: "Phân khu HSK"
       };
 
       if (tabName === "track_hub") {
@@ -7746,24 +7750,28 @@
         };
 
         if (currentSelectedMajorId === "business") {
-          const steps = [homeStep, listStep, majorStep];
           const bView = businessNavState.view;
+          const separateMajorLayer = !isCurrentUserAdmin() && (studentFocusedSubView || bView !== "menu");
+          const steps = separateMajorLayer
+            ? [homeStep, listStep, majorStep]
+            : [homeStep, listStep];
+          const baseParent = separateMajorLayer ? majorStep : listStep;
           if (bView === "poa_levels") {
-            steps.push({ ...majorStep, bizView: "poa_levels", label: "Giáo trình POA" });
+            steps.push({ ...baseParent, bizView: "poa_levels", label: "Giáo trình POA" });
           } else if (bView === "poa_volumes") {
-            steps.push({ ...majorStep, bizView: "poa_levels", label: "Giáo trình POA" });
-            steps.push({ ...majorStep, bizView: "poa_volumes", poaLevel: businessNavState.poaLevel, label: `Cấp ${businessNavState.poaLevel}` });
+            steps.push({ ...baseParent, bizView: "poa_levels", label: "Giáo trình POA" });
+            steps.push({ ...baseParent, bizView: "poa_volumes", poaLevel: businessNavState.poaLevel, label: `Cấp ${businessNavState.poaLevel}` });
           } else if (bView === "poa_lessons") {
-            steps.push({ ...majorStep, bizView: "poa_levels", label: "Giáo trình POA" });
-            steps.push({ ...majorStep, bizView: "poa_volumes", poaLevel: businessNavState.poaLevel, label: `Cấp ${businessNavState.poaLevel}` });
-            steps.push({ ...majorStep, bizView: "poa_lessons", poaLevel: businessNavState.poaLevel, poaVolume: businessNavState.poaVolume, label: `${businessNavState.poaLevel}·${businessNavState.poaVolume}` });
+            steps.push({ ...baseParent, bizView: "poa_levels", label: "Giáo trình POA" });
+            steps.push({ ...baseParent, bizView: "poa_volumes", poaLevel: businessNavState.poaLevel, label: `Cấp ${businessNavState.poaLevel}` });
+            steps.push({ ...baseParent, bizView: "poa_lessons", poaLevel: businessNavState.poaLevel, poaVolume: businessNavState.poaVolume, label: `${businessNavState.poaLevel}·${businessNavState.poaVolume}` });
           } else if (bView === "lesson_content") {
-            steps.push({ ...majorStep, bizView: "poa_levels", label: "Giáo trình POA" });
-            steps.push({ ...majorStep, bizView: "poa_volumes", poaLevel: businessNavState.poaLevel, label: `Cấp ${businessNavState.poaLevel}` });
-            steps.push({ ...majorStep, bizView: "poa_lessons", poaLevel: businessNavState.poaLevel, poaVolume: businessNavState.poaVolume, label: `${businessNavState.poaLevel}·${businessNavState.poaVolume}` });
-            steps.push({ ...majorStep, bizView: "lesson_content", poaLevel: businessNavState.poaLevel, poaVolume: businessNavState.poaVolume, lessonNum: businessNavState.lessonNum, label: `Bài ${businessNavState.lessonNum}` });
+            steps.push({ ...baseParent, bizView: "poa_levels", label: "Giáo trình POA" });
+            steps.push({ ...baseParent, bizView: "poa_volumes", poaLevel: businessNavState.poaLevel, label: `Cấp ${businessNavState.poaLevel}` });
+            steps.push({ ...baseParent, bizView: "poa_lessons", poaLevel: businessNavState.poaLevel, poaVolume: businessNavState.poaVolume, label: `${businessNavState.poaLevel}·${businessNavState.poaVolume}` });
+            steps.push({ ...baseParent, bizView: "lesson_content", poaLevel: businessNavState.poaLevel, poaVolume: businessNavState.poaVolume, lessonNum: businessNavState.lessonNum, label: `Bài ${businessNavState.lessonNum}` });
           } else if (bView === "trade_news") {
-            steps.push({ ...majorStep, bizView: "trade_news", label: "Báo chí thương mại" });
+            steps.push({ ...baseParent, bizView: "trade_news", label: "Báo chí thương mại" });
           }
           return steps;
         }
@@ -7772,16 +7780,13 @@
       }
 
       if (tabName === "hsk_index") {
-        return [
-          homeStep,
-          { ...homeStep, view: "hsk_index", track: "hsk", label: "Phân khu HSK" }
-        ];
+        return [homeStep, hskHubStep];
       }
 
       if (tabName === "vocab") {
         return [
           homeStep,
-          { ...homeStep, view: "hsk_index", track: "hsk", label: "Phân khu HSK" },
+          hskHubStep,
           { ...homeStep, view: "vocab", track: "hsk", level: currentLevel, unit: currentUnitRange, page: currentPage, label: currentLevel && currentLevel !== "ALL" ? currentLevel : "Từ vựng" }
         ];
       }
@@ -7789,6 +7794,7 @@
       if (tabName === "exam_index") {
         return [
           homeStep,
+          hskHubStep,
           { ...homeStep, view: "exam_index", track: "hsk", label: "Mục lục thi" }
         ];
       }
@@ -7796,6 +7802,7 @@
       if (tabName === "exam") {
         return [
           homeStep,
+          hskHubStep,
           { ...homeStep, view: "exam_index", track: "hsk", label: "Mục lục thi" },
           { ...homeStep, view: "exam", track: "hsk", label: "Phòng thi thử" }
         ];
@@ -7804,6 +7811,7 @@
       if (tabName === "games_hub") {
         return [
           homeStep,
+          hskHubStep,
           { ...homeStep, view: "games_hub", track: "hsk", label: "Luyện & Game" }
         ];
       }
@@ -7811,6 +7819,7 @@
       if (tabName === "practice") {
         return [
           homeStep,
+          hskHubStep,
           { ...homeStep, view: "games_hub", track: "hsk", label: "Luyện & Game" },
           { ...homeStep, view: "practice", track: "hsk", label: "Góc luyện tập" }
         ];
@@ -7821,6 +7830,7 @@
         const inStage = gameStage && !gameStage.classList.contains("hidden");
         const base = [
           homeStep,
+          hskHubStep,
           { ...homeStep, view: "games_hub", track: "hsk", label: "Luyện & Game" },
           { ...homeStep, view: "games", track: "hsk", label: "Khu trò chơi" }
         ];
@@ -7833,6 +7843,7 @@
       if (tabName === "ai_chat") {
         return [
           homeStep,
+          hskHubStep,
           { ...homeStep, view: "ai_chat", track: "hsk", label: "Trò chuyện AI" }
         ];
       }
@@ -7840,13 +7851,23 @@
       if (tabName === "wenyan") {
         return [
           homeStep,
+          hskHubStep,
           { ...homeStep, view: "wenyan", track: "hsk", label: "Học Hán cổ" }
+        ];
+      }
+
+      if (tabName === "modern_china") {
+        return [
+          homeStep,
+          hskHubStep,
+          { ...homeStep, view: "modern_china", track: "hsk", label: "Khám Phá TQ" }
         ];
       }
 
       if (tabName === "progress") {
         return [
           homeStep,
+          hskHubStep,
           { ...homeStep, view: "progress", track: "hsk", label: "Bảng vàng" }
         ];
       }
@@ -7854,15 +7875,23 @@
       if (tabName === "community") {
         return [
           homeStep,
-          { ...homeStep, view: "community", track: "community", label: "Cộng đồng & Tường học tập" }
+          { ...homeStep, view: "community", track: "community", label: "Cộng đồng" }
         ];
       }
 
       if (tabName === "foundation") {
         return [
           homeStep,
-          { ...homeStep, view: "hsk_index", track: "hsk", label: "Học HSK 1–9" },
-          { ...homeStep, view: "foundation", track: "hsk", label: "Nhập môn Pinyin & Chữ Hán" }
+          hskHubStep,
+          { ...homeStep, view: "foundation", track: "hsk", label: "Nhập môn" }
+        ];
+      }
+
+      if (tabName === "soon_ai" || tabName === "soon_club") {
+        return [
+          homeStep,
+          hskHubStep,
+          { ...homeStep, view: tabName, track: "hsk", label: "Sắp ra mắt" }
         ];
       }
 
@@ -7874,13 +7903,17 @@
 
     function applyBreadcrumbSnapshot(target) {
       if (!target) return;
+      if (target.view === "track_hub") {
+        selectLearningTrack("hub", null, null, true);
+        return;
+      }
       currentLearningTrack = target.track || "hub";
       currentSelectedMajorId = target.majorId || "business";
       studentFocusedSubView = Boolean(target.focusedSub);
       businessNavState.view = target.bizView || "menu";
-      businessNavState.poaLevel = target.bizLevel || "初级";
-      businessNavState.poaVolume = target.bizVol || "上";
-      businessNavState.lessonNum = target.bizLesson || 1;
+      businessNavState.poaLevel = target.poaLevel || target.bizLevel || "初级";
+      businessNavState.poaVolume = target.poaVolume || target.bizVol || "上";
+      businessNavState.lessonNum = target.lessonNum || target.bizLesson || 1;
       currentLevel = target.level || "ALL";
       currentUnitRange = target.unit || "ALL";
       currentPage = target.page || 1;
@@ -7888,10 +7921,13 @@
       if (target.view === "vocab") {
         rebuildFiltersAndRender();
       }
-      switchMainTab(target.view, true);
       if (target.view === "games" && !target.inGameStage) {
+        switchMainTab("games", true);
         exitGameToLobby();
+        renderFloatingStudentExitDoor("games");
+        return;
       }
+      switchMainTab(target.view, true);
     }
 
     function pushStudentHistoryStep() {
@@ -7899,11 +7935,6 @@
     }
 
     function stepBackStudentView() {
-      if (isCurrentUserAdmin()) {
-        selectLearningTrack("hub", null, null, true);
-        return;
-      }
-
       const curView = getCurrentActiveViewName();
       const crumbs = getStudentBreadcrumbs(curView);
 
@@ -7919,9 +7950,9 @@
     function getStudentBackLabel(tabName) {
       const crumbs = getStudentBreadcrumbs(tabName);
       if (crumbs.length >= 2) {
-        return crumbs[crumbs.length - 2].label || "Màn hình chính";
+        return crumbs[crumbs.length - 2].label || "Trang chủ";
       }
-      return "Màn hình chính";
+      return "Trang chủ";
     }
 
     function returnToHomeFromBrand() {
@@ -7960,7 +7991,7 @@
         return;
       }
 
-      const backLabel = isCurrentUserAdmin() ? "Trang chủ" : getStudentBackLabel(tabName);
+      const backLabel = getStudentBackLabel(tabName);
       door.title = `Quay lại: ${backLabel}`;
       door.setAttribute("aria-label", `Quay lại: ${backLabel}`);
       door.className = "ml-1 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-black/25 hover:bg-black/40 text-amber-100 border border-amber-300/50 text-xs font-extrabold transition cursor-pointer whitespace-nowrap shrink-0";
@@ -17864,7 +17895,11 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       }
 
       function isSkyZh() {
-        return typeof siteLangZh !== "undefined" && Boolean(siteLangZh);
+        try {
+          if (localStorage.getItem("yaoguang_site_lang_v1") === "zh") return true;
+        } catch (e) {}
+        return document.documentElement.getAttribute("data-site-lang") === "zh" ||
+               document.documentElement.lang === "zh-CN";
       }
 
       function getCurrentClockInZone() {
@@ -19644,7 +19679,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
   "Chọn phân khu học tập phù hợp với mục tiêu của bạn: luyện thi chứng chỉ HSK tiêu chuẩn hoặc tiếng Trung ứng dụng theo từng chuyên ngành.": "根据学习目标选择对应专区：标准 HSK 备考或分专业实用汉语。",
   "PHÂN KHU 1 • TIÊU CHUẨN QUỐC TẾ": "专区一 • 国际标准",
   "Học & Khảo Thí HSK (HSK 1 – HSK 7-9)": "HSK 学习与考试（HSK 1–9级）",
-  "Chương trình luyện thi HSK 9 bậc toàn diện từ sơ cấp đến cao cấp, kết hợp kho từ vựng chuẩn, phòng thi IBT mô phỏng thật, 10 chế độ luyện tập, 10 trò chơi Hán ngữ và chuyên mục Hán cổ.": "覆盖九级 HSK 的完整备考体系，融合标准词库、仿真 IBT 考场、练习模式、互动游戏与古文专区。",
+  "Chương trình học và luyện thi HSK 9 bậc toàn diện từ sơ cấp đến cao cấp, tích hợp nền tảng nhập môn, kho từ vựng chuẩn, phòng thi thử IBT, hệ thống luyện tập – trò chơi tương tác, Hán cổ và luyện hội thoại AI.": "覆盖九级 HSK 的完整学习与备考体系，整合拼音汉字入门、标准词库、仿真 IBT 模考、多维练习与互动游戏、古文拓展及 AI 汉语对话。",
   "📚 Từ vựng HSK 1–9": "📚 HSK 1–9级词库",
   "📜 Phòng Thi Thử IBT": "📜 IBT 模拟考场",
   "🎮 Luyện Tập & Game": "🎮 练习与游戏",
@@ -19681,6 +19716,46 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
   "Sau": "下一页",
   "Trang trước": "上一页",
   "Trang sau": "下一页",
+  "Trang chủ": "首页",
+  "Màn hình chính": "首页",
+  "Quay lại: Trang chủ": "返回：首页",
+  "(Các mục thiếu ví dụ gốc được tự động bổ sung câu mẫu theo loại từ)": "（缺少原例句的词条已按词性自动补充示例句）",
+  "✨ Ví dụ gợi ý tự động": "✨ 自动推荐例句",
+  "🔄 Đổi mẫu": "🔄 换例句",
+  "Không tìm thấy từ vựng phù hợp bộ lọc": "未找到符合筛选条件的词条",
+  "Hãy thử xóa từ khóa tìm kiếm hoặc chọn cấp độ khác.": "请尝试清空搜索关键词或切换其他级别。",
+  "Tìm chữ Hán, Pinyin hoặc nghĩa tiếng Việt...": "搜索汉字、拼音或越南语释义……",
+  "Phân khu HSK": "HSK 专区",
+  "Mục lục thi": "考试目录",
+  "Khu trò chơi": "游戏大厅",
+  "Danh sách ngành": "专业列表",
+  "Giáo trình POA": "POA 教材",
+  "Báo chí thương mại": "经贸资讯",
+  "Tiếng Trung Thương Mại": "商务汉语",
+  "Cộng đồng": "学习社区",
+  "Chọn mục bài học để bắt đầu.": "请选择学习栏目开始学习。",
+  "📘 Bài Học Giáo Trình Tiếng Trung Thương Mại POA Chuẩn": "📘 商务汉语教材课程（POA）",
+  "📰 Báo Chí & Thông Tin Thương Mại Việt–Trung": "📰 中越经贸新闻与资讯",
+  "中越贸易 · Xuất nhập khẩu, RCEP/ACFTA, cửa khẩu, logistics & đầu tư Việt–Trung.": "中越贸易 · 进出口、RCEP/ACFTA、口岸通关、物流与双向投资。",
+  "中越贸易 · Bài đọc biên soạn theo chủ đề; bấm tên đầu báo để mở trang gốc và đọc tin mới nhất.": "中越贸易 · 按专题编选经贸阅读文章；点击媒体名称可跳转原站阅读最新资讯。",
+  "← Mục lục": "← 目录",
+  "Chọn cấp độ:": "请选择级别：",
+  "Chọn đầu sách:": "请选择册别：",
+  "Sơ cấp": "初级",
+  "Trung cấp": "中级",
+  "Chuẩn cao cấp": "准高级",
+  "Cao cấp": "高级",
+  "Tập Thượng": "上册",
+  "Tập Hạ": "下册",
+  "(Sắp ra mắt)": "（即将上线）",
+  "Hiệp định & Chính sách": "协定与政策",
+  "Cửa khẩu & Logistics": "口岸与物流",
+  "Đầu tư & Chuỗi cung ứng": "投资与供应链",
+  "TMĐT & Thanh toán": "电商与结算",
+  "✓ Lưu kết quả (+20 XP)": "✓ 保存结果（+20 XP）",
+  "Xem giáo trình →": "查看课程 →",
+  "📖 Cấu Trúc Học Phần & Giáo Trình": "📖 课程结构与教材",
+  "🏷️ Thuật Ngữ Chuyên Ngành Tiêu Biểu (Bấm để nghe phát âm)": "🏷️ 核心专业术语（点击收听发音）",
   "Lưu Key": "保存密钥",
   "Kết nối Server": "连接服务器",
   "Xong": "完成",
@@ -19763,7 +19838,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         [/Đang cập nhật/g, "更新中"],
         [/Chọn chuyên ngành bạn muốn học để xem lộ trình giáo trình,.*?thực hành\./g, "选择你想学习的专业，查看课程路线、专业词汇与实训场景。"],
         [/Chọn phân khu học tập phù hợp với mục tiêu của bạn:.*?chuyên ngành\./g, "根据学习目标选择对应专区：标准 HSK 备考或分专业实用汉语。"],
-        [/Chương trình luyện thi HSK 9 bậc toàn diện.*?Hán cổ\./g, "覆盖九级 HSK 的完整备考体系，融合标准词库、仿真 IBT 考场、练习模式、互动游戏与古文专区。"],
+        [/Chương trình học và luyện thi HSK 9 bậc toàn diện.*?hội thoại AI\./g, "覆盖九级 HSK 的完整学习与备考体系，整合拼音汉字入门、标准词库、仿真 IBT 模考、多维练习与互动游戏、古文拓展及 AI 汉语对话。"],
         [/Hệ thống học thuật ngữ, hội thoại thực chiến.*?chuyên ngành khác\./g, "提供分行业术语、实战对话与自编专项教材，涵盖商务、物流、航空及其他多个专业领域。"],
         [/Hệ thống học thuật ngữ, hội thoại thực chiến.*?POA\)\./g, "提供分行业术语、实战对话与专项教材（含自编商务汉语教材）。"],
         [/Tổng hợp \d+ chủ đề cốt lõi.*?chuyên sâu\./g, "汇集核心主题与经典名言，配备古词注释、白话释义、语境用法、古词成语库、中外名人关联及专项训练。"],
@@ -19771,7 +19846,18 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         [/Luyện\s*Nói/g, "口语练"],
         [/Hiển thị/g, "显示"],
         [/từ vựng/g, "词条"],
-        [/Trang\s+/g, "第 "],
+        [/Trang\s+(\d+)\s*\/\s*(\d+)/gi, "第 $1 / $2 页"],
+        [/Toàn bộ nhóm\s*\((\d+)\s*từ\)/gi, "全部词组（$1 词）"],
+        [/Nhóm từ\s*(\d+)\s*[–-]\s*(\d+)/gi, "词组 $1 – $2"],
+        [/\b(\d+)\s*từ\s*\/\s*trang\b/gi, "每页 $1 词"],
+        [/Danh sách bài học\s*\((\d+)\s*bài\)\s*:?/gi, "课程列表（共 $1 课）："],
+        [/Đã đồng bộ trực tuyến\s*\(([\d,\.]+)\s*từ\)/gi, "已在线同步（$1 词）"],
+        [/Đang dùng bộ nhớ đệm\s*\(([\d,\.]+)\s*từ\)/gi, "正在使用本地缓存（$1 词）"],
+        [/Đang đồng bộ 7 cấp độ\s*\(HSK 1 → HSK 7-9\)\.\.\./gi, "正在同步 7 个级别（HSK 1 → HSK 7-9）……"],
+        [/\bCấp\s+(初级|中级|准高级|高级)/g, "$1"],
+        [/\bBài\s+(\d+)\b/g, "第 $1 课"],
+        [/Trang\s+(?=\d)/gi, "第 "],
+        [/\btrang\b/gi, "页"],
         [/đã thuộc/g, "已掌握"],
         [/Đánh dấu thuộc/g, "标记掌握"],
         [/Đã thuộc/g, "已掌握"],
@@ -27131,7 +27217,11 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       }
 
       function isZh() {
-        return typeof siteLangZh !== "undefined" && Boolean(siteLangZh);
+        try {
+          if (localStorage.getItem("yaoguang_site_lang_v1") === "zh") return true;
+        } catch (e) {}
+        return document.documentElement.getAttribute("data-site-lang") === "zh" ||
+               document.documentElement.lang === "zh-CN";
       }
 
       function currentTrack() {
