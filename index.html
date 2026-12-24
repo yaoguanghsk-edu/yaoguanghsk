@@ -1086,9 +1086,6 @@
                 Yaoguang<span class="text-amber-300">HSK</span>
               </h1>
             </button>
-            <span class="text-[10px] sm:text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-black/25 text-amber-200 border border-amber-300/50 leading-none">
-              HSK 1–9 mới
-            </span>
           </div>
 
         </div>
@@ -1396,7 +1393,7 @@
       <div class="bg-[#059669] text-paper p-5 rounded-3xl border-2 border-amber-200 shadow-md flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-lg sm:text-xl font-extrabold text-white"><span>📚 Mục Lục Chương Trình Học HSK 1 – HSK 7-9</span></h2>
-          <p class="text-xs text-emerald-50 mt-1"><span>HSK 1–3 mở tự do; từ HSK 4 trở lên cần học đều mỗi ngày &amp; ôn nhớ cấp trước (hoặc vượt bài kiểm tra nhanh 10 câu) để mở khóa.</span></p>
+          <p class="text-xs text-emerald-50 mt-1"><span>HSK 1–3 mở tự do; từ HSK 4 trở lên cần học đều mỗi ngày &amp; ôn nhớ cấp trước (hoặc vượt bài đánh giá năng lực 6 kỹ năng) để mở khóa.</span></p>
         </div>
         <button type="button" onclick="openDailyShareToWall()" class="px-3.5 py-2 rounded-xl bg-[#FACC15] hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow transition cursor-pointer shrink-0">
           <span>📤 Chia sẻ tiến trình hôm nay</span>
@@ -2217,9 +2214,9 @@
 
   </div> <!-- /#logged-in-app-shell -->
 
-  <!-- ==================== MODAL MỞ KHÓA CẤP ĐỘ HSK 4–9 & BÀI KIỂM TRA NHANH ==================== -->
-  <div id="hsk-unlock-modal" class="hidden fixed inset-0 z-[65] bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-paper border-2 border-amber-300 rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-pop">
+  <!-- ==================== MODAL MỞ KHÓA CẤP ĐỘ HSK 4–9 & BÀI KIỂM TRA NĂNG LỰC ĐA KỸ NĂNG ==================== -->
+  <div id="hsk-unlock-modal" class="hidden fixed inset-0 z-[65] bg-black/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-paper border-2 border-amber-300 rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-pop">
       <div class="bg-[#059669] text-paper px-5 py-4 flex items-center justify-between border-b-2 border-amber-200">
         <div class="flex items-center gap-2">
           <span class="text-xl">🔓</span>
@@ -18083,7 +18080,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         "Đăng ký tài khoản mới": "注册新账号",
         "Email đăng nhập:": "登录邮箱：",
         "Mật khẩu:": "密码：",
-        "HSK 1–9 mới": "新HSK 1–9",
+        "Chuỗi ngày học liên tiếp • Nhấn để vào Cộng đồng & Tường học tập": "连续学习天数 • 点击进入学习社区与动态墙",
         "Họ và tên (hiển thị trên thẻ dự thi):": "姓名（显示在准考证上）：",
         "Họ và tên (姓名 - hiển thị trên thẻ dự thi):": "姓名（显示在准考证上）：",
         "Email đăng ký:": "注册邮箱：",
@@ -18222,7 +18219,73 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         "Thời gian": "时间",
         "Đang tải dữ liệu từ Server...": "正在从服务器加载数据……",
         "📤 Chia sẻ tiến trình hôm nay": "📤 分享今日进度",
+        "HSK 1–3 mở tự do; từ HSK 4 trở lên cần học đều mỗi ngày & ôn nhớ cấp trước (hoặc vượt bài đánh giá năng lực 6 kỹ năng) để mở khóa.": "HSK 1–3 自由开放；HSK 4 及以上需坚持每日学习并复习前一级词汇（或通过六项技能综合测评）解锁。",
         "HSK 1–3 mở tự do; từ HSK 4 trở lên cần học đều mỗi ngày & ôn nhớ cấp trước (hoặc vượt bài kiểm tra nhanh 10 câu) để mở khóa.": "HSK 1–3 自由开放；HSK 4 及以上需坚持每日学习并复习前一级词汇（或通过10题快速测评）解锁。",
+        "Tiêu chuẩn (Nền tảng HSK 3)": "标准难度（HSK 3 基础）",
+        "Nâng cao (Nền tảng HSK 4)": "进阶难度（HSK 4 基础）",
+        "Thử thách (Nền tảng HSK 5)": "挑战难度（HSK 5 基础）",
+        "Chuyên sâu (Nền tảng HSK 6)": "深度难度（HSK 6 基础）",
+        "🎯 Độ khó cấp độ này: Đủ 6 kỹ năng · Có gợi ý dịch câu điền từ · Phần viết chấp nhận Chữ Hán hoặc Pinyin.": "🎯 本级难度：涵盖六项技能 · 填空题带句意提示 · 听写支持输入汉字或拼音。",
+        "🎯 Độ khó cấp độ này: Thêm thẻ nhiễu ở phần xếp câu · Bắt buộc gõ Chữ Hán chuẩn ở phần viết.": "🎯 本级难度：组句含干扰词卡 · 听写必须输入准确汉字。",
+        "🎯 Độ khó cấp độ này: Ẩn bản dịch tiếng Việt ở phần điền từ ngữ cảnh · Có thẻ nhiễu xếp câu · Bắt buộc gõ Chữ Hán.": "🎯 本级难度：语境填空隐藏译文 · 组句含干扰词卡 · 听写必须输入准确汉字。",
+        "🎯 Độ khó cấp độ này: Tốc độ nghe nhanh · Ẩn nghĩa gợi ý ở phần thanh điệu & điền từ · Bắt buộc gõ Chữ Hán chuẩn.": "🎯 本级难度：语速更快 · 声调与填空隐藏词义提示 · 听写必须输入准确汉字。",
+        "Vượt qua": "完成",
+        "12 câu tổng hợp": "12 道综合题",
+        "(thời gian": "（限时",
+        ", đạt từ": "，至少答对",
+        ") để mở khóa ngay": "）即可立即解锁",
+        "🎧 2 câu Nghe chọn chữ": "🎧 2道 听音选字",
+        "🎵 2 câu Thanh điệu": "🎵 2道 声调辨析",
+        "📖 2 câu Điền ngữ cảnh": "📖 2道 语境填空",
+        "🏷️ 2 câu Phân tích từ loại": "🏷️ 2道 词性分析",
+        "🧩 2 câu Xếp trật tự câu": "🧩 2道 连词成句",
+        "✍️ 2 câu Tự gõ chữ Hán": "✍️ 2道 听音写汉字",
+        "🎧 Nghe chọn chữ Hán": "🎧 听音选字",
+        "🎵 Pinyin & Thanh điệu": "🎵 拼音与声调",
+        "📖 Điền từ ngữ cảnh": "📖 语境填空",
+        "🏷️ Phân tích từ loại": "🏷️ 词性分析",
+        "🧩 Sắp xếp trật tự câu": "🧩 连词成句",
+        "✍️ Nghe & Tự gõ chữ Hán": "✍️ 听音写汉字",
+        "Nghe hiểu": "听力",
+        "Thanh điệu": "声调",
+        "Đọc hiểu": "阅读",
+        "Từ loại": "词性",
+        "Xếp câu": "组句",
+        "Viết chữ Hán": "书写",
+        "🎧 Nghe hiểu": "🎧 听力",
+        "🎵 Thanh điệu": "🎵 声调",
+        "📖 Đọc hiểu": "📖 阅读",
+        "🏷️ Từ loại": "🏷️ 词性",
+        "🧩 Xếp câu": "🧩 组句",
+        "✍️ Viết chữ Hán": "✍️ 书写",
+        "Lắng nghe phát âm và chọn đúng Chữ Hán tương ứng": "仔细听读音，选择正确的汉字",
+        "🔊 Nghe phát âm": "🔊 播放发音",
+        "🐢 Nghe chậm": "🐢 慢速播放",
+        "Chọn đúng Pinyin & dấu thanh điệu cho chữ Hán sau:": "请为以下汉字选择正确的拼音与声调：",
+        "Chế độ nâng cao: ẩn nghĩa gợi ý": "进阶模式：隐藏词义提示",
+        "Chọn từ thích hợp nhất điền vào chỗ trống:": "选择最合适的词语填入空白处：",
+        "Chế độ đọc hiểu thuần tiếng Trung (ẩn dịch câu)": "纯中文阅读模式（隐藏句意翻译）",
+        "Chọn nghĩa chính xác của từ sau (không hiện Pinyin):": "选择下列词语的准确释义（不显示拼音）：",
+        "Xác định từ loại chính xác của từ sau trong ngữ cảnh:": "判断下列词语在句中的准确词性：",
+        "Sắp xếp các thẻ từ thành câu tiếng Trung hoàn chỉnh:": "将下列词卡排列成完整的中文句子：",
+        "Bấm chọn các thẻ từ bên dưới theo đúng thứ tự câu...": "请按正确语序点击下方的词卡……",
+        "Xếp lại": "重新排列",
+        "✓ Xác nhận câu": "✓ 确认句子",
+        "Nghe phát âm, đọc nghĩa và TỰ GÕ CHỮ HÁN chuẩn xác:": "听读音、看释义，并准确输入汉字：",
+        "Nghe phát âm, đọc nghĩa và gõ Chữ Hán (hoặc Pinyin chuẩn):": "听读音、看释义，输入汉字（或标准拼音）：",
+        "Nhập chính xác Chữ Hán (ví dụ: 决定)...": "请准确输入汉字（例如：决定）……",
+        "Nhập Chữ Hán hoặc Pinyin (ví dụ: 决定 hoặc jueding)...": "输入汉字或拼音（例如：决定 或 jueding）……",
+        "✓ Kiểm tra đáp án": "✓ 检查答案",
+        "✅ Chính xác! Làm tốt lắm!": "✅ 回答正确！做得很好！",
+        "❌ Chưa chính xác — đã lưu vào Sổ tay từ hay sai": "❌ 回答有误——已加入易错词本",
+        "Câu tiếp theo →": "下一题 →",
+        "🏁 Xem kết quả →": "🏁 查看结果 →",
+        "Câu chuẩn:": "标准答案：",
+        "Kết quả:": "成绩：",
+        "📊 Phân tích điểm theo 6 kỹ năng": "📊 六项技能得分分析",
+        "🔄 Thi lại bộ đề mới": "🔄 换一套新题重测",
+        "⚠️ Hãy chọn các thẻ từ để ghép thành câu trước khi xác nhận!": "⚠️ 请先选择词卡组成句子再确认！",
+        "⚠️ Hãy nhập đáp án trước khi kiểm tra nhé!": "⚠️ 请先输入答案再检查哦！",
         "Mở Khóa Cấp Độ HSK": "解锁 HSK 级别",
         "✨ Tạo tài khoản & Bắt đầu học": "✨ 创建账号并开始学习",
         "🪪 Thông tin dự thi IBT:": "🪪 IBT考生信息：",
@@ -18441,48 +18504,64 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         [/📊 Trạng thái\s*(\d+)\s*tab Google Sheet đã kết nối/g, "📊 已连接的 Google 表格标签页状态（$1 个）"],
         [/Mật khẩu \(tối thiểu\s*(\d+)\s*ký tự\):/g, "密码（至少 $1 个字符）："],
         [/Đồng Sinh/g, "童生"], [/Tú Tài Hán Ngữ/g, "汉语秀才"], [/Tú Tài/g, "秀才"], [/Cử Nhân/g, "举人"],
-        [/Tiến Sĩ/g, "进士"], [/Trạng Nguyên/g, "状元"],
-        // Chuỗi ngày học, Mở khóa HSK 4-9, Đổi trình độ 30 ngày & Cộng đồng
+        [/Tiến Sĩ/g, "进士"], [/Trạng Nguyên/g, "状元"]
+      );
+      // Ưu tiên chạy các cụm câu chi tiết TRƯỚC các quy tắc thay từ đơn lẻ (như "đã thuộc", "từ vựng", "Chương Trình")
+      PHRASE_REPLACEMENTS.unshift(
+        [/Từ vựng\s*(HSK\s*[\d–-]+)\s*đã thuộc/g, "已掌握 $1 词汇"],
+        [/📚 Về học\s*&\s*ôn từ vựng\s*(HSK\s*[\d–-]+)/g, "📚 返回复习 $1 词汇"],
+        [/🔓 Mở Khóa Chương Trình\s*(HSK\s*[\d–-]+)/g, "🔓 解锁 $1 课程"],
+        [/Để học sâu hơn ở\s*(HSK\s*[\d–-]+),\s*bạn cần củng cố nền tảng\s*(HSK\s*[\d–-]+)/g, "为了更深入学习 $1，请先巩固 $2 基础"],
+        [/Thuộc\s*(\d+\/\d+)\s*từ\s*(HSK\s*[\d–-]+)\s*&\s*(\d+\/\d+)\s*ngày học\s*—\s*hoặc thi mở khóa nhanh\./g, "掌握 $2 词汇 $1 且学习 $3 天——或参加快速测评解锁。"],
+        [/Cách 2:\s*Bài Đánh Giá Năng Lực 6 Kỹ Năng\s*\((HSK\s*[\d–-]+)\)/g, "方式二：六项技能综合测评（$1）"],
+        [/Cách 2:\s*Kiểm tra nhanh năng lực\s*(HSK\s*[\d–-]+)\s*\(mở khóa ngay\)/g, "方式二：$1 快速水平测评（立即解锁）"],
+        [/⚡ Bắt đầu bài đánh giá mở khóa\s*\((\d+)\s*câu\s*·\s*([\d:]+)\)/g, "⚡ 开始解锁综合测评（$1 题 · $2）"],
+        [/⚡ Đánh Giá Mở Khóa\s*(HSK\s*[\d–-]+)\s*\((HSK\s*[\d–-]+)\)/g, "⚡ 解锁测评 $1（$2）"],
+        [/Chúc mừng!\s*Bạn đã mở khóa\s*(HSK\s*[\d–-]+)!/g, "恭喜！你已成功解锁 $1！"],
+        [/Hết giờ làm bài đánh giá\s*(HSK\s*[\d–-]+)/g, "$1 解锁测评已超时"],
+        [/Chưa đủ điểm mở khóa\s*(HSK\s*[\d–-]+)/g, "暂未达到 $1 解锁分数"],
+        [/Vượt bài đánh giá mở khóa\s*(HSK\s*[\d–-]+)/g, "通过 $1 解锁综合测评"],
+        [/Mở khóa thành công\s*(HSK\s*[\d–-]+)/g, "成功解锁 $1"],
+        [/\(cần tối thiểu\s*(\d+\/\d+)\)\.\s*Hãy ôn lại từ vựng\s*(HSK\s*[\d–-]+)\s*rồi thử lại nhé!/g, "（至少需答对 $1）。请复习 $2 词汇后再试哦！"],
+        [/\(\+50 XP\s*·\s*Thời gian\s*([\d:]+)\)\./g, "（+50 XP · 用时 $1）。"],
+        [/\(cần tối thiểu\s*(\d+\/\d+)\s*·\s*Thời gian\s*([\d:]+)\)\./g, "（至少需答对 $1 · 用时 $2）。"],
+        [/📝 Câu cần ôn lại\s*\((\d+)\s*câu\s*—\s*đã thêm vào Sổ tay từ hay sai\):/g, "📝 需重点复习的错题（$1 题——已加入易错词本）："],
+        [/Sắp xếp các thẻ từ thành câu tiếng Trung hoàn chỉnh\s*\(bỏ qua\s*(\d+)\s*thẻ nhiễu\):/g, "将下列词卡排列成完整的中文句子（排除 $1 个干扰项）："],
+        [/🚀 Vào học\s*(HSK\s*[\d–-]+)\s*ngay\s*→/g, "🚀 立即学习 $1 →"],
+        [/📚 Ôn lại\s*(HSK\s*[\d–-]+)/g, "📚 复习 $1"],
         [/🔥 Chuỗi học:\s*(\d+)\s*ngày liên tiếp/g, "🔥 连续学习：$1 天"],
         [/🔥 Chuỗi\s*(\d+)\s*ngày\b/g, "🔥 连学 $1 天"],
         [/🎯 Trình độ:\s*/g, "🎯 水平："],
         [/📅 Tổng\s*(\d+)\s*ngày học/g, "📅 累计学习 $1 天"],
         [/📜\s*(\d+)\s*từ đã thuộc/g, "📜 已掌握 $1 词"],
         [/(\d+)\s*XP\s*\((\d+)\s*từ đã thuộc\)/g, "$1 XP（已掌握 $2 词）"],
-        [/Thuộc\s*(\d+\/\d+)\s*từ\s*(HSK\s*[\d–-]+)\s*&\s*(\d+\/\d+)\s*ngày học\s*—\s*hoặc thi mở khóa nhanh\./g, "掌握 $2 词汇 $1 且学习 $3 天——或参加快速测评解锁。"],
-        [/🔓 Mở Khóa Chương Trình\s*(HSK\s*[\d–-]+)/g, "🔓 解锁 $1 课程"],
-        [/Để học sâu hơn ở\s*(HSK\s*[\d–-]+),\s*bạn cần củng cố nền tảng\s*(HSK\s*[\d–-]+)/g, "为了更深入学习 $1，请先巩固 $2 基础"],
-        [/Từ vựng\s*(HSK\s*[\d–-]+)\s*đã thuộc/g, "已掌握 $1 词汇"],
-        [/📚 Về học\s*&\s*ôn từ vựng\s*(HSK\s*[\d–-]+)/g, "📚 返回复习 $1 词汇"],
-        [/Cách 2:\s*Kiểm tra nhanh năng lực\s*(HSK\s*[\d–-]+)\s*\(mở khóa ngay\)/g, "方式二：$1 快速水平测评（立即解锁）"],
-        [/Chúc mừng!\s*Bạn đã mở khóa\s*(HSK\s*[\d–-]+)!/g, "恭喜！你已成功解锁 $1！"],
-        [/Chưa đủ điểm mở khóa\s*(HSK\s*[\d–-]+)/g, "暂未达到 $1 解锁分数"],
-        [/\(cần tối thiểu\s*(\d+\/\d+)\)\.\s*Hãy ôn lại từ vựng\s*(HSK\s*[\d–-]+)\s*rồi thử lại nhé!/g, "（至少需答对 $1）。请复习 $2 词汇后再试哦！"],
-        [/🚀 Vào học\s*(HSK\s*[\d–-]+)\s*ngay\s*→/g, "🚀 立即学习 $1 →"],
-        [/📚 Ôn lại\s*(HSK\s*[\d–-]+)/g, "📚 复习 $1"],
-        [/Mở khóa thành công\s*(HSK\s*[\d–-]+)/g, "成功解锁 $1"],
+        [/⏳ Bạn có thể cập nhật lại trình độ sau\s*(\d+)\s*ngày\s*\(từ\s*([\d\/]+)\)\./g, "⏳ 你可在 $1 天后再次更新水平（自 $2 起）。"],
+        [/Trình độ hiện tại của bạn đang là\s*(HSK\s*[\d–-]+)\./g, "你当前的水平已经是 $1。"],
+        [/✅ Đã cập nhật trình độ hiện tại thành\s*(HSK\s*[\d–-]+)!/g, "✅ 已将当前水平更新为 $1！"],
+        [/🛡️ Bài viết Cộng đồng chờ duyệt\s*\((\d+)\)/g, "🛡️ 待审核社区动态（$1）"],
+        [/✅ Đã đăng lên Tường học tập!/g, "✅ 已发布到学习动态墙！"],
+        [/⏳ Bài viết đã được gửi vào hàng chờ thầy duyệt trước khi hiển thị công khai\./g, "⏳ 动态已进入待审核队列，老师审核通过后将公开显示。"],
+        [/🚫 Hệ thống chưa duyệt bài này:\s*/g, "🚫 系统暂未通过该内容："],
+        [/👥 Danh sách tài khoản\s*\((\d+)\)/g, "👥 账号列表（$1）"],
+        [/📝 Bảng điểm thi\s*\((\d+)\)/g, "📝 考试成绩表（$1）"],
+        [/🤖 Ghi chú AI:\s*/g, "🤖 AI备注："],
+        [/Gợi ý ngữ cảnh:\s*/g, "语境提示："]
+      );
+      PHRASE_REPLACEMENTS.push(
         [/Câu\s*(\d+)\s*\/\s*(\d+)/g, "第 $1 / $2 题"],
         [/Đúng:\s*(\d+)/g, "答对：$1"],
         [/(\d+)\s*\/\s*(\d+)\s*câu đúng/g, "答对 $1 / $2 题"],
         [/(\d+)\s*\/\s*(\d+)\s*từ(?=\s|$|[.,!?)])/g, "$1 / $2 词"],
         [/(\d+)\s*\/\s*(\d+)\s*ngày\b/g, "$1 / $2 天"],
-        [/⏳ Bạn có thể cập nhật lại trình độ sau\s*(\d+)\s*ngày\s*\(từ\s*([\d\/]+)\)\./g, "⏳ 你可在 $1 天后再次更新水平（自 $2 起）。"],
         [/\(từ\s*([\d\/]+)\)\./g, "后（自 $1 起）。"],
-        [/Trình độ hiện tại của bạn đang là\s*(HSK\s*[\d–-]+)\./g, "你当前的水平已经是 $1。"],
-        [/✅ Đã cập nhật trình độ hiện tại thành\s*(HSK\s*[\d–-]+)!/g, "✅ 已将当前水平更新为 $1！"],
         [/Vừa xong/g, "刚刚"],
         [/(\d+)\s*phút trước/g, "$1 分钟前"],
         [/(\d+)\s*giờ trước/g, "$1 小时前"],
         [/(\d+)\s*ngày trước/g, "$1 天前"],
         [/🔥\s*(\d+)\s*ngày\b/g, "🔥 $1 天"],
         [/(\d+)\s*ngày\b/g, "$1 天"],
-        [/🤖 Ghi chú AI:\s*/g, "🤖 AI备注："],
-        [/🛡️ Bài viết Cộng đồng chờ duyệt\s*\((\d+)\)/g, "🛡️ 待审核社区动态（$1）"],
-        [/✅ Đã đăng lên Tường học tập!/g, "✅ 已发布到学习动态墙！"],
-        [/⏳ Bài viết đã được gửi vào hàng chờ thầy duyệt trước khi hiển thị công khai\./g, "⏳ 动态已进入待审核队列，老师审核通过后将公开显示。"],
-        [/🚫 Hệ thống chưa duyệt bài này:\s*/g, "🚫 系统暂未通过该内容："],
-        [/👥 Danh sách tài khoản\s*\((\d+)\)/g, "👥 账号列表（$1）"],
-        [/📝 Bảng điểm thi\s*\((\d+)\)/g, "📝 考试成绩表（$1）"]
+        [/Thanh\s*([1-4])/g, "第$1声"],
+        [/Thanh nhẹ/g, "轻声"]
       );
 
       function isMeaningOrTranslationNode(node) {
@@ -20200,16 +20279,371 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         `;
       };
 
-      // -------------------- 2. MODAL MỞ KHÓA HSK 4–9 & BÀI KIỂM TRA NHANH 10 CÂU --------------------
+      // -------------------- 2. MODAL MỞ KHÓA HSK 4–9 & BÀI ĐÁNH GIÁ NĂNG LỰC 6 KỸ NĂNG (12 CÂU) --------------------
+      const HSK_UNLOCK_EXAM_CONFIG = {
+        "HSK 4": {
+          total: 12,
+          passNeeded: 9,
+          timeSec: 360, // 6 phút
+          hideClozeVi: false,
+          hideToneMeaning: false,
+          reorderDistractors: 0,
+          strictHanziDictation: false,
+          audioRate: 0.95,
+          diffLabel: "Tiêu chuẩn (Nền tảng HSK 3)",
+          diffDetail: "Đủ 6 kỹ năng · Có gợi ý dịch câu điền từ · Phần viết chấp nhận Chữ Hán hoặc Pinyin."
+        },
+        "HSK 5": {
+          total: 12,
+          passNeeded: 10,
+          timeSec: 330, // 5 phút 30 giây
+          hideClozeVi: false,
+          hideToneMeaning: false,
+          reorderDistractors: 1,
+          strictHanziDictation: true,
+          audioRate: 1.0,
+          diffLabel: "Nâng cao (Nền tảng HSK 4)",
+          diffDetail: "Thêm thẻ nhiễu ở phần xếp câu · Bắt buộc gõ Chữ Hán chuẩn ở phần viết."
+        },
+        "HSK 6": {
+          total: 12,
+          passNeeded: 10,
+          timeSec: 300, // 5 phút
+          hideClozeVi: true,
+          hideToneMeaning: false,
+          reorderDistractors: 1,
+          strictHanziDictation: true,
+          audioRate: 1.05,
+          diffLabel: "Thử thách (Nền tảng HSK 5)",
+          diffDetail: "Ẩn bản dịch tiếng Việt ở phần điền từ ngữ cảnh · Có thẻ nhiễu xếp câu · Bắt buộc gõ Chữ Hán."
+        },
+        "HSK 7-9": {
+          total: 12,
+          passNeeded: 10,
+          timeSec: 270, // 4 phút 30 giây
+          hideClozeVi: true,
+          hideToneMeaning: true,
+          reorderDistractors: 1,
+          strictHanziDictation: true,
+          audioRate: 1.08,
+          diffLabel: "Chuyên sâu (Nền tảng HSK 6)",
+          diffDetail: "Tốc độ nghe nhanh · Ẩn nghĩa gợi ý ở phần thanh điệu & điền từ · Bắt buộc gõ Chữ Hán chuẩn."
+        }
+      };
+
+      const UNLOCK_SKILL_META = {
+        listening: { icon: "🎧", label: "Nghe chọn chữ Hán", short: "Nghe hiểu" },
+        tones:     { icon: "🎵", label: "Pinyin & Thanh điệu", short: "Thanh điệu" },
+        cloze:     { icon: "📖", label: "Điền từ ngữ cảnh", short: "Đọc hiểu" },
+        pos:       { icon: "🏷️", label: "Phân tích từ loại", short: "Từ loại" },
+        reorder:   { icon: "🧩", label: "Sắp xếp trật tự câu", short: "Xếp câu" },
+        dictation: { icon: "✍️", label: "Nghe & Tự gõ chữ Hán", short: "Viết chữ Hán" }
+      };
+
+      const UNLOCK_CANONICAL_POS = [
+        "Danh từ", "Động từ", "Tính từ", "Phó từ",
+        "Đại từ", "Lượng từ", "Giới từ", "Liên từ", "Thành ngữ"
+      ];
+
       let unlockQuizState = null;
+      let unlockQuizTimerId = null;
+
+      function clearUnlockQuizTimer() {
+        if (unlockQuizTimerId) {
+          clearInterval(unlockQuizTimerId);
+          unlockQuizTimerId = null;
+        }
+      }
+
+      function formatClockMMSS(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+      }
 
       window.closeHskUnlockModal = function () {
+        clearUnlockQuizTimer();
+        try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
         const modal = document.getElementById("hsk-unlock-modal");
         if (modal) modal.classList.add("hidden");
         unlockQuizState = null;
       };
 
+      function pickSmartUnlockDistractors(target, levelPool, count = 3, mode = "general") {
+        const tHanzi = target.primaryHanzi || target.hanzi || "";
+        const tPos = String(target.pos || "");
+        const tPy = normalizePinyin(target.pinyin || "");
+        const tFirstChar = tHanzi.charAt(0);
+        const tLastChar = tHanzi.charAt(tHanzi.length - 1);
+
+        const candidates = levelPool.filter(x =>
+          x.id !== target.id &&
+          (x.primaryHanzi || x.hanzi) !== tHanzi &&
+          x.meaning !== target.meaning
+        );
+
+        const scored = candidates.map(x => {
+          const xHanzi = x.primaryHanzi || x.hanzi || "";
+          const xPy = normalizePinyin(x.pinyin || "");
+          let score = Math.random() * 2;
+          if (xHanzi.length === tHanzi.length) score += 4;
+          if (mode === "cloze") {
+            if (tPos && x.pos && (x.pos === tPos || UNLOCK_CANONICAL_POS.some(p => tPos.includes(p) && x.pos.includes(p)))) {
+              score += 7;
+            }
+          } else if (mode === "listening") {
+            if (tFirstChar && xHanzi.includes(tFirstChar)) score += 6;
+            if (tLastChar && xHanzi.includes(tLastChar)) score += 5;
+            if (tPy && xPy && xPy.slice(0, 2) === tPy.slice(0, 2)) score += 6;
+          }
+          return { item: x, score };
+        }).sort((a, b) => b.score - a.score);
+
+        const picked = [];
+        const seenHanzi = new Set([tHanzi]);
+        for (const s of scored) {
+          const h = s.item.primaryHanzi || s.item.hanzi;
+          if (!h || seenHanzi.has(h)) continue;
+          seenHanzi.add(h);
+          picked.push(s.item);
+          if (picked.length >= count) break;
+        }
+        if (picked.length < count) {
+          const fb = allVocab.filter(x => x.id !== target.id && !seenHanzi.has(x.primaryHanzi || x.hanzi))
+            .sort(() => Math.random() - 0.5);
+          for (const x of fb) {
+            const h = x.primaryHanzi || x.hanzi;
+            if (!h || seenHanzi.has(h)) continue;
+            seenHanzi.add(h);
+            picked.push(x);
+            if (picked.length >= count) break;
+          }
+        }
+        return picked;
+      }
+
+      function buildUnlockExamQuestions(targetLvl, prevLvl, cfg) {
+        let pool = allVocab.filter(w => w.level === prevLvl && (w.primaryHanzi || w.hanzi) && w.meaning);
+        if (pool.length < 16) {
+          pool = allVocab.filter(w => (w.primaryHanzi || w.hanzi) && w.meaning);
+        }
+        const usedIds = new Set();
+        const pickUnused = (list) => {
+          const avail = list.filter(w => !usedIds.has(w.id));
+          const src = avail.length > 0 ? avail : list;
+          if (!src.length) return null;
+          const chosen = src[Math.floor(Math.random() * src.length)];
+          usedIds.add(chosen.id);
+          return chosen;
+        };
+
+        const questions = [];
+
+        // 1. NGHE HIỂU & CHỌN CHỮ HÁN (2 câu — không hiện chữ/Pinyin, nhiễu gần âm hoặc cùng chữ)
+        const listenPool = pool.filter(w => (w.primaryHanzi || w.hanzi).length >= 2);
+        for (let i = 0; i < 2; i++) {
+          const w = pickUnused(listenPool.length >= 2 ? listenPool : pool);
+          if (!w) continue;
+          const dist = pickSmartUnlockDistractors(w, pool, 3, "listening");
+          const opts = [w, ...dist].sort(() => Math.random() - 0.5).map(o => ({
+            value: o.primaryHanzi || o.hanzi,
+            label: o.primaryHanzi || o.hanzi
+          }));
+          const useSentenceHint = i === 1 && w.example && w.example.includes(w.primaryHanzi || w.hanzi);
+          questions.push({
+            skill: "listening",
+            wordId: w.id,
+            item: w,
+            audioText: w.primaryHanzi || w.hanzi,
+            useSentenceHint,
+            correct: w.primaryHanzi || w.hanzi,
+            options: opts
+          });
+        }
+
+        // 2. PHẢN XẠ PINYIN & THANH ĐIỆU (2 câu — biến thể sai thanh điệu)
+        const tonePool = pool.filter(w => w.pinyin && w.pinyin !== "—" && /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(w.pinyin));
+        for (let i = 0; i < 2; i++) {
+          const w = pickUnused(tonePool.length >= 2 ? tonePool : pool);
+          if (!w) continue;
+          const correctPy = (w.pinyin || "").split("|")[0].trim();
+          const fakeSet = new Set([correctPy]);
+          let guard = 0;
+          while (fakeSet.size < 4 && guard < 30) {
+            const mutated = typeof mutatePinyinTones === "function" ? mutatePinyinTones(correctPy) : correctPy;
+            if (mutated && !mutated.includes("(")) fakeSet.add(mutated);
+            guard++;
+          }
+          if (fakeSet.size < 4) {
+            for (const d of pickSmartUnlockDistractors(w, pool, 4, "listening")) {
+              const dp = (d.pinyin || "").split("|")[0].trim();
+              if (dp && dp !== "—") fakeSet.add(dp);
+              if (fakeSet.size >= 4) break;
+            }
+          }
+          const opts = Array.from(fakeSet).slice(0, 4).sort(() => Math.random() - 0.5).map(py => ({
+            value: py,
+            label: py,
+            sub: typeof extractToneNumbers === "function" ? extractToneNumbers(py) : ""
+          }));
+          questions.push({
+            skill: "tones",
+            wordId: w.id,
+            item: w,
+            hideMeaning: Boolean(cfg.hideToneMeaning),
+            correct: correctPy,
+            options: opts
+          });
+        }
+
+        // 3. ĐỌC HIỂU & ĐIỀN TỪ VÀO NGỮ CẢNH (2 câu — ưu tiên đáp án cùng từ loại, không Pinyin)
+        const clozePool = pool.filter(w => {
+          const h = w.primaryHanzi || w.hanzi;
+          return w.example && h && w.example.includes(h) && w.example.length > h.length + 2;
+        });
+        for (let i = 0; i < 2; i++) {
+          const w = pickUnused(clozePool.length >= 2 ? clozePool : pool);
+          if (!w) continue;
+          const h = w.primaryHanzi || w.hanzi;
+          const dist = pickSmartUnlockDistractors(w, pool, 3, "cloze");
+          const opts = [w, ...dist].sort(() => Math.random() - 0.5).map(o => ({
+            value: o.primaryHanzi || o.hanzi,
+            label: o.primaryHanzi || o.hanzi
+          }));
+          const hasEx = w.example && w.example.includes(h);
+          questions.push({
+            skill: "cloze",
+            wordId: w.id,
+            item: w,
+            blankedSentence: hasEx ? w.example.replace(h, " [ ____ ] ") : "",
+            hideVi: Boolean(cfg.hideClozeVi) && hasEx,
+            correct: h,
+            options: opts
+          });
+        }
+
+        // 4. PHÂN TÍCH TỪ LOẠI TRONG NGỮ CẢNH (2 câu)
+        const posPool = pool.filter(w => UNLOCK_CANONICAL_POS.some(p => String(w.pos || "").includes(p)));
+        for (let i = 0; i < 2; i++) {
+          const w = pickUnused(posPool.length >= 2 ? posPool : pool);
+          if (!w) continue;
+          const matchedPos = UNLOCK_CANONICAL_POS.find(p => String(w.pos || "").includes(p));
+          if (matchedPos) {
+            const wrongPos = UNLOCK_CANONICAL_POS.filter(p => p !== matchedPos)
+              .sort(() => Math.random() - 0.5)
+              .slice(0, 3);
+            const opts = [matchedPos, ...wrongPos].sort(() => Math.random() - 0.5).map(p => ({
+              value: p,
+              label: p
+            }));
+            questions.push({
+              skill: "pos",
+              wordId: w.id,
+              item: w,
+              correct: matchedPos,
+              options: opts
+            });
+          } else {
+            const dist = pickSmartUnlockDistractors(w, pool, 3, "general");
+            const opts = [w, ...dist].sort(() => Math.random() - 0.5).map(o => ({
+              value: o.meaning,
+              label: o.meaning
+            }));
+            questions.push({
+              skill: "pos",
+              submode: "meaning",
+              wordId: w.id,
+              item: w,
+              correct: w.meaning,
+              options: opts
+            });
+          }
+        }
+
+        // 5. SẮP XẾP TRẬT TỰ CÂU — 连词成句 (2 câu)
+        const reorderPool = pool.filter(w => {
+          if (!w.example || w.example.length < 5 || w.example.length > 26) return false;
+          if (typeof tokenizeChineseSentence !== "function") return false;
+          const toks = tokenizeChineseSentence(w.example, w.primaryHanzi || w.hanzi);
+          return toks.length >= 4 && toks.length <= 8;
+        });
+        for (let i = 0; i < 2; i++) {
+          const w = pickUnused(reorderPool);
+          if (w) {
+            const correctTokens = tokenizeChineseSentence(w.example, w.primaryHanzi || w.hanzi);
+            const expectedNorm = normalizeChineseComparison(w.example);
+            const extraDistractors = [];
+            if (cfg.reorderDistractors > 0) {
+              const dCandidates = pool.filter(x => {
+                const h = x.primaryHanzi || x.hanzi || "";
+                return x.id !== w.id && h.length >= 1 && h.length <= 3 && !correctTokens.includes(h);
+              }).sort(() => Math.random() - 0.5);
+              for (let k = 0; k < Math.min(cfg.reorderDistractors, dCandidates.length); k++) {
+                extraDistractors.push(dCandidates[k].primaryHanzi || dCandidates[k].hanzi);
+              }
+            }
+            const bank = [
+              ...correctTokens.map((t, idx) => ({ uid: `c_${i}_${idx}`, text: t })),
+              ...extraDistractors.map((t, idx) => ({ uid: `d_${i}_${idx}`, text: t }))
+            ].sort(() => Math.random() - 0.5);
+            questions.push({
+              skill: "reorder",
+              wordId: w.id,
+              item: w,
+              bank,
+              assembled: [],
+              distractorCount: extraDistractors.length,
+              expectedNorm,
+              correct: w.example
+            });
+          } else {
+            // Fallback sang điền khuyết nếu cấp độ chưa đủ câu ví dụ ngắn
+            const fw = pickUnused(pool);
+            if (!fw) continue;
+            const h = fw.primaryHanzi || fw.hanzi;
+            const dist = pickSmartUnlockDistractors(fw, pool, 3, "cloze");
+            questions.push({
+              skill: "cloze",
+              wordId: fw.id,
+              item: fw,
+              blankedSentence: fw.example && fw.example.includes(h) ? fw.example.replace(h, " [ ____ ] ") : "",
+              hideVi: Boolean(cfg.hideClozeVi),
+              correct: h,
+              options: [fw, ...dist].sort(() => Math.random() - 0.5).map(o => ({
+                value: o.primaryHanzi || o.hanzi,
+                label: o.primaryHanzi || o.hanzi
+              }))
+            });
+          }
+        }
+
+        // 6. NGHE & TỰ GÕ CHỮ HÁN (2 câu — kiểm tra chủ động mặt chữ & chính tả)
+        const dictPool = pool.filter(w => {
+          const h = w.primaryHanzi || w.hanzi || "";
+          return h.length >= 2 && h.length <= 4;
+        });
+        for (let i = 0; i < 2; i++) {
+          const w = pickUnused(dictPool.length >= 2 ? dictPool : pool);
+          if (!w) continue;
+          const h = w.primaryHanzi || w.hanzi;
+          questions.push({
+            skill: "dictation",
+            wordId: w.id,
+            item: w,
+            expectedHanzi: h,
+            expectedPinyin: (w.pinyin || "").split("|")[0].trim(),
+            strictHanzi: Boolean(cfg.strictHanziDictation),
+            blankedHint: w.example && w.example.includes(h) ? w.example.replace(h, " ____ ") : "",
+            correct: h
+          });
+        }
+
+        return questions;
+      }
+
       window.openHskUnlockModal = function (targetLvl) {
+        clearUnlockQuizTimer();
         const modal = document.getElementById("hsk-unlock-modal");
         const titleEl = document.getElementById("hsk-unlock-title");
         const bodyEl = document.getElementById("hsk-unlock-body");
@@ -20221,6 +20655,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           openVocabLevelFromIndex(targetLvl);
           return;
         }
+        const cfg = HSK_UNLOCK_EXAM_CONFIG[targetLvl] || HSK_UNLOCK_EXAM_CONFIG["HSK 4"];
         const pctW = Math.min(100, Math.round((st.prevMastered / st.reqWords) * 100));
         const pctD = Math.min(100, Math.round((st.totalStudyDays / st.reqDays) * 100));
 
@@ -20257,14 +20692,28 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             </button>
           </div>
 
-          <div class="p-4 rounded-2xl bg-emerald-50/75 border-2 border-emerald-300 space-y-2.5">
-            <div class="font-extrabold text-xs text-emerald-900">Cách 2: Kiểm tra nhanh năng lực ${escapeHtml(st.prev)} (mở khóa ngay)</div>
-            <p class="text-xs text-stone-700">
-              Hoàn thành 10 câu hỏi trắc nghiệm ngẫu nhiên từ kho từ <b>${escapeHtml(st.prev)}</b>. Đạt từ <b>8/10 câu đúng</b> sẽ mở khóa ngay <b>${escapeHtml(targetLvl)}</b> và nhận <b>+30 XP</b>!
+          <div class="p-4 rounded-2xl bg-emerald-50/80 border-2 border-emerald-400 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-extrabold text-xs sm:text-sm text-emerald-950">Cách 2: Bài Đánh Giá Năng Lực 6 Kỹ Năng (${escapeHtml(st.prev)})</div>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-700 text-white text-[10px] font-extrabold">${escapeHtml(cfg.diffLabel)}</span>
+            </div>
+            <p class="text-xs text-stone-700 leading-relaxed">
+              Vượt qua <b>${cfg.total} câu tổng hợp</b> (thời gian <b>${formatClockMMSS(cfg.timeSec)}</b>, đạt từ <b>${cfg.passNeeded}/${cfg.total} câu đúng</b>) để mở khóa ngay <b>${escapeHtml(targetLvl)}</b> và nhận <b>+50 XP</b>!
             </p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-[11px] font-bold text-inkCharcoal">
+              <div class="px-2.5 py-1.5 rounded-xl bg-white border border-emerald-200">🎧 2 câu Nghe chọn chữ</div>
+              <div class="px-2.5 py-1.5 rounded-xl bg-white border border-emerald-200">🎵 2 câu Thanh điệu</div>
+              <div class="px-2.5 py-1.5 rounded-xl bg-white border border-emerald-200">📖 2 câu Điền ngữ cảnh</div>
+              <div class="px-2.5 py-1.5 rounded-xl bg-white border border-emerald-200">🏷️ 2 câu Phân tích từ loại</div>
+              <div class="px-2.5 py-1.5 rounded-xl bg-white border border-emerald-200">🧩 2 câu Xếp trật tự câu</div>
+              <div class="px-2.5 py-1.5 rounded-xl bg-white border border-emerald-200">✍️ 2 câu Tự gõ chữ Hán</div>
+            </div>
+            <div class="text-[11px] font-semibold text-emerald-900 bg-white/80 px-3 py-2 rounded-xl border border-emerald-200">
+              🎯 Độ khó cấp độ này: ${escapeHtml(cfg.diffDetail)}
+            </div>
             <button type="button" onclick="startHskUnlockQuiz('${targetLvl}')"
               class="w-full py-2.5 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow transition cursor-pointer">
-              ⚡ Bắt đầu bài kiểm tra mở khóa (10 câu)
+              ⚡ Bắt đầu bài đánh giá mở khóa (${cfg.total} câu · ${formatClockMMSS(cfg.timeSec)})
             </button>
           </div>
         `;
@@ -20272,41 +20721,126 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       };
 
       window.startHskUnlockQuiz = function (targetLvl) {
+        clearUnlockQuizTimer();
         const rule = HSK_UNLOCK_RULES[targetLvl];
         const prevLvl = rule ? rule.prev : "HSK 3";
-        let pool = allVocab.filter(w => w.level === prevLvl && w.hanzi && w.meaning);
-        if (pool.length < 10) {
-          pool = allVocab.filter(w => w.hanzi && w.meaning);
-        }
-        const shuffled = [...pool].sort(() => Math.random() - 0.5);
-        const selected = shuffled.slice(0, Math.min(10, shuffled.length));
-        const questions = selected.map(item => {
-          const distractors = pool
-            .filter(x => x.id !== item.id && x.meaning !== item.meaning)
-            .sort(() => Math.random() - 0.5)
-            .slice(0, 3)
-            .map(x => x.meaning);
-          const options = [item.meaning, ...distractors].sort(() => Math.random() - 0.5);
-          return {
-            hanzi: item.primaryHanzi || item.hanzi,
-            pinyin: item.pinyin || "",
-            correct: item.meaning,
-            options
-          };
-        });
-        unlockQuizState = { targetLvl, prevLvl, questions, idx: 0, correctCount: 0, locked: false };
+        const cfg = HSK_UNLOCK_EXAM_CONFIG[targetLvl] || HSK_UNLOCK_EXAM_CONFIG["HSK 4"];
+        const questions = buildUnlockExamQuestions(targetLvl, prevLvl, cfg);
+
+        unlockQuizState = {
+          targetLvl,
+          prevLvl,
+          cfg,
+          questions,
+          idx: 0,
+          correctCount: 0,
+          locked: false,
+          remainingSec: cfg.timeSec,
+          timedOut: false,
+          results: [], // { q, ok, userAnswer }
+          skillStats: {
+            listening: { ok: 0, total: 0 },
+            tones:     { ok: 0, total: 0 },
+            cloze:     { ok: 0, total: 0 },
+            pos:       { ok: 0, total: 0 },
+            reorder:   { ok: 0, total: 0 },
+            dictation: { ok: 0, total: 0 }
+          }
+        };
+
+        const titleEl = document.getElementById("hsk-unlock-title");
+        if (titleEl) titleEl.textContent = `⚡ Đánh Giá Mở Khóa ${targetLvl} (${prevLvl})`;
+
+        unlockQuizTimerId = setInterval(() => {
+          if (!unlockQuizState) { clearUnlockQuizTimer(); return; }
+          unlockQuizState.remainingSec = Math.max(0, unlockQuizState.remainingSec - 1);
+          const clockEl = document.getElementById("unlock-quiz-clock");
+          if (clockEl) {
+            clockEl.textContent = `⏱️ ${formatClockMMSS(unlockQuizState.remainingSec)}`;
+            if (unlockQuizState.remainingSec <= 30) {
+              clockEl.className = "px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 border border-rose-300 font-black animate-pulse";
+            }
+          }
+          if (unlockQuizState.remainingSec <= 0) {
+            clearUnlockQuizTimer();
+            unlockQuizState.timedOut = true;
+            unlockQuizState.idx = unlockQuizState.questions.length;
+            renderHskUnlockQuizStep();
+          }
+        }, 1000);
+
         renderHskUnlockQuizStep();
       };
+
+      function recordUnlockQuestionOutcome(ok, userAnswerText) {
+        const st = unlockQuizState;
+        if (!st) return;
+        const q = st.questions[st.idx];
+        if (st.skillStats[q.skill]) {
+          st.skillStats[q.skill].total += 1;
+          if (ok) st.skillStats[q.skill].ok += 1;
+        }
+        if (ok) {
+          st.correctCount += 1;
+        } else if (q.wordId && typeof recordWordMistake === "function") {
+          recordWordMistake(q.wordId);
+        }
+        st.results.push({ q, ok, userAnswer: userAnswerText || "" });
+      }
+
+      window.nextHskUnlockQuestion = function () {
+        if (!unlockQuizState) return;
+        try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+        unlockQuizState.idx += 1;
+        unlockQuizState.locked = false;
+        renderHskUnlockQuizStep();
+      };
+
+      function showUnlockInlineFeedback(ok, q, customExplainHtml = "") {
+        const fb = document.getElementById("unlock-q-feedback");
+        if (!fb) return;
+        const w = q.item || {};
+        const h = w.primaryHanzi || w.hanzi || q.correct;
+        const py = w.pinyin || "";
+        const vi = w.meaning || "";
+        fb.classList.remove("hidden");
+        fb.className = `p-3.5 rounded-2xl border-2 space-y-2 animate-pop ${
+          ok ? "bg-emerald-50 border-emerald-400 text-emerald-950" : "bg-rose-50 border-rose-300 text-rose-950"
+        }`;
+        fb.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-extrabold text-xs sm:text-sm">
+              ${ok ? "✅ Chính xác! Làm tốt lắm!" : "❌ Chưa chính xác — đã lưu vào Sổ tay từ hay sai"}
+            </div>
+            <button type="button" onclick="nextHskUnlockQuestion()"
+              class="px-4 py-1.5 rounded-xl bg-lanternRed hover:bg-lanternDark text-white font-extrabold text-xs shadow cursor-pointer">
+              ${unlockQuizState && unlockQuizState.idx + 1 >= unlockQuizState.questions.length ? "🏁 Xem kết quả →" : "Câu tiếp theo →"}
+            </button>
+          </div>
+          ${customExplainHtml}
+          <div class="text-xs bg-white/85 rounded-xl px-3 py-2 border border-bambooLine/70 space-y-0.5">
+            <div><b class="font-hanzi text-sm text-inkCharcoal">${escapeHtml(h)}</b> <span class="font-bold text-lanternRed">${escapeHtml(py)}</span> ${w.pos ? `<span class="text-stone-500">(${escapeHtml(w.pos)})</span>` : ""}</div>
+            <div class="text-stone-700 vi-meaning">${escapeHtml(vi)}</div>
+            ${w.example ? `<div class="text-[11px] text-stone-600 pt-0.5 font-hanzi">${escapeHtml(w.example)}</div>` : ""}
+          </div>
+        `;
+        if (typeof speakChinese === "function" && q.skill !== "listening") {
+          try { speakChinese(q.skill === "reorder" ? (w.example || h) : h, 0.95); } catch (e) {}
+        }
+      }
 
       function renderHskUnlockQuizStep() {
         const bodyEl = document.getElementById("hsk-unlock-body");
         if (!bodyEl || !unlockQuizState) return;
         const st = unlockQuizState;
 
+        // KẾT THÚC BÀI THI: BẢNG ĐIỂM 6 KỸ NĂNG & ÔN CÂU SAI
         if (st.idx >= st.questions.length) {
+          clearUnlockQuizTimer();
           const total = st.questions.length;
-          const passNeeded = Math.ceil(total * 0.8);
+          const passNeeded = Math.min(total, st.cfg.passNeeded || Math.ceil(total * 0.8));
           const passed = st.correctCount >= passNeeded;
+          const elapsedSec = Math.max(1, (st.cfg.timeSec || 300) - (st.remainingSec || 0));
           recordDailyStudyActivity({ quizzes: 1 });
 
           if (passed) {
@@ -20314,15 +20848,74 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             if (!userProgress.unlockedHskLevels.includes(st.targetLvl)) {
               userProgress.unlockedHskLevels.push(st.targetLvl);
             }
-            addXP(30, `Mở khóa thành công ${st.targetLvl}`);
+            addXP(50, `Vượt bài đánh giá mở khóa ${st.targetLvl}`);
             renderHskIndexGrid();
-            bodyEl.innerHTML = `
-              <div class="text-center space-y-3 py-3">
-                <div class="text-5xl">🎉</div>
-                <h4 class="text-lg font-black text-emerald-800">Chúc mừng! Bạn đã mở khóa ${escapeHtml(st.targetLvl)}!</h4>
-                <p class="text-xs sm:text-sm text-stone-700">Kết quả kiểm tra: <b class="text-emerald-700">${st.correctCount} / ${total} câu đúng</b> (+30 XP).</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
-                  <button type="button" onclick="closeHskUnlockModal(); openDailyShareToWall(localStorage.getItem('yaoguang_site_lang_v1') === 'zh' ? '我刚刚通过了快速测评（${st.correctCount}/${total}），正式解锁了耀光HSK的 ${st.targetLvl} 课程！🔥' : 'Mình vừa vượt qua bài kiểm tra nhanh (${st.correctCount}/${total}) và chính thức mở khóa chương trình ${st.targetLvl} trên YaoguangHSK! 🔥')"
+          }
+
+          const skillCardsHtml = Object.keys(UNLOCK_SKILL_META).map(k => {
+            const meta = UNLOCK_SKILL_META[k];
+            const stat = st.skillStats[k] || { ok: 0, total: 0 };
+            if (stat.total === 0) return "";
+            const full = stat.ok === stat.total;
+            const zero = stat.ok === 0;
+            return `
+              <div class="p-2.5 rounded-xl border ${full ? 'bg-emerald-50 border-emerald-300' : zero ? 'bg-rose-50 border-rose-200' : 'bg-amber-50 border-amber-200'} text-center">
+                <div class="text-base">${meta.icon}</div>
+                <div class="text-[10px] font-bold text-stone-600 truncate">${meta.short}</div>
+                <div class="text-xs font-black ${full ? 'text-emerald-700' : zero ? 'text-rose-700' : 'text-amber-900'}">${stat.ok}/${stat.total}</div>
+              </div>
+            `;
+          }).join("");
+
+          const wrongItems = st.results.filter(r => !r.ok);
+          const wrongReviewHtml = wrongItems.length > 0 ? `
+            <div class="text-left p-3.5 rounded-2xl bg-paperWarm border border-bambooLine space-y-2 max-h-48 overflow-y-auto">
+              <div class="text-xs font-extrabold text-lanternRed">📝 Câu cần ôn lại (${wrongItems.length} câu — đã thêm vào Sổ tay từ hay sai):</div>
+              <div class="space-y-1.5">
+                ${wrongItems.map(r => {
+                  const m = UNLOCK_SKILL_META[r.q.skill] || { icon: "•", short: "" };
+                  const w = r.q.item || {};
+                  return `
+                    <div class="p-2 rounded-xl bg-white border border-bambooLine/80 text-[11px] space-y-0.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-extrabold text-stone-600">${m.icon} ${m.short}</span>
+                        <span class="font-hanzi font-black text-emerald-700">${escapeHtml(r.q.correct)}</span>
+                      </div>
+                      <div class="text-stone-600">${escapeHtml(w.pinyin || "")} · <span class="vi-meaning">${escapeHtml(w.meaning || "")}</span></div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          ` : "";
+
+          bodyEl.innerHTML = `
+            <div class="text-center space-y-4 py-2">
+              <div class="space-y-1">
+                <div class="text-5xl">${passed ? "🎉" : (st.timedOut ? "⏰" : "💪")}</div>
+                <h4 class="text-lg font-black ${passed ? "text-emerald-800" : "text-lanternRed"}">
+                  ${passed
+                    ? `Chúc mừng! Bạn đã mở khóa ${escapeHtml(st.targetLvl)}!`
+                    : (st.timedOut
+                        ? `Hết giờ làm bài đánh giá ${escapeHtml(st.targetLvl)}`
+                        : `Chưa đủ điểm mở khóa ${escapeHtml(st.targetLvl)}`)}
+                </h4>
+                <p class="text-xs sm:text-sm text-stone-700">
+                  Kết quả: <b class="${passed ? "text-emerald-700" : "text-lanternRed"}">${st.correctCount} / ${total} câu đúng</b>
+                  ${passed ? `(+50 XP · Thời gian ${formatClockMMSS(elapsedSec)})` : `(cần tối thiểu ${passNeeded}/${total} · Thời gian ${formatClockMMSS(elapsedSec)})`}.
+                </p>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="text-xs font-extrabold text-stone-600">📊 Phân tích điểm theo 6 kỹ năng</div>
+                <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">${skillCardsHtml}</div>
+              </div>
+
+              ${wrongReviewHtml}
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                ${passed ? `
+                  <button type="button" onclick="closeHskUnlockModal(); openDailyShareToWall(localStorage.getItem('yaoguang_site_lang_v1') === 'zh' ? '我刚刚完成了耀光HSK六项技能综合测评（${st.correctCount}/${total}，用时 ${formatClockMMSS(elapsedSec)}），正式解锁 ${st.targetLvl} 课程！🔥' : 'Mình vừa vượt qua bài đánh giá năng lực 6 kỹ năng (${st.correctCount}/${total}, thời gian ${formatClockMMSS(elapsedSec)}) và chính thức mở khóa chương trình ${st.targetLvl} trên YaoguangHSK! 🔥')"
                     class="py-2.5 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-extrabold text-xs transition cursor-pointer">
                     📤 Chia sẻ thành tích lên Tường
                   </button>
@@ -20330,78 +20923,369 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                     class="py-2.5 px-3 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs shadow transition cursor-pointer">
                     🚀 Vào học ${escapeHtml(st.targetLvl)} ngay →
                   </button>
-                </div>
-              </div>
-            `;
-          } else {
-            bodyEl.innerHTML = `
-              <div class="text-center space-y-3 py-3">
-                <div class="text-5xl">💪</div>
-                <h4 class="text-lg font-black text-lanternRed">Chưa đủ điểm mở khóa ${escapeHtml(st.targetLvl)}</h4>
-                <p class="text-xs sm:text-sm text-stone-700">Bạn đạt <b>${st.correctCount} / ${total} câu đúng</b> (cần tối thiểu ${passNeeded}/${total}). Hãy ôn lại từ vựng ${escapeHtml(st.prevLvl)} rồi thử lại nhé!</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+                ` : `
                   <button type="button" onclick="closeHskUnlockModal(); openVocabLevelFromIndex('${st.prevLvl}')"
                     class="py-2.5 px-3 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-lanternDark font-extrabold text-xs transition cursor-pointer">
                     📚 Ôn lại ${escapeHtml(st.prevLvl)}
                   </button>
                   <button type="button" onclick="startHskUnlockQuiz('${st.targetLvl}')"
                     class="py-2.5 px-3 rounded-xl bg-lanternRed hover:bg-lanternDark text-white font-extrabold text-xs shadow transition cursor-pointer">
-                    🔄 Làm lại bài kiểm tra
+                    🔄 Thi lại bộ đề mới
                   </button>
-                </div>
+                `}
               </div>
-            `;
-          }
+            </div>
+          `;
           return;
         }
 
         const q = st.questions[st.idx];
-        bodyEl.innerHTML = `
-          <div class="space-y-4">
-            <div class="flex items-center justify-between text-xs font-extrabold">
-              <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900">Câu ${st.idx + 1} / ${st.questions.length}</span>
-              <span class="text-emerald-700">Đúng: ${st.correctCount}</span>
+        const meta = UNLOCK_SKILL_META[q.skill] || { icon: "📝", label: "Kiểm tra năng lực" };
+        const pctProg = Math.round(((st.idx) / st.questions.length) * 100);
+        const w = q.item || {};
+        const h = w.primaryHanzi || w.hanzi || "";
+
+        const topBarHtml = `
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900">Câu ${st.idx + 1} / ${st.questions.length}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-200">${meta.icon} ${meta.label}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-emerald-700">Đúng: ${st.correctCount}</span>
+                <span id="unlock-quiz-clock" class="px-2.5 py-1 rounded-lg ${st.remainingSec <= 30 ? 'bg-rose-100 text-rose-800 border border-rose-300 animate-pulse' : 'bg-paperWarm text-inkCharcoal border border-bambooLine'}">⏱️ ${formatClockMMSS(st.remainingSec)}</span>
+              </div>
             </div>
-            <div class="p-5 rounded-2xl bg-paperWarm border-2 border-amber-200 text-center space-y-1">
-              <div class="font-hanzi text-3xl sm:text-4xl font-black text-inkCharcoal">${escapeHtml(q.hanzi)}</div>
-              <div class="text-xs sm:text-sm font-bold text-lanternRed">${escapeHtml(q.pinyin)}</div>
-            </div>
-            <div class="grid grid-cols-1 gap-2" id="unlock-quiz-opts">
-              ${q.options.map((opt, oi) => `
-                <button type="button" onclick="answerHskUnlockQuiz(${oi}, this)"
-                  class="p-3 rounded-xl bg-white hover:bg-amber-50 border-2 border-bambooLine hover:border-lanternRed text-left text-xs sm:text-sm font-bold text-inkCharcoal transition cursor-pointer">
-                  ${escapeHtml(opt)}
-                </button>
-              `).join("")}
+            <div class="w-full h-1.5 rounded-full bg-stone-200 overflow-hidden">
+              <div class="h-full bg-[#059669] rounded-full transition-all" style="width:${pctProg}%"></div>
             </div>
           </div>
         `;
+
+        let questionHtml = "";
+
+        if (q.skill === "listening") {
+          questionHtml = `
+            <div class="p-5 rounded-2xl bg-gradient-to-br from-[#059669] to-[#0D9488] text-white text-center space-y-3 border-2 border-amber-200 shadow-sm">
+              <div class="text-xs font-bold text-amber-200">Lắng nghe phát âm và chọn đúng Chữ Hán tương ứng</div>
+              <div class="flex items-center justify-center gap-2.5 flex-wrap">
+                <button type="button" onclick="playUnlockQuestionAudio(false)"
+                  class="px-5 py-2.5 rounded-xl bg-white hover:bg-amber-50 text-lanternDark font-extrabold text-xs sm:text-sm shadow cursor-pointer">
+                  🔊 Nghe phát âm
+                </button>
+                <button type="button" onclick="playUnlockQuestionAudio(true)"
+                  class="px-4 py-2.5 rounded-xl bg-black/30 hover:bg-black/45 text-amber-100 border border-amber-300/40 font-bold text-xs cursor-pointer">
+                  🐢 Nghe chậm
+                </button>
+              </div>
+              ${q.useSentenceHint && w.exampleMeaning ? `<div class="text-[11px] text-emerald-50/90 italic">Gợi ý ngữ cảnh: "${escapeHtml(w.exampleMeaning)}"</div>` : ""}
+            </div>
+            <div class="grid grid-cols-2 gap-2.5" id="unlock-quiz-opts">
+              ${q.options.map((opt, oi) => `
+                <button type="button" onclick="answerHskUnlockMcq(${oi}, this)"
+                  class="p-4 rounded-2xl bg-white hover:bg-amber-50 border-2 border-bambooLine hover:border-lanternRed text-center font-hanzi text-2xl sm:text-3xl font-black text-inkCharcoal transition cursor-pointer">
+                  ${escapeHtml(opt.label)}
+                </button>
+              `).join("")}
+            </div>
+          `;
+        } else if (q.skill === "tones") {
+          questionHtml = `
+            <div class="p-5 rounded-2xl bg-paperWarm border-2 border-amber-200 text-center space-y-1.5">
+              <div class="text-xs font-extrabold text-lanternRed">Chọn đúng Pinyin &amp; dấu thanh điệu cho chữ Hán sau:</div>
+              <div class="font-hanzi text-4xl sm:text-5xl font-black text-inkCharcoal pt-1">${escapeHtml(h)}</div>
+              ${!q.hideMeaning ? `<div class="text-xs font-bold text-stone-600 vi-meaning">${escapeHtml(w.meaning || "")}</div>` : `<div class="text-[11px] text-stone-500 italic">Chế độ nâng cao: ẩn nghĩa gợi ý</div>`}
+            </div>
+            <div class="grid grid-cols-2 gap-2.5" id="unlock-quiz-opts">
+              ${q.options.map((opt, oi) => `
+                <button type="button" onclick="answerHskUnlockMcq(${oi}, this)"
+                  class="p-3.5 rounded-2xl bg-white hover:bg-amber-50 border-2 border-bambooLine hover:border-lanternRed text-center transition cursor-pointer">
+                  <div class="text-base sm:text-lg font-black text-inkCharcoal">${escapeHtml(opt.label)}</div>
+                  ${opt.sub ? `<div class="text-[10px] font-semibold text-stone-500 mt-0.5">${escapeHtml(opt.sub)}</div>` : ""}
+                </button>
+              `).join("")}
+            </div>
+          `;
+        } else if (q.skill === "cloze") {
+          questionHtml = `
+            <div class="p-5 rounded-2xl bg-paperWarm border-2 border-amber-200 text-center space-y-2">
+              <div class="text-xs font-extrabold text-lanternRed">Chọn từ thích hợp nhất điền vào chỗ trống:</div>
+              ${q.blankedSentence
+                ? `<div class="font-hanzi text-xl sm:text-2xl font-black text-inkCharcoal leading-relaxed">${escapeHtml(q.blankedSentence)}</div>`
+                : `<div class="text-base font-extrabold text-inkCharcoal vi-meaning">"${escapeHtml(w.meaning || "")}"</div>`}
+              ${q.blankedSentence && !q.hideVi && w.exampleMeaning
+                ? `<div class="text-xs text-stone-600 italic vi-translation">"${escapeHtml(w.exampleMeaning)}"</div>`
+                : (q.blankedSentence && q.hideVi ? `<div class="text-[11px] text-amber-900 font-bold">Chế độ đọc hiểu thuần tiếng Trung (ẩn dịch câu)</div>` : "")}
+            </div>
+            <div class="grid grid-cols-2 gap-2.5" id="unlock-quiz-opts">
+              ${q.options.map((opt, oi) => `
+                <button type="button" onclick="answerHskUnlockMcq(${oi}, this)"
+                  class="p-3.5 rounded-2xl bg-white hover:bg-amber-50 border-2 border-bambooLine hover:border-lanternRed text-center font-hanzi text-xl sm:text-2xl font-black text-inkCharcoal transition cursor-pointer">
+                  ${escapeHtml(opt.label)}
+                </button>
+              `).join("")}
+            </div>
+          `;
+        } else if (q.skill === "pos") {
+          const isMeaningFallback = q.submode === "meaning";
+          questionHtml = `
+            <div class="p-4 sm:p-5 rounded-2xl bg-paperWarm border-2 border-amber-200 text-center space-y-2">
+              <div class="text-xs font-extrabold text-lanternRed">
+                ${isMeaningFallback ? "Chọn nghĩa chính xác của từ sau (không hiện Pinyin):" : "Xác định từ loại chính xác của từ sau trong ngữ cảnh:"}
+              </div>
+              <div class="font-hanzi text-3xl sm:text-4xl font-black text-inkCharcoal">${escapeHtml(h)}</div>
+              ${!isMeaningFallback && w.example ? `
+                <div class="p-2.5 rounded-xl bg-white border border-bambooLine text-xs space-y-0.5">
+                  <div class="font-hanzi text-sm sm:text-base font-bold text-inkCharcoal">${escapeHtml(w.example)}</div>
+                  ${w.exampleMeaning ? `<div class="text-stone-500 italic vi-translation">${escapeHtml(w.exampleMeaning)}</div>` : ""}
+                </div>
+              ` : ""}
+            </div>
+            <div class="grid grid-cols-2 gap-2.5" id="unlock-quiz-opts">
+              ${q.options.map((opt, oi) => `
+                <button type="button" onclick="answerHskUnlockMcq(${oi}, this)"
+                  class="p-3.5 rounded-2xl bg-white hover:bg-amber-50 border-2 border-bambooLine hover:border-lanternRed text-center font-extrabold text-xs sm:text-sm text-inkCharcoal transition cursor-pointer">
+                  ${escapeHtml(opt.label)}
+                </button>
+              `).join("")}
+            </div>
+          `;
+        } else if (q.skill === "reorder") {
+          questionHtml = `
+            <div class="p-4 rounded-2xl bg-paperWarm border-2 border-amber-200 text-center space-y-1.5">
+              <div class="text-xs font-extrabold text-lanternRed">Sắp xếp các thẻ từ thành câu tiếng Trung hoàn chỉnh${q.distractorCount > 0 ? ` (bỏ qua ${q.distractorCount} thẻ nhiễu)` : ""}:</div>
+              ${w.exampleMeaning ? `<div class="text-xs sm:text-sm font-bold text-inkCharcoal vi-translation">"${escapeHtml(w.exampleMeaning)}"</div>` : ""}
+            </div>
+
+            <div id="unlock-reorder-assembled" class="min-h-[68px] p-3 rounded-2xl bg-white border-2 border-dashed border-lanternRed/50 flex flex-wrap items-center justify-center gap-2"></div>
+            <div id="unlock-reorder-bank" class="flex flex-wrap items-center justify-center gap-2"></div>
+
+            <div class="flex items-center justify-center gap-2.5 pt-1">
+              <button type="button" onclick="clearUnlockReorder()" class="px-4 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-xs font-bold text-stone-700 cursor-pointer">
+                Xếp lại
+              </button>
+              <button type="button" id="unlock-reorder-submit" onclick="submitUnlockReorder()"
+                class="px-5 py-2 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow cursor-pointer">
+                ✓ Xác nhận câu
+              </button>
+            </div>
+          `;
+        } else if (q.skill === "dictation") {
+          questionHtml = `
+            <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#059669] to-[#0D9488] text-white text-center space-y-2.5 border-2 border-amber-200">
+              <div class="text-xs font-bold text-amber-200">
+                ${q.strictHanzi
+                  ? "Nghe phát âm, đọc nghĩa và TỰ GÕ CHỮ HÁN chuẩn xác:"
+                  : "Nghe phát âm, đọc nghĩa và gõ Chữ Hán (hoặc Pinyin chuẩn):"}
+              </div>
+              <div class="flex items-center justify-center gap-2">
+                <button type="button" onclick="playUnlockQuestionAudio(false)"
+                  class="px-4 py-2 rounded-xl bg-white hover:bg-amber-50 text-lanternDark font-extrabold text-xs shadow cursor-pointer">
+                  🔊 Nghe phát âm
+                </button>
+                <button type="button" onclick="playUnlockQuestionAudio(true)"
+                  class="px-3.5 py-2 rounded-xl bg-black/30 hover:bg-black/45 text-amber-100 border border-amber-300/40 font-bold text-xs cursor-pointer">
+                  🐢 Nghe chậm
+                </button>
+              </div>
+              <div class="bg-black/20 rounded-xl px-3 py-2 text-xs space-y-0.5">
+                <div class="font-extrabold text-white vi-meaning">${escapeHtml(w.meaning || "")}</div>
+                ${q.blankedHint ? `<div class="font-hanzi text-amber-100 text-sm">${escapeHtml(q.blankedHint)}</div>` : ""}
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <input id="unlock-dict-input" type="text" autocomplete="off"
+                placeholder="${q.strictHanzi ? 'Nhập chính xác Chữ Hán (ví dụ: 决定)...' : 'Nhập Chữ Hán hoặc Pinyin (ví dụ: 决定 hoặc jueding)...'}"
+                class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-bambooLine focus:border-lanternRed font-hanzi text-xl font-bold text-center text-inkCharcoal focus:outline-none" />
+              <div class="flex items-center justify-center">
+                <button type="button" id="unlock-dict-submit" onclick="submitUnlockDictation()"
+                  class="px-6 py-2.5 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow cursor-pointer">
+                  ✓ Kiểm tra đáp án
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        bodyEl.innerHTML = `
+          <div class="space-y-4">
+            ${topBarHtml}
+            ${questionHtml}
+            <div id="unlock-q-feedback" class="hidden"></div>
+          </div>
+        `;
+
+        if (q.skill === "reorder") {
+          renderUnlockReorderBoard();
+        } else if (q.skill === "listening" || q.skill === "dictation") {
+          setTimeout(() => playUnlockQuestionAudio(false), 180);
+          if (q.skill === "dictation") {
+            const inp = document.getElementById("unlock-dict-input");
+            if (inp) {
+              inp.focus();
+              inp.addEventListener("keydown", (ev) => {
+                if (ev.key === "Enter" && !ev.isComposing) {
+                  ev.preventDefault();
+                  submitUnlockDictation();
+                }
+              });
+            }
+          }
+        }
       }
 
-      window.answerHskUnlockQuiz = function (optIdx, btnEl) {
+      window.playUnlockQuestionAudio = function (slow = false) {
+        if (!unlockQuizState) return;
+        const q = unlockQuizState.questions[unlockQuizState.idx];
+        if (!q) return;
+        const txt = q.audioText || q.expectedHanzi || (q.item && (q.item.primaryHanzi || q.item.hanzi)) || "";
+        const baseRate = (unlockQuizState.cfg && unlockQuizState.cfg.audioRate) || 1.0;
+        if (txt && typeof speakChinese === "function") {
+          speakChinese(txt, slow ? 0.68 : baseRate);
+        }
+      };
+
+      window.answerHskUnlockMcq = function (optIdx, btnEl) {
         if (!unlockQuizState || unlockQuizState.locked) return;
         unlockQuizState.locked = true;
         const q = unlockQuizState.questions[unlockQuizState.idx];
         const chosen = q.options[optIdx];
-        const ok = chosen === q.correct;
-        if (ok) {
-          unlockQuizState.correctCount += 1;
-          if (btnEl) btnEl.className = "p-3 rounded-xl bg-emerald-600 text-white border-2 border-emerald-700 text-left text-xs sm:text-sm font-extrabold";
+        const ok = chosen && chosen.value === q.correct;
+
+        const allBtns = document.querySelectorAll("#unlock-quiz-opts button");
+        allBtns.forEach((b, i) => {
+          b.disabled = true;
+          const isRight = q.options[i] && q.options[i].value === q.correct;
+          if (isRight) {
+            b.classList.remove("bg-white", "border-bambooLine", "hover:bg-amber-50");
+            b.classList.add("bg-emerald-600", "text-white", "border-emerald-700");
+          } else if (i === optIdx && !ok) {
+            b.classList.remove("bg-white", "border-bambooLine", "hover:bg-amber-50");
+            b.classList.add("bg-rose-600", "text-white", "border-rose-700");
+          }
+        });
+
+        recordUnlockQuestionOutcome(ok, chosen ? chosen.value : "");
+        showUnlockInlineFeedback(ok, q);
+      };
+
+      function renderUnlockReorderBoard() {
+        if (!unlockQuizState) return;
+        const q = unlockQuizState.questions[unlockQuizState.idx];
+        if (!q || q.skill !== "reorder") return;
+        const asmEl = document.getElementById("unlock-reorder-assembled");
+        const bankEl = document.getElementById("unlock-reorder-bank");
+        if (!asmEl || !bankEl) return;
+
+        if (q.assembled.length === 0) {
+          asmEl.innerHTML = `<span class="text-xs text-stone-400">Bấm chọn các thẻ từ bên dưới theo đúng thứ tự câu...</span>`;
         } else {
-          if (btnEl) btnEl.className = "p-3 rounded-xl bg-rose-600 text-white border-2 border-rose-700 text-left text-xs sm:text-sm font-extrabold";
-          const allBtns = document.querySelectorAll("#unlock-quiz-opts button");
-          q.options.forEach((o, i) => {
-            if (o === q.correct && allBtns[i]) {
-              allBtns[i].className = "p-3 rounded-xl bg-emerald-100 text-emerald-900 border-2 border-emerald-500 text-left text-xs sm:text-sm font-extrabold";
-            }
-          });
+          asmEl.innerHTML = q.assembled.map((tok, i) => `
+            <button type="button" ${unlockQuizState.locked ? "disabled" : ""} onclick="removeUnlockReorderToken(${i})"
+              class="px-3 py-1.5 rounded-xl bg-amber-100 border-2 border-amber-300 font-hanzi text-base sm:text-lg font-black text-inkCharcoal hover:bg-rose-100 transition cursor-pointer">
+              ${escapeHtml(tok.text)}
+            </button>
+          `).join("");
         }
-        setTimeout(() => {
-          if (!unlockQuizState) return;
-          unlockQuizState.idx += 1;
-          unlockQuizState.locked = false;
-          renderHskUnlockQuizStep();
-        }, 650);
+
+        bankEl.innerHTML = q.bank.map(tok => {
+          const used = q.assembled.some(a => a.uid === tok.uid);
+          return `
+            <button type="button" ${used || unlockQuizState.locked ? "disabled" : ""} onclick="addUnlockReorderToken('${escapeHtml(tok.uid)}')"
+              class="px-3 py-1.5 rounded-xl font-hanzi text-base sm:text-lg font-bold border-2 transition ${
+                used
+                  ? "bg-stone-100 text-stone-300 border-stone-200 cursor-default"
+                  : "bg-white text-inkCharcoal border-bambooLine hover:border-lanternRed shadow-xs cursor-pointer"
+              }">
+              ${escapeHtml(tok.text)}
+            </button>
+          `;
+        }).join("");
+      }
+
+      window.addUnlockReorderToken = function (uid) {
+        if (!unlockQuizState || unlockQuizState.locked) return;
+        const q = unlockQuizState.questions[unlockQuizState.idx];
+        if (!q || q.skill !== "reorder") return;
+        const found = q.bank.find(b => b.uid === uid);
+        if (found && !q.assembled.some(a => a.uid === uid)) {
+          q.assembled.push(found);
+          renderUnlockReorderBoard();
+        }
+      };
+
+      window.removeUnlockReorderToken = function (idx) {
+        if (!unlockQuizState || unlockQuizState.locked) return;
+        const q = unlockQuizState.questions[unlockQuizState.idx];
+        if (!q || q.skill !== "reorder") return;
+        q.assembled.splice(idx, 1);
+        renderUnlockReorderBoard();
+      };
+
+      window.clearUnlockReorder = function () {
+        if (!unlockQuizState || unlockQuizState.locked) return;
+        const q = unlockQuizState.questions[unlockQuizState.idx];
+        if (!q || q.skill !== "reorder") return;
+        q.assembled = [];
+        renderUnlockReorderBoard();
+      };
+
+      window.submitUnlockReorder = function () {
+        if (!unlockQuizState || unlockQuizState.locked) return;
+        const q = unlockQuizState.questions[unlockQuizState.idx];
+        if (!q || q.skill !== "reorder") return;
+        if (q.assembled.length === 0) {
+          showToast("⚠️ Hãy chọn các thẻ từ để ghép thành câu trước khi xác nhận!", "gold");
+          return;
+        }
+        unlockQuizState.locked = true;
+        const submitBtn = document.getElementById("unlock-reorder-submit");
+        if (submitBtn) submitBtn.disabled = true;
+        renderUnlockReorderBoard();
+
+        const userStr = q.assembled.map(a => a.text).join("");
+        const builtNorm = normalizeChineseComparison(userStr);
+        const ok = builtNorm === q.expectedNorm;
+        recordUnlockQuestionOutcome(ok, userStr);
+        const diffNote = !ok
+          ? `<div class="text-xs font-bold text-rose-800">Câu chuẩn: <span class="font-hanzi text-sm text-emerald-800">${escapeHtml(q.correct)}</span></div>`
+          : "";
+        showUnlockInlineFeedback(ok, q, diffNote);
+      };
+
+      window.submitUnlockDictation = function () {
+        if (!unlockQuizState || unlockQuizState.locked) return;
+        const q = unlockQuizState.questions[unlockQuizState.idx];
+        if (!q || q.skill !== "dictation") return;
+        const inp = document.getElementById("unlock-dict-input");
+        const raw = (inp ? inp.value : "").trim();
+        if (!raw) {
+          showToast("⚠️ Hãy nhập đáp án trước khi kiểm tra nhé!", "gold");
+          if (inp) inp.focus();
+          return;
+        }
+        unlockQuizState.locked = true;
+        if (inp) inp.disabled = true;
+        const btn = document.getElementById("unlock-dict-submit");
+        if (btn) btn.disabled = true;
+
+        const cleanHanzi = normalizeChineseComparison(raw);
+        const expectedClean = normalizeChineseComparison(q.expectedHanzi);
+        const isHanziOk = cleanHanzi === expectedClean;
+        const isPinyinOk = !q.strictHanzi && normalizePinyin(raw).length > 0 && normalizePinyin(raw) === normalizePinyin(q.expectedPinyin);
+        const ok = isHanziOk || isPinyinOk;
+
+        const diffChars = Array.from(expectedClean).map((ch, i) => {
+          const matched = isPinyinOk || cleanHanzi[i] === ch;
+          return `<span class="inline-block px-1.5 py-0.5 mx-0.5 rounded font-hanzi text-lg font-black ${
+            matched ? "bg-emerald-100 text-emerald-800 border border-emerald-400" : "bg-rose-100 text-lanternRed border border-rose-300"
+          }">${escapeHtml(ch)}</span>`;
+        }).join("");
+
+        recordUnlockQuestionOutcome(ok, raw);
+        showUnlockInlineFeedback(ok, q, `<div class="py-0.5">${diffChars}</div>`);
       };
 
       // -------------------- 3. LỚP API CỘNG ĐỒNG (CHUẨN HÓA ĐỂ DỄ CHUYỂN SANG SUPABASE) --------------------
