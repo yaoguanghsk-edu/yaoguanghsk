@@ -1062,6 +1062,56 @@
     <canvas id="dynamic-sky-canvas"></canvas>
   </div>
 
+  <!-- ==================== LỚP TRANG TRÍ NGÀY LỄ VIỆT NAM (THEO GIỜ VN, ĐỘC LẬP VỚI THỜI TIẾT IP) ==================== -->
+  <style>
+    #vn-holiday-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 2;
+    }
+    #vn-holiday-frame {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 35;
+      overflow: hidden;
+    }
+    @keyframes vnhSway {
+      0%, 100% { transform: rotate(-3.2deg); }
+      50% { transform: rotate(3.2deg); }
+    }
+    @keyframes vnhSwaySlow {
+      0%, 100% { transform: rotate(-2deg) translateY(0px); }
+      50% { transform: rotate(2.4deg) translateY(2px); }
+    }
+    @keyframes vnhFlagWave {
+      0%, 100% { transform: skewY(-1.5deg) scaleX(1); }
+      50% { transform: skewY(1.8deg) scaleX(0.97); }
+    }
+    @keyframes vnhTwinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+    @keyframes vnhFloatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .vnh-sway { transform-origin: top center; animation: vnhSway 4.2s ease-in-out infinite; }
+    .vnh-sway-slow { transform-origin: top center; animation: vnhSwaySlow 5.4s ease-in-out infinite; }
+    .vnh-flag-wave { transform-origin: left center; animation: vnhFlagWave 3.4s ease-in-out infinite; }
+    .vnh-twinkle { animation: vnhTwinkle 2.4s ease-in-out infinite; }
+    .vnh-float { animation: vnhFloatGentle 3.6s ease-in-out infinite; }
+    @media (max-width: 640px) {
+      #vn-holiday-frame .vnh-corner-ornament { transform: scale(0.72); }
+    }
+  </style>
+  <canvas id="vn-holiday-canvas" class="hidden" aria-hidden="true"></canvas>
+  <div id="vn-holiday-frame" class="hidden" aria-hidden="true"></div>
+  <div id="vn-holiday-greeting-pill" class="hidden fixed bottom-3 left-3 sm:bottom-4 sm:left-4 z-30 max-w-[calc(100vw-24px)] sm:max-w-sm"></div>
+
   <!-- ==================== TRANG CHỦ GIỚI THIỆU (HIỂN THỊ KHI CHƯA ĐĂNG NHẬP) ==================== -->
   <div id="home-landing-screen" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8 space-y-6">
     <!-- Hero giới thiệu web -->
@@ -1544,10 +1594,11 @@
       </div>
 
       <!-- Thẻ Cộng Đồng & Tường Học Tập -->
-      <div class="scroll-card rounded-3xl px-4 py-3.5 sm:px-5 sm:py-4 border-2 border-amber-300 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div id="hub-community-card" class="scroll-card rounded-3xl px-4 py-3.5 sm:px-5 sm:py-4 border-2 border-amber-300 flex flex-col lg:flex-row lg:items-center justify-between gap-3 transition">
         <div class="space-y-1.5 max-w-3xl">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2.5 py-0.5 rounded-xl bg-[#059669] text-white text-[11px] font-black">CỘNG ĐỒNG HỌC VIÊN • TƯỜNG HỌC TẬP</span>
+            <span id="hub-community-holiday-badge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-black shadow-2xs" data-keep-vi="true"></span>
             <h3 class="text-base sm:text-lg font-black text-inkCharcoal">🌱 Cộng Đồng &amp; Tường Học Tập YaoYue Chinese</h3>
           </div>
           <p class="text-xs text-stone-600 leading-relaxed">
@@ -2318,10 +2369,12 @@
 
     <!-- ==================== CỘNG ĐỒNG & TƯỜNG HỌC TẬP (THEO DÕI TIẾN TRÌNH, KHÔNG NHẮN TIN) ==================== -->
     <section id="view-community" class="hidden space-y-5">
-      <div class="bg-[#059669] text-paper p-5 sm:p-6 rounded-3xl border-2 border-amber-200 shadow-md flex flex-wrap items-center justify-between gap-3">
-        <div class="space-y-1 max-w-2xl">
+      <div id="community-hero-banner" class="relative overflow-hidden bg-[#059669] text-paper p-5 sm:p-6 rounded-3xl border-2 border-amber-200 shadow-md flex flex-wrap items-center justify-between gap-3 transition-all duration-500">
+        <div id="community-holiday-bg-ornament" class="hidden pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true"></div>
+        <div class="relative z-10 space-y-1 max-w-2xl">
           <div class="flex items-center gap-2 flex-wrap">
             <span id="community-banner-tag" class="px-2.5 py-0.5 rounded-full bg-amber-400/25 border border-amber-300 text-amber-200 text-[11px] font-extrabold">NHẬT KÝ HÀNH TRÌNH HÁN NGỮ</span>
+            <span id="community-holiday-tag" class="hidden px-2.5 py-0.5 rounded-full bg-black/30 border border-amber-200/75 text-amber-100 text-[11px] font-black shadow-2xs" data-keep-vi="true"></span>
             <span id="community-mode-pill" class="hidden px-2.5 py-0.5 rounded-full bg-black/25 text-amber-100 text-[10px] font-bold"></span>
           </div>
           <h2 class="text-lg sm:text-2xl font-black text-white">🌱 Cộng Đồng &amp; Tường Học Tập YaoYue Chinese</h2>
@@ -2329,7 +2382,7 @@
             Ghi lại tiến trình học mỗi ngày, chia sẻ kinh nghiệm học tiếng Trung và theo dõi hành trình của các bạn học viên khác. Không nhắn tin riêng — chỉ tập trung học tập và cổ vũ lẫn nhau.
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="relative z-10 flex flex-wrap items-center gap-2">
           <button type="button" onclick="refreshCommunityFeed(true)" class="px-3.5 py-2 rounded-xl bg-black/30 hover:bg-black/45 text-amber-100 border border-amber-300/45 text-xs font-extrabold transition cursor-pointer">
             🔄 Làm mới bảng tin
           </button>
@@ -2364,6 +2417,7 @@
             <div id="comm-composer-lock-banner" class="hidden"></div>
 
             <div id="comm-composer-inner" class="space-y-3.5">
+            <div id="comm-holiday-prompt-strip" class="hidden" data-keep-vi="true"></div>
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="font-extrabold text-sm sm:text-base text-inkCharcoal">✍️ Chia sẻ tiến trình học tập của bạn</h3>
               <span id="comm-ai-badge" class="hidden text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">🤖 AI chỉ duyệt nội dung học tiếng Trung</span>
@@ -3185,17 +3239,68 @@
                 class="w-full px-3 py-2 rounded-xl bg-white border border-bambooLine focus:border-lanternRed focus:outline-none" />
             </div>
           </div>
-          <div>
-            <label class="font-bold text-xs text-stone-700 block mb-1">Trình độ hiện tại:</label>
-            <select id="reg-level" required class="w-full px-3 py-2 rounded-xl bg-white border border-bambooLine focus:border-lanternRed focus:outline-none">
-              <option value="HSK 1">HSK 1</option>
-              <option value="HSK 2">HSK 2</option>
-              <option value="HSK 3">HSK 3</option>
-              <option value="HSK 4">HSK 4</option>
-              <option value="HSK 5">HSK 5</option>
-              <option value="HSK 6">HSK 6</option>
-              <option value="HSK 7-9">HSK 7-9</option>
-            </select>
+          <div class="p-3 rounded-2xl bg-paperWarm/85 border border-bambooLine space-y-2.5">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="font-bold text-xs text-stone-700 block mb-1">Trình độ hiện tại:</label>
+                <select id="reg-level" required onchange="onRegHskInfoChange()" class="w-full px-3 py-2 rounded-xl bg-white border border-bambooLine focus:border-lanternRed focus:outline-none">
+                  <option value="HSK 1">HSK 1</option>
+                  <option value="HSK 2">HSK 2</option>
+                  <option value="HSK 3">HSK 3</option>
+                  <option value="HSK 4">HSK 4</option>
+                  <option value="HSK 5">HSK 5</option>
+                  <option value="HSK 6">HSK 6</option>
+                  <option value="HSK 7-9">HSK 7-9</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold text-xs text-stone-700 block mb-1">Hệ chuẩn HSK:</label>
+                <select id="reg-hsk-version" onchange="onRegHskInfoChange()" class="w-full px-3 py-2 rounded-xl bg-white border border-bambooLine focus:border-lanternRed focus:outline-none">
+                  <option value="3.0" selected>HSK 3.0</option>
+                  <option value="2.0">HSK 2.0</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="font-bold text-[11px] text-stone-700 block mb-1">Tình trạng thi chứng chỉ HSK:</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-white border-2 border-bambooLine has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50 cursor-pointer text-[11px] font-bold text-inkCharcoal transition">
+                  <input type="radio" name="reg-hsk-exam-status" value="untaken" checked onchange="onRegHskInfoChange()" class="accent-emerald-600" />
+                  <span>📝 Chưa thi</span>
+                </label>
+                <label class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-white border-2 border-bambooLine has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50 cursor-pointer text-[11px] font-bold text-inkCharcoal transition">
+                  <input type="radio" name="reg-hsk-exam-status" value="taken" onchange="onRegHskInfoChange()" class="accent-amber-600" />
+                  <span>🏅 Đã thi HSK</span>
+                </label>
+              </div>
+            </div>
+
+            <div id="reg-hsk-taken-box" class="hidden grid grid-cols-2 gap-2.5 pt-1.5 border-t border-bambooLine/80">
+              <div>
+                <label class="font-bold text-[11px] text-stone-700 block mb-1">Số điểm đạt được:</label>
+                <input id="reg-hsk-score" type="number" min="0" max="500" inputmode="numeric" placeholder="vd: 180 / 200"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs font-bold focus:border-lanternRed focus:outline-none" />
+              </div>
+              <div>
+                <label class="font-bold text-[11px] text-stone-700 block mb-1">Năm dự thi:</label>
+                <select id="reg-hsk-year" class="w-full px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs font-bold focus:border-lanternRed focus:outline-none">
+                  <option value="2026" selected>2026</option>
+                  <option value="2025">2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                  <option value="2022">2022</option>
+                  <option value="2021">2021</option>
+                  <option value="2020">2020</option>
+                  <option value="2019">2019</option>
+                  <option value="2018">2018</option>
+                  <option value="2017">2017</option>
+                  <option value="2016">2016</option>
+                  <option value="2015">2015</option>
+                  <option value="Trước 2015">Trước 2015</option>
+                </select>
+              </div>
+            </div>
           </div>
 
           <!-- Xác nhận học viên lớp thầy Toàn / Tự học & Mã kích hoạt -->
@@ -3263,6 +3368,11 @@
               <button type="button" onclick="toggleMemberLevelEditor()" class="px-2 py-0.5 rounded-lg bg-white hover:bg-amber-100 border border-bambooLine text-[10px] font-extrabold text-lanternDark cursor-pointer">✏️ Cập nhật</button>
             </div>
             <div id="member-level-editor" class="hidden pt-1 space-y-1.5"></div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span>🏅 Thông tin thi HSK: <b id="member-profile-hsk-cert">—</b></span>
+              <button type="button" onclick="toggleMemberHskCertEditor()" class="px-2 py-0.5 rounded-lg bg-white hover:bg-amber-100 border border-bambooLine text-[10px] font-extrabold text-lanternDark cursor-pointer">✏️ Cập nhật</button>
+            </div>
+            <div id="member-hsk-cert-editor" class="hidden pt-1 space-y-1.5"></div>
             <div>🐉 Kinh nghiệm đám mây: <b id="member-profile-xp" class="text-lanternRed">0 XP</b></div>
           </div>
         </div>
@@ -17064,20 +17174,181 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
     let currentAuthUser = null;
     const USER_LEVEL_META_STORAGE_KEY = "yaoguang_user_levels_v1";
 
+    function normalizeHskCert(raw) {
+      if (!raw || typeof raw !== "object") return null;
+      const version = (raw.version === "2.0" || raw.version === "3.0") ? raw.version : "";
+      const status = raw.status === "taken" ? "taken" : (raw.status === "untaken" ? "untaken" : "");
+      if (!version && !status) return null;
+      const cleanScore = status === "taken" ? String(raw.score !== undefined && raw.score !== null ? raw.score : "").trim() : "";
+      const cleanYear = status === "taken" ? String(raw.year || "").trim() : "";
+      return {
+        version: version || "3.0",
+        status: status || "untaken",
+        score: cleanScore,
+        year: cleanYear
+      };
+    }
+
+    function formatHskCertSummary(rawCert, zh = false) {
+      const c = normalizeHskCert(rawCert);
+      if (!c) return zh ? "未填写" : "Chưa cập nhật";
+      if (c.status === "taken") {
+        const scorePart = c.score ? (zh ? `（${c.score}分）` : ` (${c.score} điểm)`) : "";
+        let yearPart = "";
+        if (c.year) {
+          if (c.year === "Trước 2015") yearPart = zh ? " • 2015年以前" : " • Trước 2015";
+          else yearPart = zh ? ` • ${c.year}年` : ` • Năm ${c.year}`;
+        }
+        return zh
+          ? `HSK ${c.version} • 已考${scorePart}${yearPart}`
+          : `HSK ${c.version} • Đã thi${scorePart}${yearPart}`;
+      }
+      return zh ? `HSK ${c.version} • 暂未参加考试` : `HSK ${c.version} • Chưa thi`;
+    }
+
+    function onRegHskInfoChange() {
+      const lvlEl = document.getElementById("reg-level");
+      const verEl = document.getElementById("reg-hsk-version");
+      const statusEl = document.querySelector('input[name="reg-hsk-exam-status"]:checked');
+      const takenBox = document.getElementById("reg-hsk-taken-box");
+      const scoreEl = document.getElementById("reg-hsk-score");
+
+      const lvl = lvlEl ? lvlEl.value : "HSK 1";
+      if (lvl === "HSK 7-9" && verEl && verEl.value !== "3.0") {
+        verEl.value = "3.0";
+      }
+      const isTaken = statusEl && statusEl.value === "taken";
+      if (takenBox) {
+        if (isTaken) takenBox.classList.remove("hidden");
+        else takenBox.classList.add("hidden");
+      }
+      if (scoreEl) {
+        let isZh = false;
+        try { isZh = localStorage.getItem("yaoguang_site_lang_v1") === "zh"; } catch (e) {}
+        if (lvl === "HSK 1" || lvl === "HSK 2") {
+          scoreEl.placeholder = isZh ? "例：180 / 200" : "vd: 180 / 200";
+        } else if (lvl === "HSK 7-9") {
+          scoreEl.placeholder = isZh ? "例：373 / 500" : "vd: 373 / 500";
+        } else {
+          scoreEl.placeholder = isZh ? "例：245 / 300" : "vd: 245 / 300";
+        }
+      }
+    }
+
+    function toggleMemberHskCertEditor() {
+      const box = document.getElementById("member-hsk-cert-editor");
+      if (!box) return;
+      if (!box.classList.contains("hidden")) {
+        box.classList.add("hidden");
+        return;
+      }
+      let zh = false;
+      try { zh = localStorage.getItem("yaoguang_site_lang_v1") === "zh"; } catch (e) {}
+      const cur = normalizeHskCert(currentAuthUser && currentAuthUser.hskCert) || { version: "3.0", status: "untaken", score: "", year: "2026" };
+      const years = ["2026","2025","2024","2023","2022","2021","2020","2019","2018","2017","2016","2015","Trước 2015"];
+      const yearOpts = years.map(y => {
+        const lbl = y === "Trước 2015" ? (zh ? "2015年以前" : "Trước 2015") : y;
+        return `<option value="${y}" ${(cur.year || "2026") === y ? "selected" : ""}>${lbl}</option>`;
+      }).join("");
+      box.innerHTML = `
+        <div class="p-2.5 rounded-xl bg-white border border-amber-300 space-y-2 text-[11px]">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold text-stone-600 mb-0.5">${zh ? "HSK 标准：" : "Hệ chuẩn HSK:"}</label>
+              <select id="member-cert-version" class="w-full px-2 py-1.5 rounded-lg bg-paperWarm border border-bambooLine font-bold text-xs">
+                <option value="3.0" ${cur.version === "3.0" ? "selected" : ""}>HSK 3.0</option>
+                <option value="2.0" ${cur.version === "2.0" ? "selected" : ""}>HSK 2.0</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-stone-600 mb-0.5">${zh ? "考试状态：" : "Tình trạng thi:"}</label>
+              <select id="member-cert-status" onchange="document.getElementById('member-cert-taken-fields').classList.toggle('hidden', this.value !== 'taken')"
+                class="w-full px-2 py-1.5 rounded-lg bg-paperWarm border border-bambooLine font-bold text-xs">
+                <option value="untaken" ${cur.status !== "taken" ? "selected" : ""}>${zh ? "📝 暂未参加考试" : "📝 Chưa thi"}</option>
+                <option value="taken" ${cur.status === "taken" ? "selected" : ""}>${zh ? "🏅 已考 HSK" : "🏅 Đã thi HSK"}</option>
+              </select>
+            </div>
+          </div>
+          <div id="member-cert-taken-fields" class="${cur.status === "taken" ? "" : "hidden"} grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold text-stone-600 mb-0.5">${zh ? "考试分数：" : "Số điểm:"}</label>
+              <input id="member-cert-score" type="number" min="0" max="500" inputmode="numeric" value="${escapeHtml(cur.score || "")}" placeholder="${zh ? "例：245" : "vd: 245"}"
+                class="w-full px-2 py-1.5 rounded-lg bg-paperWarm border border-bambooLine font-bold text-xs" />
+            </div>
+            <div>
+              <label class="block font-bold text-stone-600 mb-0.5">${zh ? "考试年份：" : "Năm dự thi:"}</label>
+              <select id="member-cert-year" class="w-full px-2 py-1.5 rounded-lg bg-paperWarm border border-bambooLine font-bold text-xs">
+                ${yearOpts}
+              </select>
+            </div>
+          </div>
+          <div class="flex justify-end gap-1.5 pt-0.5">
+            <button type="button" onclick="document.getElementById('member-hsk-cert-editor').classList.add('hidden')"
+              class="px-2.5 py-1 rounded-lg bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold cursor-pointer">
+              ${zh ? "取消" : "Hủy"}
+            </button>
+            <button type="button" onclick="saveOwnHskCert()"
+              class="px-3 py-1 rounded-lg bg-[#059669] hover:bg-emerald-700 text-white font-extrabold cursor-pointer">
+              ${zh ? "保存信息" : "Lưu thông tin"}
+            </button>
+          </div>
+        </div>
+      `;
+      box.classList.remove("hidden");
+    }
+
+    function saveOwnHskCert() {
+      if (!currentAuthUser || !currentAuthUser.email) return;
+      let zh = false;
+      try { zh = localStorage.getItem("yaoguang_site_lang_v1") === "zh"; } catch (e) {}
+      const version = document.getElementById("member-cert-version")?.value || "3.0";
+      const status = document.getElementById("member-cert-status")?.value || "untaken";
+      const scoreRaw = (document.getElementById("member-cert-score")?.value || "").trim();
+      const year = document.getElementById("member-cert-year")?.value || "2026";
+      if (status === "taken") {
+        const num = Number(scoreRaw);
+        if (!scoreRaw || isNaN(num) || num < 0 || num > 500) {
+          showToast(zh ? "请填写有效的 HSK 成绩（0–500 分）。" : "Vui lòng nhập số điểm HSK hợp lệ (0 – 500 điểm).", "gold");
+          return;
+        }
+      }
+      const cert = normalizeHskCert({ version, status, score: scoreRaw, year });
+      const emailKey = currentAuthUser.email.toLowerCase();
+      currentAuthUser.hskCert = cert;
+      userProgress.hskCert = cert;
+      writeUserLevelMeta(emailKey, { hskCert: cert });
+      try {
+        localStorage.setItem(AUTH_USER_STORAGE_KEY, JSON.stringify(currentAuthUser));
+        const localUsers = JSON.parse(localStorage.getItem("yaoguang_local_users_v1") || "{}");
+        if (localUsers[emailKey]) {
+          localUsers[emailKey].hskCert = cert;
+          localStorage.setItem("yaoguang_local_users_v1", JSON.stringify(localUsers));
+        }
+      } catch (e) {}
+      saveProgress();
+      if (typeof syncUserProgressToCloud === "function") syncUserProgressToCloud(false);
+      const certEl = document.getElementById("member-profile-hsk-cert");
+      if (certEl) certEl.textContent = formatHskCertSummary(cert, zh);
+      const ed = document.getElementById("member-hsk-cert-editor");
+      if (ed) ed.classList.add("hidden");
+      showToast(zh ? "✅ 已保存你的 HSK 考试信息！" : "✅ Đã lưu thông tin thi HSK của bạn!", "lantern");
+    }
+
     function readUserLevelMeta(email) {
       const key = String(email || "").trim().toLowerCase();
-      if (!key) return { currentLevel: "", levelUpdatedAt: "" };
+      if (!key) return { currentLevel: "", levelUpdatedAt: "", hskCert: null };
       try {
         const all = JSON.parse(localStorage.getItem(USER_LEVEL_META_STORAGE_KEY) || "{}");
         const rec = all && all[key];
         if (rec && typeof rec === "object") {
           return {
             currentLevel: String(rec.currentLevel || "").trim(),
-            levelUpdatedAt: String(rec.levelUpdatedAt || "").trim()
+            levelUpdatedAt: String(rec.levelUpdatedAt || "").trim(),
+            hskCert: normalizeHskCert(rec.hskCert)
           };
         }
       } catch (e) {}
-      return { currentLevel: "", levelUpdatedAt: "" };
+      return { currentLevel: "", levelUpdatedAt: "", hskCert: null };
     }
 
     function writeUserLevelMeta(email, patch = {}) {
@@ -17088,7 +17359,8 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const prev = (all && all[key]) || {};
         all[key] = {
           currentLevel: patch.currentLevel !== undefined ? String(patch.currentLevel || "").trim() : String(prev.currentLevel || "").trim(),
-          levelUpdatedAt: patch.levelUpdatedAt !== undefined ? String(patch.levelUpdatedAt || "").trim() : String(prev.levelUpdatedAt || "").trim()
+          levelUpdatedAt: patch.levelUpdatedAt !== undefined ? String(patch.levelUpdatedAt || "").trim() : String(prev.levelUpdatedAt || "").trim(),
+          hskCert: patch.hskCert !== undefined ? normalizeHskCert(patch.hskCert) : normalizeHskCert(prev.hskCert)
         };
         localStorage.setItem(USER_LEVEL_META_STORAGE_KEY, JSON.stringify(all));
       } catch (e) {}
@@ -17111,10 +17383,15 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             currentAuthUser.levelUpdatedAt = meta.levelUpdatedAt;
             dirty = true;
           }
-          if (currentAuthUser.currentLevel || currentAuthUser.levelUpdatedAt) {
+          if (!currentAuthUser.hskCert && meta.hskCert) {
+            currentAuthUser.hskCert = meta.hskCert;
+            dirty = true;
+          }
+          if (currentAuthUser.currentLevel || currentAuthUser.levelUpdatedAt || currentAuthUser.hskCert) {
             writeUserLevelMeta(currentAuthUser.email, {
               currentLevel: currentAuthUser.currentLevel || "",
-              levelUpdatedAt: currentAuthUser.levelUpdatedAt || ""
+              levelUpdatedAt: currentAuthUser.levelUpdatedAt || "",
+              hskCert: currentAuthUser.hskCert || null
             });
           }
           if (dirty) {
@@ -17180,23 +17457,27 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       if (compactPayload.initialProgress) {
         const initLvl = compactPayload.currentLevel || compactPayload.initialProgress.currentLevel || "";
         const initLvlAt = compactPayload.initialProgress.levelUpdatedAt || "";
+        const initCert = normalizeHskCert(compactPayload.hskCert || compactPayload.initialProgress.hskCert);
         compactPayload.initialProgress = {
           xp: compactPayload.initialProgress.xp || 0,
           masteredIds: (compactPayload.initialProgress.masteredIds || []).slice(-200),
           highScores: compactPayload.initialProgress.highScores || {},
           currentLevel: initLvl,
-          levelUpdatedAt: initLvlAt
+          levelUpdatedAt: initLvlAt,
+          hskCert: initCert || undefined
         };
       }
       if (compactPayload.progress) {
         const authLvl = (currentAuthUser && (currentAuthUser.currentLevel || currentAuthUser.level)) || "";
         const authLvlAt = (currentAuthUser && currentAuthUser.levelUpdatedAt) || "";
+        const authCert = normalizeHskCert(compactPayload.progress.hskCert || (currentAuthUser && currentAuthUser.hskCert));
         compactPayload.progress = {
           xp: compactPayload.progress.xp || 0,
           masteredIds: (compactPayload.progress.masteredIds || []).slice(-400),
           highScores: compactPayload.progress.highScores || {},
           currentLevel: compactPayload.progress.currentLevel || authLvl,
           levelUpdatedAt: compactPayload.progress.levelUpdatedAt || authLvlAt,
+          hskCert: authCert || undefined,
           unlockedHskLevels: Array.isArray(compactPayload.progress.unlockedHskLevels)
             ? compactPayload.progress.unlockedHskLevels.slice(0, 10)
             : undefined,
@@ -17307,6 +17588,14 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         if (lvlEl) lvlEl.textContent = currentAuthUser.currentLevel || currentAuthUser.level || "Chưa cập nhật";
         const memEd = document.getElementById("member-level-editor");
         if (memEd) memEd.classList.add("hidden");
+        const certEl = document.getElementById("member-profile-hsk-cert");
+        if (certEl) {
+          let isZh = false;
+          try { isZh = localStorage.getItem("yaoguang_site_lang_v1") === "zh"; } catch (e) {}
+          certEl.textContent = formatHskCertSummary(currentAuthUser.hskCert, isZh);
+        }
+        const certEd = document.getElementById("member-hsk-cert-editor");
+        if (certEd) certEd.classList.add("hidden");
         document.getElementById("member-profile-xp").textContent = `${userProgress.xp} XP (${userProgress.masteredIds.length} từ đã thuộc)`;
 
         const adminBtn = document.getElementById("member-open-admin-btn");
@@ -17451,19 +17740,27 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           prevLocalUser.levelUpdatedAt ||
           ""
         ).trim();
+        const resolvedHskCert = normalizeHskCert(
+          userObj.hskCert ||
+          srvProg.hskCert ||
+          savedMeta.hskCert ||
+          prevLocalUser.hskCert
+        );
 
         const mergedUser = {
           ...prevLocalUser,
           ...userObj,
           currentLevel: resolvedLevel,
-          levelUpdatedAt: resolvedLevelUpdatedAt
+          levelUpdatedAt: resolvedLevelUpdatedAt,
+          hskCert: resolvedHskCert
         };
         currentAuthUser = mergedUser;
 
-        if (resolvedLevel || resolvedLevelUpdatedAt) {
+        if (resolvedLevel || resolvedLevelUpdatedAt || resolvedHskCert) {
           writeUserLevelMeta(email, {
             currentLevel: resolvedLevel,
-            levelUpdatedAt: resolvedLevelUpdatedAt
+            levelUpdatedAt: resolvedLevelUpdatedAt,
+            hskCert: resolvedHskCert
           });
         }
 
@@ -17477,6 +17774,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         }
         if (resolvedLevel) userProgress.currentLevel = resolvedLevel;
         if (resolvedLevelUpdatedAt) userProgress.levelUpdatedAt = resolvedLevelUpdatedAt;
+        if (resolvedHskCert) userProgress.hskCert = resolvedHskCert;
 
         try {
           localStorage.setItem(AUTH_USER_STORAGE_KEY, JSON.stringify(currentAuthUser));
@@ -17551,6 +17849,11 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       const gender = document.getElementById("reg-gender").value;
       const country = document.getElementById("reg-country").value.trim() || "越南";
       const regLevel = document.getElementById("reg-level")?.value || "HSK 1";
+      const regHskVersion = document.getElementById("reg-hsk-version")?.value || (regLevel === "HSK 7-9" ? "3.0" : "3.0");
+      const regExamStatusEl = document.querySelector('input[name="reg-hsk-exam-status"]:checked');
+      const regExamStatus = (regExamStatusEl && regExamStatusEl.value === "taken") ? "taken" : "untaken";
+      const regHskScoreRaw = regExamStatus === "taken" ? (document.getElementById("reg-hsk-score")?.value || "").trim() : "";
+      const regHskYear = regExamStatus === "taken" ? (document.getElementById("reg-hsk-year")?.value || "2026") : "";
       const regModeEl = document.querySelector('input[name="reg-student-mode"]:checked');
       const regMode = (regModeEl && regModeEl.value) ? regModeEl.value : "guest";
       const regClassCode = regMode === "student" ? (document.getElementById("reg-class-code")?.value || "Z01T-H1(24)") : "";
@@ -17562,6 +17865,30 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       const errBox = document.getElementById("auth-error-msg");
       const btn = document.getElementById("reg-submit-btn");
       if (errBox) errBox.classList.add("hidden");
+
+      if (regExamStatus === "taken") {
+        const scNum = Number(regHskScoreRaw);
+        if (!regHskScoreRaw || isNaN(scNum) || scNum < 0 || scNum > 500) {
+          let isZhErr = false;
+          try { isZhErr = localStorage.getItem("yaoguang_site_lang_v1") === "zh"; } catch (err) {}
+          if (errBox) {
+            errBox.textContent = isZhErr
+              ? "你选择了“已考 HSK”，请填写有效的考试分数（0–500 分）哦！"
+              : "Bạn đã chọn \"Đã thi HSK\", vui lòng nhập số điểm đạt được (0 – 500 điểm) nhé!";
+            errBox.classList.remove("hidden");
+          }
+          document.getElementById("reg-hsk-score")?.focus();
+          return;
+        }
+      }
+
+      const regHskCert = normalizeHskCert({
+        version: regHskVersion,
+        status: regExamStatus,
+        score: regHskScoreRaw,
+        year: regHskYear
+      });
+
       if (btn) btn.disabled = true;
 
       sha256Hex(pwd).then(async (passwordHash) => {
@@ -17572,11 +17899,14 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           country,
           currentLevel: regLevel,
           levelUpdatedAt: "",
+          hskCert: regHskCert,
           role: "STUDENT",
           passwordHash,
           xp: userProgress.xp || 0
         };
-        writeUserLevelMeta(email, { currentLevel: regLevel, levelUpdatedAt: "" });
+        userProgress.currentLevel = regLevel;
+        userProgress.hskCert = regHskCert;
+        writeUserLevelMeta(email, { currentLevel: regLevel, levelUpdatedAt: "", hskCert: regHskCert });
         let regAccessRes = null;
         try {
           if (serverWebAppUrl) {
@@ -17587,11 +17917,13 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
               gender,
               country,
               currentLevel: regLevel,
+              hskCert: regHskCert,
               passwordHash,
               initialProgress: {
                 ...userProgress,
                 currentLevel: regLevel,
-                levelUpdatedAt: ""
+                levelUpdatedAt: "",
+                hskCert: regHskCert
               }
             });
             if (window.AccessCtrl && typeof window.AccessCtrl.registerAccessOnServer === "function") {
@@ -17602,7 +17934,8 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                 classCode: regClassCode,
                 zalo: regZalo,
                 inviteCode: regInviteCode,
-                currentLevel: regLevel
+                currentLevel: regLevel,
+                hskCert: regHskCert
               });
             }
           }
@@ -18621,6 +18954,10 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             ${activePhaseMeta.icon} ${zh ? activePhaseMeta.zh : activePhaseMeta.vi} · ${activeWxMeta.icon} ${zh ? activeWxMeta.zh : activeWxMeta.label} —
             <span class="font-bold">${escapeHtml(getScholarSceneCaption(activeTimePhase, activeWeatherKey, zh))}</span>
           </div>
+
+          ${window.VnHolidayCtrl && typeof window.VnHolidayCtrl.renderSkyPickerSectionHtml === "function"
+            ? window.VnHolidayCtrl.renderSkyPickerSectionHtml(zh)
+            : ""}
         `;
       }
 
@@ -21369,6 +21706,21 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         "🎁 Giáo viên đã mở thêm 1 lượt cập nhật trình độ cho bạn lần này (sau khi lưu sẽ đợi 30 ngày tiếp).": "🎁 老师已为你额外开放 1 次水平更新机会（保存后将重新计算 30 天冷却期）。",
         "Chạm vào Diệu Diệu để đổi lời chào!": "戳一戳小耀耀换一句问候！",
         "Mở lời chào hôm nay từ linh vật Diệu Diệu": "打开来自吉祥物小耀耀的今日问候",
+        "Thử thách HSK 4 (Mở khóa HSK 4 • Hán cổ • Khám phá TQ)": "HSK 4 进阶挑战（同步解锁 HSK 4 • 古文 • 探索中国）",
+        "Đề tầm chuẩn HSK 4 · Ẩn gợi ý dịch câu đọc hiểu & thanh điệu · Có thẻ nhiễu xếp câu · Bắt buộc tự gõ Chữ Hán chuẩn (đạt ≥10/12 trong 5 phút).": "标准 HSK 4 难度 · 隐藏阅读填空与声调释义 · 含组句干扰项 · 听写须输入规范汉字（5分钟内答对 ≥10/12 题）。",
+        "🎉 Tuyệt vời! Cánh cửa Hán Cổ & Khám Phá TQ cũng đã chính thức mở khóa theo mốc HSK 4 cho bạn rồi đó!": "🎉 太棒了！古文·文言文与探索现代中国栏目也已随 HSK 4 正式为你解锁！",
+        "Học sinh VIP (HSK 1–3) mở tự động Hán cổ & Khám phá TQ khi lên HSK 4+": "班内 VIP（HSK 1–3）达到 HSK 4+ 时自动解锁古文与探索中国",
+        "Cách 1: Tích lũy đều đặn mỗi ngày": "方式一：每日坚持积累",
+        "Số ngày học hoàn thành mục tiêu": "完成每日学习目标天数",
+        "🎧 2 câu Nghe chọn chữ": "🎧 2 题听音选字",
+        "🎵 2 câu Thanh điệu": "🎵 2 题声调辨析",
+        "📖 2 câu Điền ngữ cảnh": "📖 2 题语境填空",
+        "🏷️ 2 câu Phân tích từ loại": "🏷️ 2 题词性分析",
+        "🧩 2 câu Xếp trật tự câu": "🧩 2 题连词成句",
+        "✍️ 2 câu Tự gõ chữ Hán": "✍️ 2 题听写汉字",
+        "📊 Phân tích điểm theo 6 kỹ năng": "📊 六项技能得分分析",
+        "📤 Chia sẻ thành tích lên Tường": "📤 分享成绩到动态墙",
+        "🔄 Thi lại bộ đề mới": "🔄 重新抽取新题挑战",
         "Bấm \"▶ Chạy nét\" để xem bút thuận hoặc \"✍️ Tập viết\" để tự tô bằng chuột/tay.": "点击“▶ 自动演示笔顺”观看笔画顺序，或点击“✍️ 手写描红测试”用鼠标/手指描红。",
         "Phân quyền học viên • Mã kích hoạt & Lớp học • Kiểm duyệt Cộng đồng • Google Sheets & AI": "学员权限管理 • 激活码与班级 • 社区审核 • Google 表格与 AI",
         "Làm mới dữ liệu": "刷新数据",
@@ -21473,7 +21825,18 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         "Gõ Pinyin (hoặc chạm nghĩa) để bắn pháo hoa bảo vệ cổng lâu đài ngọt ngào!": "输入拼音（或点击词义）发射烟花，守护甜蜜城堡大门！",
         "Vượt qua 9 thử thách vui nhộn để đưa chú cá chép nhỏ hóa rồng vàng.": "闯过 9 道趣味关卡，助力小鲤鱼跃龙门化金龙。",
         "Vượt 30 màn chơi 4 mùa đầy bẫy bất ngờ; giải câu đố từ vựng để hồi sinh!": "挑战四季 30 个惊喜机关关卡，答对词汇谜题即可复活！",
-        "Điều khiển bé Chibi chạy rẽ 3 làn, né chướng ngại và gom đúng thẻ từ vựng!": "操控 Q 版小人穿梭三条跑道，躲避障碍并收集正确词卡！"
+        "Điều khiển bé Chibi chạy rẽ 3 làn, né chướng ngại và gom đúng thẻ từ vựng!": "操控 Q 版小人穿梭三条跑道，躲避障碍并收集正确词卡！",
+        "Hệ chuẩn HSK:": "HSK 标准：",
+        "Tình trạng thi chứng chỉ HSK:": "HSK 考试情况：",
+        "📝 Chưa thi": "📝 暂未参加考试",
+        "🏅 Đã thi HSK": "🏅 已考 HSK",
+        "Số điểm đạt được:": "考试分数：",
+        "Năm dự thi:": "考试年份：",
+        "Trước 2015": "2015年以前",
+        "vd: 180 / 200": "例：180 / 200",
+        "vd: 245 / 300": "例：245 / 300",
+        "vd: 373 / 500": "例：373 / 500",
+        "🏅 Thông tin thi HSK:": "🏅 HSK 考试信息："
       });
       PHRASE_REPLACEMENTS.push(
         [/Luyện phản xạ giao tiếp tiếng Trung theo đúng trình độ HSK 1–9[^]*/g, "按HSK 1–9对应水平练习中文交际反应，自动纠正语法错误、提示地道说法，并评估目标词汇的运用。"],
@@ -21503,6 +21866,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       PHRASE_REPLACEMENTS.unshift(
         [/Mặc định\s+trang\s+web\s+đã\s+tự\s+động\s+sinh\s+câu\s+mẫu\s+ngữ\s+pháp\s+cho\s+toàn\s+bộ\s+(\S+)\s+từ\s+HSK\s+(\S+)\s+mà/g, "网站默认已为 HSK $2 的全部 $1 个词自动生成语法例句，"],
         [/🛡️\s*Chờ duyệt\s*\(/g, "🛡️ 待审核（"],
+        [/🎯 Độ khó cấp độ này:\s*/g, "🎯 本级挑战难度："],
+        [/Vượt qua\s*(\d+)\s*câu tổng hợp\s*\(thời gian\s*([\d:]+),\s*đạt từ\s*(\d+\/\d+)\s*câu đúng\)\s*để mở khóa ngay/g, "完成 $1 道综合题（限时 $2，答对 $3 题及以上）即可立即解锁"],
+        [/Bạn có thể mở khóa\s*(HSK\s*[\d–-]+)\s*bằng\s*1 trong 2 cách\s*sau:/g, "你可以通过以下 2 种方式之一解锁 $1："],
         [/Từ vựng\s*(HSK\s*[\d–-]+)\s*đã thuộc/g, "已掌握 $1 词汇"],
         [/📚 Về học\s*&\s*ôn từ vựng\s*(HSK\s*[\d–-]+)/g, "📚 返回复习 $1 词汇"],
         [/🔓 Mở Khóa Chương Trình\s*(HSK\s*[\d–-]+)/g, "🔓 解锁 $1 课程"],
@@ -23291,15 +23657,16 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       const HSK_UNLOCK_EXAM_CONFIG = {
         "HSK 4": {
           total: 12,
-          passNeeded: 9,
-          timeSec: 360, // 6 phút
-          hideClozeVi: false,
-          hideToneMeaning: false,
-          reorderDistractors: 0,
-          strictHanziDictation: false,
-          audioRate: 0.95,
-          diffLabel: "Tiêu chuẩn (Nền tảng HSK 3)",
-          diffDetail: "Đủ 6 kỹ năng · Có gợi ý dịch câu điền từ · Phần viết chấp nhận Chữ Hán hoặc Pinyin."
+          passNeeded: 10,
+          timeSec: 300, // 5 phút
+          poolLevel: "HSK 4",
+          hideClozeVi: true,
+          hideToneMeaning: true,
+          reorderDistractors: 1,
+          strictHanziDictation: true,
+          audioRate: 1.02,
+          diffLabel: "Thử thách HSK 4 (Mở khóa HSK 4 • Hán cổ • Khám phá TQ)",
+          diffDetail: "Đề tầm chuẩn HSK 4 · Ẩn gợi ý dịch câu đọc hiểu & thanh điệu · Có thẻ nhiễu xếp câu · Bắt buộc tự gõ Chữ Hán chuẩn (đạt ≥10/12 trong 5 phút)."
         },
         "HSK 5": {
           total: 12,
@@ -23432,7 +23799,11 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       }
 
       function buildUnlockExamQuestions(targetLvl, prevLvl, cfg) {
-        let pool = allVocab.filter(w => w.level === prevLvl && (w.primaryHanzi || w.hanzi) && w.meaning);
+        const primaryLvl = (cfg && cfg.poolLevel) || prevLvl;
+        let pool = allVocab.filter(w => w.level === primaryLvl && (w.primaryHanzi || w.hanzi) && w.meaning);
+        if (pool.length < 16 && primaryLvl !== prevLvl) {
+          pool = allVocab.filter(w => w.level === prevLvl && (w.primaryHanzi || w.hanzi) && w.meaning);
+        }
         if (pool.length < 16) {
           pool = allVocab.filter(w => (w.primaryHanzi || w.hanzi) && w.meaning);
         }
@@ -23702,7 +24073,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
 
           <div class="p-4 rounded-2xl bg-emerald-50/80 border-2 border-emerald-400 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="font-extrabold text-xs sm:text-sm text-emerald-950">Cách 2: Bài Đánh Giá Năng Lực 6 Kỹ Năng (${escapeHtml(st.prev)})</div>
+              <div class="font-extrabold text-xs sm:text-sm text-emerald-950">Cách 2: Bài Đánh Giá Năng Lực 6 Kỹ Năng (${escapeHtml(cfg.poolLevel || st.prev)})</div>
               <span class="px-2 py-0.5 rounded-full bg-emerald-700 text-white text-[10px] font-extrabold">${escapeHtml(cfg.diffLabel)}</span>
             </div>
             <p class="text-xs text-stone-700 leading-relaxed">
@@ -23757,7 +24128,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         };
 
         const titleEl = document.getElementById("hsk-unlock-title");
-        if (titleEl) titleEl.textContent = `⚡ Đánh Giá Mở Khóa ${targetLvl} (${prevLvl})`;
+        if (titleEl) titleEl.textContent = `⚡ Đánh Giá Mở Khóa ${targetLvl} (${cfg.poolLevel || prevLvl})`;
 
         unlockQuizTimerId = setInterval(() => {
           if (!unlockQuizState) { clearUnlockQuizTimer(); return; }
@@ -23858,6 +24229,10 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             }
             addXP(50, `Vượt bài đánh giá mở khóa ${st.targetLvl}`);
             renderHskIndexGrid();
+            if (window.AccessCtrl) {
+              if (typeof window.AccessCtrl.syncFeatureLockBadges === "function") window.AccessCtrl.syncFeatureLockBadges();
+              if (typeof window.AccessCtrl.renderMemberProfileAccessBox === "function") window.AccessCtrl.renderMemberProfileAccessBox();
+            }
           }
 
           const skillCardsHtml = Object.keys(UNLOCK_SKILL_META).map(k => {
@@ -23912,6 +24287,11 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                   Kết quả: <b class="${passed ? "text-emerald-700" : "text-lanternRed"}">${st.correctCount} / ${total} câu đúng</b>
                   ${passed ? `(+50 XP · Thời gian ${formatClockMMSS(elapsedSec)})` : `(cần tối thiểu ${passNeeded}/${total} · Thời gian ${formatClockMMSS(elapsedSec)})`}.
                 </p>
+                ${passed && st.targetLvl === "HSK 4" && window.AccessCtrl && typeof window.AccessCtrl.hasPermissionOnly === "function" && (window.AccessCtrl.hasPermissionOnly("wenyan") || window.AccessCtrl.hasPermissionOnly("modern_china")) ? `
+                  <div class="inline-block px-3.5 py-2 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-extrabold">
+                    🎉 Tuyệt vời! Cánh cửa Hán Cổ &amp; Khám Phá TQ cũng đã chính thức mở khóa theo mốc HSK 4 cho bạn rồi đó!
+                  </div>
+                ` : ""}
               </div>
 
               <div class="space-y-1.5">
@@ -25110,6 +25490,10 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
 
         renderHubDailyStreakCard();
         renderWallProfileCard();
+        if (window.AccessCtrl) {
+          if (typeof window.AccessCtrl.syncFeatureLockBadges === "function") window.AccessCtrl.syncFeatureLockBadges();
+          if (typeof window.AccessCtrl.renderMemberProfileAccessBox === "function") window.AccessCtrl.renderMemberProfileAccessBox();
+        }
         showToast(isZh ? `✅ 已更新并将当前水平 ${newLvl} 保存到服务器！` : `✅ Đã cập nhật & lưu trình độ ${newLvl} lên máy chủ!`, "lantern");
         if (typeof refreshCommunityFeed === "function") refreshCommunityFeed(false);
       };
@@ -28238,7 +28622,16 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const subtip = document.getElementById("bee-greeting-subtip");
         if (subtip) {
           subtip.setAttribute("data-keep-vi", "true");
-          subtip.textContent = data.subtip;
+          const activeHol = window.VnHolidayCtrl && typeof window.VnHolidayCtrl.getActiveHoliday === "function"
+            ? window.VnHolidayCtrl.getActiveHoliday()
+            : null;
+          if (activeHol) {
+            subtip.textContent = zh
+              ? `${activeHol.icon} ${activeHol.nameZh}：${activeHol.greetZh}`
+              : `${activeHol.icon} ${activeHol.nameVi}: ${activeHol.greetVi}`;
+          } else {
+            subtip.textContent = data.subtip;
+          }
         }
 
         const qLbl = document.getElementById("bee-quote-label");
@@ -28934,6 +29327,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         }
       };
       const FEATURE_ORDER = ["wenyan", "modern_china", "specialized", "ai_chat", "post_wall"];
+      const LEVEL4_GATED_FEATURES = new Set(["wenyan", "modern_china"]);
 
       const state = {
         myAccess: {
@@ -29256,6 +29650,117 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         `;
       }
 
+      // Diệu Diệu 🐝🎓 Học Giả (dành cho pop-up nhắc nhẹ mốc HSK 4+)
+      function renderDieuDieuScholarSvg() {
+        return `
+          <svg viewBox="0 0 160 138" class="w-36 h-28 mx-auto select-none overflow-visible" aria-hidden="true">
+            <defs>
+              <radialGradient id="ddGlowScholar" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#34D399" stop-opacity="0.42" />
+                <stop offset="65%" stop-color="#FDE68A" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="ddScholarBody" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FEF08A" />
+                <stop offset="100%" stop-color="#F59E0B" />
+              </linearGradient>
+              <linearGradient id="ddScrollGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFBEB" />
+                <stop offset="100%" stop-color="#FDE68A" />
+              </linearGradient>
+            </defs>
+            <circle cx="78" cy="72" r="58" fill="url(#ddGlowScholar)" />
+            <!-- Sparkles -->
+            <g class="dd-star" fill="#10B981">
+              <path d="M20 30 L22.5 36 L28.5 38.5 L22.5 41 L20 47 L17.5 41 L11.5 38.5 L17.5 36 Z" />
+            </g>
+            <g class="dd-star" style="animation-delay:0.85s" fill="#F59E0B">
+              <path d="M138 22 L140.5 27.5 L146 30 L140.5 32.5 L138 38 L135.5 32.5 L130 30 L135.5 27.5 Z" />
+            </g>
+            <circle class="dd-star" style="animation-delay:1.4s" cx="144" cy="52" r="2.6" fill="#059669" />
+
+            <g class="dd-bee-awake">
+              <!-- Cánh ong trong xanh -->
+              <ellipse class="dd-wing-l" cx="44" cy="54" rx="21" ry="12.5" transform="rotate(-20 44 54)" fill="#ECFDF5" fill-opacity="0.94" stroke="#34D399" stroke-width="2" />
+              <ellipse class="dd-wing-r" cx="104" cy="54" rx="21" ry="12.5" transform="rotate(20 104 54)" fill="#ECFDF5" fill-opacity="0.94" stroke="#34D399" stroke-width="2" />
+
+              <!-- Thân ong tròn ấm áp -->
+              <ellipse cx="74" cy="76" rx="34" ry="31" fill="url(#ddScholarBody)" stroke="#451A03" stroke-width="3" />
+              <path d="M43 81 Q74 91 105 81" fill="none" stroke="#451A03" stroke-width="6.2" stroke-linecap="round" />
+              <path d="M51 95 Q74 103 97 95" fill="none" stroke="#451A03" stroke-width="5.2" stroke-linecap="round" />
+
+              <!-- Mũ cử nhân học giả 🎓 -->
+              <polygon points="74,22 108,34 74,46 40,34" fill="#065F46" stroke="#064E3B" stroke-width="2.4" stroke-linejoin="round" />
+              <path d="M54 39 L54 50 Q74 56 94 50 L94 39" fill="#047857" stroke="#064E3B" stroke-width="2.2" />
+              <!-- Tua vàng đung đưa -->
+              <path d="M104 35 Q113 42 111 54" fill="none" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round" />
+              <circle cx="111" cy="56" r="3.4" fill="#FBBF24" stroke="#92400E" stroke-width="1.4" />
+              <circle cx="74" cy="34" r="2.8" fill="#FDE047" />
+
+              <!-- Mắt lấp lánh + Kính tròn học giả -->
+              <g class="dd-eye-blink">
+                <circle cx="61" cy="65" r="4.6" fill="#29211B" />
+                <circle cx="59.6" cy="63.4" r="1.6" fill="#FFFFFF" />
+                <circle cx="87" cy="65" r="4.6" fill="#29211B" />
+                <circle cx="85.6" cy="63.4" r="1.6" fill="#FFFFFF" />
+              </g>
+              <circle cx="61" cy="65" r="9.2" fill="#FFFFFF" fill-opacity="0.18" stroke="#78350F" stroke-width="2.1" />
+              <circle cx="87" cy="65" r="9.2" fill="#FFFFFF" fill-opacity="0.18" stroke="#78350F" stroke-width="2.1" />
+              <line x1="70.2" y1="65" x2="77.8" y2="65" stroke="#78350F" stroke-width="2.1" />
+
+              <!-- Má hồng + nụ cười dịu dàng -->
+              <ellipse cx="49" cy="73" rx="5" ry="2.8" fill="#FB7185" fill-opacity="0.62" />
+              <ellipse cx="99" cy="73" rx="5" ry="2.8" fill="#FB7185" fill-opacity="0.62" />
+              <path d="M68 73 Q74 79 80 73" fill="none" stroke="#451A03" stroke-width="2.5" stroke-linecap="round" />
+
+              <!-- Cuộn sách cổ HSK 4 vàng óng 📜 -->
+              <g class="dd-boba-sway">
+                <rect x="105" y="65" width="32" height="40" rx="5" fill="url(#ddScrollGrad)" stroke="#92400E" stroke-width="2.4" />
+                <rect x="102" y="62" width="38" height="6.5" rx="3.2" fill="#D97706" stroke="#78350F" stroke-width="1.8" />
+                <rect x="102" y="102" width="38" height="6.5" rx="3.2" fill="#D97706" stroke="#78350F" stroke-width="1.8" />
+                <text x="121" y="83" text-anchor="middle" font-size="9" font-weight="900" fill="#065F46">HSK</text>
+                <text x="121" y="96" text-anchor="middle" font-size="13" font-weight="900" fill="#B45309">4+</text>
+              </g>
+              <!-- Tay nhỏ ôm cuộn sách -->
+              <path d="M97 82 Q102 86 106 85" fill="none" stroke="#451A03" stroke-width="3" stroke-linecap="round" />
+            </g>
+          </svg>
+        `;
+      }
+
+      function getCurrentHskLevelStr() {
+        const raw = (typeof currentAuthUser !== "undefined" && currentAuthUser && (currentAuthUser.currentLevel || currentAuthUser.level))
+          || (typeof userProgress !== "undefined" && userProgress && userProgress.currentLevel)
+          || "HSK 1";
+        return String(raw || "HSK 1").trim();
+      }
+
+      function meetsHsk4Requirement() {
+        if (typeof isCurrentUserAdmin === "function" && isCurrentUserAdmin()) return true;
+        if (state.myAccess.tier === "ADMIN") return true;
+        const lvlStr = getCurrentHskLevelStr();
+        const m = lvlStr.match(/([1-9])/);
+        if (m && parseInt(m[1], 10) >= 4) return true;
+        if (typeof getHskLevelUnlockStatus === "function") {
+          try {
+            if (getHskLevelUnlockStatus("HSK 4").unlocked) return true;
+          } catch (e) {}
+        }
+        return false;
+      }
+
+      function hasPermissionOnly(featureKey) {
+        if (!featureKey || !FEATURE_META[featureKey]) return true;
+        if (typeof isCurrentUserAdmin === "function" && isCurrentUserAdmin()) return true;
+        if (state.myAccess.tier === "ADMIN" || state.myAccess.tier === "STUDENT") return true;
+        return Array.isArray(state.myAccess.perms) && state.myAccess.perms.includes(featureKey);
+      }
+
+      function needsHsk4Gate(featureKey) {
+        if (!LEVEL4_GATED_FEATURES.has(featureKey)) return false;
+        return !meetsHsk4Requirement();
+      }
+
       function tabToFeature(tabName) {
         if (tabName === "wenyan") return "wenyan";
         if (tabName === "modern_china") return "modern_china";
@@ -29265,18 +29770,26 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       }
 
       function hasAccess(featureKey) {
-        if (!featureKey || !FEATURE_META[featureKey]) return true;
-        if (typeof isCurrentUserAdmin === "function" && isCurrentUserAdmin()) return true;
-        if (state.myAccess.tier === "ADMIN" || state.myAccess.tier === "STUDENT") return true;
-        return Array.isArray(state.myAccess.perms) && state.myAccess.perms.includes(featureKey);
+        return hasPermissionOnly(featureKey) && !needsHsk4Gate(featureKey);
       }
 
       function syncFeatureLockBadges() {
+        const zh = isZh();
         document.querySelectorAll("[data-lock-badge]").forEach(el => {
           const fk = el.getAttribute("data-lock-badge");
           if (!fk) return;
-          if (hasAccess(fk)) el.classList.add("hidden");
-          else el.classList.remove("hidden");
+          if (hasAccess(fk)) {
+            el.classList.add("hidden");
+          } else {
+            el.classList.remove("hidden");
+            if (hasPermissionOnly(fk) && needsHsk4Gate(fk)) {
+              el.textContent = el.classList.contains("yg-feature-lock-pill") ? "🎓 HSK 4+" : "🎓4+";
+              el.title = zh ? "达到 HSK 4 及以上自动开启（可挑战测评提前解锁）" : "Mở từ mốc HSK 4+ (hoặc vượt bài test HSK 4)";
+            } else {
+              el.textContent = "🔒";
+              el.title = zh ? "该栏目暂未解锁" : "Hạng mục đang tạm khóa";
+            }
+          }
         });
       }
 
@@ -29379,6 +29892,8 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         }
 
         const showRedeem = acc.tier !== "STUDENT";
+        const hasGatedPerm = acc.tier === "STUDENT" || (Array.isArray(acc.perms) && (acc.perms.includes("wenyan") || acc.perms.includes("modern_china")));
+        const showHsk4MilestoneNote = hasGatedPerm && !meetsHsk4Requirement();
         const classOptsHtml = normalizeClassList(state.classes)
           .map(c => `<option value="${escapeHtml(c.classCode)}" ${acc.pendingClass === c.classCode ? "selected" : ""}>${escapeHtml(c.classCode)}</option>`)
           .join("");
@@ -29388,6 +29903,14 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             ${statusBadge}
           </div>
           <p class="text-[11px] text-stone-700 leading-relaxed">${statusDesc}</p>
+          ${showHsk4MilestoneNote ? `
+            <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-[11px] leading-relaxed">
+              🎓 ${zh
+                ? "<b>HSK 4+ 进阶礼盒：</b>「古文·文言文」与「探索现代中国」已包含在你的权限中，达到 <b>HSK 4</b>（或通过 HSK 4 挑战测评）即自动为你开启哦！"
+                : "<b>Mốc quà tặng HSK 4+:</b> Hai mục <b>Hán Cổ</b> & <b>Khám Phá TQ</b> đã sẵn sàng trong tài khoản và sẽ tự động mở khi bạn đạt <b>HSK 4</b> (hoặc vượt bài test HSK 4)!"
+              }
+            </div>
+          ` : ""}
           ${acc.isMuted ? `<div class="p-2 rounded-xl bg-rose-100 border border-rose-300 text-rose-900 text-[11px] font-bold">🔇 ${zh ? "社区发帖限制" : "Tạm khóa đăng bài Cộng đồng"}: ${escapeHtml(formatMuteRemaining(acc.muteUntil))}</div>` : ""}
           ${showRedeem ? `
             <details ${acc.tier === "PENDING_STUDENT" ? "open" : ""} class="pt-1.5 border-t border-amber-200">
@@ -29655,8 +30178,8 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             showToast(zh ? "🎉 激活码验证成功，已为您解锁！" : "🎉 Kích hoạt mã thành công! Chúc bạn học thật vui!", "lantern");
             if (featureToOpen) {
               setTimeout(() => {
-                closeAccessLockModal();
                 if (hasAccess(featureToOpen)) {
+                  closeAccessLockModal();
                   if (featureToOpen === "specialized") selectLearningTrack("specialized", "specialized_index");
                   else if (featureToOpen === "post_wall") {
                     syncCommunityComposerUI();
@@ -29665,6 +30188,10 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                   } else {
                     selectLearningTrack("hsk", featureToOpen);
                   }
+                } else if (hasPermissionOnly(featureToOpen) && needsHsk4Gate(featureToOpen)) {
+                  window.openAccessLockModal(featureToOpen);
+                } else {
+                  closeAccessLockModal();
                 }
               }, 700);
             }
@@ -29676,7 +30203,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         }
       }
 
-      // ==================== POP-UP DIỆU DIỆU 🐝 KHÓA HẠNG MỤC ====================
+      // ==================== POP-UP DIỆU DIỆU 🐝 KHÓA HẠNG MỤC & MỐC HSK 4+ ====================
       window.openAccessLockModal = function (featureKey) {
         const modal = document.getElementById("access-lock-modal");
         const card = document.getElementById("access-lock-card");
@@ -29684,9 +30211,86 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         state.currentLockFeature = featureKey || "wenyan";
         const meta = FEATURE_META[state.currentLockFeature] || FEATURE_META.wenyan;
         const zh = isZh();
+        const featName = zh ? meta.zh : meta.vi;
+        const currentLvl = getCurrentHskLevelStr();
+        const hasPerm = hasPermissionOnly(state.currentLockFeature);
+        const hsk4Gated = needsHsk4Gate(state.currentLockFeature);
+
+        // NHÁNH 1: ĐÃ CÓ QUYỀN TÀI KHOẢN (HS VIP hoặc đã mở mục lẻ), NHƯNG CHƯA ĐẠT MỐC HSK 4+
+        if (hasPerm && hsk4Gated) {
+          card.innerHTML = `
+            <div class="relative bg-gradient-to-br from-[#ECFDF5] via-[#FFFBEB] to-[#FEF3C7] px-5 pt-5 pb-4 text-center border-b-2 border-emerald-200">
+              <button type="button" onclick="closeAccessLockModal()"
+                class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/10 hover:bg-black/20 text-stone-700 flex items-center justify-center font-black cursor-pointer transition">
+                ✕
+              </button>
+              <div class="mb-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 border border-emerald-400 text-emerald-950 text-[11px] font-extrabold">
+                  <span>🎓</span>
+                  <span>${zh ? `当前等级：${escapeHtml(currentLvl)}  →  解锁门槛：HSK 4+` : `Trình độ hiện tại: ${escapeHtml(currentLvl)}  →  Mốc mở khóa: HSK 4+`}</span>
+                </span>
+              </div>
+              ${renderDieuDieuScholarSvg()}
+              <h3 class="font-black text-lg sm:text-xl text-emerald-950 mt-1">
+                ${zh ? "为你悄悄珍藏的 HSK 4 进阶礼盒 🐝✨" : "Món quà đang chờ bạn ở mốc HSK 4 🐝✨"}
+              </h3>
+              <div class="mt-1.5 inline-flex flex-wrap items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-amber-300/35 border border-amber-400 text-amber-950 text-xs font-extrabold">
+                <span>${meta.icon}</span>
+                <span>${escapeHtml(featName)}</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black">${zh ? "已含权限" : "Đã có quyền"}</span>
+              </div>
+              <p class="text-[11px] text-emerald-900/80 mt-1.5 font-bold">
+                ${zh ? "戴着学士帽的小耀耀替全老师送来一份温柔叮嘱啦～" : "Bé Diệu Diệu đội mũ cử nhân mang lời nhắn nhỏ từ thầy Toàn tới nè~"}
+              </p>
+            </div>
+
+            <div class="p-5 space-y-4 text-xs sm:text-sm">
+              <p class="text-xs sm:text-[13px] text-inkCharcoal leading-relaxed text-center bg-paperWarm p-3.5 rounded-2xl border border-bambooLine">
+                ${zh
+                  ? `你的账号其实已经拥有 <b>${escapeHtml(featName)}</b> 专栏权限啦！💛<br>不过这里涉及较多进阶词汇与深层表达，全老师和小耀耀想先把它<b>当作 HSK 4 阶段的专属礼物悄悄珍藏起来</b>，陪你先把 HSK 1–3 的基础打得稳稳的，等功底扎实后再开启，读起来才会更有成就感哦～`
+                  : `Tài khoản của bạn thực ra đã sở hữu sẵn mục <b>${escapeHtml(featName)}</b> rồi đó! 💛<br>Tuy nhiên, vì nội dung ở đây có nhiều từ vựng và cấu trúc khá sâu, thầy Toàn và Diệu Diệu xin phép <b>tạm cất lại như một món quà mốc HSK 4</b> để bạn xây nền HSK 1–3 thật chắc, tránh bị ngợp khi đọc sớm nha~`
+                }
+              </p>
+
+              <div class="p-3.5 rounded-2xl bg-emerald-50/90 border-2 border-emerald-300 text-emerald-950 text-xs leading-relaxed space-y-1.5">
+                <div class="font-extrabold flex items-center gap-1.5">
+                  <span>🌟</span>
+                  <span>${zh ? "已经很有信心？随时可以挑战测评提前开启！" : "Đã tự tin với nền tảng của mình? Thử sức mở khóa sớm ngay!"}</span>
+                </div>
+                <p class="text-[11px] sm:text-xs text-emerald-900">
+                  ${zh
+                    ? "你可以直接参加 <b>HSK 4 级六维能力测评</b>（12 题 · 5 分钟 · 答对 ≥10/12 即通过）。测评有一定挑战性，刚好让你提前感受进阶专栏的精彩难度——一旦通过，<b>古文·文言文</b>与<b>探索现代中国</b>将立刻自动解锁！"
+                    : "Bạn hoàn toàn có thể thử sức ngay với <b>bài đánh giá năng lực 6 kỹ năng chuẩn HSK 4</b> (12 câu · 5 phút · đạt ≥10/12). Đề được thiết kế khá thử thách để bạn cảm nhận trước độ khó của phân khu này — vượt qua là <b>Hán Cổ & Khám Phá TQ</b> sẽ tự động mở ra ngay lập tức!"
+                  }
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" onclick="closeAccessLockModal(); if (typeof openHskUnlockModal === 'function') openHskUnlockModal('HSK 4');"
+                  class="py-3 px-4 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-[13px] shadow cursor-pointer transition">
+                  ⚡ ${zh ? "立即挑战 HSK 4 解锁测评" : "Thử sức bài test HSK 4 ngay"}
+                </button>
+                <button type="button" onclick="closeAccessLockModal(); if (typeof selectLearningTrack === 'function') selectLearningTrack('hsk', 'hsk_index');"
+                  class="py-3 px-4 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-extrabold text-xs sm:text-[13px] cursor-pointer transition">
+                  📚 ${zh ? "先稳固 HSK 1–3 基础" : "Ôn chắc nền tảng HSK 1–3"}
+                </button>
+              </div>
+
+              <p class="text-[11px] text-stone-500 text-center leading-relaxed">
+                💡 ${zh
+                  ? "如果你实际已具备 HSK 4 及以上水平，也可以点击右上角个人头像更新当前等级哦。"
+                  : "Nếu thực tế bạn đã đạt từ HSK 4 trở lên, bạn cũng có thể cập nhật trình độ trong mục Tài khoản ở góc trên bên phải nhé."
+                }
+              </p>
+            </div>
+          `;
+          modal.classList.remove("hidden");
+          return;
+        }
+
+        // NHÁNH 2: CHƯA CÓ QUYỀN TÀI KHOẢN (Người ngoài / Chờ duyệt lớp)
         const vnClock = getVietnamClockInfo();
         const isPending = state.myAccess.tier === "PENDING_STUDENT";
-        const featName = zh ? meta.zh : meta.vi;
 
         const headerBg = vnClock.isSupportHours
           ? "bg-gradient-to-br from-[#FEF3C7] via-[#FFFBEB] to-[#ECFDF5]"
@@ -29712,6 +30316,15 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           : (zh
               ? `哎呀！<b>${escapeHtml(featName)}</b> 目前仅对全老师班内学员及已解锁账号开放～<br>如果你想解锁这一栏目，欢迎联系全老师请老师喝一杯奶茶 🧋，顺便发一下你的注册邮箱，老师核对后就会为你直接开启哦！`
               : `Oops! Tài khoản của bạn hiện đang tạm khóa mục <b>${escapeHtml(featName)}</b> do chưa phải học viên lớp thầy Toàn nè~<br>Bạn có thể nhắn cho thầy Toàn để <b>mời thầy 1 ly trà sữa 🧋</b> và gửi kèm Email đăng ký để thầy bật mở trực tiếp hạng mục này cho bạn nha!`);
+
+        const hsk4GentleNoteHtml = hsk4Gated
+          ? `<div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-950 text-[11px] leading-relaxed">
+               🎓 ${zh
+                 ? `<b>小耀耀的温柔小提示（你当前为 ${escapeHtml(currentLvl)}）：</b>由于 <b>${escapeHtml(featName)}</b> 属于中高级进阶内容，为了让你循序渐进、不被偏难的内容劝退，即使提前解锁或开通全站权限，全老师也会先将其<b>作为 HSK 4 里程碑礼盒温柔留存</b>。只要达到 HSK 4（或通过站内 HSK 4 挑战测评），栏目就会自动为你开放哦！🐝💛`
+                 : `<b>Nhắn nhỏ từ Diệu Diệu (Trình độ hiện tại: ${escapeHtml(currentLvl)}):</b> Vì <b>${escapeHtml(featName)}</b> có độ khó từ trung cấp trở lên, nên kể cả khi mở khóa sớm hay mở gói đầy đủ, thầy Toàn vẫn xin phép <b>tạm cất lại làm quà tặng mốc HSK 4</b> để bạn học thật chắc và không bị quá tải. Chỉ cần chạm mốc HSK 4 (hoặc vượt bài test thử thách HSK 4 ngay trên web), mục này sẽ tự động mở ra đón bạn nhé! 🐝💛`
+               }
+             </div>`
+          : "";
 
         const nightNoteHtml = !vnClock.isSupportHours
           ? `<div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-950 text-[11px] leading-relaxed font-semibold">
@@ -29749,6 +30362,8 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             <p class="text-xs sm:text-[13px] text-inkCharcoal leading-relaxed text-center bg-paperWarm p-3.5 rounded-2xl border border-bambooLine">
               ${mainMessage}
             </p>
+
+            ${hsk4GentleNoteHtml}
 
             ${nightNoteHtml}
 
@@ -30000,7 +30615,8 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           }
 
           if (q) {
-            const hay = `${m.fullName || ""} ${m.email || ""} ${m.classLabel || ""} ${m.pendingClass || ""} ${m.pendingZalo || ""} ${m.adminNote || ""}`.toLowerCase();
+            const certTxt = (m.hskCert && typeof formatHskCertSummary === "function") ? formatHskCertSummary(m.hskCert, false) : "";
+            const hay = `${m.fullName || ""} ${m.email || ""} ${m.classLabel || ""} ${m.pendingClass || ""} ${m.pendingZalo || ""} ${m.adminNote || ""} ${certTxt}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -30113,6 +30729,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                         <div class="text-[11px] text-stone-500 font-mono break-all">${em}</div>
                         <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[10px] font-bold">
                           <span class="px-1.5 py-0.5 rounded bg-paperWarm border border-bambooLine text-lanternDark">🎯 ${escapeHtml(m.level || "—")}</span>
+                          ${m.hskCert && typeof formatHskCertSummary === "function" ? `<span class="px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-900">${m.hskCert.status === "taken" ? "🏅" : "📝"} ${escapeHtml(formatHskCertSummary(m.hskCert, zh))}</span>` : ""}
                           <span class="px-1.5 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-900">🐉 ${escapeHtml(String(m.xp || 0))} XP</span>
                           ${m.adminNote ? `<span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900" data-keep-vi="true">📝 ${escapeHtml(m.adminNote)}</span>` : ""}
                         </div>
@@ -30624,8 +31241,14 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
 
       function refreshLanguageUI() {
         populateClassSelects();
+        syncFeatureLockBadges();
         syncCommunityComposerUI();
         renderMemberProfileAccessBox();
+        const certEl = document.getElementById("member-profile-hsk-cert");
+        if (certEl && currentAuthUser && typeof formatHskCertSummary === "function") {
+          certEl.textContent = formatHskCertSummary(currentAuthUser.hskCert, isZh());
+        }
+        if (typeof onRegHskInfoChange === "function") onRegHskInfoChange();
         if (state.admin.members && state.admin.members.length > 0) {
           renderAdminAccessAll();
         }
@@ -30659,6 +31282,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         getState: () => state.myAccess,
         tabToFeature,
         hasAccess,
+        hasPermissionOnly,
+        needsHsk4Gate,
+        meetsHsk4Requirement,
         loadMyAccess,
         loadClasses,
         applyAccessRecord,
@@ -30699,6 +31325,1184 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           loadClasses(false);
           if (currentAuthUser && currentAuthUser.email) loadMyAccess(false);
         }, 120);
+      });
+    })();
+  </script>
+
+  <!-- ==================== MODULE TRANG TRÍ NGÀY LỄ VIỆT NAM (THEO GIỜ VN UTC+7, ĐỘC LẬP VỚI IP THỜI TIẾT) ==================== -->
+  <script>
+    (function () {
+      const HOLIDAY_HIDE_KEY = "yaoguang_vn_holiday_hidden_v1";
+      const HOLIDAY_PREVIEW_KEY = "yaoguang_vn_holiday_admin_preview_v1";
+      const HOLIDAY_PILL_DISMISS_PREFIX = "yaoguang_vn_holiday_pill_closed_";
+
+      // Bảng tra ngày Âm lịch Việt Nam (múi giờ UTC+7, chuẩn 2025 – 2035)
+      const LUNAR_TET_DAY1 = {
+        2025: "2025-01-29", 2026: "2026-02-17", 2027: "2027-02-06", 2028: "2028-01-26",
+        2029: "2029-02-13", 2030: "2030-02-03", 2031: "2031-01-23", 2032: "2032-02-11",
+        2033: "2033-01-31", 2034: "2034-02-19", 2035: "2035-02-08"
+      };
+      const LUNAR_HUNG_KINGS = {
+        2025: "2025-04-07", 2026: "2026-04-26", 2027: "2027-04-16", 2028: "2028-04-04",
+        2029: "2029-04-23", 2030: "2030-04-12", 2031: "2031-04-01", 2032: "2032-04-19",
+        2033: "2033-04-09", 2034: "2034-04-28", 2035: "2035-04-17"
+      };
+      const LUNAR_MID_AUTUMN = {
+        2025: "2025-10-06", 2026: "2026-09-25", 2027: "2027-09-15", 2028: "2028-10-03",
+        2029: "2029-09-22", 2030: "2030-09-12", 2031: "2031-10-01", 2032: "2032-09-19",
+        2033: "2033-09-08", 2034: "2034-09-27", 2035: "2035-09-16"
+      };
+
+      const VN_HOLIDAYS = [
+        {
+          id: "tet",
+          icon: "🧧",
+          tone: "festive",
+          pillBg: "from-[#991B1B] via-[#B91C1C] to-[#D97706]",
+          pillBorder: "border-amber-300",
+          nameVi: "Tết Nguyên Đán",
+          nameZh: "越南春节（农历新年）",
+          greetVi: "Chúc mừng năm mới an khang, vạn sự như ý và chinh phục Hán ngữ thật rực rỡ!",
+          greetZh: "新春快乐，万事如意，愿你在新的一年里中文突飞猛进！",
+          zhPhrase: "新春快乐 · 万事如意",
+          particleMode: "tet_blossom_firework"
+        },
+        {
+          id: "new_year",
+          icon: "🎆",
+          tone: "festive",
+          pillBg: "from-[#065F46] via-[#047857] to-[#D97706]",
+          pillBorder: "border-amber-300",
+          nameVi: "Tết Dương Lịch",
+          nameZh: "元旦新年",
+          greetVi: "Chúc mừng Năm Mới tràn đầy năng lượng, niềm vui và những cột mốc HSK mới!",
+          greetZh: "元旦快乐！愿新的一年充满活力、喜悦与新的中文里程碑！",
+          zhPhrase: "元旦快乐 · 新年进步",
+          particleMode: "fireworks_gold"
+        },
+        {
+          id: "womens_day_intl",
+          icon: "💐",
+          tone: "warm",
+          pillBg: "from-[#BE185D] via-[#DB2777] to-[#F59E0B]",
+          pillBorder: "border-pink-200",
+          nameVi: "Quốc tế Phụ nữ 8/3",
+          nameZh: "国际妇女节（3月8日）",
+          greetVi: "Chúc một nửa thế giới luôn rạng rỡ, hạnh phúc và tự tin tỏa sáng trên hành trình học tập!",
+          greetZh: "祝所有女性朋友们节日快乐，永远闪耀自信、幸福优雅！",
+          zhPhrase: "妇女节快乐 · 青春常驻",
+          particleMode: "rose_petals"
+        },
+        {
+          id: "hung_kings",
+          icon: "🪷",
+          tone: "solemn",
+          pillBg: "from-[#7C2D12] via-[#9A3412] to-[#B45309]",
+          pillBorder: "border-amber-300",
+          nameVi: "Giỗ Tổ Hùng Vương (10/3 ÂL)",
+          nameZh: "雄王节（农历三月初十）",
+          greetVi: "Hướng về cội nguồn dân tộc — Chúc bạn một ngày lễ thật bình an và ý nghĩa.",
+          greetZh: "饮水思源，缅怀先祖——祝你度过一个平安而有意义的雄王节。",
+          zhPhrase: "饮水思源 · 雄王节安康",
+          particleMode: "lotus_solemn"
+        },
+        {
+          id: "reunification",
+          icon: "🇻🇳",
+          tone: "solemn",
+          pillBg: "from-[#991B1B] via-[#DA251D] to-[#B91C1C]",
+          pillBorder: "border-amber-300",
+          nameVi: "Giải phóng miền Nam 30/4 & Quốc tế Lao động 1/5",
+          nameZh: "越南南方解放日（4·30）与国际劳动节",
+          greetVi: "Chào mừng ngày Thống nhất đất nước 30/4 – 1/5! Chúc bạn kỳ nghỉ lễ thật vui và bình an.",
+          greetZh: "热烈庆祝越南南方解放暨国家统一纪念日（4·30）及五一劳动节，祝假期平安愉快！",
+          zhPhrase: "4·30统一纪念日 · 劳动节快乐",
+          particleMode: "gold_stars"
+        },
+        {
+          id: "uncle_ho",
+          icon: "🪷",
+          tone: "solemn",
+          pillBg: "from-[#9F1239] via-[#BE123C] to-[#D97706]",
+          pillBorder: "border-amber-200",
+          nameVi: "Kỷ niệm Ngày sinh Chủ tịch Hồ Chí Minh (19/5)",
+          nameZh: "纪念胡志明主席诞辰（5月19日）",
+          greetVi: "Kính nhớ Chủ tịch Hồ Chí Minh — Tấm gương sáng về tinh thần tự học suốt đời.",
+          greetZh: "深切缅怀胡志明主席——终身勤学、矢志不渝的光辉榜样。",
+          zhPhrase: "缅怀胡志明主席 · 勤学不辍",
+          particleMode: "lotus_solemn"
+        },
+        {
+          id: "national_day",
+          icon: "🇻🇳",
+          tone: "solemn",
+          pillBg: "from-[#991B1B] via-[#DA251D] to-[#B91C1C]",
+          pillBorder: "border-amber-300",
+          nameVi: "Quốc khánh Việt Nam 2/9",
+          nameZh: "越南国庆节（9月2日）",
+          greetVi: "Chào mừng Ngày Quốc khánh nước CHXHCN Việt Nam 2/9! Tự hào Việt Nam, vững bước vươn xa!",
+          greetZh: "热烈庆祝越南国庆节（9月2日）！祝愿祖国繁荣昌盛，愿你学习精进！",
+          zhPhrase: "越南国庆节快乐",
+          particleMode: "flag_fireworks"
+        },
+        {
+          id: "mid_autumn",
+          icon: "🏮",
+          tone: "festive",
+          pillBg: "from-[#1E3A8A] via-[#3730A3] to-[#D97706]",
+          pillBorder: "border-amber-300",
+          nameVi: "Tết Trung Thu",
+          nameZh: "中秋佳节",
+          greetVi: "Chúc bạn một mùa Trung Thu trăng tròn ấm áp, sum vầy và tràn ngập niềm vui!",
+          greetZh: "中秋快乐，花好月圆，愿你阖家团圆、学业顺心！",
+          zhPhrase: "中秋节快乐 · 花好月圆",
+          particleMode: "sky_lanterns"
+        },
+        {
+          id: "vn_womens_day",
+          icon: "🌷",
+          tone: "warm",
+          pillBg: "from-[#BE185D] via-[#E11D48] to-[#F59E0B]",
+          pillBorder: "border-rose-200",
+          nameVi: "Ngày Phụ nữ Việt Nam 20/10",
+          nameZh: "越南妇女节（10月20日）",
+          greetVi: "Chúc mừng Ngày Phụ nữ Việt Nam 20/10! Chúc các bạn nữ luôn xinh đẹp, vui vẻ và thành công!",
+          greetZh: "祝越南妇女节（10月20日）快乐！愿所有女生永远健康美丽、自信发光！",
+          zhPhrase: "越南妇女节快乐",
+          particleMode: "rose_petals"
+        },
+        {
+          id: "teachers_day",
+          icon: "🌻",
+          tone: "warm",
+          pillBg: "from-[#065F46] via-[#059669] to-[#D97706]",
+          pillBorder: "border-amber-300",
+          nameVi: "Ngày Nhà giáo Việt Nam 20/11",
+          nameZh: "越南教师节（11月20日）",
+          greetVi: "Tri ân Ngày Nhà giáo Việt Nam 20/11 — Chúc quý thầy cô sức khỏe, nhiệt huyết và nhiều học trò giỏi!",
+          greetZh: "致敬越南教师节（11月20日）！祝所有老师桃李满天下、身体健康、工作顺利！",
+          zhPhrase: "越南教师节快乐 · 桃李满天下",
+          particleMode: "teacher_pollen"
+        },
+        {
+          id: "christmas",
+          icon: "🎄",
+          tone: "festive",
+          pillBg: "from-[#065F46] via-[#991B1B] to-[#B45309]",
+          pillBorder: "border-amber-300",
+          nameVi: "Lễ Giáng Sinh",
+          nameZh: "圣诞节",
+          greetVi: "Chúc mừng Giáng Sinh an lành, ấm áp và tràn ngập niềm vui học tập cùng YaoYue Chinese!",
+          greetZh: "圣诞快乐！愿耀越中文陪你度过一个温暖、喜乐又充实的圣诞佳节！",
+          zhPhrase: "圣诞快乐 · 平安喜乐",
+          particleMode: "christmas_snow"
+        }
+      ];
+
+      const HOLIDAY_BY_ID = Object.fromEntries(VN_HOLIDAYS.map(h => [h.id, h]));
+
+      function isZhLang() {
+        try { return localStorage.getItem("yaoguang_site_lang_v1") === "zh"; } catch (e) { return false; }
+      }
+      function isAdminUser() {
+        return typeof isCurrentUserAdmin === "function" && isCurrentUserAdmin();
+      }
+
+      // Lấy ngày hiện tại chuẩn theo giờ Việt Nam (Asia/Ho_Chi_Minh, UTC+7)
+      function getVietnamDateParts() {
+        try {
+          const parts = new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Ho_Chi_Minh",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+          }).formatToParts(new Date());
+          const y = parseInt((parts.find(p => p.type === "year") || {}).value, 10);
+          const m = parseInt((parts.find(p => p.type === "month") || {}).value, 10);
+          const d = parseInt((parts.find(p => p.type === "day") || {}).value, 10);
+          if (!isNaN(y) && !isNaN(m) && !isNaN(d)) {
+            return {
+              year: y,
+              month: m,
+              day: d,
+              iso: `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`,
+              display: `${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}/${y}`
+            };
+          }
+        } catch (e) {}
+        const vnMs = Date.now() + (7 * 60 + new Date().getTimezoneOffset()) * 60000;
+        const dt = new Date(vnMs);
+        const y = dt.getFullYear(), m = dt.getMonth() + 1, d = dt.getDate();
+        return {
+          year: y, month: m, day: d,
+          iso: `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`,
+          display: `${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}/${y}`
+        };
+      }
+
+      function dayDiffIso(isoA, isoB) {
+        const a = Date.parse(isoA + "T00:00:00Z");
+        const b = Date.parse(isoB + "T00:00:00Z");
+        if (isNaN(a) || isNaN(b)) return 9999;
+        return Math.round((a - b) / 86400000);
+      }
+
+      function detectTodayVietnamHoliday() {
+        const vn = getVietnamDateParts();
+        const { year, month, day, iso } = vn;
+
+        // 1. Tết Nguyên Đán: từ 25 tháng Chạp (-6 ngày) tới Mùng 5 Tết (+4 ngày)
+        for (const yr of [year, year + 1, year - 1]) {
+          const tetIso = LUNAR_TET_DAY1[yr];
+          if (tetIso) {
+            const diff = dayDiffIso(iso, tetIso);
+            if (diff >= -6 && diff <= 4) return HOLIDAY_BY_ID.tet;
+          }
+        }
+
+        // 2. Giỗ Tổ Hùng Vương (9–10/3 Âm lịch)
+        const hkIso = LUNAR_HUNG_KINGS[year];
+        if (hkIso) {
+          const diff = dayDiffIso(iso, hkIso);
+          if (diff >= -1 && diff <= 0) return HOLIDAY_BY_ID.hung_kings;
+        }
+
+        // 3. Tết Trung Thu (13–15/8 Âm lịch)
+        const maIso = LUNAR_MID_AUTUMN[year];
+        if (maIso) {
+          const diff = dayDiffIso(iso, maIso);
+          if (diff >= -2 && diff <= 0) return HOLIDAY_BY_ID.mid_autumn;
+        }
+
+        // 4. Các ngày lễ Dương lịch Việt Nam
+        if ((month === 12 && day === 31) || (month === 1 && day === 1)) return HOLIDAY_BY_ID.new_year;
+        if (month === 3 && day === 8) return HOLIDAY_BY_ID.womens_day_intl;
+        if ((month === 4 && day >= 29) || (month === 5 && day === 1)) return HOLIDAY_BY_ID.reunification;
+        if (month === 5 && day === 19) return HOLIDAY_BY_ID.uncle_ho;
+        if (month === 9 && day >= 1 && day <= 3) return HOLIDAY_BY_ID.national_day;
+        if (month === 10 && day === 20) return HOLIDAY_BY_ID.vn_womens_day;
+        if (month === 11 && (day === 19 || day === 20)) return HOLIDAY_BY_ID.teachers_day;
+        if (month === 12 && day >= 23 && day <= 26) return HOLIDAY_BY_ID.christmas;
+
+        return null;
+      }
+
+      const hState = {
+        hiddenByUser: false,
+        adminPreviewId: "auto", // "auto" | "none" | holiday.id
+        activeHoliday: null,
+        isPreviewMode: false,
+        rafId: null,
+        pillAutoHideTimer: null,
+        pillFadeTimer: null,
+        pillDismissedKey: "",
+        particles: [],
+        fireworks: [],
+        tick: 0
+      };
+
+      try {
+        hState.hiddenByUser = localStorage.getItem(HOLIDAY_HIDE_KEY) === "1";
+        const savedPrev = localStorage.getItem(HOLIDAY_PREVIEW_KEY) || "auto";
+        if (savedPrev === "auto" || savedPrev === "none" || HOLIDAY_BY_ID[savedPrev]) {
+          hState.adminPreviewId = savedPrev;
+        }
+      } catch (e) {}
+
+      function isInExamRoom() {
+        const room = document.getElementById("exam-room-wrapper");
+        const viewExam = document.getElementById("view-exam");
+        return Boolean(room && !room.classList.contains("hidden") && viewExam && !viewExam.classList.contains("hidden"));
+      }
+
+      function resolveActiveHoliday() {
+        if (hState.hiddenByUser) return { holiday: null, isPreview: false };
+        if (isAdminUser() && hState.adminPreviewId && hState.adminPreviewId !== "auto") {
+          if (hState.adminPreviewId === "none") return { holiday: null, isPreview: true };
+          if (HOLIDAY_BY_ID[hState.adminPreviewId]) {
+            return { holiday: HOLIDAY_BY_ID[hState.adminPreviewId], isPreview: true };
+          }
+        }
+        return { holiday: detectTodayVietnamHoliday(), isPreview: false };
+      }
+
+      // ==================== KHUNG SVG TRANG TRÍ GÓC / MÉP TRÊN THEO TỪNG NGÀY LỄ ====================
+      function buildHolidayFrameSvg(id) {
+        if (id === "christmas") {
+          // Dây lá thông Noel & bóng đèn vàng ấm mảnh mai dọc mép trên
+          return `
+            <div class="w-full flex justify-between items-start opacity-95">
+              <svg viewBox="0 0 320 96" class="w-56 sm:w-80 h-auto vnh-corner-ornament origin-top-left">
+                <path d="M0 0 Q85 44 180 24 Q245 12 310 0" fill="none" stroke="#065F46" stroke-width="11" stroke-linecap="round" />
+                <path d="M0 4 Q85 48 180 28 Q245 16 305 2" fill="none" stroke="#10B981" stroke-width="4" stroke-dasharray="6 7" stroke-linecap="round" />
+                <g class="vnh-twinkle"><circle cx="48" cy="24" r="5" fill="#FDE047" /><circle cx="48" cy="24" r="9" fill="#FDE047" fill-opacity="0.28" /></g>
+                <g class="vnh-twinkle" style="animation-delay:0.7s"><circle cx="112" cy="34" r="5.5" fill="#EF4444" /><circle cx="112" cy="34" r="9.5" fill="#EF4444" fill-opacity="0.24" /></g>
+                <g class="vnh-twinkle" style="animation-delay:1.3s"><circle cx="176" cy="27" r="4.8" fill="#FDE047" /><circle cx="176" cy="27" r="8.5" fill="#FDE047" fill-opacity="0.26" /></g>
+                <g class="vnh-twinkle" style="animation-delay:1.9s"><circle cx="238" cy="15" r="4.5" fill="#F59E0B" /></g>
+                <g class="vnh-sway" style="transform-origin:80px 30px">
+                  <line x1="80" y1="30" x2="80" y2="54" stroke="#FCD34D" stroke-width="1.5" />
+                  <circle cx="80" cy="61" r="9" fill="#DC2626" stroke="#FDE68A" stroke-width="1.6" />
+                  <circle cx="77" cy="58" r="2.2" fill="#FFFFFF" fill-opacity="0.55" />
+                </g>
+              </svg>
+              <svg viewBox="0 0 320 96" class="w-56 sm:w-80 h-auto vnh-corner-ornament origin-top-right -scale-x-100">
+                <path d="M0 0 Q85 44 180 24 Q245 12 310 0" fill="none" stroke="#065F46" stroke-width="11" stroke-linecap="round" />
+                <path d="M0 4 Q85 48 180 28 Q245 16 305 2" fill="none" stroke="#10B981" stroke-width="4" stroke-dasharray="6 7" stroke-linecap="round" />
+                <g class="vnh-twinkle" style="animation-delay:0.4s"><circle cx="52" cy="25" r="5" fill="#FDE047" /><circle cx="52" cy="25" r="9" fill="#FDE047" fill-opacity="0.28" /></g>
+                <g class="vnh-twinkle" style="animation-delay:1.1s"><circle cx="118" cy="34" r="5.5" fill="#EF4444" /></g>
+                <g class="vnh-twinkle" style="animation-delay:1.7s"><circle cx="182" cy="26" r="4.8" fill="#FDE047" /></g>
+                <g class="vnh-sway" style="transform-origin:84px 31px; animation-delay:0.9s">
+                  <line x1="84" y1="31" x2="84" y2="55" stroke="#FCD34D" stroke-width="1.5" />
+                  <circle cx="84" cy="62" r="9" fill="#D97706" stroke="#FEF3C7" stroke-width="1.6" />
+                  <circle cx="81" cy="59" r="2.2" fill="#FFFFFF" fill-opacity="0.55" />
+                </g>
+              </svg>
+            </div>
+          `;
+        }
+
+        if (id === "tet") {
+          // Đèn lồng đỏ lắc lư + cành hoa đào / hoa mai hai bên góc
+          return `
+            <div class="w-full flex justify-between items-start opacity-95 px-1 sm:px-3">
+              <svg viewBox="0 0 180 150" class="w-32 sm:w-44 h-auto vnh-corner-ornament origin-top-left">
+                <path d="M0 8 Q55 34 118 22" fill="none" stroke="#78350F" stroke-width="4.5" stroke-linecap="round" />
+                <circle cx="32" cy="20" r="6" fill="#FB7185" /><circle cx="32" cy="20" r="2" fill="#FDE047" />
+                <circle cx="74" cy="27" r="5.5" fill="#F472B6" /><circle cx="74" cy="27" r="1.8" fill="#FEF08A" />
+                <circle cx="108" cy="22" r="5" fill="#FDA4AF" /><circle cx="108" cy="22" r="1.6" fill="#FDE047" />
+                <g class="vnh-sway" style="transform-origin:52px 24px">
+                  <line x1="52" y1="24" x2="52" y2="48" stroke="#F59E0B" stroke-width="2" />
+                  <rect x="40" y="48" width="24" height="5" rx="2" fill="#F59E0B" />
+                  <ellipse cx="52" cy="70" rx="20" ry="18" fill="#DC2626" stroke="#FBBF24" stroke-width="2" />
+                  <ellipse cx="52" cy="70" rx="10" ry="18" fill="none" stroke="#FDE047" stroke-width="1" stroke-opacity="0.6" />
+                  <text x="52" y="75" text-anchor="middle" font-size="13" font-weight="900" fill="#FEF08A">福</text>
+                  <rect x="42" y="87" width="20" height="4.5" rx="2" fill="#F59E0B" />
+                  <line x1="52" y1="91" x2="52" y2="112" stroke="#EF4444" stroke-width="3" stroke-linecap="round" />
+                  <line x1="47" y1="92" x2="45" y2="108" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round" />
+                  <line x1="57" y1="92" x2="59" y2="108" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round" />
+                </g>
+              </svg>
+              <svg viewBox="0 0 180 150" class="w-32 sm:w-44 h-auto vnh-corner-ornament origin-top-right">
+                <path d="M180 8 Q125 34 62 22" fill="none" stroke="#78350F" stroke-width="4.5" stroke-linecap="round" />
+                <circle cx="148" cy="20" r="6" fill="#FACC15" /><circle cx="148" cy="20" r="2" fill="#B45309" />
+                <circle cx="106" cy="27" r="5.5" fill="#FDE047" /><circle cx="106" cy="27" r="1.8" fill="#B45309" />
+                <circle cx="72" cy="22" r="5" fill="#FBBF24" /><circle cx="72" cy="22" r="1.6" fill="#92400E" />
+                <g class="vnh-sway" style="transform-origin:128px 24px; animation-delay:0.8s">
+                  <line x1="128" y1="24" x2="128" y2="48" stroke="#F59E0B" stroke-width="2" />
+                  <rect x="116" y="48" width="24" height="5" rx="2" fill="#F59E0B" />
+                  <ellipse cx="128" cy="70" rx="20" ry="18" fill="#DC2626" stroke="#FBBF24" stroke-width="2" />
+                  <ellipse cx="128" cy="70" rx="10" ry="18" fill="none" stroke="#FDE047" stroke-width="1" stroke-opacity="0.6" />
+                  <text x="128" y="75" text-anchor="middle" font-size="13" font-weight="900" fill="#FEF08A">春</text>
+                  <rect x="118" y="87" width="20" height="4.5" rx="2" fill="#F59E0B" />
+                  <line x1="128" y1="91" x2="128" y2="112" stroke="#EF4444" stroke-width="3" stroke-linecap="round" />
+                  <line x1="123" y1="92" x2="121" y2="108" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round" />
+                  <line x1="133" y1="92" x2="135" y2="108" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round" />
+                </g>
+              </svg>
+            </div>
+          `;
+        }
+
+        if (id === "reunification" || id === "national_day") {
+          // Dải cờ đỏ sao vàng tung bay trang trọng hai góc trên
+          return `
+            <div class="w-full flex justify-between items-start opacity-95 px-2 sm:px-5 pt-1">
+              <svg viewBox="0 0 150 95" class="w-28 sm:w-36 h-auto vnh-corner-ornament origin-top-left">
+                <line x1="12" y1="4" x2="12" y2="86" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" />
+                <circle cx="12" cy="5" r="4" fill="#FDE047" />
+                <g class="vnh-flag-wave">
+                  <path d="M14 10 Q48 4 82 12 Q105 17 124 10 L124 62 Q105 69 82 64 Q48 56 14 62 Z" fill="#DA251D" stroke="#FDE68A" stroke-width="1.2" />
+                  <polygon points="68,21 72,33 84,33 74,40 78,52 68,45 58,52 62,40 52,33 64,33" fill="#FFFF00" />
+                </g>
+              </svg>
+              <svg viewBox="0 0 150 95" class="w-28 sm:w-36 h-auto vnh-corner-ornament origin-top-right -scale-x-100">
+                <line x1="12" y1="4" x2="12" y2="86" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" />
+                <circle cx="12" cy="5" r="4" fill="#FDE047" />
+                <g class="vnh-flag-wave" style="animation-delay:0.8s">
+                  <path d="M14 10 Q48 4 82 12 Q105 17 124 10 L124 62 Q105 69 82 64 Q48 56 14 62 Z" fill="#DA251D" stroke="#FDE68A" stroke-width="1.2" />
+                  <polygon points="68,21 72,33 84,33 74,40 78,52 68,45 58,52 62,40 52,33 64,33" fill="#FFFF00" />
+                </g>
+              </svg>
+            </div>
+          `;
+        }
+
+        if (id === "uncle_ho" || id === "hung_kings") {
+          // Hoa sen hồng thanh tao & ánh vàng trang nghiêm (Giỗ Tổ thêm họa tiết trống đồng nhẹ)
+          const drumGlow = id === "hung_kings"
+            ? `<circle cx="72" cy="46" r="34" fill="none" stroke="#F59E0B" stroke-width="1.4" stroke-dasharray="4 4" stroke-opacity="0.5" />`
+            : "";
+          return `
+            <div class="w-full flex justify-between items-start opacity-90 px-2 sm:px-4">
+              <svg viewBox="0 0 150 110" class="w-28 sm:w-40 h-auto vnh-corner-ornament origin-top-left vnh-float">
+                ${drumGlow}
+                <ellipse cx="46" cy="58" rx="34" ry="11" fill="#059669" fill-opacity="0.55" />
+                <path d="M46 18 Q58 36 46 54 Q34 36 46 18 Z" fill="#FB7185" stroke="#FFF1F2" stroke-width="1" />
+                <path d="M46 24 Q68 32 64 52 Q52 50 46 54 Z" fill="#F43F5E" fill-opacity="0.88" stroke="#FFF1F2" stroke-width="0.9" />
+                <path d="M46 24 Q24 32 28 52 Q40 50 46 54 Z" fill="#F43F5E" fill-opacity="0.88" stroke="#FFF1F2" stroke-width="0.9" />
+                <path d="M46 34 Q78 38 72 56 Q56 54 46 55 Z" fill="#FDA4AF" fill-opacity="0.9" />
+                <path d="M46 34 Q14 38 20 56 Q36 54 46 55 Z" fill="#FDA4AF" fill-opacity="0.9" />
+                <circle cx="46" cy="46" r="4" fill="#FDE047" />
+              </svg>
+              <svg viewBox="0 0 150 110" class="w-28 sm:w-40 h-auto vnh-corner-ornament origin-top-right -scale-x-100 vnh-float" style="animation-delay:1.1s">
+                ${drumGlow}
+                <ellipse cx="46" cy="58" rx="34" ry="11" fill="#059669" fill-opacity="0.55" />
+                <path d="M46 18 Q58 36 46 54 Q34 36 46 18 Z" fill="#FB7185" stroke="#FFF1F2" stroke-width="1" />
+                <path d="M46 24 Q68 32 64 52 Q52 50 46 54 Z" fill="#F43F5E" fill-opacity="0.88" stroke="#FFF1F2" stroke-width="0.9" />
+                <path d="M46 24 Q24 32 28 52 Q40 50 46 54 Z" fill="#F43F5E" fill-opacity="0.88" stroke="#FFF1F2" stroke-width="0.9" />
+                <path d="M46 34 Q78 38 72 56 Q56 54 46 55 Z" fill="#FDA4AF" fill-opacity="0.9" />
+                <path d="M46 34 Q14 38 20 56 Q36 54 46 55 Z" fill="#FDA4AF" fill-opacity="0.9" />
+                <circle cx="46" cy="46" r="4" fill="#FDE047" />
+              </svg>
+            </div>
+          `;
+        }
+
+        if (id === "mid_autumn") {
+          // Đèn ông sao Việt Nam lắc lư hai bên
+          return `
+            <div class="w-full flex justify-between items-start opacity-95 px-2 sm:px-5">
+              <svg viewBox="0 0 130 135" class="w-24 sm:w-32 h-auto vnh-corner-ornament origin-top-left">
+                <g class="vnh-sway" style="transform-origin:56px 0px">
+                  <line x1="56" y1="0" x2="56" y2="30" stroke="#FDE047" stroke-width="2" />
+                  <circle cx="56" cy="60" r="27" fill="#FEF08A" fill-opacity="0.22" stroke="#FBBF24" stroke-width="2" />
+                  <polygon points="56,33 63,51 82,51 67,62 73,80 56,69 39,80 45,62 30,51 49,51" fill="#EF4444" stroke="#FDE047" stroke-width="2" />
+                  <circle cx="56" cy="59" r="5" fill="#FEF08A" />
+                  <line x1="56" y1="87" x2="56" y2="112" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" />
+                </g>
+              </svg>
+              <svg viewBox="0 0 130 135" class="w-24 sm:w-32 h-auto vnh-corner-ornament origin-top-right">
+                <g class="vnh-sway" style="transform-origin:74px 0px; animation-delay:0.9s">
+                  <line x1="74" y1="0" x2="74" y2="30" stroke="#FDE047" stroke-width="2" />
+                  <circle cx="74" cy="60" r="27" fill="#FEF08A" fill-opacity="0.22" stroke="#FBBF24" stroke-width="2" />
+                  <polygon points="74,33 81,51 100,51 85,62 91,80 74,69 57,80 63,62 48,51 67,51" fill="#F59E0B" stroke="#FEF9C3" stroke-width="2" />
+                  <circle cx="74" cy="59" r="5" fill="#DC2626" />
+                  <line x1="74" y1="87" x2="74" y2="112" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" />
+                </g>
+              </svg>
+            </div>
+          `;
+        }
+
+        if (id === "teachers_day") {
+          // Hoa hướng dương ấm áp tri ân 20/11
+          return `
+            <div class="w-full flex justify-between items-start opacity-90 px-2 sm:px-4">
+              <svg viewBox="0 0 140 100" class="w-24 sm:w-36 h-auto vnh-corner-ornament origin-top-left vnh-sway-slow">
+                <path d="M4 12 Q45 48 92 26" fill="none" stroke="#15803D" stroke-width="3.5" stroke-linecap="round" />
+                <g transform="translate(46,38)">
+                  ${[0,30,60,90,120,150,180,210,240,270,300,330].map(a => `<ellipse cx="0" cy="-16" rx="4.2" ry="9" fill="#FACC15" transform="rotate(${a})" />`).join("")}
+                  <circle cx="0" cy="0" r="9.5" fill="#78350F" stroke="#F59E0B" stroke-width="1.6" />
+                </g>
+                <g transform="translate(86,28) scale(0.68)">
+                  ${[0,36,72,108,144,180,216,252,288,324].map(a => `<ellipse cx="0" cy="-14" rx="4" ry="8" fill="#FDE047" transform="rotate(${a})" />`).join("")}
+                  <circle cx="0" cy="0" r="8" fill="#92400E" />
+                </g>
+              </svg>
+              <svg viewBox="0 0 140 100" class="w-24 sm:w-36 h-auto vnh-corner-ornament origin-top-right -scale-x-100 vnh-sway-slow" style="animation-delay:1s">
+                <path d="M4 12 Q45 48 92 26" fill="none" stroke="#15803D" stroke-width="3.5" stroke-linecap="round" />
+                <g transform="translate(46,38)">
+                  ${[0,30,60,90,120,150,180,210,240,270,300,330].map(a => `<ellipse cx="0" cy="-16" rx="4.2" ry="9" fill="#FACC15" transform="rotate(${a})" />`).join("")}
+                  <circle cx="0" cy="0" r="9.5" fill="#78350F" stroke="#F59E0B" stroke-width="1.6" />
+                </g>
+              </svg>
+            </div>
+          `;
+        }
+
+        if (id === "womens_day_intl" || id === "vn_womens_day") {
+          // Nhành hoa hồng & anh đào dịu dàng hai góc
+          return `
+            <div class="w-full flex justify-between items-start opacity-90 px-2 sm:px-4">
+              <svg viewBox="0 0 150 96" class="w-28 sm:w-36 h-auto vnh-corner-ornament origin-top-left vnh-sway-slow">
+                <path d="M0 10 Q52 40 112 22" fill="none" stroke="#15803D" stroke-width="3" stroke-linecap="round" />
+                <circle cx="38" cy="28" r="11" fill="#F472B6" stroke="#FDF2F8" stroke-width="1.4" />
+                <circle cx="38" cy="28" r="5" fill="#EC4899" />
+                <circle cx="76" cy="30" r="9" fill="#FB7185" stroke="#FFF1F2" stroke-width="1.2" />
+                <circle cx="106" cy="22" r="6.5" fill="#FBCFE8" />
+              </svg>
+              <svg viewBox="0 0 150 96" class="w-28 sm:w-36 h-auto vnh-corner-ornament origin-top-right -scale-x-100 vnh-sway-slow" style="animation-delay:1s">
+                <path d="M0 10 Q52 40 112 22" fill="none" stroke="#15803D" stroke-width="3" stroke-linecap="round" />
+                <circle cx="38" cy="28" r="11" fill="#F472B6" stroke="#FDF2F8" stroke-width="1.4" />
+                <circle cx="38" cy="28" r="5" fill="#EC4899" />
+                <circle cx="76" cy="30" r="9" fill="#FB7185" stroke="#FFF1F2" stroke-width="1.2" />
+                <circle cx="106" cy="22" r="6.5" fill="#FBCFE8" />
+              </svg>
+            </div>
+          `;
+        }
+
+        // Tết Dương Lịch: dây sao vàng lấp lánh
+        return `
+          <div class="w-full flex justify-between items-start opacity-90 px-2 sm:px-5">
+            <svg viewBox="0 0 160 88" class="w-28 sm:w-40 h-auto vnh-corner-ornament origin-top-left">
+              <path d="M0 8 Q72 42 152 10" fill="none" stroke="#FBBF24" stroke-width="2" stroke-dasharray="5 4" />
+              <g class="vnh-twinkle"><polygon points="44,18 47,26 55,26 49,31 51,39 44,34 37,39 39,31 33,26 41,26" fill="#FDE047" /></g>
+              <g class="vnh-twinkle" style="animation-delay:0.8s"><polygon points="98,20 100,26 106,26 101,30 103,36 98,32 93,36 95,30 90,26 96,26" fill="#F59E0B" /></g>
+            </svg>
+            <svg viewBox="0 0 160 88" class="w-28 sm:w-40 h-auto vnh-corner-ornament origin-top-right -scale-x-100">
+              <path d="M0 8 Q72 42 152 10" fill="none" stroke="#FBBF24" stroke-width="2" stroke-dasharray="5 4" />
+              <g class="vnh-twinkle" style="animation-delay:0.4s"><polygon points="44,18 47,26 55,26 49,31 51,39 44,34 37,39 39,31 33,26 41,26" fill="#FDE047" /></g>
+              <g class="vnh-twinkle" style="animation-delay:1.2s"><polygon points="98,20 100,26 106,26 101,30 103,36 98,32 93,36 95,30 90,26 96,26" fill="#34D399" /></g>
+            </svg>
+          </div>
+        `;
+      }
+
+      // ==================== CANVAS HOẠT ẢNH NHẸ NHÀNG THEO NGÀY LỄ ====================
+      function initHolidayParticles(mode) {
+        const W = window.innerWidth || 1280;
+        const H = window.innerHeight || 800;
+        const count = mode === "sky_lanterns" ? 12 : (mode === "christmas_snow" ? 28 : 22);
+        hState.particles = Array.from({ length: count }, () => ({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: 4 + Math.random() * 5,
+          vx: (Math.random() - 0.5) * 0.65,
+          vy: mode === "sky_lanterns" ? (-0.35 - Math.random() * 0.45) : (0.45 + Math.random() * 0.75),
+          rot: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.028,
+          phase: Math.random() * Math.PI * 2,
+          kind: Math.random() < 0.5 ? 0 : 1
+        }));
+        hState.fireworks = [];
+      }
+
+      function spawnMicroFirework(W, H, palette) {
+        const cx = W * (0.14 + Math.random() * 0.72);
+        const cy = H * (0.12 + Math.random() * 0.34);
+        const color = palette[Math.floor(Math.random() * palette.length)];
+        const sparks = Array.from({ length: 16 }, (_, i) => {
+          const ang = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.16;
+          const spd = 1.1 + Math.random() * 1.9;
+          return { x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1 };
+        });
+        hState.fireworks.push({ color, sparks });
+      }
+
+      function drawStarShape(ctx, x, y, r, color, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.fillStyle = color;
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        for (let i = 0; i < 5; i++) {
+          const a1 = (i * 4 * Math.PI) / 5 - Math.PI / 2;
+          const a2 = a1 + Math.PI / 5;
+          if (i === 0) ctx.moveTo(Math.cos(a1) * r, Math.sin(a1) * r);
+          else ctx.lineTo(Math.cos(a1) * r, Math.sin(a1) * r);
+          ctx.lineTo(Math.cos(a2) * r * 0.45, Math.sin(a2) * r * 0.45);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawPetalShape(ctx, x, y, r, rot, color, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.fillStyle = color;
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.moveTo(0, -r);
+        ctx.bezierCurveTo(r * 0.9, -r * 0.45, r * 0.75, r * 0.65, 0, r);
+        ctx.bezierCurveTo(-r * 0.75, r * 0.65, -r * 0.9, -r * 0.45, 0, -r);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function stopCanvasLoop() {
+        if (hState.rafId) {
+          cancelAnimationFrame(hState.rafId);
+          hState.rafId = null;
+        }
+        const cv = document.getElementById("vn-holiday-canvas");
+        if (cv) {
+          const ctx = cv.getContext("2d");
+          if (ctx) ctx.clearRect(0, 0, cv.width, cv.height);
+          cv.classList.add("hidden");
+        }
+      }
+
+      function startCanvasLoop(mode) {
+        stopCanvasLoop();
+        const cv = document.getElementById("vn-holiday-canvas");
+        if (!cv) return;
+        const ctx = cv.getContext("2d");
+        if (!ctx) return;
+
+        function resize() {
+          cv.width = window.innerWidth || 1280;
+          cv.height = window.innerHeight || 800;
+        }
+        resize();
+        if (!cv.dataset.boundResize) {
+          cv.dataset.boundResize = "1";
+          window.addEventListener("resize", resize);
+        }
+        cv.classList.remove("hidden");
+        initHolidayParticles(mode);
+
+        function step() {
+          if (!hState.activeHoliday || hState.hiddenByUser || isInExamRoom()) {
+            stopCanvasLoop();
+            return;
+          }
+          hState.tick += 0.016;
+          const W = cv.width, H = cv.height;
+          ctx.clearRect(0, 0, W, H);
+
+          // Pháo hoa dịu nhẹ cho Tết, Quốc Khánh, Tết Dương
+          const hasFw = mode === "tet_blossom_firework" || mode === "fireworks_gold" || mode === "flag_fireworks";
+          if (hasFw && Math.random() < 0.014 && hState.fireworks.length < 3) {
+            const pal = mode === "flag_fireworks"
+              ? ["#FDE047", "#EF4444", "#F59E0B"]
+              : ["#FDE047", "#FB7185", "#34D399", "#F59E0B"];
+            spawnMicroFirework(W, H, pal);
+          }
+          for (let i = hState.fireworks.length - 1; i >= 0; i--) {
+            const fw = hState.fireworks[i];
+            let alive = false;
+            fw.sparks.forEach(sp => {
+              sp.x += sp.vx;
+              sp.y += sp.vy;
+              sp.vy += 0.022;
+              sp.life -= 0.016;
+              if (sp.life > 0) {
+                alive = true;
+                ctx.save();
+                ctx.fillStyle = fw.color;
+                ctx.globalAlpha = Math.max(0, sp.life * 0.85);
+                ctx.beginPath();
+                ctx.arc(sp.x, sp.y, 2.2, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+              }
+            });
+            if (!alive) hState.fireworks.splice(i, 1);
+          }
+
+          // Hạt trang trí bay nhẹ theo từng dịp lễ
+          hState.particles.forEach(p => {
+            p.phase += 0.025;
+            p.x += p.vx + Math.sin(p.phase) * 0.42;
+            p.y += p.vy;
+            p.rot += p.spin;
+            if (mode === "sky_lanterns") {
+              if (p.y < -30) { p.y = H + 25; p.x = Math.random() * W; }
+            } else {
+              if (p.y > H + 20) { p.y = -18; p.x = Math.random() * W; }
+            }
+            if (p.x < -25) p.x = W + 20;
+            if (p.x > W + 25) p.x = -20;
+
+            if (mode === "christmas_snow") {
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.strokeStyle = p.kind === 0 ? "rgba(255,255,255,0.78)" : "rgba(254,240,138,0.72)";
+              ctx.lineWidth = 1.2;
+              const sr = p.r * 0.8;
+              ctx.beginPath();
+              for (let k = 0; k < 6; k++) {
+                ctx.rotate(Math.PI / 3);
+                ctx.moveTo(0, 0); ctx.lineTo(sr, 0);
+              }
+              ctx.stroke();
+              ctx.restore();
+            } else if (mode === "tet_blossom_firework") {
+              drawPetalShape(ctx, p.x, p.y, p.r, p.rot, p.kind === 0 ? "#FB7185" : "#FACC15", 0.78);
+            } else if (mode === "lotus_solemn") {
+              drawPetalShape(ctx, p.x, p.y, p.r * 1.05, p.rot, p.kind === 0 ? "#FDA4AF" : "#FDE68A", 0.68);
+            } else if (mode === "rose_petals") {
+              drawPetalShape(ctx, p.x, p.y, p.r, p.rot, p.kind === 0 ? "#F472B6" : "#FB7185", 0.75);
+            } else if (mode === "teacher_pollen") {
+              if (p.kind === 0) {
+                drawPetalShape(ctx, p.x, p.y, p.r * 0.9, p.rot, "#FACC15", 0.72);
+              } else {
+                drawStarShape(ctx, p.x, p.y, p.r * 0.72, "#FEF08A", 0.55 + 0.35 * Math.sin(p.phase * 2));
+              }
+            } else if (mode === "gold_stars" || mode === "flag_fireworks" || mode === "fireworks_gold") {
+              drawStarShape(ctx, p.x, p.y, p.r * 0.85, p.kind === 0 ? "#FDE047" : "#F59E0B", 0.55 + 0.35 * Math.sin(p.phase * 2));
+            } else if (mode === "sky_lanterns") {
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              const g = ctx.createRadialGradient(0, 0, 1, 0, 0, p.r * 3.1);
+              g.addColorStop(0, "rgba(254, 240, 138, 0.78)");
+              g.addColorStop(0.5, "rgba(245, 158, 11, 0.34)");
+              g.addColorStop(1, "rgba(245, 158, 11, 0)");
+              ctx.fillStyle = g;
+              ctx.beginPath(); ctx.arc(0, 0, p.r * 3.1, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = "rgba(220, 38, 38, 0.72)";
+              ctx.beginPath();
+              ctx.roundRect ? ctx.roundRect(-p.r * 0.7, -p.r, p.r * 1.4, p.r * 1.8, 3) : ctx.rect(-p.r * 0.7, -p.r, p.r * 1.4, p.r * 1.8);
+              ctx.fill();
+              ctx.fillStyle = "#FEF9C3";
+              ctx.beginPath(); ctx.arc(0, p.r * 0.5, p.r * 0.35, 0, Math.PI * 2); ctx.fill();
+              ctx.restore();
+            }
+          });
+
+          hState.rafId = requestAnimationFrame(step);
+        }
+        hState.rafId = requestAnimationFrame(step);
+      }
+
+      // ==================== THANH LỜI CHÚC NHỎ GÓC DƯỚI TRÁI (TỰ ẨN SAU 7 GIÂY, SONG NGỮ) ====================
+      function clearGreetingPillTimers() {
+        if (hState.pillAutoHideTimer) { clearTimeout(hState.pillAutoHideTimer); hState.pillAutoHideTimer = null; }
+        if (hState.pillFadeTimer) { clearTimeout(hState.pillFadeTimer); hState.pillFadeTimer = null; }
+      }
+
+      function hideGreetingPillSmoothly(markDismissed = true) {
+        clearGreetingPillTimers();
+        const pill = document.getElementById("vn-holiday-greeting-pill");
+        const hol = hState.activeHoliday;
+        if (markDismissed && hol) {
+          const vn = getVietnamDateParts();
+          const key = (hState.isPreviewMode ? "preview_" : "") + hol.id + "_" + vn.iso;
+          hState.pillDismissedKey = key;
+          if (!hState.isPreviewMode) {
+            try { sessionStorage.setItem(HOLIDAY_PILL_DISMISS_PREFIX + hol.id + "_" + vn.iso, "1"); } catch (e) {}
+          }
+        }
+        if (!pill) return;
+        pill.style.transition = "opacity 0.45s ease, transform 0.45s ease";
+        pill.style.opacity = "0";
+        pill.style.transform = "translateY(10px)";
+        hState.pillFadeTimer = setTimeout(() => {
+          pill.classList.add("hidden");
+          pill.style.opacity = "";
+          pill.style.transform = "";
+        }, 460);
+      }
+
+      function scheduleGreetingPillAutoHide(delayMs = 7000) {
+        clearGreetingPillTimers();
+        hState.pillAutoHideTimer = setTimeout(() => {
+          hideGreetingPillSmoothly(true);
+        }, delayMs);
+      }
+
+      function renderGreetingPill() {
+        const pill = document.getElementById("vn-holiday-greeting-pill");
+        if (!pill) return;
+        clearGreetingPillTimers();
+        const hol = hState.activeHoliday;
+        if (!hol || hState.hiddenByUser || isInExamRoom()) {
+          pill.classList.add("hidden");
+          pill.innerHTML = "";
+          return;
+        }
+        const vn = getVietnamDateParts();
+        const currentKey = (hState.isPreviewMode ? "preview_" : "") + hol.id + "_" + vn.iso;
+        if (hState.pillDismissedKey === currentKey) {
+          pill.classList.add("hidden");
+          return;
+        }
+        if (!hState.isPreviewMode) {
+          try {
+            if (sessionStorage.getItem(HOLIDAY_PILL_DISMISS_PREFIX + hol.id + "_" + vn.iso) === "1") {
+              hState.pillDismissedKey = currentKey;
+              pill.classList.add("hidden");
+              return;
+            }
+          } catch (e) {}
+        }
+
+        const zh = isZhLang();
+        pill.style.transition = "opacity 0.35s ease, transform 0.35s ease";
+        pill.style.opacity = "1";
+        pill.style.transform = "translateY(0)";
+        pill.innerHTML = `
+          <div class="rounded-2xl bg-gradient-to-r ${hol.pillBg} text-white border-2 ${hol.pillBorder} shadow-xl px-3.5 py-2.5 flex items-start gap-2.5 backdrop-blur-xs" data-keep-vi="true">
+            <div class="text-xl sm:text-2xl leading-none shrink-0 mt-0.5">${hol.icon}</div>
+            <div class="min-w-0 flex-1 space-y-0.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-black text-xs leading-tight">${escapeHtml(zh ? hol.nameZh : hol.nameVi)}</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-black/25 text-amber-200 text-[9px] font-extrabold whitespace-nowrap">
+                  ${hState.isPreviewMode
+                    ? (zh ? "👑 预览模式" : "👑 Xem thử")
+                    : (zh ? `🇻🇳 越南日期 ${vn.display}` : `🇻🇳 Lịch VN ${vn.display}`)}
+                </span>
+              </div>
+              <p class="text-[11px] text-white/95 leading-snug">
+                ${escapeHtml(zh ? hol.greetZh : hol.greetVi)}
+              </p>
+              ${!zh ? `<div class="text-[10px] font-bold text-amber-200/95 font-hanzi">✨ ${escapeHtml(hol.zhPhrase)}</div>` : ""}
+            </div>
+            <button type="button" onclick="window.VnHolidayCtrl && window.VnHolidayCtrl.dismissPill()"
+              title="${zh ? "暂时收起祝福条" : "Thu gọn lời chúc"}"
+              class="w-6 h-6 rounded-full bg-black/25 hover:bg-black/45 text-white text-[11px] font-black flex items-center justify-center shrink-0 cursor-pointer transition">
+              ✕
+            </button>
+          </div>
+        `;
+        if (!pill.dataset.hoverPauseBound) {
+          pill.dataset.hoverPauseBound = "1";
+          pill.addEventListener("mouseenter", () => clearGreetingPillTimers());
+          pill.addEventListener("mouseleave", () => {
+            if (!pill.classList.contains("hidden")) scheduleGreetingPillAutoHide(3500);
+          });
+        }
+        pill.classList.remove("hidden");
+        scheduleGreetingPillAutoHide(7000);
+      }
+
+      function syncHolidayFrameTop() {
+        const frame = document.getElementById("vn-holiday-frame");
+        if (!frame) return;
+        const shell = document.getElementById("logged-in-app-shell");
+        const hdr = shell && !shell.classList.contains("hidden") ? shell.querySelector("header") : null;
+        const topPx = hdr ? Math.max(0, Math.round(hdr.getBoundingClientRect().height) - 2) : 0;
+        frame.style.top = topPx + "px";
+      }
+
+      // ==================== TRANG TRÍ KHU VỰC CỘNG ĐỒNG & TƯỜNG HỌC TẬP THEO NGÀY LỄ ====================
+      function buildCommunityBannerOrnamentSvg(hol) {
+        if (!hol) return "";
+        const id = hol.id;
+        if (id === "christmas") {
+          return `
+            <svg viewBox="0 0 260 120" class="absolute right-0 bottom-0 h-full w-auto opacity-30">
+              <polygon points="215,14 185,68 245,68" fill="#A7F3D0" />
+              <polygon points="215,38 175,98 255,98" fill="#6EE7B7" />
+              <rect x="208" y="98" width="14" height="18" rx="2" fill="#FDE68A" />
+              <circle cx="215" cy="14" r="6" fill="#FDE047" />
+              <circle cx="204" cy="54" r="3.5" fill="#FDE047" />
+              <circle cx="228" cy="72" r="3.5" fill="#FCA5A5" />
+              <circle cx="198" cy="84" r="3.5" fill="#FDE047" />
+              <circle cx="95" cy="24" r="3" fill="#FFFFFF" />
+              <circle cx="140" cy="40" r="2.2" fill="#FEF08A" />
+              <circle cx="62" cy="52" r="2.5" fill="#FFFFFF" />
+            </svg>
+          `;
+        }
+        if (id === "tet") {
+          return `
+            <svg viewBox="0 0 260 120" class="absolute right-0 top-0 h-full w-auto opacity-35">
+              <path d="M120 0 Q175 44 260 24" fill="none" stroke="#FEF08A" stroke-width="3" />
+              <ellipse cx="210" cy="64" rx="24" ry="20" fill="#FDE047" fill-opacity="0.32" stroke="#FEF08A" stroke-width="2" />
+              <text x="210" y="70" text-anchor="middle" font-size="18" font-weight="900" fill="#FEF08A">福</text>
+              <circle cx="155" cy="24" r="6" fill="#FDA4AF" />
+              <circle cx="182" cy="34" r="5" fill="#FDE047" />
+              <circle cx="242" cy="26" r="6" fill="#FDE047" />
+            </svg>
+          `;
+        }
+        if (id === "reunification" || id === "national_day") {
+          return `
+            <svg viewBox="0 0 240 120" class="absolute right-2 top-1 h-full w-auto opacity-30">
+              <polygon points="182,16 192,46 224,46 198,64 208,94 182,76 156,94 166,64 140,46 172,46" fill="#FFFF00" />
+            </svg>
+          `;
+        }
+        if (id === "uncle_ho" || id === "hung_kings") {
+          return `
+            <svg viewBox="0 0 240 120" class="absolute right-1 bottom-0 h-full w-auto opacity-30">
+              <ellipse cx="182" cy="96" rx="46" ry="12" fill="#A7F3D0" />
+              <path d="M182 26 Q200 58 182 88 Q164 58 182 26 Z" fill="#FECDD3" />
+              <path d="M182 38 Q216 52 208 86 Q190 82 182 88 Z" fill="#FDA4AF" />
+              <path d="M182 38 Q148 52 156 86 Q174 82 182 88 Z" fill="#FDA4AF" />
+              <circle cx="182" cy="76" r="5" fill="#FDE047" />
+            </svg>
+          `;
+        }
+        if (id === "mid_autumn") {
+          return `
+            <svg viewBox="0 0 240 120" class="absolute right-2 top-0 h-full w-auto opacity-35">
+              <circle cx="188" cy="54" r="34" fill="#FEF08A" fill-opacity="0.45" />
+              <polygon points="122,22 127,36 142,36 130,45 135,59 122,50 109,59 114,45 102,36 117,36" fill="#FDE047" />
+              <circle cx="88" cy="24" r="2.5" fill="#FFFFFF" />
+            </svg>
+          `;
+        }
+        if (id === "teachers_day") {
+          return `
+            <svg viewBox="0 0 240 120" class="absolute right-1 bottom-0 h-full w-auto opacity-30">
+              <g transform="translate(188,62)">
+                ${[0,30,60,90,120,150,180,210,240,270,300,330].map(a => `<ellipse cx="0" cy="-28" rx="6.5" ry="14" fill="#FEF08A" transform="rotate(${a})" />`).join("")}
+                <circle cx="0" cy="0" r="15" fill="#F59E0B" />
+              </g>
+            </svg>
+          `;
+        }
+        return `
+          <svg viewBox="0 0 240 120" class="absolute right-2 top-0 h-full w-auto opacity-30">
+            <circle cx="192" cy="48" r="24" fill="#FBCFE8" fill-opacity="0.55" />
+            <circle cx="164" cy="72" r="16" fill="#FDE68A" fill-opacity="0.5" />
+            <circle cx="132" cy="34" r="6" fill="#FFFFFF" fill-opacity="0.65" />
+          </svg>
+        `;
+      }
+
+      function buildHolidayPostSample(hol, zh) {
+        if (!hol) return "";
+        if (zh) {
+          return `${hol.icon} ${hol.nameZh}快乐！今天也继续在耀越中文打卡学汉语，顺便记住今日节日祝福语：「${hol.zhPhrase}」✨ 大家节日平安开心，一起加油！`;
+        }
+        return `${hol.icon} ${hol.greetVi} Hôm nay mình vẫn duy trì thói quen học tiếng Trung trên YaoYue Chinese và ghi nhớ câu chúc: 「${hol.zhPhrase}」 ✨ Chúc thầy Toàn và mọi người một ngày lễ thật nhiều niềm vui!`;
+      }
+
+      function applyCommunityHolidayDecor() {
+        const hol = hState.activeHoliday;
+        const active = Boolean(hol && !hState.hiddenByUser);
+        const zh = isZhLang();
+
+        // 1. Banner đầu trang Cộng đồng (#community-hero-banner)
+        const banner = document.getElementById("community-hero-banner");
+        const bgOrn = document.getElementById("community-holiday-bg-ornament");
+        const holTag = document.getElementById("community-holiday-tag");
+        if (banner) {
+          if (active) {
+            banner.className = `relative overflow-hidden bg-gradient-to-r ${hol.pillBg} text-paper p-5 sm:p-6 rounded-3xl border-2 ${hol.pillBorder} shadow-md flex flex-wrap items-center justify-between gap-3 transition-all duration-500`;
+          } else {
+            banner.className = "relative overflow-hidden bg-[#059669] text-paper p-5 sm:p-6 rounded-3xl border-2 border-amber-200 shadow-md flex flex-wrap items-center justify-between gap-3 transition-all duration-500";
+          }
+        }
+        if (bgOrn) {
+          if (active) {
+            bgOrn.innerHTML = buildCommunityBannerOrnamentSvg(hol);
+            bgOrn.classList.remove("hidden");
+          } else {
+            bgOrn.innerHTML = "";
+            bgOrn.classList.add("hidden");
+          }
+        }
+        if (holTag) {
+          if (active) {
+            holTag.textContent = zh
+              ? `${hol.icon} ${hol.nameZh} · ${hol.zhPhrase}`
+              : `${hol.icon} Không khí ${hol.nameVi} · ${hol.zhPhrase}`;
+            holTag.classList.remove("hidden");
+          } else {
+            holTag.textContent = "";
+            holTag.classList.add("hidden");
+          }
+        }
+
+        // 2. Dải gợi ý chúc lễ & đăng bài nhanh trong khung soạn bài Cộng đồng
+        const promptStrip = document.getElementById("comm-holiday-prompt-strip");
+        if (promptStrip) {
+          if (active) {
+            promptStrip.innerHTML = `
+              <div class="p-3 rounded-2xl bg-gradient-to-r ${hol.pillBg} text-white border ${hol.pillBorder} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-xs">
+                <div class="space-y-0.5 min-w-0">
+                  <div class="text-xs font-black flex items-center gap-1.5">
+                    <span>${hol.icon}</span>
+                    <span>${escapeHtml(zh ? `${hol.nameZh}专题打卡` : `Góc chia sẻ dịp ${hol.nameVi}`)}</span>
+                  </div>
+                  <div class="text-[11px] text-white/95 leading-snug">
+                    ${zh
+                      ? `节日祝福词：<b class="text-amber-200 font-hanzi">「${escapeHtml(hol.zhPhrase)}」</b> — 发一条学习打卡顺便送上祝福吧！`
+                      : `Câu chúc tiếng Trung hôm nay: <b class="text-amber-200 font-hanzi">「${escapeHtml(hol.zhPhrase)}」</b> — Chia sẻ tiến độ kèm lời chúc cùng cả lớp nhé!`
+                    }
+                  </div>
+                </div>
+                <button type="button" onclick="window.VnHolidayCtrl && window.VnHolidayCtrl.fillHolidayCommunityPost()"
+                  class="px-3 py-1.5 rounded-xl bg-white/95 hover:bg-amber-100 text-stone-900 font-extrabold text-[11px] shadow-xs cursor-pointer whitespace-nowrap shrink-0 transition">
+                  ✨ ${zh ? "一键填入节日打卡语" : "Điền nhanh lời chúc"}
+                </button>
+              </div>
+            `;
+            promptStrip.classList.remove("hidden");
+          } else {
+            promptStrip.innerHTML = "";
+            promptStrip.classList.add("hidden");
+          }
+        }
+
+        // 3. Điểm nhấn viền dịu cho khung Hồ sơ Tường cá nhân & Khung đăng bài
+        const wallProf = document.getElementById("community-wall-profile");
+        const compCard = document.getElementById("community-composer-card");
+        [wallProf, compCard].forEach(card => {
+          if (!card) return;
+          if (active) {
+            card.style.boxShadow = "0 10px 26px -10px rgba(217, 119, 6, 0.35), 0 0 0 1px rgba(251, 191, 36, 0.45)";
+          } else {
+            card.style.boxShadow = "";
+          }
+        });
+
+        // 4. Huy hiệu nhỏ trên thẻ Cộng đồng ngoài Trang chủ
+        const hubBadge = document.getElementById("hub-community-holiday-badge");
+        if (hubBadge) {
+          if (active) {
+            hubBadge.className = `px-2.5 py-0.5 rounded-full bg-gradient-to-r ${hol.pillBg} text-white border ${hol.pillBorder} text-[10px] font-black shadow-2xs`;
+            hubBadge.textContent = zh
+              ? `${hol.icon} ${hol.nameZh}`
+              : `${hol.icon} ${hol.nameVi}`;
+          } else {
+            hubBadge.className = "hidden";
+            hubBadge.textContent = "";
+          }
+        }
+      }
+
+      function applyHolidayAtmosphere() {
+        const res = resolveActiveHoliday();
+        hState.activeHoliday = res.holiday;
+        hState.isPreviewMode = res.isPreview;
+
+        applyCommunityHolidayDecor();
+
+        const frame = document.getElementById("vn-holiday-frame");
+        if (!hState.activeHoliday || hState.hiddenByUser || isInExamRoom()) {
+          if (frame) {
+            frame.classList.add("hidden");
+            frame.innerHTML = "";
+          }
+          stopCanvasLoop();
+          renderGreetingPill();
+          return;
+        }
+
+        if (frame) {
+          syncHolidayFrameTop();
+          frame.innerHTML = buildHolidayFrameSvg(hState.activeHoliday.id);
+          frame.classList.remove("hidden");
+        }
+        startCanvasLoop(hState.activeHoliday.particleMode);
+        renderGreetingPill();
+      }
+
+      // Khối cấu hình nhỏ bên trong bảng Popover 🌤️ Thời tiết (giữ nguyên thời tiết theo IP + thêm Lễ hội VN)
+      function renderSkyPickerSectionHtml(zh) {
+        const vn = getVietnamDateParts();
+        const todayHol = detectTodayVietnamHoliday();
+        const isAdm = isAdminUser();
+
+        const todayStatusTxt = todayHol
+          ? (zh ? `${todayHol.icon} 今日越南节日：<b>${escapeHtml(todayHol.nameZh)}</b>` : `${todayHol.icon} Hôm nay (${vn.display} giờ VN): <b>${escapeHtml(todayHol.nameVi)}</b>`)
+          : (zh ? `📅 今日（越南 ${vn.display}）暂无特殊节日` : `📅 Hôm nay (${vn.display} giờ VN) chưa đến ngày lễ đặc biệt`);
+
+        const adminPreviewHtml = isAdm ? `
+          <div class="pt-2 border-t border-amber-200/80 space-y-1.5">
+            <label class="block text-[10px] font-extrabold text-amber-950" data-keep-vi="true">
+              👑 ${zh ? "管理员预览各节日装扮（仅自己可见）：" : "Admin xem thử giao diện các ngày lễ VN:"}
+            </label>
+            <select onchange="window.VnHolidayCtrl && window.VnHolidayCtrl.setAdminPreview(this.value)"
+              class="w-full px-2.5 py-1.5 rounded-xl bg-white border border-amber-300 text-[11px] font-bold text-inkCharcoal focus:outline-none">
+              <option value="auto" ${hState.adminPreviewId === "auto" ? "selected" : ""}>🌐 ${zh ? "自动跟随越南日期（默认）" : "Tự động theo lịch Việt Nam (Mặc định)"}</option>
+              <option value="none" ${hState.adminPreviewId === "none" ? "selected" : ""}>🚫 ${zh ? "暂时关闭预览（看平常界面）" : "Tạm ẩn (Xem giao diện ngày thường)"}</option>
+              ${VN_HOLIDAYS.map(h => `
+                <option value="${h.id}" ${hState.adminPreviewId === h.id ? "selected" : ""}>${h.icon} ${escapeHtml(zh ? h.nameZh : h.nameVi)}</option>
+              `).join("")}
+            </select>
+          </div>
+        ` : "";
+
+        return `
+          <div class="p-2.5 rounded-2xl bg-rose-50/75 border border-amber-300/90 space-y-2 text-[11px]" data-keep-vi="true">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-extrabold text-lanternDark">🎊 ${zh ? "3. 越南节日氛围（按越南时间）" : "3. Trang trí Lễ Hội Việt Nam"}</span>
+              <button type="button" onclick="window.VnHolidayCtrl && window.VnHolidayCtrl.toggleUserHidden()"
+                class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold border cursor-pointer transition ${
+                  hState.hiddenByUser
+                    ? "bg-stone-200 text-stone-700 border-stone-300"
+                    : "bg-[#059669] text-white border-emerald-700"
+                }">
+                ${hState.hiddenByUser ? (zh ? "已关闭" : "Đang tắt") : (zh ? "已开启" : "Đang bật")}
+              </button>
+            </div>
+            <div class="text-[10px] text-stone-700 leading-snug">${todayStatusTxt}</div>
+            <div class="text-[10px] text-stone-500 leading-snug">
+              ${zh
+                ? "💡 节日装饰仅按越南日期叠加，天气与早中晚四时仍严格按你的 IP 自动同步。"
+                : "💡 Trang trí lễ tự chạy theo lịch Việt Nam; bầu trời & thời tiết vẫn tự động theo IP của bạn."}
+            </div>
+            ${adminPreviewHtml}
+          </div>
+        `;
+      }
+
+      window.VnHolidayCtrl = {
+        getActiveHoliday: () => hState.activeHoliday,
+        getTodayHoliday: detectTodayVietnamHoliday,
+        getAllHolidays: () => VN_HOLIDAYS.slice(),
+        refresh: applyHolidayAtmosphere,
+        renderSkyPickerSectionHtml,
+        toggleUserHidden: () => {
+          hState.hiddenByUser = !hState.hiddenByUser;
+          try { localStorage.setItem(HOLIDAY_HIDE_KEY, hState.hiddenByUser ? "1" : "0"); } catch (e) {}
+          applyHolidayAtmosphere();
+          if (typeof window.refreshSkyLanguageUI === "function") window.refreshSkyLanguageUI();
+        },
+        setAdminPreview: (id) => {
+          if (!isAdminUser()) return;
+          hState.adminPreviewId = id || "auto";
+          hState.hiddenByUser = false;
+          hState.pillDismissedKey = "";
+          try {
+            localStorage.setItem(HOLIDAY_PREVIEW_KEY, hState.adminPreviewId);
+            localStorage.setItem(HOLIDAY_HIDE_KEY, "0");
+          } catch (e) {}
+          applyHolidayAtmosphere();
+          if (typeof window.refreshSkyLanguageUI === "function") window.refreshSkyLanguageUI();
+          const zh = isZhLang();
+          if (typeof showToast === "function") {
+            const hol = HOLIDAY_BY_ID[hState.adminPreviewId];
+            if (hol) showToast(`${hol.icon} ${zh ? "正在预览：" + hol.nameZh : "Đang xem thử: " + hol.nameVi}`, "lantern");
+            else if (hState.adminPreviewId === "none") showToast(zh ? "🚫 已临时隐藏节日装饰" : "🚫 Đã tạm ẩn trang trí lễ hội", "dark");
+            else showToast(zh ? "🌐 已恢复按越南日期自动切换节日" : "🌐 Đã chuyển về tự động theo lịch Việt Nam", "dark");
+          }
+        },
+        dismissPill: () => {
+          hideGreetingPillSmoothly(true);
+        },
+        fillHolidayCommunityPost: () => {
+          const hol = hState.activeHoliday;
+          const ta = document.getElementById("comm-post-content");
+          if (!hol || !ta) return;
+          const zh = isZhLang();
+          ta.value = buildHolidayPostSample(hol, zh);
+          ta.focus();
+          if (typeof showToast === "function") {
+            showToast(zh ? `${hol.icon} 已为你填入节日打卡祝福语，可自由修改后发布！` : `${hol.icon} Đã điền mẫu lời chúc + học tiếng Trung, bạn có thể sửa thêm rồi bấm Đăng nhé!`, "lantern");
+          }
+        }
+      };
+
+      // Tự đồng bộ khi đổi ngôn ngữ VI ⇄ ZH, chuyển tab (ẩn khi vào Phòng Thi IBT) hoặc đăng nhập/đăng xuất
+      const prevToggleLangHol = window.toggleSiteLanguageZh;
+      if (typeof prevToggleLangHol === "function") {
+        window.toggleSiteLanguageZh = function () {
+          const r = prevToggleLangHol.apply(this, arguments);
+          setTimeout(applyHolidayAtmosphere, 35);
+          return r;
+        };
+      }
+      const prevSwitchTabHol = window.switchMainTab;
+      if (typeof prevSwitchTabHol === "function") {
+        window.switchMainTab = function () {
+          const r = prevSwitchTabHol.apply(this, arguments);
+          setTimeout(applyHolidayAtmosphere, 50);
+          return r;
+        };
+      }
+      const prevStartExamHol = window.startExamSession;
+      if (typeof prevStartExamHol === "function") {
+        window.startExamSession = function () {
+          const r = prevStartExamHol.apply(this, arguments);
+          setTimeout(applyHolidayAtmosphere, 60);
+          return r;
+        };
+      }
+      const prevUpdateAuthHol = window.updateAuthHeaderUI;
+      if (typeof prevUpdateAuthHol === "function") {
+        window.updateAuthHeaderUI = function () {
+          const r = prevUpdateAuthHol.apply(this, arguments);
+          setTimeout(applyHolidayAtmosphere, 60);
+          return r;
+        };
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        setTimeout(applyHolidayAtmosphere, 180);
+        window.addEventListener("resize", syncHolidayFrameTop);
+        // Kiểm tra lại mỗi 15 phút để tự bật/tắt ngay khi sang ngày mới theo giờ Việt Nam
+        setInterval(applyHolidayAtmosphere, 900000);
       });
     })();
   </script>
