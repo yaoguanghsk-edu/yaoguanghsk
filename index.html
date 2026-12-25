@@ -3203,7 +3203,12 @@
               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-bambooLine focus:border-lanternRed focus:outline-none" />
           </div>
           <div>
-            <label class="font-bold text-xs text-stone-700 block mb-1"><span>Mật khẩu:</span></label>
+            <div class="flex items-center justify-between mb-1">
+              <label class="font-bold text-xs text-stone-700"><span>Mật khẩu:</span></label>
+              <button type="button" onclick="openForgotPasswordView()" class="text-[11px] font-extrabold text-lanternRed hover:underline cursor-pointer">
+                🔑 Quên mật khẩu?
+              </button>
+            </div>
             <input id="login-password" type="password" enterkeyhint="go" required placeholder="••••••••"
               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-bambooLine focus:border-lanternRed focus:outline-none" />
           </div>
@@ -3212,6 +3217,63 @@
             <span>🏮 Đăng nhập vào lớp học</span>
           </button>
         </form>
+
+        <!-- Form Quên Mật Khẩu (Nhận mã OTP 6 số qua Email) -->
+        <div id="forgot-password-form" class="hidden space-y-3 text-xs sm:text-sm">
+          <div class="p-3 rounded-2xl bg-amber-50/90 border border-amber-300 space-y-1">
+            <div class="font-extrabold text-xs text-amber-950">🔑 Khôi phục mật khẩu qua Email</div>
+            <p class="text-[11px] text-stone-700 leading-relaxed">
+              Nhập Email bạn đã dùng để đăng ký, hệ thống sẽ gửi <b>mã xác nhận 6 chữ số</b> (hiệu lực 10 phút) để bạn tự đặt mật khẩu mới ngay 24/7.
+            </p>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="font-bold text-xs text-stone-700 block">Email tài khoản:</label>
+            <div class="flex gap-2">
+              <input id="fp-email" type="email" placeholder="hocvien@gmail.com"
+                class="flex-1 px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs focus:border-lanternRed focus:outline-none" />
+              <button type="button" id="fp-send-otp-btn" onclick="sendForgotPasswordOtp()"
+                class="px-3.5 py-2 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs cursor-pointer shrink-0 transition">
+                📧 Gửi mã
+              </button>
+            </div>
+          </div>
+
+          <div id="fp-step2-box" class="hidden space-y-2.5 pt-2 border-t border-bambooLine">
+            <div>
+              <label class="font-bold text-[11px] text-stone-700 block mb-1">Mã xác nhận 6 chữ số (trong Email):</label>
+              <input id="fp-otp" type="text" maxlength="6" inputmode="numeric" placeholder="Ví dụ: 123456"
+                class="w-full px-3.5 py-2 rounded-xl bg-white border border-bambooLine font-mono text-sm font-black tracking-widest focus:border-lanternRed focus:outline-none" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label class="font-bold text-[11px] text-stone-700 block mb-1">Mật khẩu mới (≥ 6 ký tự):</label>
+                <input id="fp-new-pass" type="password" minlength="6" placeholder="Nhập mật khẩu mới..."
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs focus:border-lanternRed focus:outline-none" />
+              </div>
+              <div>
+                <label class="font-bold text-[11px] text-stone-700 block mb-1">Nhập lại mật khẩu mới:</label>
+                <input id="fp-confirm-pass" type="password" minlength="6" placeholder="Nhập lại mật khẩu..."
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs focus:border-lanternRed focus:outline-none" />
+              </div>
+            </div>
+            <button type="button" id="fp-confirm-btn" onclick="confirmForgotPasswordReset()"
+              class="w-full py-2.5 rounded-xl bg-lanternRed hover:bg-lanternDark text-white font-extrabold text-xs sm:text-sm shadow cursor-pointer transition">
+              ✅ Đặt lại mật khẩu ngay
+            </button>
+          </div>
+
+          <div id="fp-status-msg" class="hidden p-2.5 rounded-xl text-[11px] font-bold leading-relaxed"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
+            <button type="button" onclick="switchAuthTab('login')" class="font-extrabold text-lanternDark hover:underline cursor-pointer">
+              ← Quay lại Đăng nhập
+            </button>
+            <a href="https://zalo.me/0796041585" target="_blank" rel="noopener noreferrer" class="font-bold text-sky-700 hover:underline">
+              💬 Mất Email? Nhắn Zalo thầy Toàn
+            </a>
+          </div>
+        </div>
 
         <!-- Form Đăng Ký -->
         <form id="register-form" onsubmit="submitRegisterForm(event)" class="hidden space-y-3 text-xs sm:text-sm">
@@ -3395,6 +3457,67 @@
             class="w-full py-2.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold text-xs transition">
             <span>🚪 Đăng xuất tài khoản</span>
           </button>
+        </div>
+
+        <!-- Tự đổi mật khẩu của chính mình (hữu ích khi muốn đổi MK hoặc sau khi thầy cấp MK tạm) -->
+        <div class="pt-1">
+          <details id="member-change-password-details" class="p-3 rounded-2xl bg-emerald-50/75 border border-emerald-200 space-y-2.5">
+            <summary class="cursor-pointer text-[11px] font-extrabold text-emerald-900 hover:underline select-none">
+              🔐 Đổi mật khẩu tài khoản
+            </summary>
+            <div class="pt-2 space-y-2 text-[11px] text-inkCharcoal">
+              <div>
+                <label class="block font-bold text-stone-700 mb-1">Mật khẩu hiện tại (hoặc mật khẩu tạm thầy cấp):</label>
+                <input id="chg-pwd-old" type="password" placeholder="Nhập mật khẩu hiện tại..."
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-emerald-300 text-xs focus:outline-none focus:border-emerald-600" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                  <label class="block font-bold text-stone-700 mb-1">Mật khẩu mới (≥ 6 ký tự):</label>
+                  <input id="chg-pwd-new" type="password" minlength="6" placeholder="Nhập mật khẩu mới..."
+                    class="w-full px-3 py-2 rounded-xl bg-white border border-emerald-300 text-xs focus:outline-none focus:border-emerald-600" />
+                </div>
+                <div>
+                  <label class="block font-bold text-stone-700 mb-1">Nhập lại mật khẩu mới:</label>
+                  <input id="chg-pwd-confirm" type="password" minlength="6" placeholder="Nhập lại mật khẩu..."
+                    class="w-full px-3 py-2 rounded-xl bg-white border border-emerald-300 text-xs focus:outline-none focus:border-emerald-600" />
+                </div>
+              </div>
+              <div id="chg-pwd-msg" class="hidden p-2 rounded-xl text-[11px] font-bold"></div>
+              <button type="button" id="chg-pwd-submit-btn" onclick="submitChangeOwnPassword()"
+                class="w-full py-2 px-3 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs shadow-xs cursor-pointer transition">
+                ✅ Lưu mật khẩu mới
+              </button>
+            </div>
+          </details>
+        </div>
+
+        <!-- Vùng tự xóa tài khoản vĩnh viễn (chỉ hiển thị cho Học viên / Người dùng thường, ẩn với Admin) -->
+        <div id="member-delete-account-wrap" class="pt-2 border-t border-dashed border-rose-200">
+          <details id="member-delete-account-details" class="p-3 rounded-2xl bg-rose-50/75 border border-rose-200 space-y-2.5">
+            <summary class="cursor-pointer text-[11px] font-extrabold text-rose-800 hover:underline select-none">
+              🗑️ Xóa vĩnh viễn tài khoản của tôi
+            </summary>
+            <div class="pt-2 space-y-2.5 text-[11px] text-rose-950">
+              <p class="leading-relaxed">
+                ⚠️ <b>Lưu ý quan trọng:</b> Hành động này sẽ xóa vĩnh viễn tài khoản, tiến độ học, từ đã thuộc, quyền truy cập và các bài đăng cộng đồng của bạn khỏi hệ thống và <b>không thể khôi phục</b>.
+              </p>
+              <div>
+                <label class="block font-bold text-rose-900 mb-1">Nhập mật khẩu hiện tại để xác minh chính chủ:</label>
+                <input id="delete-acc-password" type="password" placeholder="Nhập mật khẩu tài khoản của bạn..."
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-rose-300 text-xs focus:outline-none focus:border-rose-600" />
+              </div>
+              <label class="flex items-start gap-2 cursor-pointer select-none font-semibold text-rose-900">
+                <input id="delete-acc-confirm-chk" type="checkbox" class="accent-rose-600 mt-0.5 w-3.5 h-3.5 shrink-0" />
+                <span>Tôi hiểu toàn bộ dữ liệu học tập của mình sẽ bị xóa vĩnh viễn và không thể hoàn tác.</span>
+              </label>
+              <div id="delete-acc-msg" class="hidden p-2 rounded-xl text-[11px] font-bold"></div>
+              <button type="button" id="delete-acc-submit-btn" onclick="submitDeleteOwnAccount()"
+                class="w-full py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow-xs cursor-pointer transition">
+                🗑️ Xác nhận xóa vĩnh viễn tài khoản
+              </button>
+            </div>
+          </details>
         </div>
       </div>
         </div><!-- /tp-form -->
@@ -17601,6 +17724,27 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const adminBtn = document.getElementById("member-open-admin-btn");
         if (isCurrentUserAdmin()) adminBtn.classList.remove("hidden");
         else adminBtn.classList.add("hidden");
+        const delWrap = document.getElementById("member-delete-account-wrap");
+        if (delWrap) {
+          if (isCurrentUserAdmin()) delWrap.classList.add("hidden");
+          else delWrap.classList.remove("hidden");
+        }
+        const delDet = document.getElementById("member-delete-account-details");
+        if (delDet) delDet.open = false;
+        const delPwd = document.getElementById("delete-acc-password");
+        if (delPwd) delPwd.value = "";
+        const delChk = document.getElementById("delete-acc-confirm-chk");
+        if (delChk) delChk.checked = false;
+        const delMsg = document.getElementById("delete-acc-msg");
+        if (delMsg) { delMsg.classList.add("hidden"); delMsg.textContent = ""; }
+        const chgDet = document.getElementById("member-change-password-details");
+        if (chgDet) chgDet.open = false;
+        ["chg-pwd-old", "chg-pwd-new", "chg-pwd-confirm"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = "";
+        });
+        const chgMsg = document.getElementById("chg-pwd-msg");
+        if (chgMsg) { chgMsg.classList.add("hidden"); chgMsg.textContent = ""; }
         if (window.AccessCtrl && typeof window.AccessCtrl.renderMemberProfileAccessBox === "function") {
           window.AccessCtrl.renderMemberProfileAccessBox();
         }
@@ -17676,9 +17820,11 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
     function switchAuthTab(tab) {
       const loginForm = document.getElementById("login-form");
       const regForm = document.getElementById("register-form");
+      const fpForm = document.getElementById("forgot-password-form");
       const btnLogin = document.getElementById("auth-tab-login");
       const btnReg = document.getElementById("auth-tab-register");
       document.getElementById("auth-error-msg").classList.add("hidden");
+      if (fpForm) fpForm.classList.add("hidden");
 
       if (tab === "login") {
         loginForm.classList.remove("hidden");
@@ -17690,6 +17836,352 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         regForm.classList.remove("hidden");
         btnReg.className = "py-2 rounded-lg text-xs font-extrabold bg-lanternRed text-white shadow-2xs transition";
         btnLogin.className = "py-2 rounded-lg text-xs font-bold text-inkCharcoal hover:bg-white/70 transition";
+      }
+    }
+
+    function openForgotPasswordView() {
+      const loginForm = document.getElementById("login-form");
+      const regForm = document.getElementById("register-form");
+      const fpForm = document.getElementById("forgot-password-form");
+      const errBox = document.getElementById("auth-error-msg");
+      if (errBox) errBox.classList.add("hidden");
+      if (loginForm) loginForm.classList.add("hidden");
+      if (regForm) regForm.classList.add("hidden");
+      if (fpForm) fpForm.classList.remove("hidden");
+
+      const loginEmailVal = (document.getElementById("login-email")?.value || "").trim();
+      const fpEmail = document.getElementById("fp-email");
+      if (fpEmail && loginEmailVal && !fpEmail.value) fpEmail.value = loginEmailVal;
+      const msg = document.getElementById("fp-status-msg");
+      if (msg) { msg.classList.add("hidden"); msg.textContent = ""; }
+      if (fpEmail) fpEmail.focus();
+    }
+
+    async function callAccountPostAction(payload) {
+      const url = (typeof serverWebAppUrl !== "undefined" && serverWebAppUrl)
+        ? String(serverWebAppUrl).trim()
+        : (function () { try { return localStorage.getItem("yaoguang_server_webapp_url_v1") || ""; } catch (e) { return ""; } })();
+      if (!url) throw new Error("NO_SERVER");
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return await resp.json();
+    }
+
+    async function sendForgotPasswordOtp() {
+      let zh = false;
+      try { zh = localStorage.getItem("yaoguang_site_lang_v1") === "zh"; } catch (e) {}
+      const email = (document.getElementById("fp-email")?.value || "").trim().toLowerCase();
+      const msg = document.getElementById("fp-status-msg");
+      const btn = document.getElementById("fp-send-otp-btn");
+      const step2 = document.getElementById("fp-step2-box");
+
+      const showFpMsg = (text, isErr) => {
+        if (!msg) return;
+        msg.classList.remove("hidden");
+        msg.className = `p-2.5 rounded-xl text-[11px] font-bold leading-relaxed border ${
+          isErr ? "bg-rose-50 border-rose-300 text-rose-800" : "bg-emerald-50 border-emerald-300 text-emerald-800"
+        }`;
+        msg.textContent = text;
+      };
+
+      if (!email || !email.includes("@")) {
+        showFpMsg(zh ? "请输入有效的注册邮箱。" : "Vui lòng nhập đúng địa chỉ Email đã đăng ký.", true);
+        return;
+      }
+
+      if (btn) btn.disabled = true;
+      showFpMsg(zh ? "⏳ 正在发送 6 位验证码到你的邮箱..." : "⏳ Đang gửi mã xác nhận 6 chữ số về Email của bạn...", false);
+      try {
+        const res = await callAccountPostAction({
+          action: "community_forgot_password_request",
+          email,
+          lang: zh ? "zh" : "vi"
+        });
+        if (res && res.ok) {
+          showFpMsg("✅ " + (res.message || (zh ? "验证码已发送至你的邮箱（10 分钟内有效）。" : "Đã gửi mã 6 chữ số về Email của bạn (hiệu lực 10 phút)!")), false);
+          if (step2) step2.classList.remove("hidden");
+          document.getElementById("fp-otp")?.focus();
+        } else {
+          showFpMsg("⚠️ " + ((res && res.error) || (zh ? "发送验证码失败，请稍后重试或联系全老师。" : "Chưa gửi được mã lúc này. Vui lòng thử lại hoặc nhắn Zalo thầy Toàn.")), true);
+        }
+      } catch (err) {
+        showFpMsg(
+          zh
+            ? "⚠️ 无法连接到服务器。如忘记密码，请直接联系全老师（Zalo: 0796041585）为你重置哦！"
+            : "⚠️ Không kết nối được máy chủ. Bạn hãy nhắn Zalo thầy Toàn (0796041585) kèm Email để thầy đặt lại mật khẩu ngay nhé!",
+          true
+        );
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function confirmForgotPasswordReset() {
+      let zh = false;
+      try { zh = localStorage.getItem("yaoguang_site_lang_v1") === "zh"; } catch (e) {}
+      const email = (document.getElementById("fp-email")?.value || "").trim().toLowerCase();
+      const otp = (document.getElementById("fp-otp")?.value || "").trim();
+      const p1 = document.getElementById("fp-new-pass")?.value || "";
+      const p2 = document.getElementById("fp-confirm-pass")?.value || "";
+      const msg = document.getElementById("fp-status-msg");
+      const btn = document.getElementById("fp-confirm-btn");
+
+      const showFpMsg = (text, isErr) => {
+        if (!msg) return;
+        msg.classList.remove("hidden");
+        msg.className = `p-2.5 rounded-xl text-[11px] font-bold leading-relaxed border ${
+          isErr ? "bg-rose-50 border-rose-300 text-rose-800" : "bg-emerald-50 border-emerald-300 text-emerald-800"
+        }`;
+        msg.textContent = text;
+      };
+
+      if (!/^\d{6}$/.test(otp)) {
+        showFpMsg(zh ? "请输入邮箱中收到的 6 位数字验证码。" : "Vui lòng nhập đầy đủ mã xác nhận gồm 6 chữ số trong Email.", true);
+        document.getElementById("fp-otp")?.focus();
+        return;
+      }
+      if (p1.length < 6) {
+        showFpMsg(zh ? "新密码长度至少为 6 位字符。" : "Mật khẩu mới cần có ít nhất 6 ký tự.", true);
+        document.getElementById("fp-new-pass")?.focus();
+        return;
+      }
+      if (p1 !== p2) {
+        showFpMsg(zh ? "两次输入的新密码不一致，请重新核对。" : "Hai lần nhập mật khẩu mới chưa khớp nhau.", true);
+        document.getElementById("fp-confirm-pass")?.focus();
+        return;
+      }
+
+      if (btn) btn.disabled = true;
+      showFpMsg(zh ? "⏳ 正在验证并更新新密码..." : "⏳ Đang xác nhận mã và cập nhật mật khẩu mới...", false);
+      try {
+        const newPasswordHash = await sha256Hex(p1);
+        const res = await callAccountPostAction({
+          action: "community_forgot_password_confirm",
+          email,
+          otp,
+          newPasswordHash,
+          lang: zh ? "zh" : "vi"
+        });
+        if (res && res.ok) {
+          try {
+            const localUsers = JSON.parse(localStorage.getItem("yaoguang_local_users_v1") || "{}");
+            if (localUsers[email]) {
+              localUsers[email].passwordHash = newPasswordHash;
+              localStorage.setItem("yaoguang_local_users_v1", JSON.stringify(localUsers));
+            }
+          } catch (e) {}
+          const loginEmailEl = document.getElementById("login-email");
+          if (loginEmailEl) loginEmailEl.value = email;
+          const loginPassEl = document.getElementById("login-password");
+          if (loginPassEl) loginPassEl.value = "";
+          if (document.getElementById("fp-otp")) document.getElementById("fp-otp").value = "";
+          if (document.getElementById("fp-new-pass")) document.getElementById("fp-new-pass").value = "";
+          if (document.getElementById("fp-confirm-pass")) document.getElementById("fp-confirm-pass").value = "";
+          document.getElementById("fp-step2-box")?.classList.add("hidden");
+          switchAuthTab("login");
+          showToast(zh ? "✅ 密码已重置成功！请使用新密码登录。" : "✅ Đặt lại mật khẩu thành công! Bạn hãy đăng nhập bằng mật khẩu mới nhé.", "lantern");
+          if (loginPassEl) loginPassEl.focus();
+        } else {
+          showFpMsg("⚠️ " + ((res && res.error) || (zh ? "重置失败，请核对验证码后重试。" : "Chưa đặt lại được mật khẩu. Vui lòng kiểm tra lại mã xác nhận.")), true);
+        }
+      } catch (err) {
+        showFpMsg(zh ? "⚠️ 连接服务器失败，请稍后重试。" : "⚠️ Không kết nối được máy chủ. Vui lòng thử lại sau.", true);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function submitDeleteOwnAccount() {
+      if (!currentAuthUser || !currentAuthUser.email) return;
+      if (isCurrentUserAdmin()) return;
+      let zh = false;
+      try { zh = localStorage.getItem("yaoguang_site_lang_v1") === "zh"; } catch (e) {}
+
+      const pwdEl = document.getElementById("delete-acc-password");
+      const chkEl = document.getElementById("delete-acc-confirm-chk");
+      const msgEl = document.getElementById("delete-acc-msg");
+      const btn = document.getElementById("delete-acc-submit-btn");
+
+      const showDelMsg = (text, isErr) => {
+        if (!msgEl) return;
+        msgEl.classList.remove("hidden");
+        msgEl.className = `p-2 rounded-xl text-[11px] font-bold border ${
+          isErr ? "bg-rose-100 border-rose-300 text-rose-900" : "bg-emerald-50 border-emerald-300 text-emerald-800"
+        }`;
+        msgEl.textContent = text;
+      };
+
+      const pwd = pwdEl ? pwdEl.value : "";
+      if (!pwd) {
+        showDelMsg(zh ? "请输入你当前的登录密码以确认删除。" : "Vui lòng nhập mật khẩu hiện tại để xác minh chính chủ.", true);
+        if (pwdEl) pwdEl.focus();
+        return;
+      }
+      if (!chkEl || !chkEl.checked) {
+        showDelMsg(zh ? "请先勾选确认删除的提示框。" : "Vui lòng tích vào ô xác nhận hiểu rõ hậu quả trước khi xóa.", true);
+        return;
+      }
+
+      const okFinal = window.confirm(
+        zh
+          ? `确定要永久删除账号 ${currentAuthUser.email} 吗？删除后所有学习进度、积分和动态都无法恢复！`
+          : `Bạn chắc chắn muốn XÓA VĨNH VIỄN tài khoản ${currentAuthUser.email} chứ? Mọi tiến độ học, điểm thi và bài đăng sẽ không thể khôi phục!`
+      );
+      if (!okFinal) return;
+
+      const email = String(currentAuthUser.email).trim().toLowerCase();
+      if (btn) btn.disabled = true;
+      showDelMsg(zh ? "⏳ 正在安全验证并删除你的账号与相关数据..." : "⏳ Đang xác minh mật khẩu và xóa sạch dữ liệu tài khoản...", false);
+
+      try {
+        const passwordHash = await sha256Hex(pwd);
+        if (serverWebAppUrl) {
+          const res = await callAccountPostAction({
+            action: "community_delete_own_account",
+            email,
+            passwordHash,
+            lang: zh ? "zh" : "vi"
+          });
+          if (!res || !res.ok) {
+            showDelMsg("⚠️ " + ((res && res.error) || (zh ? "删除失败，请检查密码是否正确。" : "Không thể xóa tài khoản. Vui lòng kiểm tra lại mật khẩu.")), true);
+            return;
+          }
+        } else {
+          // Chế độ cục bộ
+          let localUsers = {};
+          try { localUsers = JSON.parse(localStorage.getItem("yaoguang_local_users_v1") || "{}"); } catch (e) {}
+          if (localUsers[email] && localUsers[email].passwordHash && localUsers[email].passwordHash !== passwordHash) {
+            showDelMsg(zh ? "当前密码不正确，无法删除账号。" : "Mật khẩu hiện tại không đúng, không thể xóa tài khoản.", true);
+            return;
+          }
+        }
+
+        // Dọn sạch toàn bộ dữ liệu cục bộ của tài khoản đã xóa
+        try {
+          localStorage.removeItem(AUTH_USER_STORAGE_KEY);
+          const localUsers = JSON.parse(localStorage.getItem("yaoguang_local_users_v1") || "{}");
+          delete localUsers[email];
+          localStorage.setItem("yaoguang_local_users_v1", JSON.stringify(localUsers));
+          const lvlMeta = JSON.parse(localStorage.getItem(USER_LEVEL_META_STORAGE_KEY) || "{}");
+          delete lvlMeta[email];
+          localStorage.setItem(USER_LEVEL_META_STORAGE_KEY, JSON.stringify(lvlMeta));
+          const accCache = JSON.parse(localStorage.getItem("yaoguang_access_cache_v1") || "{}");
+          delete accCache[email];
+          localStorage.setItem("yaoguang_access_cache_v1", JSON.stringify(accCache));
+        } catch (e) {}
+
+        currentAuthUser = null;
+        if (window.AccessCtrl && typeof window.AccessCtrl.resetLocalState === "function") {
+          window.AccessCtrl.resetLocalState();
+        }
+        closeAuthModal();
+        updateAuthHeaderUI();
+        showToast(zh ? "🗑️ 你的账号及所有相关数据已永久删除。期待未来再次相见！" : "🗑️ Đã xóa vĩnh viễn tài khoản và dữ liệu của bạn. Hẹn gặp lại bạn một ngày không xa!", "dark");
+      } catch (err) {
+        showDelMsg(zh ? "⚠️ 连接服务器失败，请稍后重试。" : "⚠️ Không kết nối được máy chủ. Vui lòng thử lại sau.", true);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function submitChangeOwnPassword() {
+      if (!currentAuthUser || !currentAuthUser.email) return;
+      let zh = false;
+      try { zh = localStorage.getItem("yaoguang_site_lang_v1") === "zh"; } catch (e) {}
+
+      const oldEl = document.getElementById("chg-pwd-old");
+      const newEl = document.getElementById("chg-pwd-new");
+      const cfmEl = document.getElementById("chg-pwd-confirm");
+      const msgEl = document.getElementById("chg-pwd-msg");
+      const btn = document.getElementById("chg-pwd-submit-btn");
+
+      const showChgMsg = (text, isErr) => {
+        if (!msgEl) return;
+        msgEl.classList.remove("hidden");
+        msgEl.className = `p-2 rounded-xl text-[11px] font-bold border ${
+          isErr ? "bg-rose-50 border-rose-300 text-rose-800" : "bg-emerald-50 border-emerald-300 text-emerald-800"
+        }`;
+        msgEl.textContent = text;
+      };
+
+      const oldPwd = oldEl ? oldEl.value : "";
+      const newPwd = newEl ? newEl.value : "";
+      const cfmPwd = cfmEl ? cfmEl.value : "";
+
+      if (!oldPwd) {
+        showChgMsg(zh ? "请输入当前密码（或老师提供的临时密码）。" : "Vui lòng nhập mật khẩu hiện tại (hoặc mật khẩu tạm thầy cấp).", true);
+        if (oldEl) oldEl.focus();
+        return;
+      }
+      if (newPwd.length < 6) {
+        showChgMsg(zh ? "新密码长度至少为 6 位字符。" : "Mật khẩu mới cần có ít nhất 6 ký tự.", true);
+        if (newEl) newEl.focus();
+        return;
+      }
+      if (newPwd !== cfmPwd) {
+        showChgMsg(zh ? "两次输入的新密码不一致。" : "Hai lần nhập mật khẩu mới chưa khớp nhau.", true);
+        if (cfmEl) cfmEl.focus();
+        return;
+      }
+      if (oldPwd === newPwd) {
+        showChgMsg(zh ? "新密码不能与当前密码相同哦。" : "Mật khẩu mới cần khác với mật khẩu hiện tại nhé!", true);
+        if (newEl) newEl.focus();
+        return;
+      }
+
+      const email = String(currentAuthUser.email).trim().toLowerCase();
+      if (btn) btn.disabled = true;
+      showChgMsg(zh ? "⏳ 正在验证并保存新密码..." : "⏳ Đang xác minh và cập nhật mật khẩu mới...", false);
+
+      try {
+        const [oldPasswordHash, newPasswordHash] = await Promise.all([sha256Hex(oldPwd), sha256Hex(newPwd)]);
+        if (serverWebAppUrl) {
+          const res = await callAccountPostAction({
+            action: "community_change_own_password",
+            email,
+            oldPasswordHash,
+            newPasswordHash,
+            lang: zh ? "zh" : "vi"
+          });
+          if (!res || !res.ok) {
+            showChgMsg("⚠️ " + ((res && res.error) || (zh ? "修改密码失败，请检查当前密码。" : "Chưa đổi được mật khẩu. Vui lòng kiểm tra lại mật khẩu hiện tại.")), true);
+            return;
+          }
+        } else {
+          let localUsers = {};
+          try { localUsers = JSON.parse(localStorage.getItem("yaoguang_local_users_v1") || "{}"); } catch (e) {}
+          if (localUsers[email] && localUsers[email].passwordHash && localUsers[email].passwordHash !== oldPasswordHash) {
+            showChgMsg(zh ? "当前密码不正确。" : "Mật khẩu hiện tại chưa đúng.", true);
+            return;
+          }
+        }
+
+        currentAuthUser.passwordHash = newPasswordHash;
+        try {
+          localStorage.setItem(AUTH_USER_STORAGE_KEY, JSON.stringify(currentAuthUser));
+          const localUsers = JSON.parse(localStorage.getItem("yaoguang_local_users_v1") || "{}");
+          if (localUsers[email]) {
+            localUsers[email].passwordHash = newPasswordHash;
+            localStorage.setItem("yaoguang_local_users_v1", JSON.stringify(localUsers));
+          }
+        } catch (e) {}
+
+        if (oldEl) oldEl.value = "";
+        if (newEl) newEl.value = "";
+        if (cfmEl) cfmEl.value = "";
+        showChgMsg(zh ? "✅ 密码修改成功！下次请使用新密码登录。" : "✅ Đổi mật khẩu thành công! Lần sau bạn đăng nhập bằng mật khẩu mới nhé.", false);
+        showToast(zh ? "🔐 密码已更新成功！" : "🔐 Đã đổi mật khẩu thành công!", "lantern");
+        setTimeout(() => {
+          const det = document.getElementById("member-change-password-details");
+          if (det) det.open = false;
+        }, 1200);
+      } catch (err) {
+        showChgMsg(zh ? "⚠️ 连接服务器失败，请稍后重试。" : "⚠️ Không kết nối được máy chủ. Vui lòng thử lại sau.", true);
+      } finally {
+        if (btn) btn.disabled = false;
       }
     }
 
@@ -17904,13 +18396,30 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           passwordHash,
           xp: userProgress.xp || 0
         };
-        userProgress.currentLevel = regLevel;
-        userProgress.hskCert = regHskCert;
-        writeUserLevelMeta(email, { currentLevel: regLevel, levelUpdatedAt: "", hskCert: regHskCert });
         let regAccessRes = null;
+        let isZhReg = false;
+        try { isZhReg = localStorage.getItem("yaoguang_site_lang_v1") === "zh"; } catch (e) {}
+
+        // Kiểm tra trùng Email ở chế độ cục bộ (khi không dùng Server)
+        if (!serverWebAppUrl) {
+          try {
+            const localUsersCheck = JSON.parse(localStorage.getItem("yaoguang_local_users_v1") || "{}");
+            if (localUsersCheck && localUsersCheck[email]) {
+              if (errBox) {
+                errBox.textContent = isZhReg
+                  ? "该邮箱已被注册！如果这是你的账号，请直接登录或点击“忘记密码”。"
+                  : "Email này đã được đăng ký rồi! Nếu đây là tài khoản của bạn, hãy chuyển sang tab Đăng nhập (hoặc bấm Quên mật khẩu).";
+                errBox.classList.remove("hidden");
+              }
+              if (btn) btn.disabled = false;
+              return;
+            }
+          } catch (e) {}
+        }
+
         try {
           if (serverWebAppUrl) {
-            await callServerApi({
+            const regRes = await callServerApi({
               action: "register",
               fullName,
               email,
@@ -17926,6 +18435,17 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                 hskCert: regHskCert
               }
             });
+            // CHẶN NGAY nếu Email đã tồn tại trên Server (tránh ghi đè hoặc đăng nhập nhầm vào tài khoản người khác!)
+            if (regRes && regRes.ok === false) {
+              if (errBox) {
+                errBox.textContent = regRes.message || (isZhReg
+                  ? "该邮箱已被注册！请直接登录、使用“忘记密码”或更换你的个人邮箱。"
+                  : "Email này đã có tài khoản đăng ký rồi! Hãy chuyển sang tab Đăng nhập (hoặc bấm Quên mật khẩu) hoặc dùng Email riêng của bạn nhé.");
+                errBox.classList.remove("hidden");
+              }
+              if (btn) btn.disabled = false;
+              return;
+            }
             if (window.AccessCtrl && typeof window.AccessCtrl.registerAccessOnServer === "function") {
               regAccessRes = await window.AccessCtrl.registerAccessOnServer({
                 email,
@@ -17939,7 +18459,19 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
               });
             }
           }
-        } catch (err) {}
+        } catch (err) {
+          if (errBox) {
+            errBox.textContent = isZhReg
+              ? "连接服务器注册失败，请稍后重试。"
+              : "Không kết nối được máy chủ khi đăng ký. Vui lòng thử lại sau ít giây.";
+            errBox.classList.remove("hidden");
+          }
+          if (btn) btn.disabled = false;
+          return;
+        }
+        userProgress.currentLevel = regLevel;
+        userProgress.hskCert = regHskCert;
+        writeUserLevelMeta(email, { currentLevel: regLevel, levelUpdatedAt: "", hskCert: regHskCert });
         currentAuthUser = userObj;
         try {
           localStorage.setItem(AUTH_USER_STORAGE_KEY, JSON.stringify(currentAuthUser));
@@ -21836,7 +22368,35 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         "vd: 180 / 200": "例：180 / 200",
         "vd: 245 / 300": "例：245 / 300",
         "vd: 373 / 500": "例：373 / 500",
-        "🏅 Thông tin thi HSK:": "🏅 HSK 考试信息："
+        "🏅 Thông tin thi HSK:": "🏅 HSK 考试信息：",
+        "🔑 Quên mật khẩu?": "🔑 忘记密码？",
+        "🔑 Khôi phục mật khẩu qua Email": "🔑 通过注册邮箱重置密码",
+        "Nhập Email bạn đã dùng để đăng ký, hệ thống sẽ gửi": "请输入你的注册邮箱，系统将发送",
+        "mã xác nhận 6 chữ số": "6 位数字验证码",
+        "(hiệu lực 10 phút) để bạn tự đặt mật khẩu mới ngay 24/7.": "（10 分钟内有效），助你 24 小时自助重置新密码。",
+        "Email tài khoản:": "账号邮箱：",
+        "📧 Gửi mã": "📧 发送验证码",
+        "Mã xác nhận 6 chữ số (trong Email):": "6 位数字验证码（请查收邮件）：",
+        "Ví dụ: 123456": "例：123456",
+        "Mật khẩu mới (≥ 6 ký tự):": "新密码（至少 6 位）：",
+        "Nhập mật khẩu mới...": "请输入新密码……",
+        "Nhập lại mật khẩu mới:": "确认新密码：",
+        "Nhập lại mật khẩu...": "请再次输入新密码……",
+        "✅ Đặt lại mật khẩu ngay": "✅ 立即重置密码",
+        "← Quay lại Đăng nhập": "← 返回登录",
+        "💬 Mất Email? Nhắn Zalo thầy Toàn": "💬 无法收件？联系全老师 Zalo",
+        "🗑️ Xóa vĩnh viễn tài khoản của tôi": "🗑️ 永久注销我的账号",
+        "Lưu ý quan trọng:": "重要提示：",
+        "Hành động này sẽ xóa vĩnh viễn tài khoản, tiến độ học, từ đã thuộc, quyền truy cập và các bài đăng cộng đồng của bạn khỏi hệ thống và": "此操作将永久删除你的账号、学习进度、已掌握词汇、权限及社区动态，且",
+        "không thể khôi phục": "无法恢复",
+        "Nhập mật khẩu hiện tại để xác minh chính chủ:": "请输入当前登录密码以验证身份：",
+        "Nhập mật khẩu tài khoản của bạn...": "请输入你的账号密码……",
+        "Tôi hiểu toàn bộ dữ liệu học tập của mình sẽ bị xóa vĩnh viễn và không thể hoàn tác.": "我已知晓所有学习数据将被永久删除且无法撤销。",
+        "🗑️ Xác nhận xóa vĩnh viễn tài khoản": "🗑️ 确认永久注销账号",
+        "🔐 Đổi mật khẩu tài khoản": "🔐 修改登录密码",
+        "Mật khẩu hiện tại (hoặc mật khẩu tạm thầy cấp):": "当前密码（或老师提供的临时密码）：",
+        "Nhập mật khẩu hiện tại...": "请输入当前密码……",
+        "✅ Lưu mật khẩu mới": "✅ 保存新密码"
       });
       PHRASE_REPLACEMENTS.push(
         [/Luyện phản xạ giao tiếp tiếng Trung theo đúng trình độ HSK 1–9[^]*/g, "按HSK 1–9对应水平练习中文交际反应，自动纠正语法错误、提示地道说法，并评估目标词汇的运用。"],
@@ -30779,6 +31339,10 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                             }">
                             ${zh ? "账号：" : "TK: "}${escapeHtml(m.status || "ACTIVE")} ⇄
                           </button>
+                          <button type="button" onclick="window.AccessCtrl.adminResetMemberPassword('${em}', '${escapeHtml(m.fullName || m.email).replace(/'/g, "\\'")}')"
+                            class="w-full px-2.5 py-1 rounded-xl text-[10px] font-bold border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-950 cursor-pointer transition">
+                            🔑 ${zh ? "重置密码" : "Đặt lại MK"}
+                          </button>
                         ` : `<span class="text-[11px] text-stone-400 font-bold">${zh ? "服务器管理员" : "Chủ Server"}</span>`}
                       </td>
                     </tr>
@@ -30856,6 +31420,38 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
 
       async function adminChangeClass(email, classLabel) {
         await adminSaveMemberPatch(email, { classLabel }, `🏫 Đã cập nhật lớp cho ${email}.`);
+      }
+
+      async function adminResetMemberPassword(targetEmail, displayName) {
+        if (!currentAuthUser || !isCurrentUserAdmin()) return;
+        const zh = isZh();
+        const newPwd = window.prompt(
+          zh
+            ? `为学员「${displayName}」（${targetEmail}）设置临时新密码（至少 6 位字符）：`
+            : `Nhập mật khẩu tạm mới (tối thiểu 6 ký tự) cho học viên ${displayName} (${targetEmail}):`
+        );
+        if (newPwd === null) return;
+        if (String(newPwd).length < 6) {
+          showToast(zh ? "⚠️ 新密码至少需要 6 位字符。" : "⚠️ Mật khẩu mới phải có ít nhất 6 ký tự.", "gold");
+          return;
+        }
+        try {
+          const newPasswordHash = await sha256Hex(String(newPwd));
+          const res = await callAccessServer({
+            action: "community_admin_reset_password",
+            email: currentAuthUser.email.toLowerCase(),
+            adminEmail: currentAuthUser.email.toLowerCase(),
+            targetEmail: String(targetEmail).toLowerCase(),
+            newPasswordHash
+          });
+          if (res && res.ok) {
+            showToast(zh ? `🔑 已为 ${displayName} 重置新密码！请将新密码发给学员。` : `🔑 Đã đặt lại mật khẩu mới cho ${displayName}! Thầy gửi mật khẩu tạm cho bạn ấy nhé.`, "lantern");
+          } else {
+            showToast(`⚠️ ${(res && res.error) || (zh ? "重置密码失败。" : "Chưa đặt lại được mật khẩu.")}`, "gold");
+          }
+        } catch (err) {
+          showToast(zh ? "⚠️ 连接服务器失败。" : "⚠️ Lỗi kết nối máy chủ.", "gold");
+        }
       }
 
       async function adminEditNote(email) {
@@ -31306,6 +31902,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         adminRejectPending,
         adminSwitchTier,
         adminChangeClass,
+        adminResetMemberPassword,
         adminEditNote,
         adminTogglePerm,
         openMuteModal,
