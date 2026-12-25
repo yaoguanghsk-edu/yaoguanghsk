@@ -23957,21 +23957,18 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       }
 
       const LEVEL_UPDATE_COOLDOWN_DAYS = 30;
-      const ONE_TIME_LEVEL_RESET_TOKEN = "2026-12-24_tuantran";
+      const ONE_TIME_LEVEL_RESET_TOKEN = "2026-12-25_sync_recovery";
+      const LEVEL_SYNC_FIX_CUTOFF_MS = Date.parse("2026-12-25T17:15:00+08:00");
       const ALL_HSK_LEVEL_OPTIONS = ["HSK 1", "HSK 2", "HSK 3", "HSK 4", "HSK 5", "HSK 6", "HSK 7-9"];
 
-      function hasOneTimeLevelResetGrant() {
+      function hasOneTimeLevelResetGrant(lastMs) {
         if (!currentAuthUser || isCurrentUserAdmin()) return false;
-        const normName = String(currentAuthUser.fullName || "")
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "")
-          .replace(/đ/gi, "d")
-          .replace(/\s+/g, " ")
-          .trim()
-          .toLowerCase();
-        if (normName !== "tuan tran") return false;
+        const emailKey = String(currentAuthUser.email || "").trim().toLowerCase();
+        if (!emailKey) return false;
+        // Mở lại đúng 1 lượt chọn trình độ cho mọi học viên đã lưu trước thời điểm vá lỗi đồng bộ Server
+        if (!isNaN(lastMs) && lastMs >= LEVEL_SYNC_FIX_CUTOFF_MS) return false;
         try {
-          return localStorage.getItem("yaoguang_lvl_reset_used_" + ONE_TIME_LEVEL_RESET_TOKEN) !== "1";
+          return localStorage.getItem("yaoguang_lvl_reset_used_" + ONE_TIME_LEVEL_RESET_TOKEN + "_" + emailKey) !== "1";
         } catch (e) {
           return false;
         }
@@ -23993,7 +23990,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const nextMs = lastMs + cooldownMs;
         const diff = nextMs - Date.now();
         if (diff <= 0) return { canUpdate: true, daysLeft: 0, nextDateStr: "" };
-        if (hasOneTimeLevelResetGrant()) {
+        if (hasOneTimeLevelResetGrant(lastMs)) {
           return { canUpdate: true, daysLeft: 0, nextDateStr: "", oneTimeGranted: true };
         }
         const daysLeft = Math.ceil(diff / (24 * 60 * 60 * 1000));
@@ -24084,7 +24081,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         }
         if (cd.oneTimeGranted) {
           try {
-            localStorage.setItem("yaoguang_lvl_reset_used_" + ONE_TIME_LEVEL_RESET_TOKEN, "1");
+            localStorage.setItem("yaoguang_lvl_reset_used_" + ONE_TIME_LEVEL_RESET_TOKEN + "_" + emailKey, "1");
           } catch (e) {}
         }
 
