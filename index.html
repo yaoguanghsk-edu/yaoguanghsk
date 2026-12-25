@@ -929,6 +929,121 @@
       overflow: visible !important;
     }
 
+    /* ==================== PHÂN QUYỀN VIP, POP-UP DIỆU DIỆU 🐝 & BẢNG QUẢN TRỊ RỘNG ==================== */
+    @keyframes ddBeeFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-9px) rotate(2deg); }
+    }
+    @keyframes ddWingFlapL {
+      0%, 100% { transform: rotate(0deg) scaleY(1); }
+      50% { transform: rotate(-22deg) scaleY(0.82); }
+    }
+    @keyframes ddWingFlapR {
+      0%, 100% { transform: rotate(0deg) scaleY(1); }
+      50% { transform: rotate(22deg) scaleY(0.82); }
+    }
+    @keyframes ddEyeBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.12); }
+    }
+    @keyframes ddBobaSway {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(5deg); }
+    }
+    @keyframes ddSleepBob {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-3px) scale(1.025, 0.985); }
+    }
+    @keyframes ddZzzRise {
+      0% { opacity: 0; transform: translate(0px, 8px) scale(0.75); }
+      25% { opacity: 0.95; }
+      80% { opacity: 0.85; }
+      100% { opacity: 0; transform: translate(12px, -22px) scale(1.18); }
+    }
+    @keyframes ddTwinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+    .dd-bee-awake { animation: ddBeeFloat 2.8s ease-in-out infinite; transform-origin: center; }
+    .dd-wing-l { animation: ddWingFlapL 0.24s ease-in-out infinite; transform-origin: 54px 54px; }
+    .dd-wing-r { animation: ddWingFlapR 0.24s ease-in-out infinite; transform-origin: 96px 54px; }
+    .dd-eye-blink { animation: ddEyeBlink 4.2s ease-in-out infinite; transform-origin: center; }
+    .dd-boba-sway { animation: ddBobaSway 2.4s ease-in-out infinite; transform-origin: 112px 95px; }
+    .dd-bee-sleep { animation: ddSleepBob 3.6s ease-in-out infinite; transform-origin: center; }
+    .dd-zzz-1 { animation: ddZzzRise 2.9s ease-out infinite; }
+    .dd-zzz-2 { animation: ddZzzRise 2.9s ease-out 0.95s infinite; }
+    .dd-zzz-3 { animation: ddZzzRise 2.9s ease-out 1.9s infinite; }
+    .dd-star { animation: ddTwinkle 2.1s ease-in-out infinite; transform-origin: center; }
+
+    .yg-perm-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 800;
+      border: 1.5px solid #d6c5a3;
+      background: #f5f5f4;
+      color: #78716c;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .yg-perm-switch:hover { border-color: #d97706; }
+    .yg-perm-switch.is-on {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+      box-shadow: 0 1px 2px rgba(16, 185, 129, 0.16);
+    }
+    .yg-perm-switch .yg-sw-track {
+      width: 26px;
+      height: 15px;
+      border-radius: 9999px;
+      background: #d6d3d1;
+      position: relative;
+      transition: background 0.16s ease;
+      flex-shrink: 0;
+    }
+    .yg-perm-switch.is-on .yg-sw-track { background: #10b981; }
+    .yg-perm-switch .yg-sw-knob {
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      background: #ffffff;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.25);
+      transition: transform 0.16s ease;
+    }
+    .yg-perm-switch.is-on .yg-sw-knob { transform: translateX(11px); }
+    .yg-perm-switch.is-vip-locked {
+      background: linear-gradient(135deg, #fef3c7, #d1fae5);
+      border-color: #34d399;
+      color: #065f46;
+      cursor: default;
+    }
+
+    .yg-feature-lock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      margin-left: 5px;
+      padding: 1px 6px;
+      border-radius: 9999px;
+      background: rgba(254, 243, 199, 0.95);
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      font-size: 10px;
+      font-weight: 900;
+      vertical-align: middle;
+      line-height: 1.3;
+    }
+
   </style>
 
   <style>
@@ -1289,16 +1404,19 @@
         class="main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-inkCharcoal hover:bg-white/80">
         <i class="fa-solid fa-feather-pointed text-lanternRed"></i>
         <span>Học Hán Cổ</span>
+        <span data-lock-badge="wenyan" class="hidden text-[10px]">🔒</span>
       </button>
       <button onclick="switchMainTab('modern_china')" id="tab-btn-modern_china"
         class="main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-inkCharcoal hover:bg-white/80">
         <i class="fa-solid fa-compass text-jadeSeal"></i>
         <span>Khám Phá TQ</span>
+        <span data-lock-badge="modern_china" class="hidden text-[10px]">🔒</span>
       </button>
       <button onclick="switchMainTab('ai_chat')" id="tab-btn-ai_chat"
         class="main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-inkCharcoal hover:bg-white/80">
         <i class="fa-solid fa-robot text-lanternRed"></i>
         <span>Trò Chuyện AI</span>
+        <span data-lock-badge="ai_chat" class="hidden text-[10px]">🔒</span>
       </button>
       <button onclick="switchMainTab('progress')" id="tab-btn-progress"
         class="main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-inkCharcoal hover:bg-white/80">
@@ -1375,11 +1493,13 @@
               <button onclick="selectLearningTrack('hsk', 'games_hub')" class="px-2.5 py-2 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-lanternDark transition">
                 🎮 Luyện Tập & Game
               </button>
-              <button onclick="selectLearningTrack('hsk', 'wenyan')" class="px-2.5 py-2 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-lanternDark transition">
-                🪶 Học Hán Cổ & Văn Ngôn
+              <button id="hub-btn-wenyan" onclick="selectLearningTrack('hsk', 'wenyan')" class="px-2.5 py-2 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-lanternDark transition flex items-center justify-between gap-1">
+                <span>🪶 Học Hán Cổ &amp; Văn Ngôn</span>
+                <span data-lock-badge="wenyan" class="hidden yg-feature-lock-pill">🔒</span>
               </button>
-              <button onclick="selectLearningTrack('hsk', 'ai_chat')" class="px-2.5 py-2 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-lanternDark transition">
-                🤖 Trò Chuyện AI (HSK 1–9)
+              <button id="hub-btn-ai_chat" onclick="selectLearningTrack('hsk', 'ai_chat')" class="px-2.5 py-2 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-lanternDark transition flex items-center justify-between gap-1">
+                <span>🤖 Trò Chuyện AI (HSK 1–9)</span>
+                <span data-lock-badge="ai_chat" class="hidden yg-feature-lock-pill">🔒</span>
               </button>
             </div>
           </div>
@@ -1415,9 +1535,10 @@
               </button>
             </div>
           </div>
-          <button onclick="selectLearningTrack('specialized', 'specialized_index')"
-            class="w-full py-2.5 rounded-2xl bg-[#F59E0B] hover:bg-amber-500 text-slate-950 font-black text-xs sm:text-sm shadow transition">
-            Vào Phân Khu Tiếng Trung Chuyên Ngành →
+          <button id="hub-btn-specialized-enter" onclick="selectLearningTrack('specialized', 'specialized_index')"
+            class="w-full py-2.5 rounded-2xl bg-[#F59E0B] hover:bg-amber-500 text-slate-950 font-black text-xs sm:text-sm shadow transition flex items-center justify-center gap-1.5">
+            <span>Vào Phân Khu Tiếng Trung Chuyên Ngành →</span>
+            <span data-lock-badge="specialized" class="hidden yg-feature-lock-pill">🔒</span>
           </button>
         </div>
       </div>
@@ -2239,6 +2360,10 @@
         <div class="lg:col-span-8 space-y-4">
           <!-- Khung đăng bài lên Tường nhà -->
           <div id="community-composer-card" class="scroll-card rounded-3xl p-5 border-2 border-amber-300 space-y-3.5">
+            <!-- Thông báo khóa quyền đăng bài hoặc tạm cấm đăng bài (chỉ hiện khi không có quyền / bị mute) -->
+            <div id="comm-composer-lock-banner" class="hidden"></div>
+
+            <div id="comm-composer-inner" class="space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="font-extrabold text-sm sm:text-base text-inkCharcoal">✍️ Chia sẻ tiến trình học tập của bạn</h3>
               <span id="comm-ai-badge" class="hidden text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">🤖 AI chỉ duyệt nội dung học tiếng Trung</span>
@@ -2278,6 +2403,7 @@
                 class="px-5 py-2.5 rounded-xl bg-lanternRed hover:bg-lanternDark text-white font-extrabold text-xs sm:text-sm shadow transition cursor-pointer inline-flex items-center gap-1.5">
                 <span>🚀 Đăng lên Tường</span>
               </button>
+            </div>
             </div>
           </div>
 
@@ -2633,112 +2759,286 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL QUẢN TRỊ & TÙY CHỈNH AI / GOOGLE SHEET ==================== -->
-  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-paper border-2 border-amber-200 rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-pop">
-      <div class="bg-[#0D9488] text-paper px-5 py-4 flex items-center justify-between border-b-2 border-amber-200">
+  <!-- ==================== MODAL QUẢN TRỊ RỘNG RÃI (PHÂN QUYỀN, MÃ KÍCH HOẠT, LỚP HỌC, CỘNG ĐỒNG & SERVER) ==================== -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-paper border-2 border-amber-200 rounded-3xl w-[97vw] max-w-[1380px] max-h-[93vh] flex flex-col shadow-2xl overflow-hidden animate-pop">
+      <!-- Header -->
+      <div class="bg-[#0D9488] text-paper px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 border-b-2 border-amber-200 shrink-0">
         <div class="flex items-center gap-2.5">
-          <span class="text-xl">👑</span>
+          <span class="text-2xl">👑</span>
           <div>
-            <h3 class="font-extrabold text-base text-white"><span>Quản Trị Dữ Liệu & Tạo Ví Dụ Thông Minh</span></h3>
-            <p class="text-[11px] text-emerald-50"><span>Cấu hình Google Sheets 7 cấp độ & Khóa AI Gemini (tùy chọn)</span></p>
+            <h3 class="font-extrabold text-base sm:text-lg text-white"><span>Trung Tâm Quản Trị YaoguangHSK</span></h3>
+            <p class="text-[11px] text-emerald-50"><span>Phân quyền học viên • Mã kích hoạt &amp; Lớp học • Kiểm duyệt Cộng đồng • Google Sheets &amp; AI</span></p>
           </div>
         </div>
         <div class="flex items-center gap-2">
+          <button type="button" onclick="window.AccessCtrl && window.AccessCtrl.loadAdminOverview(true)" class="flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold border border-white/30 transition cursor-pointer" title="Làm mới bảng phân quyền & mã kích hoạt">
+            <span>🔄</span>
+            <span class="hidden sm:inline">Làm mới dữ liệu</span>
+          </button>
           <button id="header-sync-btn" onclick="syncAllSheets(true)" class="flex items-center gap-1.5 bg-amber-400/25 hover:bg-amber-400/40 text-amber-100 px-3 py-1.5 rounded-xl text-xs font-extrabold border border-amber-300/55 transition cursor-pointer" title="Tải dữ liệu mới nhất từ Google Sheet">
             <i id="sync-icon" class="fa-solid fa-arrows-rotate"></i>
             <span>Đồng bộ Sheet</span>
           </button>
-          <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center">
+          <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer">
             <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
       </div>
 
-      <div class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm">
-        <!-- Cloud Server Apps Script Web App URL -->
-        <div class="bg-[#FEF3C7] p-4 rounded-2xl border-2 border-amber-200 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-extrabold text-lanternDark flex items-center gap-1.5">
-              <span>🌐</span> <span>Máy Chủ Tài Khoản & Điểm Thi (Google Apps Script Web App URL)</span>
-            </span>
-            <span id="server-conn-badge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-stone-200 text-stone-700">Chưa gắn URL</span>
+      <!-- 4 Sub-tabs Navigation -->
+      <div class="px-4 sm:px-6 pt-3 pb-2 bg-paperWarm/90 border-b border-bambooLine flex flex-wrap items-center gap-2 shrink-0">
+        <button type="button" id="admin-tab-btn-access" onclick="switchAdminPanelTab('access')"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-lanternRed text-white shadow-xs transition cursor-pointer inline-flex items-center gap-1.5">
+          <span>🔐 Phân Quyền &amp; Thành Viên</span>
+          <span id="admin-tab-pending-badge" class="hidden px-1.5 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[10px] font-black">0</span>
+        </button>
+        <button type="button" id="admin-tab-btn-codes" onclick="switchAdminPanelTab('codes')"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white hover:bg-amber-50 text-inkCharcoal border border-bambooLine transition cursor-pointer inline-flex items-center gap-1.5">
+          <span>🎟️ Mã Kích Hoạt &amp; Lớp Học</span>
+        </button>
+        <button type="button" id="admin-tab-btn-community" onclick="switchAdminPanelTab('community')"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white hover:bg-amber-50 text-inkCharcoal border border-bambooLine transition cursor-pointer inline-flex items-center gap-1.5">
+          <span>🛡️ Cộng Đồng &amp; Điểm Thi</span>
+        </button>
+        <button type="button" id="admin-tab-btn-settings" onclick="switchAdminPanelTab('settings')"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white hover:bg-amber-50 text-inkCharcoal border border-bambooLine transition cursor-pointer inline-flex items-center gap-1.5">
+          <span>⚙️ Máy Chủ, AI &amp; Dữ Liệu</span>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-4 sm:p-6 overflow-y-auto flex-1 space-y-5 text-xs sm:text-sm">
+
+        <!-- TAB 1: PHÂN QUYỀN & THÀNH VIÊN -->
+        <div id="admin-panel-access" class="space-y-4">
+          <!-- Thống kê nhanh -->
+          <div id="admin-access-stats" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+
+          <!-- Thanh tìm kiếm & lọc -->
+          <div class="bg-paperWarm p-3.5 rounded-2xl border border-bambooLine space-y-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div class="relative flex-1 min-w-[220px]">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
+                <input id="admin-access-search" type="text" oninput="window.AccessCtrl && window.AccessCtrl.setSearch(this.value)"
+                  placeholder="Tìm theo họ tên, email, mã lớp, Zalo hoặc ghi chú..."
+                  class="w-full pl-8 pr-3 py-2 rounded-xl bg-white border border-bambooLine text-xs font-semibold focus:outline-none focus:border-lanternRed" />
+              </div>
+              <select id="admin-access-class-filter" onchange="window.AccessCtrl && window.AccessCtrl.setClassFilter(this.value)"
+                class="px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs font-bold text-inkCharcoal focus:outline-none focus:border-lanternRed">
+                <option value="ALL">🏫 Tất cả lớp học</option>
+              </select>
+              <button type="button" onclick="window.AccessCtrl && window.AccessCtrl.loadAdminOverview(true)"
+                class="px-3.5 py-2 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs cursor-pointer transition">
+                🔄 Tải lại danh sách
+              </button>
+            </div>
+            <div id="admin-access-filter-pills" class="flex flex-wrap items-center gap-1.5"></div>
           </div>
-          <p class="text-xs text-stone-600">
-            Dán đường link <b>Web App URL</b> (kết thúc bằng <code>/exec</code>) sau khi triển khai file <code>YaoguangHSK_Server_Code.gs</code> trong Google Sheet để bật tính năng Đăng ký/Đăng nhập và lưu điểm học viên lên máy chủ.
-          </p>
-          <div class="flex gap-2">
-            <input id="admin-server-url" type="text" placeholder="https://script.google.com/macros/s/...../exec"
-              class="flex-1 px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs font-mono focus:outline-none focus:border-lanternRed" />
-            <button onclick="saveServerWebAppUrl()" class="px-4 py-2 rounded-xl bg-lanternRed hover:bg-lanternDark text-white font-bold text-xs shrink-0">
-              <span>Kết nối Server</span>
-            </button>
+
+          <!-- Bảng quản lý thành viên rộng -->
+          <div id="admin-access-members-wrap" class="bg-white rounded-2xl border-2 border-amber-200 overflow-hidden shadow-xs">
+            <div class="p-6 text-center text-stone-500 italic">Đang tải bảng phân quyền thành viên...</div>
+          </div>
+
+          <!-- Phân trang -->
+          <div id="admin-access-pagination" class="flex flex-wrap items-center justify-between gap-2 text-xs"></div>
+        </div>
+
+        <!-- TAB 2: MÃ KÍCH HOẠT & LỚP HỌC -->
+        <div id="admin-panel-codes" class="hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Cột trái: Quản lý danh sách lớp học -->
+            <div class="lg:col-span-5 bg-white p-4 sm:p-5 rounded-2xl border-2 border-amber-200 space-y-3.5">
+              <div class="flex items-center justify-between gap-2 border-b border-bambooLine pb-2.5">
+                <h4 class="font-black text-sm sm:text-base text-inkCharcoal">🏫 Quản Lý Danh Sách Lớp Học</h4>
+                <span class="text-[11px] font-bold text-stone-500">Tự động hiện ở form đăng ký</span>
+              </div>
+              <div class="space-y-2 bg-paperWarm p-3 rounded-xl border border-bambooLine">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <input id="admin-new-class-code" type="text" placeholder="Mã lớp (vd: ZT02-H2(35))"
+                    class="px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs font-bold focus:outline-none focus:border-lanternRed" />
+                  <input id="admin-new-class-label" type="text" placeholder="Mô tả (vd: Zoom tối 02 • HSK2 T3-T5)"
+                    class="px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs focus:outline-none focus:border-lanternRed" />
+                </div>
+                <button type="button" onclick="window.AccessCtrl && window.AccessCtrl.adminAddClass()"
+                  class="w-full py-2 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs cursor-pointer transition">
+                  ➕ Thêm / Cập nhật lớp học
+                </button>
+              </div>
+              <div id="admin-classes-list-wrap" class="space-y-2 max-h-[360px] overflow-y-auto pr-1">
+                <div class="text-stone-500 italic text-xs">Đang tải danh sách lớp...</div>
+              </div>
+            </div>
+
+            <!-- Cột phải: Tạo mã kích hoạt 1 lần cho Học sinh lớp thầy Toàn -->
+            <div class="lg:col-span-7 bg-white p-4 sm:p-5 rounded-2xl border-2 border-amber-200 space-y-3.5">
+              <div class="flex items-center justify-between gap-2 border-b border-bambooLine pb-2.5">
+                <h4 class="font-black text-sm sm:text-base text-inkCharcoal">🎟️ Tạo Mã Lớp Cho Học Viên VIP (Tự Mở 24/7)</h4>
+                <span class="text-[11px] font-bold text-emerald-700">Mỗi mã dùng 1 lần • Mở Full 5/5 mục</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-paperWarm p-3.5 rounded-xl border border-bambooLine">
+                <div id="admin-code-class-wrap">
+                  <label class="block text-[11px] font-extrabold text-stone-700 mb-1">Chọn lớp học:</label>
+                  <select id="admin-code-class"
+                    class="w-full px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs font-bold focus:outline-none focus:border-lanternRed">
+                    <option value="Z01T-H1(24)">Z01T-H1(24)</option>
+                    <option value="1:1">1:1</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-extrabold text-stone-700 mb-1">Số lượng mã tạo (1 – 50):</label>
+                  <input id="admin-code-count" type="number" min="1" max="50" value="5"
+                    class="w-full px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs font-bold focus:outline-none focus:border-lanternRed" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[11px] font-extrabold text-stone-700 mb-1">Ghi chú đợt mã (tùy chọn):</label>
+                  <input id="admin-code-note" type="text" placeholder="vd: Khai giảng lớp Z01T-H1(24) tháng 12..."
+                    class="w-full px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs focus:outline-none focus:border-lanternRed" />
+                </div>
+                <div class="sm:col-span-2">
+                  <button type="button" id="admin-create-codes-btn" onclick="window.AccessCtrl && window.AccessCtrl.adminCreateCodes()"
+                    class="w-full py-2.5 rounded-xl bg-[#F59E0B] hover:bg-amber-500 text-slate-950 font-black text-xs sm:text-sm shadow-xs cursor-pointer transition">
+                    ✨ Sinh mã học viên theo lớp ngay
+                  </button>
+                </div>
+                <div class="sm:col-span-2 text-[11px] text-stone-600 bg-white/80 px-3 py-2 rounded-xl border border-bambooLine/70">
+                  💡 <b>Mẹo:</b> Mã kích hoạt dành riêng cho học viên lớp thầy tự lên VIP 24/7. Với <b>người ngoài mời trà sữa</b>, thầy chỉ cần tìm email và gạt trực tiếp 5 công tắc ở <b>Tab 1 — Phân Quyền &amp; Thành Viên</b> là mở ngay!
+                </div>
+              </div>
+
+              <!-- Khung hiển thị mã vừa tạo để copy nhanh gửi Zalo -->
+              <div id="admin-fresh-codes-box" class="hidden p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-300 space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- Bảng lịch sử mã kích hoạt -->
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border-2 border-amber-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-black text-sm sm:text-base text-inkCharcoal">📋 Kho Mã Kích Hoạt Đã Tạo</h4>
+              <div id="admin-codes-filter-pills" class="flex flex-wrap items-center gap-1.5"></div>
+            </div>
+            <div id="admin-codes-table-wrap" class="overflow-x-auto text-xs">
+              <div class="text-stone-500 italic">Đang tải danh sách mã...</div>
+            </div>
           </div>
         </div>
 
-        <!-- Bảng Điều Khiển Chủ Server: Danh sách Học viên & Kết quả Thi -->
-        <div id="admin-server-dashboard" class="hidden bg-white p-4 rounded-2xl border-2 border-lanternRed/40 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-bambooLine pb-2">
-            <span class="font-extrabold text-lanternRed flex items-center gap-1.5">
-              <span>🛡️</span> <span>Bảng Quản Lý Thành Viên & Bảng Điểm Thi (Chủ Server)</span>
-            </span>
-            <button onclick="loadAdminServerDashboard()" class="px-3 py-1 rounded-lg bg-paperWarm hover:bg-bambooLine text-xs font-extrabold text-lanternDark">
-              <span>🔄 Làm mới danh sách</span>
-            </button>
-          </div>
-          <div id="admin-users-table-wrap" class="overflow-x-auto text-xs">
-            <div class="text-stone-500 italic">Bấm "Làm mới danh sách" để tải danh sách tài khoản từ Google Sheet...</div>
-          </div>
-          <div id="admin-exams-table-wrap" class="overflow-x-auto text-xs pt-2 border-t border-dashed border-bambooLine"></div>
-          <div id="admin-community-pending-wrap" class="overflow-x-auto text-xs pt-2 border-t border-dashed border-bambooLine"></div>
-        </div>
-
-        <!-- Gemini API Key Optional -->
-        <div class="bg-paperWarm p-4 rounded-2xl border border-bambooLine space-y-2">
-          <div class="font-extrabold text-lanternDark flex items-center gap-1.5">
-            <span>✨</span> Khóa Gemini API (Tùy chọn — dùng cho nút "Tạo ví dụ AI chuyên sâu")
-          </div>
-          <p class="text-xs text-stone-600">
-            Mặc định trang web đã tự động sinh câu mẫu ngữ pháp cho toàn bộ 5.600+ từ HSK 7-9 mà <b>không cần API Key</b>. Nếu bạn nhập thêm Gemini API Key miễn phí bên dưới, bạn có thể bấm nút <b>✨ AI</b> trên từng thẻ từ để sinh câu văn cảnh chuyên sâu và lưu vĩnh viễn vào máy.
-          </p>
-          <div class="flex gap-2">
-            <input id="admin-gemini-key" type="password" placeholder="Dán Gemini API Key (AIzaSy...) nếu có..."
-              class="flex-1 px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs font-mono focus:outline-none focus:border-lanternRed" />
-            <button onclick="saveGeminiKey()" class="px-4 py-2 rounded-xl bg-lanternRed hover:bg-lanternDark text-white font-bold text-xs">
-              Lưu Key
-            </button>
+        <!-- TAB 3: CỘNG ĐỒNG & ĐIỂM THI (GIỮ NGUYÊN 100% CHỨC NĂNG CŨ) -->
+        <div id="admin-panel-community" class="hidden space-y-4">
+          <div id="admin-server-dashboard" class="bg-white p-4 sm:p-5 rounded-2xl border-2 border-lanternRed/40 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-bambooLine pb-2.5">
+              <span class="font-extrabold text-lanternRed flex items-center gap-1.5 text-sm sm:text-base">
+                <span>🛡️</span> <span>Duyệt Bài Cộng Đồng, Bảng Điểm Thi &amp; Tài Khoản Gốc (Chủ Server)</span>
+              </span>
+              <button onclick="loadAdminServerDashboard()" class="px-3.5 py-1.5 rounded-xl bg-paperWarm hover:bg-bambooLine text-xs font-extrabold text-lanternDark cursor-pointer">
+                <span>🔄 Làm mới danh sách</span>
+              </button>
+            </div>
+            <div id="admin-community-pending-wrap" class="overflow-x-auto text-xs"></div>
+            <div id="admin-exams-table-wrap" class="overflow-x-auto text-xs pt-3 border-t border-dashed border-bambooLine"></div>
+            <details class="pt-3 border-t border-dashed border-bambooLine">
+              <summary class="cursor-pointer font-extrabold text-xs text-stone-600 hover:text-lanternDark select-none">
+                👥 Xem bảng tài khoản gốc (Tab USERS) &amp; Khóa đăng nhập khẩn cấp
+              </summary>
+              <div id="admin-users-table-wrap" class="overflow-x-auto text-xs mt-2.5">
+                <div class="text-stone-500 italic">Bấm "Làm mới danh sách" để tải danh sách tài khoản từ Google Sheet...</div>
+              </div>
+            </details>
           </div>
         </div>
 
-        <!-- Import CSV/JSON -->
-        <div class="bg-white p-4 rounded-2xl border border-bambooLine space-y-2">
-          <div class="font-extrabold text-inkCharcoal">📂 Nạp bổ sung file CSV/JSON từ máy tính (Dự phòng ngoại tuyến)</div>
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="admin-import-level" class="px-3 py-2 rounded-xl bg-paperWarm border border-bambooLine text-xs font-bold">
-              <option value="HSK 1">HSK 1</option>
-              <option value="HSK 2">HSK 2</option>
-              <option value="HSK 3">HSK 3</option>
-              <option value="HSK 4">HSK 4</option>
-              <option value="HSK 5">HSK 5</option>
-              <option value="HSK 6">HSK 6</option>
-              <option value="HSK 7-9">HSK 7-9</option>
-            </select>
-            <label class="px-4 py-2 rounded-xl bg-lanternDark hover:bg-lanternRed text-amber-200 font-bold text-xs cursor-pointer transition">
-              Chọn tệp .CSV / .JSON
-              <input type="file" accept=".csv,.json" class="hidden" onchange="handleManualFileUpload(event)" />
-            </label>
+        <!-- TAB 4: MÁY CHỦ, AI & DỮ LIỆU (GIỮ NGUYÊN 100% CHỨC NĂNG CŨ) -->
+        <div id="admin-panel-settings" class="hidden space-y-4">
+          <!-- Cloud Server Apps Script Web App URL -->
+          <div class="bg-[#FEF3C7] p-4 rounded-2xl border-2 border-amber-200 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-extrabold text-lanternDark flex items-center gap-1.5">
+                <span>🌐</span> <span>Máy Chủ Tài Khoản &amp; Điểm Thi (Google Apps Script Web App URL)</span>
+              </span>
+              <span id="server-conn-badge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-stone-200 text-stone-700">Chưa gắn URL</span>
+            </div>
+            <p class="text-xs text-stone-600">
+              Dán đường link <b>Web App URL</b> (kết thúc bằng <code>/exec</code>) sau khi triển khai file <code>YaoguangHSK_Server_Code.gs</code> trong Google Sheet để bật tính năng Đăng ký/Đăng nhập và lưu điểm học viên lên máy chủ.
+            </p>
+            <div class="flex gap-2">
+              <input id="admin-server-url" type="text" placeholder="https://script.google.com/macros/s/...../exec"
+                class="flex-1 px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs font-mono focus:outline-none focus:border-lanternRed" />
+              <button onclick="saveServerWebAppUrl()" class="px-4 py-2 rounded-xl bg-lanternRed hover:bg-lanternDark text-white font-bold text-xs shrink-0 cursor-pointer">
+                <span>Kết nối Server</span>
+              </button>
+            </div>
           </div>
-        </div>
 
-        <!-- Sheet Status Summary -->
-        <div class="bg-white p-4 rounded-2xl border border-bambooLine space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-extrabold text-inkCharcoal"><span>📊 Trạng thái 7 tab Google Sheet đã kết nối</span></span>
-            <button onclick="syncAllSheets(true)" class="text-xs font-bold text-lanternRed hover:underline"><span>🔄 Tải lại ngay</span></button>
+          <!-- Gemini API Key Optional -->
+          <div class="bg-paperWarm p-4 rounded-2xl border border-bambooLine space-y-2">
+            <div class="font-extrabold text-lanternDark flex items-center gap-1.5">
+              <span>✨</span> Khóa Gemini API (Tùy chọn — dùng cho nút "Tạo ví dụ AI chuyên sâu")
+            </div>
+            <p class="text-xs text-stone-600">
+              Mặc định trang web đã tự động sinh câu mẫu ngữ pháp cho toàn bộ 5.600+ từ HSK 7-9 mà <b>không cần API Key</b>. Nếu bạn nhập thêm Gemini API Key miễn phí bên dưới, bạn có thể bấm nút <b>✨ AI</b> trên từng thẻ từ để sinh câu văn cảnh chuyên sâu và lưu vĩnh viễn vào máy.
+            </p>
+            <div class="flex gap-2">
+              <input id="admin-gemini-key" type="password" placeholder="Dán Gemini API Key (AIzaSy...) nếu có..."
+                class="flex-1 px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs font-mono focus:outline-none focus:border-lanternRed" />
+              <button onclick="saveGeminiKey()" class="px-4 py-2 rounded-xl bg-lanternRed hover:bg-lanternDark text-white font-bold text-xs cursor-pointer">
+                Lưu Key
+              </button>
+            </div>
           </div>
-          <div id="admin-sheet-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+
+          <!-- Import CSV/JSON -->
+          <div class="bg-white p-4 rounded-2xl border border-bambooLine space-y-2">
+            <div class="font-extrabold text-inkCharcoal">📂 Nạp bổ sung file CSV/JSON từ máy tính (Dự phòng ngoại tuyến)</div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="admin-import-level" class="px-3 py-2 rounded-xl bg-paperWarm border border-bambooLine text-xs font-bold">
+                <option value="HSK 1">HSK 1</option>
+                <option value="HSK 2">HSK 2</option>
+                <option value="HSK 3">HSK 3</option>
+                <option value="HSK 4">HSK 4</option>
+                <option value="HSK 5">HSK 5</option>
+                <option value="HSK 6">HSK 6</option>
+                <option value="HSK 7-9">HSK 7-9</option>
+              </select>
+              <label class="px-4 py-2 rounded-xl bg-lanternDark hover:bg-lanternRed text-amber-200 font-bold text-xs cursor-pointer transition">
+                Chọn tệp .CSV / .JSON
+                <input type="file" accept=".csv,.json" class="hidden" onchange="handleManualFileUpload(event)" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Sheet Status Summary -->
+          <div class="bg-white p-4 rounded-2xl border border-bambooLine space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-inkCharcoal"><span>📊 Trạng thái 7 tab Google Sheet đã kết nối</span></span>
+              <button onclick="syncAllSheets(true)" class="text-xs font-bold text-lanternRed hover:underline cursor-pointer"><span>🔄 Tải lại ngay</span></button>
+            </div>
+            <div id="admin-sheet-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+          </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== POP-UP DIỆU DIỆU 🐝 KHÓA HẠNG MỤC & MỜI TRÀ SỮA ==================== -->
+  <div id="access-lock-modal" class="hidden fixed inset-0 z-[65] bg-black/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4" onclick="if(event.target===this) closeAccessLockModal()">
+    <div id="access-lock-card" class="bg-paper border-3 border-amber-300 rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl animate-pop">
+      <!-- Populated dynamically by AccessCtrl.openLockModal (VI/ZH + VN Time Animated Diệu Diệu) -->
+    </div>
+  </div>
+
+  <!-- ==================== MODAL CẤM ĐĂNG BÀI THEO THỜI HẠN (ADMIN) ==================== -->
+  <div id="admin-mute-modal" class="hidden fixed inset-0 z-[66] bg-black/65 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) window.AccessCtrl && window.AccessCtrl.closeMuteModal()">
+    <div class="bg-paper border-2 border-rose-300 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl animate-pop">
+      <div class="bg-rose-700 text-white px-5 py-3.5 flex items-center justify-between">
+        <div class="font-extrabold text-sm flex items-center gap-2">
+          <span>🔇</span>
+          <span>Cấm đăng bài Cộng đồng</span>
+        </div>
+        <button type="button" onclick="window.AccessCtrl && window.AccessCtrl.closeMuteModal()" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div id="admin-mute-modal-body" class="p-5 space-y-3.5 text-xs"></div>
     </div>
   </div>
 
@@ -2897,6 +3197,43 @@
               <option value="HSK 7-9">HSK 7-9</option>
             </select>
           </div>
+
+          <!-- Xác nhận học viên lớp thầy Toàn / Tự học & Mã kích hoạt -->
+          <div class="p-3 rounded-2xl bg-amber-50/90 border-2 border-amber-300/80 space-y-2.5">
+            <label class="font-extrabold text-xs text-lanternDark block">🏫 Bạn có đang theo học lớp thầy Toàn không?</label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-white border-2 border-bambooLine has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50 cursor-pointer text-[11px] font-bold text-inkCharcoal transition">
+                <input type="radio" name="reg-student-mode" value="guest" checked onchange="window.AccessCtrl && window.AccessCtrl.onRegModeChange()" class="accent-emerald-600" />
+                <span>🌱 Tự học (Không theo lớp)</span>
+              </label>
+              <label class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-white border-2 border-bambooLine has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50 cursor-pointer text-[11px] font-bold text-inkCharcoal transition">
+                <input type="radio" name="reg-student-mode" value="student" onchange="window.AccessCtrl && window.AccessCtrl.onRegModeChange()" class="accent-amber-600" />
+                <span>🎓 Học sinh lớp thầy Toàn</span>
+              </label>
+            </div>
+
+            <!-- Khung dành cho Học sinh thầy Toàn -->
+            <div id="reg-student-extra-box" class="hidden space-y-2 pt-1 border-t border-amber-200">
+              <div>
+                <label class="font-bold text-[11px] text-stone-700 block mb-1">Chọn lớp đang theo học:</label>
+                <select id="reg-class-code" class="w-full px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs font-bold focus:outline-none">
+                  <option value="Z01T-H1(24)">Z01T-H1(24)</option>
+                  <option value="1:1">1:1</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold text-[11px] text-emerald-800 block mb-1">🎁 Mã kích hoạt 1 lần (nếu thầy đã gửi — tự mở VIP ngay 24/7):</label>
+                <input id="reg-invite-code" type="text" placeholder="Ví dụ: YG-XXXX-XXXX (có thể bỏ trống nếu chưa có)"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs font-mono uppercase focus:outline-none" />
+              </div>
+              <div>
+                <label class="font-bold text-[11px] text-stone-700 block mb-1">💬 Tên hoặc SĐT Zalo để thầy đối chiếu:</label>
+                <input id="reg-zalo" type="text" placeholder="Ví dụ: Minh Anh - 09xx... (nhập khi chưa có mã)"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-bambooLine text-xs focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
           <div>
             <label class="font-bold text-xs text-stone-700 block mb-1">Mật khẩu (tối thiểu 6 ký tự):</label>
             <input id="reg-password" type="password" minlength="6" required placeholder="Nhập mật khẩu..."
@@ -2928,6 +3265,11 @@
             <div id="member-level-editor" class="hidden pt-1 space-y-1.5"></div>
             <div>🐉 Kinh nghiệm đám mây: <b id="member-profile-xp" class="text-lanternRed">0 XP</b></div>
           </div>
+        </div>
+
+        <!-- Trạng thái quyền VIP / Lớp học & Nhập mã kích hoạt 1 lần -->
+        <div id="member-access-status-box" class="p-3.5 rounded-2xl bg-amber-50/90 border border-amber-300 space-y-2 text-xs">
+          <!-- Populated by AccessCtrl.renderMemberProfileAccessBox() -->
         </div>
 
         <div class="grid grid-cols-1 gap-2">
@@ -8083,6 +8425,17 @@
     }
 
     function selectLearningTrack(track, targetTab = null, majorId = null, skipHistory = false) {
+      if (window.AccessCtrl) {
+        if (track === "specialized" && !window.AccessCtrl.hasAccess("specialized")) {
+          window.openAccessLockModal("specialized");
+          return;
+        }
+        const gatedTab = targetTab ? window.AccessCtrl.tabToFeature(targetTab) : "";
+        if (gatedTab && !window.AccessCtrl.hasAccess(gatedTab)) {
+          window.openAccessLockModal(gatedTab);
+          return;
+        }
+      }
       if (majorId && isSpecializedMajorLocked(majorId)) {
         notifyLockedSpecializedMajor(majorId);
         return;
@@ -8157,6 +8510,10 @@
     }
 
     function openSpecializedMajor(majorId) {
+      if (window.AccessCtrl && !window.AccessCtrl.hasAccess("specialized")) {
+        window.openAccessLockModal("specialized");
+        return;
+      }
       if (isSpecializedMajorLocked(majorId)) {
         notifyLockedSpecializedMajor(majorId);
         return;
@@ -8501,6 +8858,13 @@
     window.setModernChinaCategory = window.setModernChinaCategory || function() {};
     window.MODERN_CHINA_STATE = window.MODERN_CHINA_STATE || { category: "all" };
     function switchMainTab(tabName, skipHistory = false) {
+      if (window.AccessCtrl) {
+        const gatedFeature = window.AccessCtrl.tabToFeature(tabName);
+        if (gatedFeature && !window.AccessCtrl.hasAccess(gatedFeature)) {
+          window.openAccessLockModal(gatedFeature);
+          return;
+        }
+      }
       if (!skipHistory && !isCurrentUserAdmin()) {
         pushStudentHistoryStep();
       }
@@ -13358,6 +13722,11 @@
         `;
       }).join("");
       document.getElementById("admin-modal").classList.remove("hidden");
+      if (typeof switchAdminPanelTab === "function") switchAdminPanelTab("access");
+      if (window.AccessCtrl && typeof window.AccessCtrl.loadAdminOverview === "function") {
+        window.AccessCtrl.loadAdminOverview(false);
+      }
+      if (typeof loadAdminServerDashboard === "function") loadAdminServerDashboard();
     }
 
     function closeAdminModal() {
@@ -16755,6 +17124,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       } catch (e) {}
       updateAuthHeaderUI();
       updateServerBadgeUI();
+      if (window.AccessCtrl && typeof window.AccessCtrl.init === "function") {
+        window.AccessCtrl.init();
+      }
       // Tự đồng bộ trình độ lên Server (tab USERS) hoặc khôi phục từ COMMUNITY_PROFILES nếu thiếu
       if (currentAuthUser && currentAuthUser.email && serverWebAppUrl) {
         setTimeout(() => {
@@ -16940,10 +17312,16 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const adminBtn = document.getElementById("member-open-admin-btn");
         if (isCurrentUserAdmin()) adminBtn.classList.remove("hidden");
         else adminBtn.classList.add("hidden");
+        if (window.AccessCtrl && typeof window.AccessCtrl.renderMemberProfileAccessBox === "function") {
+          window.AccessCtrl.renderMemberProfileAccessBox();
+        }
       } else {
         document.getElementById("auth-member-view").classList.add("hidden");
         document.getElementById("auth-guest-view").classList.remove("hidden");
         switchAuthTab("login");
+        if (window.AccessCtrl && typeof window.AccessCtrl.loadClasses === "function") {
+          window.AccessCtrl.loadClasses(false);
+        }
       }
       document.getElementById("auth-modal").classList.remove("hidden");
     }
@@ -17114,6 +17492,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           selectLearningTrack("hub");
         }
         showToast(`🏮 Xin chào ${currentAuthUser.fullName}!`, "lantern");
+        if (window.AccessCtrl && typeof window.AccessCtrl.loadMyAccess === "function") {
+          window.AccessCtrl.loadMyAccess(true);
+        }
 
         // Nếu Server (tab USERS) chưa có trình độ nhưng local đã biết -> đồng bộ lên Server ngay;
         // nếu cả hai đều trống -> tự đọc từ COMMUNITY_PROFILES trên Server để khôi phục (không ghi đè HSK 1)
@@ -17170,6 +17551,13 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       const gender = document.getElementById("reg-gender").value;
       const country = document.getElementById("reg-country").value.trim() || "越南";
       const regLevel = document.getElementById("reg-level")?.value || "HSK 1";
+      const regModeEl = document.querySelector('input[name="reg-student-mode"]:checked');
+      const regMode = (regModeEl && regModeEl.value) ? regModeEl.value : "guest";
+      const regClassCode = regMode === "student" ? (document.getElementById("reg-class-code")?.value || "Z01T-H1(24)") : "";
+      const regZalo = regMode === "student" ? (document.getElementById("reg-zalo")?.value || "").trim() : "";
+      const regInviteCode = regMode === "student"
+        ? (document.getElementById("reg-invite-code")?.value || "").trim().toUpperCase()
+        : "";
       const pwd = document.getElementById("reg-password").value;
       const errBox = document.getElementById("auth-error-msg");
       const btn = document.getElementById("reg-submit-btn");
@@ -17189,6 +17577,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           xp: userProgress.xp || 0
         };
         writeUserLevelMeta(email, { currentLevel: regLevel, levelUpdatedAt: "" });
+        let regAccessRes = null;
         try {
           if (serverWebAppUrl) {
             await callServerApi({
@@ -17205,6 +17594,17 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                 levelUpdatedAt: ""
               }
             });
+            if (window.AccessCtrl && typeof window.AccessCtrl.registerAccessOnServer === "function") {
+              regAccessRes = await window.AccessCtrl.registerAccessOnServer({
+                email,
+                fullName,
+                mode: regMode,
+                classCode: regClassCode,
+                zalo: regZalo,
+                inviteCode: regInviteCode,
+                currentLevel: regLevel
+              });
+            }
           }
         } catch (err) {}
         currentAuthUser = userObj;
@@ -17222,7 +17622,23 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         } else {
           selectLearningTrack("hub");
         }
-        showToast(`✨ Chào mừng ${fullName} đã tham gia YaoguangHSK!`, "lantern");
+        if (window.AccessCtrl) {
+          if (regAccessRes && regAccessRes.access) {
+            window.AccessCtrl.applyAccessRecord(regAccessRes.access, email);
+          } else {
+            window.AccessCtrl.loadMyAccess(true);
+          }
+        }
+        const zh = (function () { try { return localStorage.getItem("yaoguang_site_lang_v1") === "zh"; } catch (e) { return false; } })();
+        if (regAccessRes && regAccessRes.activated) {
+          showToast(zh ? `🎉 欢迎 ${fullName}！激活码验证成功，已立即解锁 VIP 全部权限！` : `🎉 Chào mừng ${fullName}! Đã kích hoạt mã thành công và mở quyền VIP ngay!`, "lantern");
+        } else if (regAccessRes && regAccessRes.codeError) {
+          showToast(zh ? `✨ 账号已创建！但激活码提示：${regAccessRes.codeError}` : `✨ Đã tạo tài khoản! Lưu ý mã kích hoạt: ${regAccessRes.codeError}`, "gold");
+        } else if (regMode === "student") {
+          showToast(zh ? `✨ 欢迎 ${fullName}！已发送班级 ${regClassCode} 审核申请给老师，请稍候确认。` : `✨ Chào mừng ${fullName}! Đã gửi yêu cầu xác nhận lớp ${regClassCode} tới thầy Toàn.`, "lantern");
+        } else {
+          showToast(zh ? `✨ 欢迎 ${fullName} 加入耀光HSK！` : `✨ Chào mừng ${fullName} đã tham gia YaoguangHSK!`, "lantern");
+        }
       });
     }
 
@@ -17231,6 +17647,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       try {
         localStorage.removeItem(AUTH_USER_STORAGE_KEY);
       } catch (e) {}
+      if (window.AccessCtrl && typeof window.AccessCtrl.resetLocalState === "function") {
+        window.AccessCtrl.resetLocalState();
+      }
       updateAuthHeaderUI();
       closeAuthModal();
       showToast("Đã đăng xuất tài khoản.", "dark");
@@ -20498,6 +20917,18 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         "Ghi lại tiến trình học mỗi ngày, chia sẻ kinh nghiệm học tiếng Trung và theo dõi hành trình của các bạn học viên khác. Không nhắn tin riêng — chỉ tập trung học tập và cổ vũ lẫn nhau.": "记录每日学习进度，分享汉语学习心得，关注其他学友的成长动态。不设私信，专注学习与互相鼓励。",
         "🔄 Làm mới bảng tin": "🔄 刷新动态",
         "← Cổng chọn chương trình": "← 返回课程中心",
+        "🏫 Bạn có đang theo học lớp thầy Toàn không?": "🏫 你目前在全老师的班级学习吗？",
+        "🌱 Tự học (Không theo lớp)": "🌱 自学（非班内学员）",
+        "🎓 Học sinh lớp thầy Toàn": "🎓 全老师班内学员",
+        "Chọn lớp đang theo học:": "选择所在班级：",
+        "🎁 Mã kích hoạt 1 lần (nếu thầy đã gửi — tự mở VIP ngay 24/7):": "🎁 一次性激活码（如老师已发送——24小时自动解锁 VIP）：",
+        "💬 Tên hoặc SĐT Zalo để thầy đối chiếu:": "💬 Zalo 名称或手机号以便老师核对：",
+        "🎁 Đã có mã kích hoạt 1 lần? Bấm để nhập ngay": "🎁 已有一次性激活码？点击立即输入",
+        "Trung Tâm Quản Trị YaoguangHSK": "耀光HSK 管理中心",
+        "🔐 Phân Quyền & Thành Viên": "🔐 权限与成员管理",
+        "🎟️ Mã Kích Hoạt & Lớp Học": "🎟️ 激活码与班级管理",
+        "🛡️ Cộng Đồng & Điểm Thi": "🛡️ 社区审核与成绩",
+        "⚙️ Máy Chủ, AI & Dữ Liệu": "⚙️ 服务器、AI 与数据",
         "🎯 Gợi ý theo dõi": "🎯 推荐关注",
         "Chỉ theo dõi tiến độ": "仅关注学习进度",
         "✍️ Chia sẻ tiến trình học tập của bạn": "✍️ 分享你的学习进度",
@@ -24234,6 +24665,19 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           openAuthModal();
           return;
         }
+        if (window.AccessCtrl) {
+          const st = window.AccessCtrl.getState();
+          if (st.isMuted && !isCurrentUserAdmin()) {
+            const zh = (function () { try { return localStorage.getItem("yaoguang_site_lang_v1") === "zh"; } catch (e) { return false; } })();
+            showToast(zh ? "🔇 你的账号当前处于禁言状态，暂无法发帖。" : "🔇 Tài khoản của bạn hiện đang tạm khóa quyền đăng bài.", "gold");
+            window.AccessCtrl.syncCommunityComposerUI();
+            return;
+          }
+          if (!window.AccessCtrl.hasAccess("post_wall")) {
+            window.openAccessLockModal("post_wall");
+            return;
+          }
+        }
         const contentEl = document.getElementById("comm-post-content");
         const topicEl = document.getElementById("comm-post-topic");
         const attachEl = document.getElementById("comm-attach-progress");
@@ -25094,6 +25538,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           chk.addEventListener("change", updateComposerProgressPreview);
         }
         updateComposerProgressPreview();
+        if (window.AccessCtrl && typeof window.AccessCtrl.syncCommunityComposerUI === "function") {
+          window.AccessCtrl.syncCommunityComposerUI();
+        }
         refreshCommunityFeed(false);
       };
 
@@ -25274,6 +25721,30 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
               badgeBg: "bg-amber-100 text-amber-900 border-amber-300",
               text: zh ? `${actorHtml} 提交了 1 条待审核动态` : `${actorHtml} vừa gửi 1 bài viết mới đang chờ duyệt`
             };
+          case "student_verify_request":
+            return {
+              icon: "🎓",
+              badgeBg: "bg-amber-100 text-amber-950 border-amber-400",
+              text: zh ? `${actorHtml} 申请认证为老师班级的学员` : `${actorHtml} vừa gửi yêu cầu xác nhận là học sinh lớp thầy`
+            };
+          case "student_approved":
+            return {
+              icon: "🎉",
+              badgeBg: "bg-emerald-100 text-emerald-800 border-emerald-400",
+              text: zh ? `${actorHtml} 已认证你为正式学员，解锁全站 VIP 功能！` : `${actorHtml} đã xác nhận bạn là Học viên VIP — mở khóa toàn bộ tính năng!`
+            };
+          case "code_redeemed":
+            return {
+              icon: "🎟️",
+              badgeBg: "bg-emerald-100 text-emerald-800 border-emerald-300",
+              text: zh ? `${actorHtml} 使用一次性激活码解锁了新权限` : `${actorHtml} vừa kích hoạt mã 1 lần thành công`
+            };
+          case "access_updated":
+            return {
+              icon: "🔓",
+              badgeBg: "bg-amber-100 text-amber-900 border-amber-300",
+              text: zh ? `${actorHtml} 为你的账号解锁了新的学习栏目` : `${actorHtml} vừa mở khóa thêm tính năng cho tài khoản của bạn`
+            };
           default:
             return {
               icon: "🔔",
@@ -25440,6 +25911,24 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         }
 
         closeNotifPanel();
+        if (n.type === "student_verify_request" && isCurrentUserAdmin()) {
+          if (typeof openAdminModal === "function") openAdminModal();
+          setTimeout(() => {
+            if (window.AccessCtrl && typeof window.AccessCtrl.setFilter === "function") {
+              window.AccessCtrl.setFilter("PENDING_STUDENT");
+            }
+          }, 160);
+          return;
+        }
+        if (n.type === "student_approved" || n.type === "access_updated" || n.type === "code_redeemed") {
+          if (window.AccessCtrl && typeof window.AccessCtrl.loadMyAccess === "function") {
+            window.AccessCtrl.loadMyAccess(true);
+          }
+          if (typeof openAuthModal === "function" && !isCurrentUserAdmin()) {
+            openAuthModal();
+          }
+          return;
+        }
         if (typeof selectLearningTrack === "function") {
           selectLearningTrack("community");
         }
@@ -28213,6 +28702,1693 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           if (d && d.scrollIntoView) d.scrollIntoView({ behavior: "smooth", block: "start" });
         }, 140);
       };
+    })();
+  </script>
+  <!-- ==================== MODULE PHÂN QUYỀN VIP, DIỆU DIỆU 🐝 POP-UP & QUẢN TRỊ RỘNG ==================== -->
+  <script>
+    (function () {
+      const ACCESS_CACHE_KEY = "yaoguang_access_cache_v1";
+      const CLASSES_CACHE_KEY = "yaoguang_classes_cache_v1";
+      const DEFAULT_CLASSES = [
+        { classCode: "Z01T-H1(24)", label: "" },
+        { classCode: "1:1", label: "" }
+      ];
+
+      const FEATURE_META = {
+        wenyan: {
+          key: "wenyan",
+          icon: "📜",
+          vi: "Học Hán Cổ & Văn Ngôn",
+          shortVi: "Hán cổ",
+          zh: "古文·文言文专栏",
+          shortZh: "古文"
+        },
+        modern_china: {
+          key: "modern_china",
+          icon: "🌏",
+          vi: "Khám Phá Trung Quốc Hiện Đại",
+          shortVi: "Khám phá TQ",
+          zh: "探索现代中国",
+          shortZh: "探索中国"
+        },
+        specialized: {
+          key: "specialized",
+          icon: "💼",
+          vi: "Phân Khu Tiếng Trung Chuyên Ngành",
+          shortVi: "Chuyên ngành",
+          zh: "专业中文专区",
+          shortZh: "专业中文"
+        },
+        ai_chat: {
+          key: "ai_chat",
+          icon: "🤖",
+          vi: "Trò Chuyện AI (HSK 1–9)",
+          shortVi: "AI Chat",
+          zh: "AI 汉语对话",
+          shortZh: "AI对话"
+        },
+        post_wall: {
+          key: "post_wall",
+          icon: "🌱",
+          vi: "Đăng Bài Lên Cộng Đồng",
+          shortVi: "Đăng bài",
+          zh: "社区发帖权限",
+          shortZh: "社区发帖"
+        }
+      };
+      const FEATURE_ORDER = ["wenyan", "modern_china", "specialized", "ai_chat", "post_wall"];
+
+      const state = {
+        myAccess: {
+          tier: "GUEST",
+          classLabel: "",
+          perms: [],
+          muteUntil: "",
+          muteReason: "",
+          isMuted: false,
+          pendingClass: "",
+          pendingZalo: ""
+        },
+        myEmail: "",
+        loadedForEmail: "",
+        classes: DEFAULT_CLASSES.slice(),
+        currentLockFeature: "",
+        admin: {
+          activeTab: "access",
+          members: [],
+          codes: [],
+          classes: DEFAULT_CLASSES.slice(),
+          loading: false,
+          search: "",
+          filter: "ALL",
+          classFilter: "ALL",
+          page: 1,
+          pageSize: 15,
+          codeFilter: "ALL",
+          freshCodes: [],
+          muteTargetEmail: ""
+        }
+      };
+
+      function isZh() {
+        try { return localStorage.getItem("yaoguang_site_lang_v1") === "zh"; } catch (e) { return false; }
+      }
+      function t(vi, zh) { return isZh() ? zh : vi; }
+
+      function getGasUrl() {
+        if (typeof serverWebAppUrl !== "undefined" && serverWebAppUrl) return String(serverWebAppUrl).trim();
+        const inp = document.getElementById("admin-server-url");
+        if (inp && inp.value && inp.value.trim()) return inp.value.trim();
+        try {
+          return localStorage.getItem("yaoguang_server_webapp_url_v1") || localStorage.getItem("yaoguang_auth_gas_url_v1") || "";
+        } catch (e) { return ""; }
+      }
+
+      async function callAccessServer(payload) {
+        const url = getGasUrl();
+        if (!url) throw new Error("NO_SERVER");
+        try {
+          const resp = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          const data = await resp.json();
+          return data;
+        } catch (err) {
+          if (typeof callServerApi === "function") {
+            return await callServerApi(payload);
+          }
+          throw err;
+        }
+      }
+
+      function normalizeAccessRecord(rec, email) {
+        const isAdm = typeof isCurrentUserAdmin === "function" && isCurrentUserAdmin() &&
+          (!email || (currentAuthUser && String(currentAuthUser.email || "").trim().toLowerCase() === String(email).trim().toLowerCase()));
+        if (isAdm || (rec && String(rec.tier || "").toUpperCase() === "ADMIN")) {
+          return {
+            tier: "ADMIN",
+            classLabel: "Giáo viên",
+            perms: FEATURE_ORDER.slice(),
+            muteUntil: "",
+            muteReason: "",
+            isMuted: false,
+            pendingClass: "",
+            pendingZalo: ""
+          };
+        }
+        const r = rec && typeof rec === "object" ? rec : {};
+        const tierRaw = String(r.tier || "GUEST").trim().toUpperCase();
+        const tier = (tierRaw === "STUDENT" || tierRaw === "PENDING_STUDENT") ? tierRaw : "GUEST";
+        const perms = Array.isArray(r.perms) ? r.perms.filter(p => FEATURE_ORDER.includes(p)) : [];
+        const muteUntil = String(r.muteUntil || "").trim();
+        let isMuted = false;
+        if (muteUntil === "PERMANENT") {
+          isMuted = true;
+        } else if (muteUntil) {
+          const ms = Date.parse(muteUntil);
+          if (!isNaN(ms) && ms > Date.now()) isMuted = true;
+        }
+        return {
+          tier,
+          classLabel: String(r.classLabel || "").trim(),
+          perms,
+          muteUntil: isMuted ? muteUntil : "",
+          muteReason: isMuted ? String(r.muteReason || "").trim() : "",
+          isMuted,
+          pendingClass: String(r.pendingClass || "").trim(),
+          pendingZalo: String(r.pendingZalo || "").trim()
+        };
+      }
+
+      function readCachedAccess(email) {
+        const key = String(email || "").trim().toLowerCase();
+        if (!key) return null;
+        try {
+          const map = JSON.parse(localStorage.getItem(ACCESS_CACHE_KEY) || "{}");
+          return map && map[key] ? map[key] : null;
+        } catch (e) { return null; }
+      }
+
+      function writeCachedAccess(email, access) {
+        const key = String(email || "").trim().toLowerCase();
+        if (!key || !access) return;
+        try {
+          const map = JSON.parse(localStorage.getItem(ACCESS_CACHE_KEY) || "{}");
+          map[key] = access;
+          localStorage.setItem(ACCESS_CACHE_KEY, JSON.stringify(map));
+        } catch (e) {}
+      }
+
+      function normalizeClassList(arr) {
+        if (!Array.isArray(arr) || arr.length === 0) return DEFAULT_CLASSES.slice();
+        const out = arr
+          .map(c => ({
+            classCode: String((c && (c.classCode || c.code)) || "").trim(),
+            label: String((c && c.label) || "").trim()
+          }))
+          .filter(c => c.classCode);
+        return out.length > 0 ? out : DEFAULT_CLASSES.slice();
+      }
+
+      function readCachedClasses() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(CLASSES_CACHE_KEY) || "null");
+          if (Array.isArray(arr) && arr.length > 0) return normalizeClassList(arr);
+        } catch (e) {}
+        return DEFAULT_CLASSES.slice();
+      }
+
+      function writeCachedClasses(arr) {
+        const clean = normalizeClassList(arr);
+        try { localStorage.setItem(CLASSES_CACHE_KEY, JSON.stringify(clean)); } catch (e) {}
+      }
+
+      function formatMuteRemaining(muteUntil) {
+        if (!muteUntil) return "";
+        const zh = isZh();
+        if (muteUntil === "PERMANENT") return zh ? "永久禁言" : "vĩnh viễn";
+        const ms = Date.parse(muteUntil);
+        if (isNaN(ms) || ms <= Date.now()) return "";
+        const d = new Date(ms);
+        const pad = n => String(n).padStart(2, "0");
+        const dateStr = `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        return zh ? `至 ${dateStr}` : `đến ${dateStr}`;
+      }
+
+      function getVietnamClockInfo() {
+        let hour = 12, minute = 0;
+        try {
+          const parts = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Ho_Chi_Minh",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+          }).formatToParts(new Date());
+          const hPart = parts.find(p => p.type === "hour");
+          const mPart = parts.find(p => p.type === "minute");
+          hour = parseInt(hPart && hPart.value, 10);
+          minute = parseInt(mPart && mPart.value, 10);
+          if (isNaN(hour)) hour = 12;
+          if (isNaN(minute)) minute = 0;
+          if (hour === 24) hour = 0;
+        } catch (e) {
+          const vn = new Date(Date.now() + 7 * 3600 * 1000);
+          hour = vn.getUTCHours();
+          minute = vn.getUTCMinutes();
+        }
+        const totalMins = hour * 60 + minute;
+        // Giờ hỗ trợ: 08:30 – 21:59 giờ Việt Nam; Giờ nghỉ: 22:00 – 08:29
+        const isSupportHours = totalMins >= 510 && totalMins < 1320;
+        const clockStr = `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
+        return { hour, minute, clockStr, isSupportHours };
+      }
+
+      function renderDieuDieuMascotSvg(isSupportHours) {
+        if (isSupportHours) {
+          // Diệu Diệu 🐝 tỉnh táo, vỗ cánh & cầm ly trà sữa trân châu 🧋
+          return `
+            <svg viewBox="0 0 160 132" class="w-36 h-28 mx-auto select-none overflow-visible" aria-hidden="true">
+              <defs>
+                <radialGradient id="ddGlowAwake" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="#FDE68A" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="ddBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FDE047" />
+                  <stop offset="100%" stop-color="#F59E0B" />
+                </linearGradient>
+                <linearGradient id="ddTeaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FDE68A" />
+                  <stop offset="100%" stop-color="#D97706" />
+                </linearGradient>
+              </defs>
+              <circle cx="78" cy="68" r="56" fill="url(#ddGlowAwake)" />
+              <!-- Sparkles -->
+              <g class="dd-star" fill="#F59E0B">
+                <path d="M22 28 L24.5 34 L30.5 36.5 L24.5 39 L22 45 L19.5 39 L13.5 36.5 L19.5 34 Z" />
+              </g>
+              <g class="dd-star" style="animation-delay:0.9s" fill="#10B981">
+                <path d="M138 22 L140 26.5 L144.5 28.5 L140 30.5 L138 35 L136 30.5 L131.5 28.5 L136 26.5 Z" />
+              </g>
+
+              <g class="dd-bee-awake">
+                <!-- Cánh trái & phải -->
+                <ellipse class="dd-wing-l" cx="46" cy="48" rx="22" ry="13" transform="rotate(-22 46 48)" fill="#E0F2FE" fill-opacity="0.92" stroke="#38BDF8" stroke-width="2" />
+                <ellipse class="dd-wing-r" cx="104" cy="48" rx="22" ry="13" transform="rotate(22 104 48)" fill="#E0F2FE" fill-opacity="0.92" stroke="#38BDF8" stroke-width="2" />
+
+                <!-- Râu ong -->
+                <path d="M64 34 Q56 17 48 22" fill="none" stroke="#451A03" stroke-width="3" stroke-linecap="round" />
+                <circle cx="47" cy="22" r="4" fill="#F59E0B" stroke="#451A03" stroke-width="2" />
+                <path d="M86 34 Q94 17 102 22" fill="none" stroke="#451A03" stroke-width="3" stroke-linecap="round" />
+                <circle cx="103" cy="22" r="4" fill="#F59E0B" stroke="#451A03" stroke-width="2" />
+
+                <!-- Thân ong tròn -->
+                <ellipse cx="75" cy="70" rx="34" ry="31" fill="url(#ddBodyGrad)" stroke="#451A03" stroke-width="3" />
+                <!-- Sọc mật nâu -->
+                <path d="M44 74 Q75 84 106 74" fill="none" stroke="#451A03" stroke-width="6.5" stroke-linecap="round" />
+                <path d="M51 89 Q75 97 99 89" fill="none" stroke="#451A03" stroke-width="5.5" stroke-linecap="round" />
+
+                <!-- Khuôn mặt siêu dễ thương -->
+                <g class="dd-eye-blink">
+                  <circle cx="62" cy="59" r="5.2" fill="#29211B" />
+                  <circle cx="60.4" cy="57.2" r="1.9" fill="#FFFFFF" />
+                  <circle cx="88" cy="59" r="5.2" fill="#29211B" />
+                  <circle cx="86.4" cy="57.2" r="1.9" fill="#FFFFFF" />
+                </g>
+                <!-- Má hồng -->
+                <ellipse cx="52" cy="65.5" rx="5.5" ry="3.2" fill="#FB7185" fill-opacity="0.65" />
+                <ellipse cx="98" cy="65.5" rx="5.5" ry="3.2" fill="#FB7185" fill-opacity="0.65" />
+                <!-- Miệng cười -->
+                <path d="M69 65 Q75 71 81 65" fill="none" stroke="#451A03" stroke-width="2.6" stroke-linecap="round" />
+
+                <!-- Ly trà sữa trân châu 🧋 -->
+                <g class="dd-boba-sway">
+                  <line x1="120" y1="53" x2="117" y2="74" stroke="#059669" stroke-width="4.2" stroke-linecap="round" />
+                  <path d="M104 71 L130 71 L126 105 Q117 109 108 105 Z" fill="url(#ddTeaGrad)" stroke="#451A03" stroke-width="2.5" stroke-linejoin="round" />
+                  <ellipse cx="117" cy="71" rx="14" ry="4" fill="#FFFBEB" stroke="#451A03" stroke-width="2.2" />
+                  <circle cx="112" cy="99" r="2.7" fill="#29211B" />
+                  <circle cx="118" cy="101" r="2.7" fill="#29211B" />
+                  <circle cx="123" cy="98" r="2.7" fill="#29211B" />
+                  <circle cx="115" cy="94" r="2.4" fill="#29211B" />
+                  <circle cx="121" cy="93" r="2.4" fill="#29211B" />
+                </g>
+                <!-- Tay nhỏ ôm trà sữa -->
+                <path d="M98 76 Q104 82 108 82" fill="none" stroke="#451A03" stroke-width="3" stroke-linecap="round" />
+              </g>
+            </svg>
+          `;
+        }
+
+        // Diệu Diệu 🐝 đang ngủ ngoan giờ nghỉ (22:00 – 08:29 VN)
+        return `
+          <svg viewBox="0 0 160 132" class="w-36 h-28 mx-auto select-none overflow-visible" aria-hidden="true">
+            <defs>
+              <radialGradient id="ddGlowSleep" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#818CF8" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#312E81" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="ddSleepBody" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FDE047" />
+                <stop offset="100%" stop-color="#F59E0B" />
+              </linearGradient>
+            </defs>
+            <circle cx="80" cy="68" r="58" fill="url(#ddGlowSleep)" />
+            <!-- Trăng khuyết & sao đêm -->
+            <path d="M27 22 A11 11 0 1 0 38 35 A8.5 8.5 0 1 1 27 22 Z" fill="#FDE68A" />
+            <circle class="dd-star" cx="134" cy="24" r="2.4" fill="#FDE68A" />
+            <circle class="dd-star" style="animation-delay:0.8s" cx="142" cy="40" r="1.8" fill="#C7D2FE" />
+
+            <!-- Gối mây êm ái -->
+            <ellipse cx="78" cy="104" rx="46" ry="15" fill="#FEF3C7" stroke="#D97706" stroke-width="2.2" />
+            <ellipse cx="52" cy="102" rx="18" ry="11" fill="#FFFBEB" />
+            <ellipse cx="104" cy="102" rx="18" ry="11" fill="#FFFBEB" />
+
+            <g class="dd-bee-sleep">
+              <!-- Cánh xếp nghỉ -->
+              <ellipse cx="52" cy="66" rx="16" ry="9" transform="rotate(-15 52 66)" fill="#E0E7FF" fill-opacity="0.88" stroke="#6366F1" stroke-width="1.8" />
+              <ellipse cx="104" cy="66" rx="16" ry="9" transform="rotate(15 104 66)" fill="#E0E7FF" fill-opacity="0.88" stroke="#6366F1" stroke-width="1.8" />
+
+              <!-- Thân ong ngủ tròn vo -->
+              <ellipse cx="78" cy="78" rx="33" ry="27" fill="url(#ddSleepBody)" stroke="#451A03" stroke-width="2.8" />
+              <path d="M49 84 Q78 93 107 84" fill="none" stroke="#451A03" stroke-width="6" stroke-linecap="round" />
+              <path d="M58 96 Q78 102 98 96" fill="none" stroke="#451A03" stroke-width="4.5" stroke-linecap="round" />
+
+              <!-- Mũ ngủ xanh tím -->
+              <path d="M52 57 Q74 32 103 55 Q80 49 52 57 Z" fill="#4F46E5" stroke="#312E81" stroke-width="2.2" />
+              <path d="M98 49 Q114 45 117 57" fill="none" stroke="#4F46E5" stroke-width="6" stroke-linecap="round" />
+              <circle cx="118" cy="58" r="5" fill="#FDE68A" stroke="#312E81" stroke-width="1.8" />
+              <rect x="50" y="53" width="54" height="7" rx="3.5" fill="#EEF2FF" stroke="#312E81" stroke-width="1.8" />
+
+              <!-- Mắt nhắm ngủ ngoan -->
+              <path d="M60 71 Q65 76 70 71" fill="none" stroke="#451A03" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M86 71 Q91 76 96 71" fill="none" stroke="#451A03" stroke-width="2.6" stroke-linecap="round" />
+              <!-- Má hồng -->
+              <ellipse cx="56" cy="76" rx="5" ry="2.8" fill="#FB7185" fill-opacity="0.58" />
+              <ellipse cx="100" cy="76" rx="5" ry="2.8" fill="#FB7185" fill-opacity="0.58" />
+              <!-- Miệng nhỏ thở đều -->
+              <circle cx="78" cy="77" r="2.2" fill="#451A03" />
+            </g>
+
+            <!-- Chữ Zzz bay lên -->
+            <text class="dd-zzz-1" x="108" y="45" font-size="14" font-weight="900" fill="#6366F1">Z</text>
+            <text class="dd-zzz-2" x="120" y="34" font-size="12" font-weight="900" fill="#818CF8">z</text>
+            <text class="dd-zzz-3" x="130" y="25" font-size="10" font-weight="900" fill="#A5B4FC">z</text>
+          </svg>
+        `;
+      }
+
+      function tabToFeature(tabName) {
+        if (tabName === "wenyan") return "wenyan";
+        if (tabName === "modern_china") return "modern_china";
+        if (tabName === "specialized" || tabName === "specialized_index") return "specialized";
+        if (tabName === "ai_chat") return "ai_chat";
+        return "";
+      }
+
+      function hasAccess(featureKey) {
+        if (!featureKey || !FEATURE_META[featureKey]) return true;
+        if (typeof isCurrentUserAdmin === "function" && isCurrentUserAdmin()) return true;
+        if (state.myAccess.tier === "ADMIN" || state.myAccess.tier === "STUDENT") return true;
+        return Array.isArray(state.myAccess.perms) && state.myAccess.perms.includes(featureKey);
+      }
+
+      function syncFeatureLockBadges() {
+        document.querySelectorAll("[data-lock-badge]").forEach(el => {
+          const fk = el.getAttribute("data-lock-badge");
+          if (!fk) return;
+          if (hasAccess(fk)) el.classList.add("hidden");
+          else el.classList.remove("hidden");
+        });
+      }
+
+      function syncCommunityComposerUI() {
+        const banner = document.getElementById("comm-composer-lock-banner");
+        const inner = document.getElementById("comm-composer-inner");
+        if (!banner || !inner) return;
+        const zh = isZh();
+
+        if (state.myAccess.isMuted && !(typeof isCurrentUserAdmin === "function" && isCurrentUserAdmin())) {
+          inner.classList.add("hidden");
+          banner.classList.remove("hidden");
+          const untilStr = formatMuteRemaining(state.myAccess.muteUntil);
+          banner.innerHTML = `
+            <div class="p-4 rounded-2xl bg-rose-50 border-2 border-rose-300 text-rose-900 space-y-2">
+              <div class="font-black text-sm flex items-center gap-2">
+                <span>🔇</span>
+                <span>${zh ? "你的发帖权限已被暂时限制" : "Quyền đăng bài Cộng đồng của bạn đang tạm khóa"}</span>
+              </div>
+              <p class="text-xs leading-relaxed">
+                ${zh
+                  ? `限制期限：<b>${escapeHtml(untilStr)}</b>${state.myAccess.muteReason ? ` • 原因：${escapeHtml(state.myAccess.muteReason)}` : ""}。你仍可正常浏览社区动态、关注学友及点赞互动。`
+                  : `Thời hạn: <b>${escapeHtml(untilStr)}</b>${state.myAccess.muteReason ? ` • Lý do: ${escapeHtml(state.myAccess.muteReason)}` : ""}. Bạn vẫn có thể xem bảng tin, theo dõi và thả cảm xúc bình thường.`
+                }
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        if (!hasAccess("post_wall")) {
+          inner.classList.add("hidden");
+          banner.classList.remove("hidden");
+          const isPending = state.myAccess.tier === "PENDING_STUDENT";
+          banner.innerHTML = `
+            <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="font-black text-sm text-amber-950 flex items-center gap-1.5">
+                  <span>🐝</span>
+                  <span>${zh ? "当前为仅浏览模式（暂未解锁发帖）" : "Bạn đang ở chế độ xem bảng tin (chưa mở quyền đăng bài)"}</span>
+                </div>
+                <p class="text-xs text-stone-700 leading-relaxed">
+                  ${isPending
+                    ? (zh ? `已收到你申请认证班级 <b>${escapeHtml(state.myAccess.pendingClass || "")}</b> 的请求，老师确认后将自动解锁全部功能！你仍可先浏览、关注与点赞。`
+                          : `Hệ thống đã gửi yêu cầu xác nhận lớp <b>${escapeHtml(state.myAccess.pendingClass || "")}</b> tới thầy Toàn. Trong lúc chờ duyệt, bạn vẫn có thể lướt bảng tin, theo dõi và thả cảm xúc nhé!`)
+                    : (zh ? "自学账号可以自由浏览社区、关注学友和点赞互动；如需发帖分享动态，请联系全老师为你直接解锁哦。"
+                          : "Tài khoản tự học vẫn có thể lướt bảng tin, theo dõi học viên và thả cảm xúc bình thường. Nếu muốn mở quyền đăng bài, hãy nhắn cho thầy Toàn nhé!")
+                  }
+                </p>
+              </div>
+              <button type="button" onclick="openAccessLockModal('post_wall')"
+                class="px-4 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-amber-500 text-slate-950 font-black text-xs shadow-xs cursor-pointer whitespace-nowrap shrink-0 transition">
+                ${zh ? "🧋 联系老师解锁发帖" : "🧋 Mở khóa đăng bài"}
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        banner.classList.add("hidden");
+        banner.innerHTML = "";
+        inner.classList.remove("hidden");
+      }
+
+      function renderMemberProfileAccessBox() {
+        const box = document.getElementById("member-access-status-box");
+        if (!box || !currentAuthUser) return;
+        const zh = isZh();
+        const isAdm = typeof isCurrentUserAdmin === "function" && isCurrentUserAdmin();
+
+        if (isAdm) {
+          box.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-extrabold text-emerald-900">👑 ${zh ? "管理员权限（全站无限制）" : "Quyền Quản Trị Viên (Toàn quyền hệ thống)"}</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black">ADMIN</span>
+            </div>
+          `;
+          return;
+        }
+
+        const acc = state.myAccess;
+        let statusBadge = "";
+        let statusDesc = "";
+        if (acc.tier === "STUDENT") {
+          statusBadge = `<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black">🎓 ${zh ? "班内正式学员 VIP" : "HỌC VIÊN VIP"}</span>`;
+          statusDesc = zh
+            ? `已认证为全老师班内学员${acc.classLabel ? `（班级：<b>${escapeHtml(acc.classLabel)}</b>）` : ""} — 已自动解锁全站所有高级功能！`
+            : `Tài khoản Học viên lớp thầy Toàn${acc.classLabel ? ` (Lớp: <b>${escapeHtml(acc.classLabel)}</b>)` : ""} — Đã mở khóa đầy đủ tất cả tính năng VIP!`;
+        } else if (acc.tier === "PENDING_STUDENT") {
+          statusBadge = `<span class="px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-black">⏳ ${zh ? "等待老师审核" : "CHỜ THẦY XÁC NHẬN"}</span>`;
+          statusDesc = zh
+            ? `已提交班级 <b>${escapeHtml(acc.pendingClass || "1:1")}</b> 认证申请，等待全老师审核。如有一次性激活码，可在下方立即自动解锁 VIP！`
+            : `Đã gửi yêu cầu xác nhận lớp <b>${escapeHtml(acc.pendingClass || "1:1")}</b> tới thầy Toàn. Nếu đã có mã kích hoạt 1 lần, bạn có thể nhập bên dưới để mở VIP ngay 24/7!`;
+        } else {
+          statusBadge = `<span class="px-2 py-0.5 rounded-full bg-stone-600 text-white text-[10px] font-black">🌱 ${zh ? "自学账号" : "TÀI KHOẢN TỰ HỌC"}</span>`;
+          const unlockedNames = (acc.perms || []).map(k => FEATURE_META[k] ? `${FEATURE_META[k].icon} ${zh ? FEATURE_META[k].shortZh : FEATURE_META[k].shortVi}` : "").filter(Boolean);
+          statusDesc = unlockedNames.length > 0
+            ? (zh ? `已单独解锁栏目：<b>${unlockedNames.join(" • ")}</b>` : `Các hạng mục đã mở thêm: <b>${unlockedNames.join(" • ")}</b>`)
+            : (zh ? "正在使用免费开放栏目。如需解锁更多专栏，可联系全老师直接开通。" : "Đang sử dụng các mục mở công khai. Nhắn thầy Toàn kèm Email tài khoản nếu bạn muốn mở thêm hạng mục nhé.");
+        }
+
+        const showRedeem = acc.tier !== "STUDENT";
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-extrabold text-lanternDark">🐝 ${zh ? "账号等级与权限" : "Hạng tài khoản & Quyền truy cập"}</span>
+            ${statusBadge}
+          </div>
+          <p class="text-[11px] text-stone-700 leading-relaxed">${statusDesc}</p>
+          ${acc.isMuted ? `<div class="p-2 rounded-xl bg-rose-100 border border-rose-300 text-rose-900 text-[11px] font-bold">🔇 ${zh ? "社区发帖限制" : "Tạm khóa đăng bài Cộng đồng"}: ${escapeHtml(formatMuteRemaining(acc.muteUntil))}</div>` : ""}
+          ${showRedeem ? `
+            <details ${acc.tier === "PENDING_STUDENT" ? "open" : ""} class="pt-1.5 border-t border-amber-200">
+              <summary class="cursor-pointer text-[11px] font-extrabold text-emerald-900 hover:underline select-none">
+                🎓 ${zh ? "你是全老师班内学员？点击输入班级激活码" : "Bạn là học viên lớp thầy Toàn? Nhập mã lớp tại đây"}
+              </summary>
+              <div class="mt-2 space-y-1.5">
+                <div class="flex gap-1.5">
+                  <input id="member-redeem-code-input" type="text" placeholder="YG-XXXX-XXXX"
+                    class="flex-1 px-3 py-1.5 rounded-xl bg-white border border-bambooLine text-xs font-mono uppercase focus:outline-none" />
+                  <button type="button" onclick="window.AccessCtrl.redeemCodeFromInput('member-redeem-code-input', 'member-redeem-msg')"
+                    class="px-3.5 py-1.5 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs cursor-pointer shrink-0 transition">
+                    ${zh ? "激活" : "Kích hoạt"}
+                  </button>
+                </div>
+                <div id="member-redeem-msg" class="hidden text-[11px] font-bold"></div>
+              </div>
+            </details>
+          ` : ""}
+        `;
+      }
+
+      function populateClassSelects() {
+        const list = normalizeClassList(state.classes);
+        state.classes = list;
+        const regSel = document.getElementById("reg-class-code");
+        if (regSel) {
+          const prev = regSel.value;
+          regSel.innerHTML = list.map(c => `<option value="${escapeHtml(c.classCode)}">${escapeHtml(c.classCode)}</option>`).join("");
+          if (prev && list.some(c => c.classCode === prev)) regSel.value = prev;
+        }
+        const admCodeClass = document.getElementById("admin-code-class");
+        if (admCodeClass) {
+          const prev = admCodeClass.value;
+          admCodeClass.innerHTML = list.map(c => `<option value="${escapeHtml(c.classCode)}">${escapeHtml(c.classCode)}</option>`).join("");
+          if (prev && list.some(c => c.classCode === prev)) admCodeClass.value = prev;
+        }
+        const admClassFilter = document.getElementById("admin-access-class-filter");
+        if (admClassFilter) {
+          const prev = state.admin.classFilter || "ALL";
+          admClassFilter.innerHTML = `<option value="ALL">🏫 Tất cả lớp học</option>` +
+            list.map(c => `<option value="${escapeHtml(c.classCode)}">🏫 ${escapeHtml(c.classCode)}</option>`).join("") +
+            `<option value="NONE">🌱 Chưa có lớp</option>`;
+          admClassFilter.value = prev;
+        }
+      }
+
+      async function loadClasses(force = false) {
+        if (!force) {
+          state.classes = readCachedClasses();
+          populateClassSelects();
+        }
+        try {
+          const res = await callAccessServer({ action: "community_get_classes" });
+          if (res && res.ok && Array.isArray(res.classes) && res.classes.length > 0) {
+            const norm = normalizeClassList(res.classes);
+            state.classes = norm;
+            state.admin.classes = norm;
+            writeCachedClasses(norm);
+            populateClassSelects();
+          }
+        } catch (e) {}
+      }
+
+      function applyAccessRecord(rec, email) {
+        const em = String(email || (currentAuthUser && currentAuthUser.email) || "").trim().toLowerCase();
+        state.myEmail = em;
+        state.loadedForEmail = em;
+        state.myAccess = normalizeAccessRecord(rec, em);
+        if (em) writeCachedAccess(em, state.myAccess);
+        syncFeatureLockBadges();
+        syncCommunityComposerUI();
+        renderMemberProfileAccessBox();
+      }
+
+      async function loadMyAccess(force = false) {
+        if (!currentAuthUser || !currentAuthUser.email) {
+          resetLocalState();
+          return;
+        }
+        const em = String(currentAuthUser.email).trim().toLowerCase();
+        if (typeof isCurrentUserAdmin === "function" && isCurrentUserAdmin()) {
+          applyAccessRecord({ tier: "ADMIN" }, em);
+          return;
+        }
+        const cached = readCachedAccess(em);
+        if (cached && (!force || state.loadedForEmail !== em)) {
+          applyAccessRecord(cached, em);
+        } else if (state.loadedForEmail !== em) {
+          applyAccessRecord({ tier: "GUEST", perms: [] }, em);
+        }
+        try {
+          const res = await callAccessServer({ action: "community_get_access", email: em });
+          if (res && res.ok && res.access) {
+            applyAccessRecord(res.access, em);
+          }
+          if (res && Array.isArray(res.classes) && res.classes.length > 0) {
+            const norm = normalizeClassList(res.classes);
+            state.classes = norm;
+            writeCachedClasses(norm);
+            populateClassSelects();
+          }
+        } catch (e) {}
+      }
+
+      function resetLocalState() {
+        state.myEmail = "";
+        state.loadedForEmail = "";
+        state.myAccess = normalizeAccessRecord(null, "");
+        syncFeatureLockBadges();
+        syncCommunityComposerUI();
+      }
+
+      function onRegModeChange() {
+        const modeEl = document.querySelector('input[name="reg-student-mode"]:checked');
+        const mode = modeEl ? modeEl.value : "guest";
+        const stuBox = document.getElementById("reg-student-extra-box");
+        const guestBox = document.getElementById("reg-guest-code-box");
+        if (stuBox) {
+          if (mode === "student") stuBox.classList.remove("hidden");
+          else stuBox.classList.add("hidden");
+        }
+        if (guestBox) {
+          if (mode === "student") guestBox.classList.add("hidden");
+          else guestBox.classList.remove("hidden");
+        }
+      }
+
+      async function registerAccessOnServer(payload) {
+        try {
+          const res = await callAccessServer({
+            action: "community_register_access",
+            ...payload
+          });
+          return res;
+        } catch (e) {
+          return { ok: false, error: e && e.message };
+        }
+      }
+
+      async function redeemCodeFromInput(inputId, msgId, featureToOpen = "") {
+        if (!currentAuthUser || !currentAuthUser.email) {
+          openAuthModal();
+          return;
+        }
+        const inp = document.getElementById(inputId);
+        const msg = document.getElementById(msgId);
+        const code = (inp && inp.value || "").trim().toUpperCase();
+        const zh = isZh();
+
+        const showMsg = (text, isErr) => {
+          if (!msg) return;
+          msg.classList.remove("hidden");
+          msg.className = `text-[11px] font-bold p-2 rounded-xl border ${isErr ? "bg-rose-50 border-rose-300 text-rose-800" : "bg-emerald-50 border-emerald-300 text-emerald-800"}`;
+          msg.textContent = text;
+        };
+
+        if (!code || code.length < 4) {
+          showMsg(zh ? "请输入完整的激活码（例如 YG-XXXX-XXXX）。" : "Vui lòng nhập đầy đủ mã kích hoạt (ví dụ: YG-XXXX-XXXX).", true);
+          if (inp) inp.focus();
+          return;
+        }
+
+        showMsg(zh ? "⏳ 正在验证激活码..." : "⏳ Đang kiểm tra mã kích hoạt...", false);
+        try {
+          const res = await callAccessServer({
+            action: "community_redeem_code",
+            email: currentAuthUser.email.toLowerCase(),
+            fullName: currentAuthUser.fullName || currentAuthUser.email,
+            code
+          });
+          if (res && res.ok) {
+            if (inp) inp.value = "";
+            if (res.access) applyAccessRecord(res.access, currentAuthUser.email);
+            else await loadMyAccess(true);
+            showMsg(zh ? "🎉 激活成功！权限已立即生效！" : "🎉 Kích hoạt thành công! Quyền đã được mở ngay lập tức!", false);
+            showToast(zh ? "🎉 激活码验证成功，已为您解锁！" : "🎉 Kích hoạt mã thành công! Chúc bạn học thật vui!", "lantern");
+            if (featureToOpen) {
+              setTimeout(() => {
+                closeAccessLockModal();
+                if (hasAccess(featureToOpen)) {
+                  if (featureToOpen === "specialized") selectLearningTrack("specialized", "specialized_index");
+                  else if (featureToOpen === "post_wall") {
+                    syncCommunityComposerUI();
+                    const ta = document.getElementById("comm-post-content");
+                    if (ta) ta.focus();
+                  } else {
+                    selectLearningTrack("hsk", featureToOpen);
+                  }
+                }
+              }, 700);
+            }
+          } else {
+            showMsg((res && res.error) || (zh ? "激活码无效或已被使用。" : "Mã kích hoạt không đúng hoặc đã được sử dụng."), true);
+          }
+        } catch (err) {
+          showMsg(zh ? "连接服务器失败，请稍后重试。" : "Không kết nối được máy chủ. Vui lòng thử lại sau.", true);
+        }
+      }
+
+      // ==================== POP-UP DIỆU DIỆU 🐝 KHÓA HẠNG MỤC ====================
+      window.openAccessLockModal = function (featureKey) {
+        const modal = document.getElementById("access-lock-modal");
+        const card = document.getElementById("access-lock-card");
+        if (!modal || !card) return;
+        state.currentLockFeature = featureKey || "wenyan";
+        const meta = FEATURE_META[state.currentLockFeature] || FEATURE_META.wenyan;
+        const zh = isZh();
+        const vnClock = getVietnamClockInfo();
+        const isPending = state.myAccess.tier === "PENDING_STUDENT";
+        const featName = zh ? meta.zh : meta.vi;
+
+        const headerBg = vnClock.isSupportHours
+          ? "bg-gradient-to-br from-[#FEF3C7] via-[#FFFBEB] to-[#ECFDF5]"
+          : "bg-gradient-to-br from-[#1E1B4B] via-[#312E81] to-[#1E293B]";
+        const titleColor = vnClock.isSupportHours ? "text-amber-950" : "text-amber-200";
+        const subColor = vnClock.isSupportHours ? "text-stone-600" : "text-indigo-200";
+
+        const timePillHtml = vnClock.isSupportHours
+          ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 border border-emerald-400 text-emerald-900 text-[11px] font-extrabold">
+               <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+               <span>${zh ? `越南时间 ${vnClock.clockStr} • 老师在线支持时段 (08:30–22:00)` : `Giờ Việt Nam ${vnClock.clockStr} • Giờ hỗ trợ (08:30 – 22:00)`}</span>
+             </span>`
+          : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-950/80 border border-indigo-400/70 text-indigo-100 text-[11px] font-extrabold">
+               <span>🌙</span>
+               <span>${zh ? `越南时间 ${vnClock.clockStr} • 休息时段 (22:00–08:30)` : `Giờ Việt Nam ${vnClock.clockStr} • Giờ nghỉ ngơi (22:00 – 08:30)`}</span>
+             </span>`;
+
+        const myEmailDisplay = (currentAuthUser && currentAuthUser.email) ? String(currentAuthUser.email).trim() : "";
+        const mainMessage = isPending
+          ? (zh
+              ? `小耀耀已经把你的班级 <b>${escapeHtml(state.myAccess.pendingClass || "")}</b> 认证申请发给全老师啦！老师确认后就会立刻为你开启 <b>${escapeHtml(featName)}</b> 以及全站 VIP 功能哦～`
+              : `Diệu Diệu đã gửi yêu cầu xác nhận lớp <b>${escapeHtml(state.myAccess.pendingClass || "")}</b> tới thầy Toàn rồi nè! Ngay khi thầy duyệt, tài khoản của bạn sẽ tự động mở <b>${escapeHtml(featName)}</b> và toàn bộ kho VIP luôn~`)
+          : (zh
+              ? `哎呀！<b>${escapeHtml(featName)}</b> 目前仅对全老师班内学员及已解锁账号开放～<br>如果你想解锁这一栏目，欢迎联系全老师请老师喝一杯奶茶 🧋，顺便发一下你的注册邮箱，老师核对后就会为你直接开启哦！`
+              : `Oops! Tài khoản của bạn hiện đang tạm khóa mục <b>${escapeHtml(featName)}</b> do chưa phải học viên lớp thầy Toàn nè~<br>Bạn có thể nhắn cho thầy Toàn để <b>mời thầy 1 ly trà sữa 🧋</b> và gửi kèm Email đăng ký để thầy bật mở trực tiếp hạng mục này cho bạn nha!`);
+
+        const nightNoteHtml = !vnClock.isSupportHours
+          ? `<div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-950 text-[11px] leading-relaxed font-semibold">
+               💤 ${zh
+                 ? "现在已是越南时间深夜/清晨，小耀耀和全老师正在休息充电中～你仍可先给老师留言并附上注册邮箱，明早 08:30 后老师会第一时间为你开通哦！"
+                 : "Hiện đang là giờ nghỉ ngơi theo giờ Việt Nam, bé Diệu Diệu và thầy Toàn đang đi ngủ nạp năng lượng rồi 💤. Bạn cứ nhắn Zalo/Facebook kèm Email trước, sáng mai từ 08:30 thầy mở máy sẽ hỗ trợ ngay nha!"
+               }
+             </div>`
+          : "";
+
+        card.innerHTML = `
+          <div class="relative ${headerBg} px-5 pt-5 pb-4 text-center border-b-2 border-amber-200">
+            <button type="button" onclick="closeAccessLockModal()"
+              class="absolute top-3 right-3 w-8 h-8 rounded-full ${vnClock.isSupportHours ? "bg-black/10 hover:bg-black/20 text-stone-700" : "bg-white/15 hover:bg-white/25 text-white"} flex items-center justify-center font-black cursor-pointer transition">
+              ✕
+            </button>
+            <div class="mb-2">${timePillHtml}</div>
+            ${renderDieuDieuMascotSvg(vnClock.isSupportHours)}
+            <h3 class="font-black text-lg sm:text-xl ${titleColor} mt-1">
+              ${zh ? "哎呀！该栏目暂未解锁 🐝" : "Oops! Hạng mục này đang tạm khóa 🐝"}
+            </h3>
+            <div class="mt-1.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/25 border border-amber-400/70 ${vnClock.isSupportHours ? "text-amber-950" : "text-amber-200"} text-xs font-extrabold">
+              <span>${meta.icon}</span>
+              <span>${escapeHtml(featName)}</span>
+            </div>
+            <p class="text-[11px] ${subColor} mt-1 font-bold">
+              ${vnClock.isSupportHours
+                ? (zh ? "小耀耀端着奶茶来传话啦～" : "Bé Diệu Diệu ôm ly trà sữa ra nhắn lời hộ thầy Toàn nè~")
+                : (zh ? "嘘——小耀耀睡着啦，留言明早老师第一时间回复哦～" : "Suỵt~ Bé Diệu Diệu đang khò khò rồi, cứ nhắn trước sáng mai thầy trả lời nha~")
+              }
+            </p>
+          </div>
+
+          <div class="p-5 space-y-4 text-xs sm:text-sm">
+            <p class="text-xs sm:text-[13px] text-inkCharcoal leading-relaxed text-center bg-paperWarm p-3.5 rounded-2xl border border-bambooLine">
+              ${mainMessage}
+            </p>
+
+            ${nightNoteHtml}
+
+            <!-- Nút liên hệ trực tiếp thầy Toàn -->
+            <div class="space-y-2">
+              <div class="text-[11px] font-extrabold text-stone-500 text-center uppercase tracking-wide">
+                ${zh ? "联系全老师（Đặng Việt Toàn）" : "Liên hệ trực tiếp thầy Đặng Việt Toàn"}
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <a href="https://zalo.me/0796041585" target="_blank" rel="noopener noreferrer"
+                  class="py-2.5 px-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-xs transition no-underline">
+                  <span>💬</span>
+                  <span>Zalo: 0796041585</span>
+                </a>
+                <a href="https://www.facebook.com/dengquasn2001/" target="_blank" rel="noopener noreferrer"
+                  class="py-2.5 px-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-xs transition no-underline">
+                  <span>📘</span>
+                  <span>Facebook: Đặng Việt Toàn</span>
+                </a>
+              </div>
+              <div class="grid grid-cols-1 ${myEmailDisplay ? "sm:grid-cols-2" : ""} gap-1.5">
+                <button type="button" onclick="window.AccessCtrl.copyText('0796041585', '${zh ? "已复制老师 Zalo 号码：0796041585" : "Đã copy SĐT Zalo thầy Toàn: 0796041585"}')"
+                  class="w-full py-1.5 px-2.5 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-[11px] font-bold text-lanternDark cursor-pointer transition">
+                  📋 ${zh ? "复制老师 Zalo (0796041585)" : "Copy Zalo thầy (0796041585)"}
+                </button>
+                ${myEmailDisplay ? `
+                  <button type="button" onclick="window.AccessCtrl.copyText('${escapeHtml(myEmailDisplay)}', '${zh ? "已复制你的邮箱，方便直接发给老师！" : "Đã copy Email của bạn để gửi cho thầy!"}')"
+                    class="w-full py-1.5 px-2.5 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-[11px] font-bold text-emerald-800 cursor-pointer transition truncate">
+                    📧 ${zh ? "复制我的邮箱发给老师" : "Copy Email của mình"}
+                  </button>
+                ` : ""}
+              </div>
+            </div>
+
+            <!-- Dòng thu gọn chỉ dành riêng cho học viên lớp thầy Toàn -->
+            <details ${isPending ? "open" : ""} class="p-3 rounded-2xl bg-emerald-50/75 border border-emerald-200">
+              <summary class="cursor-pointer text-[11px] font-extrabold text-emerald-900 hover:underline select-none text-center">
+                🎓 ${zh ? "你是全老师班内学员？点此输入班级激活码（24小时自动开 VIP）" : "Bạn là học viên lớp thầy Toàn? Bấm để nhập mã lớp (tự mở VIP 24/7)"}
+              </summary>
+              <div class="mt-2.5 space-y-2">
+                <div class="flex gap-2">
+                  <input id="lock-modal-code-input" type="text" placeholder="YG-XXXX-XXXX"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();window.AccessCtrl.redeemCodeFromInput('lock-modal-code-input','lock-modal-code-msg','${meta.key}');}"
+                    class="flex-1 px-3 py-2 rounded-xl bg-white border border-emerald-300 text-xs font-mono uppercase focus:outline-none focus:border-emerald-600" />
+                  <button type="button" onclick="window.AccessCtrl.redeemCodeFromInput('lock-modal-code-input', 'lock-modal-code-msg', '${meta.key}')"
+                    class="px-4 py-2 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs shadow-xs cursor-pointer shrink-0 transition">
+                    ✨ ${zh ? "开启 VIP" : "Mở VIP"}
+                  </button>
+                </div>
+                <div id="lock-modal-code-msg" class="hidden text-[11px] font-bold"></div>
+              </div>
+            </details>
+
+            <div class="text-center pt-0.5">
+              <button type="button" onclick="closeAccessLockModal()"
+                class="px-5 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold text-xs cursor-pointer transition">
+                ${zh ? "先逛逛其他免费栏目" : "Để sau, mình xem các mục khác trước"}
+              </button>
+            </div>
+          </div>
+        `;
+        modal.classList.remove("hidden");
+      };
+
+      window.closeAccessLockModal = function () {
+        const modal = document.getElementById("access-lock-modal");
+        if (modal) modal.classList.add("hidden");
+      };
+
+      // ==================== BẢNG QUẢN TRỊ RỘNG (4 TAB) ====================
+      window.switchAdminPanelTab = function (tab) {
+        state.admin.activeTab = tab || "access";
+        const tabs = ["access", "codes", "community", "settings"];
+        tabs.forEach(tb => {
+          const panel = document.getElementById("admin-panel-" + tb);
+          const btn = document.getElementById("admin-tab-btn-" + tb);
+          const isAct = tb === state.admin.activeTab;
+          if (panel) {
+            if (isAct) panel.classList.remove("hidden");
+            else panel.classList.add("hidden");
+          }
+          if (btn) {
+            btn.className = isAct
+              ? "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-lanternRed text-white shadow-xs transition cursor-pointer inline-flex items-center gap-1.5"
+              : "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white hover:bg-amber-50 text-inkCharcoal border border-bambooLine transition cursor-pointer inline-flex items-center gap-1.5";
+          }
+        });
+        if (state.admin.activeTab === "codes") {
+          renderAdminClassesList();
+          renderAdminCodesTable();
+        }
+        if (state.admin.activeTab === "community" && typeof renderAdminCommunityPendingPanel === "function") {
+          renderAdminCommunityPendingPanel();
+        }
+      };
+
+      async function loadAdminOverview(notify = false) {
+        if (!(typeof isCurrentUserAdmin === "function" && isCurrentUserAdmin())) return;
+        const wrap = document.getElementById("admin-access-members-wrap");
+        if (state.admin.members.length === 0 && wrap) {
+          wrap.innerHTML = `<div class="p-6 text-center text-stone-500 font-bold">⏳ Đang tải danh sách thành viên, lớp học &amp; mã kích hoạt từ Google Sheet...</div>`;
+        }
+        state.admin.loading = true;
+        try {
+          const res = await callAccessServer({
+            action: "community_admin_access_overview",
+            email: currentAuthUser.email.toLowerCase(),
+            adminEmail: currentAuthUser.email.toLowerCase()
+          });
+          if (!res || !res.ok) {
+            if (wrap) {
+              wrap.innerHTML = `
+                <div class="p-5 text-center space-y-2 text-rose-800 bg-rose-50">
+                  <div class="font-black text-sm">⚠️ Chưa tải được bảng phân quyền mới từ Server</div>
+                  <p class="text-xs text-stone-700">${escapeHtml((res && res.error) || "Hãy cập nhật file apps_script_community_addon.gs lên Apps Script (Deploy phiên bản mới) rồi bấm Tải lại nhé!")}</p>
+                </div>
+              `;
+            }
+            return;
+          }
+          state.admin.members = Array.isArray(res.members) ? res.members : [];
+          state.admin.codes = Array.isArray(res.codes) ? res.codes : [];
+          if (Array.isArray(res.classes) && res.classes.length > 0) {
+            const norm = normalizeClassList(res.classes);
+            state.classes = norm;
+            state.admin.classes = norm;
+            writeCachedClasses(norm);
+            populateClassSelects();
+          }
+          renderAdminAccessAll();
+          renderAdminClassesList();
+          renderAdminCodesTable();
+          if (notify) showToast("🔄 Đã làm mới bảng phân quyền & kho mã!", "lantern");
+        } catch (err) {
+          if (wrap) {
+            wrap.innerHTML = `<div class="p-5 text-center text-rose-700 font-bold">⚠️ Lỗi kết nối máy chủ: ${escapeHtml(err && err.message || "Vui lòng thử lại.")}</div>`;
+          }
+        } finally {
+          state.admin.loading = false;
+        }
+      }
+
+      function renderAdminAccessAll() {
+        const members = state.admin.members || [];
+        const pendingCnt = members.filter(m => m.tier === "PENDING_STUDENT").length;
+        const studentCnt = members.filter(m => m.tier === "STUDENT").length;
+        const guestCnt = members.filter(m => m.tier === "GUEST").length;
+        const partialCnt = members.filter(m => m.tier !== "STUDENT" && m.tier !== "ADMIN" && Array.isArray(m.perms) && m.perms.length > 0).length;
+        const mutedCnt = members.filter(m => m.isMuted).length;
+
+        const tabBadge = document.getElementById("admin-tab-pending-badge");
+        if (tabBadge) {
+          if (pendingCnt > 0) {
+            tabBadge.textContent = String(pendingCnt);
+            tabBadge.classList.remove("hidden");
+          } else {
+            tabBadge.classList.add("hidden");
+          }
+        }
+
+        const statsEl = document.getElementById("admin-access-stats");
+        if (statsEl) {
+          const cards = [
+            { label: "👥 Tổng thành viên", val: members.length, cls: "bg-white border-bambooLine text-inkCharcoal", filter: "ALL" },
+            { label: "⏳ Chờ duyệt HS", val: pendingCnt, cls: pendingCnt > 0 ? "bg-amber-100 border-amber-400 text-amber-950 ring-2 ring-amber-300/60" : "bg-white border-bambooLine text-stone-600", filter: "PENDING_STUDENT" },
+            { label: "🎓 Học sinh VIP", val: studentCnt, cls: "bg-emerald-50 border-emerald-300 text-emerald-900", filter: "STUDENT" },
+            { label: "🌱 Người ngoài", val: guestCnt, cls: "bg-stone-50 border-stone-300 text-stone-800", filter: "GUEST" },
+            { label: "💎 Mở lẻ mục", val: partialCnt, cls: "bg-sky-50 border-sky-300 text-sky-900", filter: "PARTIAL" },
+            { label: "🔇 Đang cấm đăng", val: mutedCnt, cls: mutedCnt > 0 ? "bg-rose-50 border-rose-300 text-rose-900" : "bg-white border-bambooLine text-stone-600", filter: "MUTED" }
+          ];
+          statsEl.innerHTML = cards.map(c => `
+            <button type="button" onclick="window.AccessCtrl.setFilter('${c.filter}')"
+              class="p-2.5 rounded-2xl border-2 text-left transition hover:scale-[1.01] cursor-pointer ${c.cls}">
+              <div class="text-[10px] font-extrabold opacity-85 truncate">${c.label}</div>
+              <div class="text-lg sm:text-xl font-black mt-0.5">${c.val}</div>
+            </button>
+          `).join("");
+        }
+
+        const pillsEl = document.getElementById("admin-access-filter-pills");
+        if (pillsEl) {
+          const defs = [
+            { key: "ALL", label: `Tất cả (${members.length})` },
+            { key: "PENDING_STUDENT", label: `⏳ Chờ duyệt (${pendingCnt})` },
+            { key: "STUDENT", label: `🎓 Học sinh VIP (${studentCnt})` },
+            { key: "GUEST", label: `🌱 Người ngoài (${guestCnt})` },
+            { key: "PARTIAL", label: `💎 Đã mở lẻ (${partialCnt})` },
+            { key: "MUTED", label: `🔇 Đang cấm (${mutedCnt})` }
+          ];
+          pillsEl.innerHTML = defs.map(d => {
+            const act = state.admin.filter === d.key;
+            return `
+              <button type="button" onclick="window.AccessCtrl.setFilter('${d.key}')"
+                class="px-3 py-1 rounded-xl text-[11px] font-extrabold transition cursor-pointer ${
+                  act ? "bg-lanternRed text-white shadow-2xs" : "bg-white hover:bg-amber-100 text-inkCharcoal border border-bambooLine"
+                }">
+                ${d.label}
+              </button>
+            `;
+          }).join("");
+        }
+
+        renderAdminMembersTable();
+      }
+
+      function getFilteredAdminMembers() {
+        const q = String(state.admin.search || "").trim().toLowerCase();
+        const flt = state.admin.filter || "ALL";
+        const clsFlt = state.admin.classFilter || "ALL";
+
+        return (state.admin.members || []).filter(m => {
+          if (flt === "PENDING_STUDENT" && m.tier !== "PENDING_STUDENT") return false;
+          if (flt === "STUDENT" && m.tier !== "STUDENT") return false;
+          if (flt === "GUEST" && m.tier !== "GUEST") return false;
+          if (flt === "PARTIAL" && !(m.tier !== "STUDENT" && m.tier !== "ADMIN" && Array.isArray(m.perms) && m.perms.length > 0)) return false;
+          if (flt === "MUTED" && !m.isMuted) return false;
+
+          if (clsFlt === "NONE") {
+            if (m.classLabel || m.pendingClass) return false;
+          } else if (clsFlt !== "ALL") {
+            if (m.classLabel !== clsFlt && m.pendingClass !== clsFlt) return false;
+          }
+
+          if (q) {
+            const hay = `${m.fullName || ""} ${m.email || ""} ${m.classLabel || ""} ${m.pendingClass || ""} ${m.pendingZalo || ""} ${m.adminNote || ""}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderAdminMembersTable() {
+        const wrap = document.getElementById("admin-access-members-wrap");
+        const pagEl = document.getElementById("admin-access-pagination");
+        if (!wrap) return;
+
+        const filtered = getFilteredAdminMembers();
+        const total = filtered.length;
+        const pageSize = state.admin.pageSize || 15;
+        const totalPages = Math.max(1, Math.ceil(total / pageSize));
+        if (state.admin.page > totalPages) state.admin.page = totalPages;
+        if (state.admin.page < 1) state.admin.page = 1;
+        const start = (state.admin.page - 1) * pageSize;
+        const slice = filtered.slice(start, start + pageSize);
+
+        if (slice.length === 0) {
+          wrap.innerHTML = `<div class="p-8 text-center text-stone-500 font-bold">Không tìm thấy thành viên nào khớp bộ lọc hiện tại.</div>`;
+          if (pagEl) pagEl.innerHTML = "";
+          return;
+        }
+
+        const classOptions = (state.classes && state.classes.length > 0) ? state.classes : DEFAULT_CLASSES;
+
+        wrap.innerHTML = `
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-xs">
+              <thead>
+                <tr class="bg-paperWarm text-lanternDark border-b-2 border-amber-200 text-[11px] uppercase tracking-wide">
+                  <th class="p-3 text-left min-w-[235px]">Thành viên &amp; Thông tin</th>
+                  <th class="p-3 text-left min-w-[210px]">Hạng &amp; Lớp học</th>
+                  <th class="p-3 text-left min-w-[390px]">5 Công Tắc Mở Mục Lẻ</th>
+                  <th class="p-3 text-center min-w-[165px]">Cộng đồng &amp; Tài khoản</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-bambooLine/70">
+                ${slice.map(m => {
+                  const em = escapeHtml(m.email);
+                  const isAdm = m.tier === "ADMIN";
+                  const isStu = m.tier === "STUDENT";
+                  const isPend = m.tier === "PENDING_STUDENT";
+                  const rowBg = isPend ? "bg-amber-50/75" : (m.isMuted ? "bg-rose-50/40" : "bg-white hover:bg-paperWarm/40");
+
+                  let tierBadge = "";
+                  if (isAdm) tierBadge = `<span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black">👑 ADMIN</span>`;
+                  else if (isStu) tierBadge = `<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black">🎓 Học sinh VIP</span>`;
+                  else if (isPend) tierBadge = `<span class="px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-black animate-pulse">⏳ Chờ duyệt HS</span>`;
+                  else tierBadge = `<span class="px-2 py-0.5 rounded-full bg-stone-500 text-white text-[10px] font-black">🌱 Người ngoài</span>`;
+
+                  const pendingBox = isPend ? `
+                    <div class="mt-2 p-2 rounded-xl bg-amber-100/90 border border-amber-400 space-y-1.5">
+                      <div class="text-[11px] font-extrabold text-amber-950">
+                        📩 Xin vào lớp: <b>${escapeHtml(m.pendingClass || "1:1")}</b>
+                        ${m.pendingZalo ? ` • 💬 Zalo: <b>${escapeHtml(m.pendingZalo)}</b>` : ""}
+                      </div>
+                      <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="window.AccessCtrl.adminApprovePending('${em}', '${escapeHtml(m.pendingClass || "1:1")}')"
+                          class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] cursor-pointer transition">
+                          ✅ Duyệt HS VIP
+                        </button>
+                        <button type="button" onclick="window.AccessCtrl.adminRejectPending('${em}')"
+                          class="px-2.5 py-1 rounded-lg bg-stone-600 hover:bg-stone-700 text-white font-extrabold text-[11px] cursor-pointer transition">
+                          ❌ Về Người ngoài
+                        </button>
+                      </div>
+                    </div>
+                  ` : "";
+
+                  const permsCellHtml = isAdm
+                    ? `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-950 font-extrabold text-[11px]">👑 Toàn quyền Quản trị viên</span>`
+                    : isStu
+                      ? `<div class="space-y-1">
+                           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-emerald-100 to-amber-100 border border-emerald-400 text-emerald-900 font-black text-[11px]">
+                             ✨ FULL VIP — Tự động mở cả 5/5 hạng mục
+                           </span>
+                           <div class="text-[10px] text-stone-500">Chuyển về Người ngoài nếu muốn bật/tắt lẻ từng mục.</div>
+                         </div>`
+                      : `<div class="flex flex-wrap gap-1.5">
+                           ${FEATURE_ORDER.map(fk => {
+                             const fm = FEATURE_META[fk];
+                             const isOn = Array.isArray(m.perms) && m.perms.includes(fk);
+                             return `
+                               <button type="button" onclick="window.AccessCtrl.adminTogglePerm('${em}', '${fk}')"
+                                 class="yg-perm-switch ${isOn ? "is-on" : ""}" title="Bấm để bật/tắt quyền ${escapeHtml(fm.vi)}">
+                                 <span>${fm.icon} ${escapeHtml(fm.shortVi)}</span>
+                                 <span class="yg-sw-track"><span class="yg-sw-knob"></span></span>
+                               </button>
+                             `;
+                           }).join("")}
+                         </div>`;
+
+                  const muteUntilStr = formatMuteRemaining(m.muteUntil);
+                  const classSelectOpts = [
+                    `<option value="">— Chưa gán lớp —</option>`,
+                    ...classOptions.map(c => `<option value="${escapeHtml(c.classCode)}" ${m.classLabel === c.classCode ? "selected" : ""}>${escapeHtml(c.classCode)}</option>`)
+                  ];
+                  if (m.classLabel && !classOptions.some(c => c.classCode === m.classLabel)) {
+                    classSelectOpts.push(`<option value="${escapeHtml(m.classLabel)}" selected>${escapeHtml(m.classLabel)}</option>`);
+                  }
+
+                  return `
+                    <tr class="${rowBg} transition">
+                      <td class="p-3 align-top">
+                        <div class="font-black text-inkCharcoal text-xs sm:text-[13px]" data-keep-vi="true">${escapeHtml(m.fullName || m.email)}</div>
+                        <div class="text-[11px] text-stone-500 font-mono break-all">${em}</div>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[10px] font-bold">
+                          <span class="px-1.5 py-0.5 rounded bg-paperWarm border border-bambooLine text-lanternDark">🎯 ${escapeHtml(m.level || "—")}</span>
+                          <span class="px-1.5 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-900">🐉 ${escapeHtml(String(m.xp || 0))} XP</span>
+                          ${m.adminNote ? `<span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-900" data-keep-vi="true">📝 ${escapeHtml(m.adminNote)}</span>` : ""}
+                        </div>
+                        ${pendingBox}
+                      </td>
+                      <td class="p-3 align-top space-y-2">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          ${tierBadge}
+                          ${!isAdm ? `
+                            <button type="button" onclick="window.AccessCtrl.adminSwitchTier('${em}', '${isStu ? "GUEST" : "STUDENT"}')"
+                              class="px-2 py-0.5 rounded-lg border text-[10px] font-extrabold cursor-pointer transition ${
+                                isStu ? "bg-white hover:bg-stone-100 border-stone-300 text-stone-700" : "bg-emerald-50 hover:bg-emerald-100 border-emerald-400 text-emerald-800"
+                              }">
+                              ${isStu ? "⇄ Về Người ngoài" : "⇄ Lên HS VIP"}
+                            </button>
+                          ` : ""}
+                        </div>
+                        ${!isAdm ? `
+                          <div class="flex items-center gap-1.5">
+                            <select onchange="window.AccessCtrl.adminChangeClass('${em}', this.value)"
+                              class="flex-1 px-2 py-1 rounded-lg bg-white border border-bambooLine text-[11px] font-bold text-inkCharcoal focus:outline-none focus:border-lanternRed">
+                              ${classSelectOpts.join("")}
+                            </select>
+                            <button type="button" onclick="window.AccessCtrl.adminEditNote('${em}')"
+                              class="px-2 py-1 rounded-lg bg-paperWarm hover:bg-amber-100 border border-bambooLine text-[11px] font-bold cursor-pointer" title="Thêm/sửa ghi chú riêng của Admin">
+                              📝
+                            </button>
+                          </div>
+                        ` : ""}
+                      </td>
+                      <td class="p-3 align-top">${permsCellHtml}</td>
+                      <td class="p-3 align-top text-center space-y-1.5">
+                        ${!isAdm ? `
+                          <button type="button" onclick="window.AccessCtrl.openMuteModal('${em}')"
+                            class="w-full px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border cursor-pointer transition ${
+                              m.isMuted
+                                ? "bg-rose-600 hover:bg-rose-700 text-white border-rose-700"
+                                : "bg-white hover:bg-rose-50 text-rose-700 border-rose-300"
+                            }">
+                            ${m.isMuted ? `🔴 Cấm (${escapeHtml(muteUntilStr)})` : "🔇 Cấm đăng bài"}
+                          </button>
+                          <button type="button" onclick="adminToggleMemberStatus('${em}')"
+                            class="w-full px-2.5 py-1 rounded-xl text-[10px] font-bold border cursor-pointer transition ${
+                              String(m.status || "ACTIVE").toUpperCase() === "ACTIVE"
+                                ? "bg-paperWarm hover:bg-bambooLine text-stone-700 border-bambooLine"
+                                : "bg-stone-800 text-amber-200 border-stone-900"
+                            }">
+                            TK: ${escapeHtml(m.status || "ACTIVE")} ⇄
+                          </button>
+                        ` : `<span class="text-[11px] text-stone-400 font-bold">Chủ Server</span>`}
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        if (pagEl) {
+          pagEl.innerHTML = `
+            <div class="text-stone-600 font-bold">
+              Hiển thị <b>${start + 1}–${Math.min(total, start + pageSize)}</b> / <b>${total}</b> thành viên
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" ${state.admin.page <= 1 ? "disabled" : ""} onclick="window.AccessCtrl.setPage(${state.admin.page - 1})"
+                class="px-3 py-1.5 rounded-xl border border-bambooLine bg-white hover:bg-paperWarm font-bold disabled:opacity-40 cursor-pointer">← Trước</button>
+              <span class="px-3 py-1.5 rounded-xl bg-paperWarm border border-bambooLine font-black text-lanternDark">Trang ${state.admin.page} / ${totalPages}</span>
+              <button type="button" ${state.admin.page >= totalPages ? "disabled" : ""} onclick="window.AccessCtrl.setPage(${state.admin.page + 1})"
+                class="px-3 py-1.5 rounded-xl border border-bambooLine bg-white hover:bg-paperWarm font-bold disabled:opacity-40 cursor-pointer">Sau →</button>
+            </div>
+          `;
+        }
+      }
+
+      async function adminSaveMemberPatch(targetEmail, patch, toastMsg) {
+        if (!currentAuthUser || !isCurrentUserAdmin()) return;
+        const m = state.admin.members.find(x => x.email === targetEmail);
+        try {
+          const res = await callAccessServer({
+            action: "community_admin_update_access",
+            email: currentAuthUser.email.toLowerCase(),
+            adminEmail: currentAuthUser.email.toLowerCase(),
+            targetEmail,
+            ...patch
+          });
+          if (!res || !res.ok) {
+            showToast(`⚠️ ${(res && res.error) || "Chưa lưu được thay đổi."}`, "gold");
+            return false;
+          }
+          if (m && res.access) {
+            m.tier = res.access.tier;
+            m.classLabel = res.access.classLabel;
+            m.perms = res.access.perms || [];
+            m.muteUntil = res.access.muteUntil || "";
+            m.muteReason = res.access.muteReason || "";
+            m.isMuted = Boolean(res.access.isMuted);
+            m.adminNote = res.access.adminNote || "";
+            m.pendingClass = res.access.pendingClass || "";
+            m.pendingZalo = res.access.pendingZalo || "";
+          }
+          renderAdminAccessAll();
+          if (toastMsg) showToast(toastMsg, "lantern");
+          return true;
+        } catch (err) {
+          showToast("⚠️ Lỗi kết nối khi lưu phân quyền.", "gold");
+          return false;
+        }
+      }
+
+      async function adminApprovePending(email, pendingClass) {
+        await adminSaveMemberPatch(email, { tier: "STUDENT", classLabel: pendingClass || "1:1" }, `✅ Đã duyệt ${email} thành Học sinh VIP (Lớp ${pendingClass || "1:1"})!`);
+      }
+
+      async function adminRejectPending(email) {
+        await adminSaveMemberPatch(email, { tier: "GUEST" }, `Đã chuyển ${email} sang tài khoản Người ngoài.`);
+      }
+
+      async function adminSwitchTier(email, nextTier) {
+        const m = state.admin.members.find(x => x.email === email);
+        const cls = nextTier === "STUDENT" ? ((m && (m.classLabel || m.pendingClass)) || (state.classes[0] && state.classes[0].classCode) || "Z01T-H1(24)") : (m ? m.classLabel : "");
+        await adminSaveMemberPatch(email, { tier: nextTier, classLabel: cls }, nextTier === "STUDENT" ? `🎓 Đã nâng ${email} lên Học sinh VIP!` : `🌱 Đã chuyển ${email} sang Người ngoài.`);
+      }
+
+      async function adminChangeClass(email, classLabel) {
+        await adminSaveMemberPatch(email, { classLabel }, `🏫 Đã cập nhật lớp cho ${email}.`);
+      }
+
+      async function adminEditNote(email) {
+        const m = state.admin.members.find(x => x.email === email);
+        const cur = (m && m.adminNote) || "";
+        const next = prompt(`Ghi chú riêng của Admin cho ${email} (chỉ mình thầy thấy):`, cur);
+        if (next === null) return;
+        await adminSaveMemberPatch(email, { adminNote: next.trim() }, "📝 Đã lưu ghi chú.");
+      }
+
+      async function adminTogglePerm(email, featureKey) {
+        const m = state.admin.members.find(x => x.email === email);
+        if (!m || m.tier === "STUDENT" || m.tier === "ADMIN") return;
+        const cur = Array.isArray(m.perms) ? m.perms.slice() : [];
+        const idx = cur.indexOf(featureKey);
+        const turningOn = idx === -1;
+        if (turningOn) cur.push(featureKey);
+        else cur.splice(idx, 1);
+        m.perms = cur;
+        renderAdminMembersTable();
+        const fm = FEATURE_META[featureKey];
+        await adminSaveMemberPatch(email, { perms: cur, notifyUnlock: turningOn }, `${turningOn ? "🔓 Đã mở" : "🔒 Đã khóa"} ${fm ? fm.shortVi : featureKey} cho ${m.fullName || email}`);
+      }
+
+      // ==================== MODAL CẤM ĐĂNG BÀI (MUTE) ====================
+      function openMuteModal(email) {
+        const modal = document.getElementById("admin-mute-modal");
+        const body = document.getElementById("admin-mute-modal-body");
+        const m = state.admin.members.find(x => x.email === email);
+        if (!modal || !body || !m) return;
+        state.admin.muteTargetEmail = email;
+        const em = escapeHtml(email);
+        const untilStr = formatMuteRemaining(m.muteUntil);
+
+        body.innerHTML = `
+          <div class="p-3 rounded-2xl bg-paperWarm border border-bambooLine">
+            <div class="font-black text-inkCharcoal" data-keep-vi="true">${escapeHtml(m.fullName || email)}</div>
+            <div class="text-[11px] text-stone-500 font-mono">${em}</div>
+            ${m.isMuted ? `<div class="mt-1.5 text-[11px] font-extrabold text-rose-700">🔴 Đang bị cấm đăng bài ${escapeHtml(untilStr)}${m.muteReason ? ` • Lý do: ${escapeHtml(m.muteReason)}` : ""}</div>` : ""}
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="block font-extrabold text-stone-700">Chọn nhanh thời hạn cấm đăng bài:</label>
+            <div class="grid grid-cols-5 gap-1.5">
+              ${[1, 3, 7, 30].map(d => `
+                <button type="button" onclick="document.getElementById('admin-mute-days-input').value='${d}'"
+                  class="py-1.5 rounded-xl bg-white hover:bg-rose-50 border border-bambooLine font-extrabold text-inkCharcoal cursor-pointer">${d} ngày</button>
+              `).join("")}
+              <button type="button" onclick="window.AccessCtrl.submitMuteAction('permanent')"
+                class="py-1.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-extrabold cursor-pointer">Vĩnh viễn</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div class="col-span-1">
+              <label class="block font-bold text-stone-600 mb-1">Số ngày tùy chỉnh:</label>
+              <input id="admin-mute-days-input" type="number" min="1" max="3650" value="7"
+                class="w-full px-3 py-2 rounded-xl bg-white border border-bambooLine font-black text-center focus:outline-none focus:border-rose-500" />
+            </div>
+            <div class="col-span-2">
+              <label class="block font-bold text-stone-600 mb-1">Lý do (tùy chọn):</label>
+              <input id="admin-mute-reason-input" type="text" value="${escapeHtml(m.muteReason || "")}" placeholder="vd: Đăng bài spam / sai chủ đề"
+                class="w-full px-3 py-2 rounded-xl bg-white border border-bambooLine focus:outline-none focus:border-rose-500" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-bambooLine">
+            ${m.isMuted ? `
+              <button type="button" onclick="window.AccessCtrl.submitMuteAction('unmute')"
+                class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold cursor-pointer mr-auto">
+                🔊 Gỡ cấm ngay
+              </button>
+            ` : ""}
+            <button type="button" onclick="window.AccessCtrl.closeMuteModal()"
+              class="px-3.5 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold cursor-pointer">Hủy</button>
+            <button type="button" onclick="window.AccessCtrl.submitMuteAction('days')"
+              class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold cursor-pointer">
+              🔇 Áp dụng cấm đăng
+            </button>
+          </div>
+        `;
+        modal.classList.remove("hidden");
+      }
+
+      function closeMuteModal() {
+        const modal = document.getElementById("admin-mute-modal");
+        if (modal) modal.classList.add("hidden");
+      }
+
+      async function submitMuteAction(mode) {
+        const email = state.admin.muteTargetEmail;
+        if (!email) return;
+        const days = parseInt((document.getElementById("admin-mute-days-input") || {}).value, 10) || 7;
+        const reason = ((document.getElementById("admin-mute-reason-input") || {}).value || "").trim();
+        const patch = { muteAction: mode, muteDays: days, muteReason: reason };
+        const msg = mode === "unmute"
+          ? `🔊 Đã gỡ cấm đăng bài cho ${email}!`
+          : (mode === "permanent" ? `🔇 Đã cấm đăng bài vĩnh viễn với ${email}.` : `🔇 Đã cấm đăng bài ${days} ngày với ${email}.`);
+        const ok = await adminSaveMemberPatch(email, patch, msg);
+        if (ok) closeMuteModal();
+      }
+
+      // ==================== TAB 2: LỚP HỌC & MÃ KÍCH HOẠT 1 LẦN ====================
+      function renderAdminClassesList() {
+        const wrap = document.getElementById("admin-classes-list-wrap");
+        if (!wrap) return;
+        const list = normalizeClassList(state.classes);
+        state.classes = list;
+        wrap.innerHTML = list.map(c => `
+          <div class="p-2.5 rounded-xl bg-paperWarm border border-bambooLine flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-black text-xs text-lanternDark">${escapeHtml(c.classCode)}</div>
+              ${c.label ? `<div class="text-[11px] text-stone-600 truncate">${escapeHtml(c.label)}</div>` : ""}
+            </div>
+            <button type="button" onclick="window.AccessCtrl.adminDeleteClass('${escapeHtml(c.classCode)}')"
+              class="px-2 py-1 rounded-lg bg-white hover:bg-rose-50 border border-rose-200 text-rose-700 text-[10px] font-extrabold cursor-pointer shrink-0" title="Xóa lớp này khỏi danh sách">
+              🗑️ Xóa
+            </button>
+          </div>
+        `).join("");
+      }
+
+      async function adminAddClass() {
+        const codeEl = document.getElementById("admin-new-class-code");
+        const lblEl = document.getElementById("admin-new-class-label");
+        const classCode = (codeEl && codeEl.value || "").trim();
+        const label = (lblEl && lblEl.value || "").trim();
+        if (!classCode) {
+          showToast("⚠️ Hãy nhập mã lớp (ví dụ: ZT02-H2(35))!", "gold");
+          if (codeEl) codeEl.focus();
+          return;
+        }
+        try {
+          const res = await callAccessServer({
+            action: "community_admin_manage_class",
+            email: currentAuthUser.email.toLowerCase(),
+            adminEmail: currentAuthUser.email.toLowerCase(),
+            op: "add",
+            classCode,
+            label
+          });
+          if (res && res.ok) {
+            if (codeEl) codeEl.value = "";
+            if (lblEl) lblEl.value = "";
+            if (Array.isArray(res.classes)) {
+              const norm = normalizeClassList(res.classes);
+              state.classes = norm;
+              state.admin.classes = norm;
+              writeCachedClasses(norm);
+              populateClassSelects();
+              renderAdminClassesList();
+            }
+            showToast(`✅ Đã lưu lớp ${classCode}!`, "lantern");
+          } else {
+            showToast(`⚠️ ${(res && res.error) || "Không thể thêm lớp."}`, "gold");
+          }
+        } catch (err) {
+          showToast("⚠️ Lỗi kết nối máy chủ.", "gold");
+        }
+      }
+
+      async function adminDeleteClass(classCode) {
+        if (!confirm(`Xóa lớp "${classCode}" khỏi danh sách chọn khi đăng ký? (Các học viên cũ thuộc lớp này vẫn giữ nguyên quyền VIP)`)) return;
+        try {
+          const res = await callAccessServer({
+            action: "community_admin_manage_class",
+            email: currentAuthUser.email.toLowerCase(),
+            adminEmail: currentAuthUser.email.toLowerCase(),
+            op: "delete",
+            classCode
+          });
+          if (res && res.ok) {
+            if (Array.isArray(res.classes)) {
+              const norm = normalizeClassList(res.classes);
+              state.classes = norm;
+              state.admin.classes = norm;
+              writeCachedClasses(norm);
+              populateClassSelects();
+              renderAdminClassesList();
+            }
+            showToast(`🗑️ Đã xóa lớp ${classCode}.`, "dark");
+          } else {
+            showToast(`⚠️ ${(res && res.error) || "Không xóa được lớp."}`, "gold");
+          }
+        } catch (err) {
+          showToast("⚠️ Lỗi kết nối máy chủ.", "gold");
+        }
+      }
+
+      function onAdminCodeTypeChange() {
+        const tp = (document.getElementById("admin-code-type") || {}).value || "STUDENT";
+        const clsWrap = document.getElementById("admin-code-class-wrap");
+        const permsWrap = document.getElementById("admin-code-perms-wrap");
+        if (clsWrap) {
+          if (tp === "STUDENT") clsWrap.classList.remove("hidden");
+          else clsWrap.classList.add("hidden");
+        }
+        if (permsWrap) {
+          if (tp === "PERMS") permsWrap.classList.remove("hidden");
+          else permsWrap.classList.add("hidden");
+        }
+      }
+
+      async function adminCreateCodes() {
+        const btn = document.getElementById("admin-create-codes-btn");
+        const codeType = "STUDENT";
+        const classLabel = (document.getElementById("admin-code-class") || {}).value || "Z01T-H1(24)";
+        const perms = [];
+        const count = Math.max(1, Math.min(50, parseInt((document.getElementById("admin-code-count") || {}).value, 10) || 1));
+        const note = ((document.getElementById("admin-code-note") || {}).value || "").trim();
+
+        if (btn) { btn.disabled = true; btn.textContent = "⏳ Đang sinh mã trên Google Sheet..."; }
+        try {
+          const res = await callAccessServer({
+            action: "community_admin_create_codes",
+            email: currentAuthUser.email.toLowerCase(),
+            adminEmail: currentAuthUser.email.toLowerCase(),
+            codeType,
+            classLabel,
+            perms,
+            count,
+            note
+          });
+          if (res && res.ok && Array.isArray(res.created)) {
+            state.admin.freshCodes = res.created;
+            state.admin.codes = [...res.created, ...(state.admin.codes || [])];
+            renderFreshCodesBox();
+            renderAdminCodesTable();
+            showToast(`🎟️ Đã tạo thành công ${res.created.length} mã học viên lớp ${classLabel}!`, "lantern");
+          } else {
+            showToast(`⚠️ ${(res && res.error) || "Không thể tạo mã."}`, "gold");
+          }
+        } catch (err) {
+          showToast("⚠️ Lỗi kết nối máy chủ khi tạo mã.", "gold");
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = "✨ Sinh mã học viên theo lớp ngay"; }
+        }
+      }
+
+      function renderFreshCodesBox() {
+        const box = document.getElementById("admin-fresh-codes-box");
+        if (!box) return;
+        const list = state.admin.freshCodes || [];
+        if (list.length === 0) { box.classList.add("hidden"); return; }
+        box.classList.remove("hidden");
+        const plainAll = list.map((c, i) => `${i + 1}. ${c.code}`).join("\n");
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-black text-emerald-900 text-xs">✅ Vừa tạo ${list.length} mã kích hoạt 1 lần (sẵn sàng gửi Zalo):</span>
+            <button type="button" onclick="window.AccessCtrl.copyText(window.AccessCtrl.getFreshCodesPlain(), '📋 Đã copy toàn bộ ${list.length} mã mới!')"
+              class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] cursor-pointer">
+              📋 Copy tất cả (${list.length} mã)
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1.5 max-h-40 overflow-y-auto">
+            ${list.map(c => `
+              <button type="button" onclick="window.AccessCtrl.copyText('${escapeHtml(c.code)}', '📋 Đã copy mã ${escapeHtml(c.code)}')"
+                class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-amber-50 border border-emerald-300 flex items-center justify-between gap-1 text-[11px] font-mono font-black text-inkCharcoal cursor-pointer">
+                <span>${escapeHtml(c.code)}</span>
+                <span class="text-[10px] font-sans text-emerald-700">Copy</span>
+              </button>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      function renderAdminCodesTable() {
+        const wrap = document.getElementById("admin-codes-table-wrap");
+        const pillsEl = document.getElementById("admin-codes-filter-pills");
+        if (!wrap) return;
+        const all = state.admin.codes || [];
+        const unusedCnt = all.filter(c => c.status === "UNUSED").length;
+        const usedCnt = all.filter(c => c.status === "USED").length;
+        const revCnt = all.filter(c => c.status === "REVOKED").length;
+
+        if (pillsEl) {
+          const defs = [
+            { k: "ALL", l: `Tất cả (${all.length})` },
+            { k: "UNUSED", l: `🟢 Chưa dùng (${unusedCnt})` },
+            { k: "USED", l: `✅ Đã dùng (${usedCnt})` },
+            { k: "REVOKED", l: `⛔ Đã thu hồi (${revCnt})` }
+          ];
+          pillsEl.innerHTML = defs.map(d => `
+            <button type="button" onclick="window.AccessCtrl.setCodeFilter('${d.k}')"
+              class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold cursor-pointer transition ${
+                state.admin.codeFilter === d.k ? "bg-lanternRed text-white" : "bg-paperWarm hover:bg-amber-100 text-inkCharcoal border border-bambooLine"
+              }">${d.l}</button>
+          `).join("");
+        }
+
+        const filtered = state.admin.codeFilter === "ALL" ? all : all.filter(c => c.status === state.admin.codeFilter);
+        if (filtered.length === 0) {
+          wrap.innerHTML = `<div class="p-4 text-center text-stone-500 italic">Chưa có mã kích hoạt nào ở mục này.</div>`;
+          return;
+        }
+
+        wrap.innerHTML = `
+          <table class="w-full border-collapse text-[11px]">
+            <thead>
+              <tr class="bg-paperWarm text-lanternDark border-b border-bambooLine">
+                <th class="p-2 text-left">Mã kích hoạt</th>
+                <th class="p-2 text-left">Loại &amp; Quyền mở</th>
+                <th class="p-2 text-center">Trạng thái</th>
+                <th class="p-2 text-left">Người đã dùng</th>
+                <th class="p-2 text-left">Ghi chú</th>
+                <th class="p-2 text-center">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-bambooLine/60">
+              ${filtered.slice(0, 120).map(c => {
+                const desc = c.codeType === "STUDENT"
+                  ? `<span class="font-extrabold text-emerald-800">🎓 HS VIP • Lớp ${escapeHtml(c.classLabel || "1:1")}</span>`
+                  : `<span class="font-extrabold text-amber-900">🧋 Mở lẻ: ${(c.perms || []).map(p => FEATURE_META[p] ? FEATURE_META[p].shortVi : p).join(", ")}</span>`;
+                const stBadge = c.status === "UNUSED"
+                  ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-black">🟢 Chưa dùng</span>`
+                  : c.status === "USED"
+                    ? `<span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-900 font-black">✅ Đã dùng</span>`
+                    : `<span class="px-2 py-0.5 rounded-full bg-stone-200 text-stone-600 font-black">⛔ Thu hồi</span>`;
+                return `
+                  <tr class="hover:bg-paperWarm/50">
+                    <td class="p-2 font-mono font-black text-inkCharcoal whitespace-nowrap">
+                      <span>${escapeHtml(c.code)}</span>
+                      <button type="button" onclick="window.AccessCtrl.copyText('${escapeHtml(c.code)}', '📋 Đã copy mã ${escapeHtml(c.code)}')"
+                        class="ml-1.5 px-1.5 py-0.5 rounded bg-paperWarm hover:bg-amber-100 border border-bambooLine font-sans text-[10px] font-bold cursor-pointer">Copy</button>
+                    </td>
+                    <td class="p-2">${desc}</td>
+                    <td class="p-2 text-center whitespace-nowrap">${stBadge}</td>
+                    <td class="p-2 text-stone-600">${c.usedBy ? `<b>${escapeHtml(c.usedBy)}</b>` : "—"}</td>
+                    <td class="p-2 text-stone-600" data-keep-vi="true">${escapeHtml(c.note || "—")}</td>
+                    <td class="p-2 text-center">
+                      ${c.status === "UNUSED"
+                        ? `<button type="button" onclick="window.AccessCtrl.adminRevokeCode('${escapeHtml(c.code)}')" class="px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 font-bold cursor-pointer">Thu hồi</button>`
+                        : `<span class="text-stone-400">—</span>`}
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        `;
+      }
+
+      async function adminRevokeCode(code) {
+        if (!confirm(`Thu hồi mã ${code}? Sau khi thu hồi sẽ không ai dùng được mã này nữa.`)) return;
+        try {
+          const res = await callAccessServer({
+            action: "community_admin_revoke_code",
+            email: currentAuthUser.email.toLowerCase(),
+            adminEmail: currentAuthUser.email.toLowerCase(),
+            code
+          });
+          if (res && res.ok) {
+            const item = state.admin.codes.find(c => c.code === code);
+            if (item) item.status = "REVOKED";
+            renderAdminCodesTable();
+            showToast(`⛔ Đã thu hồi mã ${code}.`, "dark");
+          } else {
+            showToast(`⚠️ ${(res && res.error) || "Không thu hồi được mã."}`, "gold");
+          }
+        } catch (err) {
+          showToast("⚠️ Lỗi kết nối máy chủ.", "gold");
+        }
+      }
+
+      function copyText(txt, toastMsg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(String(txt || ""));
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = String(txt || "");
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
+          if (toastMsg && typeof showToast === "function") showToast(toastMsg, "lantern");
+        } catch (e) {}
+      }
+
+      function refreshLanguageUI() {
+        syncCommunityComposerUI();
+        renderMemberProfileAccessBox();
+        const lockModal = document.getElementById("access-lock-modal");
+        if (lockModal && !lockModal.classList.contains("hidden") && state.currentLockFeature) {
+          window.openAccessLockModal(state.currentLockFeature);
+        }
+      }
+
+      const prevToggleLang = window.toggleSiteLanguageZh;
+      if (typeof prevToggleLang === "function") {
+        window.toggleSiteLanguageZh = function () {
+          const r = prevToggleLang.apply(this, arguments);
+          setTimeout(refreshLanguageUI, 30);
+          return r;
+        };
+      }
+
+      window.AccessCtrl = {
+        init: () => {
+          loadClasses(false);
+          loadMyAccess(false);
+        },
+        getState: () => state.myAccess,
+        tabToFeature,
+        hasAccess,
+        loadMyAccess,
+        loadClasses,
+        applyAccessRecord,
+        resetLocalState,
+        syncFeatureLockBadges,
+        syncCommunityComposerUI,
+        renderMemberProfileAccessBox,
+        onRegModeChange,
+        registerAccessOnServer,
+        redeemCodeFromInput,
+        loadAdminOverview,
+        setSearch: (v) => { state.admin.search = v || ""; state.admin.page = 1; renderAdminMembersTable(); },
+        setFilter: (f) => { state.admin.filter = f || "ALL"; state.admin.page = 1; renderAdminAccessAll(); },
+        setClassFilter: (c) => { state.admin.classFilter = c || "ALL"; state.admin.page = 1; renderAdminMembersTable(); },
+        setPage: (p) => { state.admin.page = p; renderAdminMembersTable(); },
+        setCodeFilter: (f) => { state.admin.codeFilter = f || "ALL"; renderAdminCodesTable(); },
+        adminApprovePending,
+        adminRejectPending,
+        adminSwitchTier,
+        adminChangeClass,
+        adminEditNote,
+        adminTogglePerm,
+        openMuteModal,
+        closeMuteModal,
+        submitMuteAction,
+        adminAddClass,
+        adminDeleteClass,
+        onAdminCodeTypeChange,
+        adminCreateCodes,
+        adminRevokeCode,
+        getFreshCodesPlain: () => (state.admin.freshCodes || []).map((c, i) => `${i + 1}. ${c.code}`).join("\n"),
+        copyText
+      };
+
+      document.addEventListener("DOMContentLoaded", () => {
+        setTimeout(() => {
+          loadClasses(false);
+          if (currentAuthUser && currentAuthUser.email) loadMyAccess(false);
+        }, 120);
+      });
     })();
   </script>
 </body>
