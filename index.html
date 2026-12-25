@@ -29267,6 +29267,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         }
 
         const showRedeem = acc.tier !== "STUDENT";
+        const classOptsHtml = normalizeClassList(state.classes)
+          .map(c => `<option value="${escapeHtml(c.classCode)}" ${acc.pendingClass === c.classCode ? "selected" : ""}>${escapeHtml(c.classCode)}</option>`)
+          .join("");
         box.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="font-extrabold text-lanternDark">🐝 ${zh ? "账号等级与权限" : "Hạng tài khoản & Quyền truy cập"}</span>
@@ -29277,18 +29280,44 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           ${showRedeem ? `
             <details ${acc.tier === "PENDING_STUDENT" ? "open" : ""} class="pt-1.5 border-t border-amber-200">
               <summary class="cursor-pointer text-[11px] font-extrabold text-emerald-900 hover:underline select-none">
-                🎓 ${zh ? "你是全老师班内学员？点击输入班级激活码" : "Bạn là học viên lớp thầy Toàn? Nhập mã lớp tại đây"}
+                🎓 ${zh ? "你是全老师班内学员？输入激活码或申请班级认证" : "Bạn là học viên lớp thầy Toàn? Nhập mã hoặc gửi yêu cầu xác nhận lớp"}
               </summary>
-              <div class="mt-2 space-y-1.5">
-                <div class="flex gap-1.5">
-                  <input id="member-redeem-code-input" type="text" placeholder="YY-XXXX-XXXX"
-                    class="flex-1 px-3 py-1.5 rounded-xl bg-white border border-bambooLine text-xs font-mono uppercase focus:outline-none" />
-                  <button type="button" onclick="window.AccessCtrl.redeemCodeFromInput('member-redeem-code-input', 'member-redeem-msg')"
-                    class="px-3.5 py-1.5 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs cursor-pointer shrink-0 transition">
-                    ${zh ? "激活" : "Kích hoạt"}
-                  </button>
+              <div class="mt-2 space-y-2.5">
+                <div class="space-y-1.5">
+                  <div class="text-[10px] font-bold text-stone-600">
+                    🎟️ ${zh ? "已有班级激活码（24小时自动开通 VIP）：" : "Đã có mã lớp (tự mở VIP ngay 24/7):"}
+                  </div>
+                  <div class="flex gap-1.5">
+                    <input id="member-redeem-code-input" type="text" placeholder="YY-XXXX-XXXX"
+                      class="flex-1 px-3 py-1.5 rounded-xl bg-white border border-bambooLine text-xs font-mono uppercase focus:outline-none" />
+                    <button type="button" onclick="window.AccessCtrl.redeemCodeFromInput('member-redeem-code-input', 'member-redeem-msg')"
+                      class="px-3.5 py-1.5 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs cursor-pointer shrink-0 transition">
+                      ${zh ? "激活" : "Kích hoạt"}
+                    </button>
+                  </div>
+                  <div id="member-redeem-msg" class="hidden text-[11px] font-bold"></div>
                 </div>
-                <div id="member-redeem-msg" class="hidden text-[11px] font-bold"></div>
+                ${acc.tier === "GUEST" ? `
+                  <div class="pt-2 border-t border-dashed border-amber-300 space-y-1.5">
+                    <div class="text-[10px] font-extrabold text-amber-950">
+                      📩 ${zh ? "还没有激活码？直接向全老师提交班级认证申请：" : "Chưa có mã? Gửi yêu cầu xác nhận lớp tới thầy Toàn:"}
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                      <select id="member-req-class-select"
+                        class="px-2.5 py-1.5 rounded-xl bg-white border border-bambooLine text-xs font-bold text-inkCharcoal focus:outline-none">
+                        ${classOptsHtml}
+                      </select>
+                      <input id="member-req-zalo-input" type="text"
+                        placeholder="${zh ? "你的 Zalo 名称 / 手机号" : "Tên hoặc SĐT Zalo để thầy đối chiếu"}"
+                        class="px-2.5 py-1.5 rounded-xl bg-white border border-bambooLine text-xs focus:outline-none" />
+                    </div>
+                    <button type="button" onclick="window.AccessCtrl.requestStudentVerification('member-req-class-select', 'member-req-zalo-input', 'member-req-verify-msg')"
+                      class="w-full py-1.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs cursor-pointer transition">
+                      📩 ${zh ? "发送班级认证申请给全老师" : "Gửi yêu cầu xác nhận lớp tới thầy Toàn"}
+                    </button>
+                    <div id="member-req-verify-msg" class="hidden text-[11px] font-bold"></div>
+                  </div>
+                ` : ""}
               </div>
             </details>
           ` : ""}
@@ -29310,6 +29339,14 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           admCodeClass.innerHTML = list.map(c => `<option value="${escapeHtml(c.classCode)}">${escapeHtml(c.classCode)}</option>`).join("");
           if (prev && list.some(c => c.classCode === prev)) admCodeClass.value = prev;
         }
+        ["member-req-class-select", "lock-modal-class-select"].forEach(id => {
+          const sel = document.getElementById(id);
+          if (sel) {
+            const prev = sel.value;
+            sel.innerHTML = list.map(c => `<option value="${escapeHtml(c.classCode)}">${escapeHtml(c.classCode)}</option>`).join("");
+            if (prev && list.some(c => c.classCode === prev)) sel.value = prev;
+          }
+        });
         const admClassFilter = document.getElementById("admin-access-class-filter");
         if (admClassFilter) {
           const prev = state.admin.classFilter || "ALL";
@@ -29410,6 +29447,59 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           return res;
         } catch (e) {
           return { ok: false, error: e && e.message };
+        }
+      }
+
+      async function requestStudentVerification(classSelectId, zaloInputId, msgId) {
+        if (!currentAuthUser || !currentAuthUser.email) {
+          openAuthModal();
+          return;
+        }
+        const sel = document.getElementById(classSelectId);
+        const zaloInp = document.getElementById(zaloInputId);
+        const msg = document.getElementById(msgId);
+        const zh = isZh();
+
+        const showMsg = (text, isErr) => {
+          if (!msg) return;
+          msg.classList.remove("hidden");
+          msg.className = `text-[11px] font-bold p-2 rounded-xl border ${isErr ? "bg-rose-50 border-rose-300 text-rose-800" : "bg-emerald-50 border-emerald-300 text-emerald-800"}`;
+          msg.textContent = text;
+        };
+
+        const classCode = (sel && sel.value || "").trim() || "1:1";
+        const zalo = (zaloInp && zaloInp.value || "").trim();
+        if (!zalo) {
+          showMsg(zh ? "请填写你的 Zalo 名称或手机号，方便全老师快速核对班级哦！" : "Vui lòng nhập tên hoặc SĐT Zalo để thầy Toàn dễ đối chiếu danh sách lớp nhé!", true);
+          if (zaloInp) zaloInp.focus();
+          return;
+        }
+
+        showMsg(zh ? "⏳ 正在发送班级认证申请给全老师..." : "⏳ Đang gửi yêu cầu xác nhận lớp tới thầy Toàn...", false);
+        try {
+          const res = await registerAccessOnServer({
+            email: currentAuthUser.email.toLowerCase(),
+            fullName: currentAuthUser.fullName || currentAuthUser.email,
+            mode: "student",
+            classCode,
+            zalo,
+            inviteCode: "",
+            currentLevel: currentAuthUser.currentLevel || currentAuthUser.level || "HSK 1"
+          });
+          if (res && res.ok) {
+            if (res.access) applyAccessRecord(res.access, currentAuthUser.email);
+            else await loadMyAccess(true);
+            showMsg(zh ? `✅ 已发送班级 ${classCode} 认证申请！全老师核对后将为你开通全部 VIP 权限。` : `✅ Đã gửi yêu cầu xác nhận lớp ${classCode} tới thầy Toàn! Khi thầy duyệt, toàn bộ tính năng VIP sẽ tự động mở.`, false);
+            showToast(zh ? `📩 已向全老师提交班级 ${classCode} 认证申请！` : `📩 Đã gửi yêu cầu xác nhận lớp ${classCode} tới thầy Toàn!`, "lantern");
+            const lockModal = document.getElementById("access-lock-modal");
+            if (lockModal && !lockModal.classList.contains("hidden") && state.currentLockFeature) {
+              setTimeout(() => window.openAccessLockModal(state.currentLockFeature), 900);
+            }
+          } else {
+            showMsg((res && res.error) || (zh ? "发送失败，请稍后重试。" : "Chưa gửi được yêu cầu. Vui lòng thử lại sau."), true);
+          }
+        } catch (err) {
+          showMsg(zh ? "连接服务器失败，请稍后重试。" : "Không kết nối được máy chủ. Vui lòng thử lại sau.", true);
         }
       }
 
@@ -29583,19 +29673,45 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             <!-- Dòng thu gọn chỉ dành riêng cho học viên lớp thầy Toàn -->
             <details ${isPending ? "open" : ""} class="p-3 rounded-2xl bg-emerald-50/75 border border-emerald-200">
               <summary class="cursor-pointer text-[11px] font-extrabold text-emerald-900 hover:underline select-none text-center">
-                🎓 ${zh ? "你是全老师班内学员？点此输入班级激活码（24小时自动开 VIP）" : "Bạn là học viên lớp thầy Toàn? Bấm để nhập mã lớp (tự mở VIP 24/7)"}
+                🎓 ${zh ? "你是全老师班内学员？点此输入激活码或申请班级认证" : "Bạn là học viên lớp thầy Toàn? Nhập mã lớp hoặc gửi yêu cầu xác nhận"}
               </summary>
-              <div class="mt-2.5 space-y-2">
-                <div class="flex gap-2">
-                  <input id="lock-modal-code-input" type="text" placeholder="YY-XXXX-XXXX"
-                    onkeydown="if(event.key==='Enter'){event.preventDefault();window.AccessCtrl.redeemCodeFromInput('lock-modal-code-input','lock-modal-code-msg','${meta.key}');}"
-                    class="flex-1 px-3 py-2 rounded-xl bg-white border border-emerald-300 text-xs font-mono uppercase focus:outline-none focus:border-emerald-600" />
-                  <button type="button" onclick="window.AccessCtrl.redeemCodeFromInput('lock-modal-code-input', 'lock-modal-code-msg', '${meta.key}')"
-                    class="px-4 py-2 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs shadow-xs cursor-pointer shrink-0 transition">
-                    ✨ ${zh ? "开启 VIP" : "Mở VIP"}
-                  </button>
+              <div class="mt-2.5 space-y-2.5">
+                <div class="space-y-1.5">
+                  <div class="text-[10px] font-bold text-emerald-900">
+                    🎟️ ${zh ? "已有激活码（24小时自动开 VIP）：" : "Đã có mã kích hoạt (tự mở VIP ngay 24/7):"}
+                  </div>
+                  <div class="flex gap-2">
+                    <input id="lock-modal-code-input" type="text" placeholder="YY-XXXX-XXXX"
+                      onkeydown="if(event.key==='Enter'){event.preventDefault();window.AccessCtrl.redeemCodeFromInput('lock-modal-code-input','lock-modal-code-msg','${meta.key}');}"
+                      class="flex-1 px-3 py-2 rounded-xl bg-white border border-emerald-300 text-xs font-mono uppercase focus:outline-none focus:border-emerald-600" />
+                    <button type="button" onclick="window.AccessCtrl.redeemCodeFromInput('lock-modal-code-input', 'lock-modal-code-msg', '${meta.key}')"
+                      class="px-4 py-2 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs shadow-xs cursor-pointer shrink-0 transition">
+                      ✨ ${zh ? "开启 VIP" : "Mở VIP"}
+                    </button>
+                  </div>
+                  <div id="lock-modal-code-msg" class="hidden text-[11px] font-bold"></div>
                 </div>
-                <div id="lock-modal-code-msg" class="hidden text-[11px] font-bold"></div>
+                ${!isPending && currentAuthUser ? `
+                  <div class="pt-2 border-t border-dashed border-emerald-300 space-y-1.5">
+                    <div class="text-[10px] font-extrabold text-amber-950">
+                      📩 ${zh ? "老师还没发激活码？填写班级与 Zalo 直接提交认证：" : "Thầy chưa gửi mã? Chọn lớp & Zalo để gửi yêu cầu xác nhận ngay:"}
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                      <select id="lock-modal-class-select"
+                        class="px-2.5 py-1.5 rounded-xl bg-white border border-emerald-300 text-xs font-bold text-inkCharcoal focus:outline-none">
+                        ${normalizeClassList(state.classes).map(c => `<option value="${escapeHtml(c.classCode)}">${escapeHtml(c.classCode)}</option>`).join("")}
+                      </select>
+                      <input id="lock-modal-zalo-input" type="text"
+                        placeholder="${zh ? "你的 Zalo 名称 / 手机号" : "Tên hoặc SĐT Zalo của bạn"}"
+                        class="px-2.5 py-1.5 rounded-xl bg-white border border-emerald-300 text-xs focus:outline-none" />
+                    </div>
+                    <button type="button" onclick="window.AccessCtrl.requestStudentVerification('lock-modal-class-select', 'lock-modal-zalo-input', 'lock-modal-verify-msg')"
+                      class="w-full py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs cursor-pointer transition">
+                      📩 ${zh ? "发送班级认证申请给全老师" : "Gửi yêu cầu xác nhận lớp tới thầy Toàn"}
+                    </button>
+                    <div id="lock-modal-verify-msg" class="hidden text-[11px] font-bold"></div>
+                  </div>
+                ` : ""}
               </div>
             </details>
 
@@ -30423,6 +30539,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         renderMemberProfileAccessBox,
         onRegModeChange,
         registerAccessOnServer,
+        requestStudentVerification,
         redeemCodeFromInput,
         loadAdminOverview,
         setSearch: (v) => { state.admin.search = v || ""; state.admin.page = 1; renderAdminMembersTable(); },
