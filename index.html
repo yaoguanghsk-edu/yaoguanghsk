@@ -25049,8 +25049,8 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
               ans: 2
             },
             {
-              qVi: "Thanh 1 (mā) có đường nét cao độ như thế nào?",
-              qZh: "第一声（阴平 mā）的调值走向是怎样的？",
+              qVi: "Thanh 1 (ā) có đường nét cao độ như thế nào?",
+              qZh: "第一声（阴平 ā）的调值走向是怎样的？",
               optsVi: ["Cao và phẳng đều (55)", "Đi lên từ trung bình đến cao (35)", "Đi xuống dứt khoát (51)"],
               optsZh: ["高而平（55）", "由中升到高（35）", "全降到底（51）"],
               ans: 0
@@ -25246,8 +25246,8 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                 { sym: "üe", key: "v_yue", tipVi: "Tròn môi ü rồi lướt sang 'ê' nhẹ", tipZh: "由圆唇 ü 滑向前元音 ê", ex: "yuè (月 · tháng)", exZh: "yuè（月）" },
                 { sym: "iao", key: "v_iao", tipVi: "Lướt liền 3 âm i → a → o (như 'eo/i-ao')", tipZh: "由 i 经响亮的 a 滑向 o", ex: "xiǎo (小 · nhỏ)", exZh: "xiǎo（小）" },
                 { sym: "uai", key: "v_uai", tipVi: "Tròn môi u → a → i (như 'oai')", tipZh: "由 u 经 a 滑向 i", ex: "kuài (快 · nhanh)", exZh: "kuài（快）" },
-                { sym: "iu", key: "v_iu", tipVi: "Viết tắt của iou, đọc lướt i → ô → u", tipZh: "iou 的省写，读作 i + ou", ex: "liù (六 · sáu)", exZh: "liù（六）" },
-                { sym: "ui", key: "v_ui", tipVi: "Viết tắt của uei, đọc lướt u → ê → i", tipZh: "uei 的省写，读作 u + ei", ex: "shuǐ (水 · nước)", exZh: "shuǐ（水）" },
+                { sym: "iou", key: "v_iou", altKey: "v_iu", tipVi: "Đọc lướt i → ô → u (khi ghép với thanh mẫu viết tắt thành iu)", tipZh: "读作 i + ou（与声母相拼时省写为 iu）", ex: "yǒu (有 · có) · liù (六 · sáu)", exZh: "yǒu（有）· liù（六）" },
+                { sym: "uei", key: "v_uei", altKey: "v_ui", tipVi: "Đọc lướt u → ê → i (khi ghép với thanh mẫu viết tắt thành ui)", tipZh: "读作 u + ei（与声母相拼时省写为 ui）", ex: "wèi (位 · vị) · shuǐ (水 · nước)", exZh: "wèi（位）· shuǐ（水）" },
                 { sym: "er", key: "v_er", tipVi: "Đọc 'ơ' đồng thời cong đầu lưỡi lên (đứng độc lập)", tipZh: "卷舌韵母，发 e 时舌尖自然卷起", ex: "èr (二 · hai)", exZh: "èr（二）" }
               ]
             },
@@ -25259,7 +25259,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                 { sym: "an", key: "v_an", tipVi: "Âm 'an' gọn, đầu lưỡi chạm lợi trên để kết âm", tipZh: "a 接前鼻尾 -n，舌尖抵上齿龈收音", ex: "màn (慢 · chậm)", exZh: "màn（慢）" },
                 { sym: "en", key: "v_en", tipVi: "Đọc gần 'ân' nhẹ, kết gọn ở đầu lưỡi", tipZh: "e 接前鼻尾 -n，收音干脆清晰", ex: "hěn (很 · rất)", exZh: "hěn（很）" },
                 { sym: "in", key: "v_in", tipVi: "Đọc gọn như 'in' tiếng Việt", tipZh: "i 接前鼻尾 -n，舌位高而靠前", ex: "xīn (新 · mới)", exZh: "xīn（新）" },
-                { sym: "un", key: "v_un", tipVi: "Viết tắt của uen, đọc lướt u → ân", tipZh: "uen 的省写，读作 u + en", ex: "chūn (春 · xuân)", exZh: "chūn（春）" },
+                { sym: "uen", key: "v_uen", altKey: "v_un", tipVi: "Đọc lướt u → ân (khi ghép với thanh mẫu viết tắt thành un)", tipZh: "读作 u + en（与声母相拼时省写为 un）", ex: "wèn (问 · hỏi) · chūn (春 · xuân)", exZh: "wèn（问）· chūn（春）" },
                 { sym: "ün", key: "v_yun", tipVi: "Giữ miệng tròn ü rồi khép đầu lưỡi -n", tipZh: "圆唇 ü 接前鼻尾 -n", ex: "yún (云 · mây)", exZh: "yún（云）" },
                 { sym: "ian", key: "v_ian", tipVi: "Đọc gần 'i-en' (nguyên âm a nâng gần e)", tipZh: "i + an，中间 a 偏前接近 ê", ex: "tiān (天 · trời)", exZh: "tiān（天）" },
                 { sym: "uan", key: "v_uan", tipVi: "Tròn môi u rồi mở sang an (như 'oan')", tipZh: "u 滑向 an，前鼻收尾", ex: "guān (关 · đóng)", exZh: "guān（关）" },
@@ -25665,37 +25665,44 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         renderPinyinLessonDetail();
       };
 
-      window.playPinyinSampleAudio = function (fileKey, label) {
+      window.playPinyinSampleAudio = function (fileKey, label, fallbackKey) {
         const audioPath = `./audio/pinyin/${fileKey}.mp3`;
         if (fndState.currentAudio) {
           try { fndState.currentAudio.pause(); } catch (e) {}
           fndState.currentAudio = null;
         }
-        const audio = new Audio(audioPath);
-        fndState.currentAudio = audio;
-        let handledErr = false;
-        const notifyMissing = () => {
-          if (handledErr) return;
-          handledErr = true;
-          const isAdmin = typeof isCurrentUserAdmin === "function" && isCurrentUserAdmin();
-          showToast(
-            isAdmin
-              ? ft(
-                  `🎙️ Chưa có file "${audioPath}" (${label}) — chép file thu âm chuẩn vào thư mục audio/pinyin/ để tự động phát.`,
-                  `🎙️ 暂未找到音频文件“${audioPath}”（${label}）——将标准真人录音放入 audio/pinyin/ 目录后即可自动播放。`
-                )
-              : ft(
-                  `🔊 Âm thanh cho "${label}" đang được cập nhật.`,
-                  `🔊 “${label}”的标准发音正在更新中。`
-                ),
-            "gold"
-          );
+        const tryPlay = (path, nextFallbackPath) => {
+          const audio = new Audio(path);
+          fndState.currentAudio = audio;
+          let handledErr = false;
+          const onFail = () => {
+            if (handledErr) return;
+            handledErr = true;
+            if (nextFallbackPath) {
+              tryPlay(nextFallbackPath, null);
+              return;
+            }
+            const isAdmin = typeof isCurrentUserAdmin === "function" && isCurrentUserAdmin();
+            showToast(
+              isAdmin
+                ? ft(
+                    `🎙️ Chưa có file "${audioPath}" (${label}) — chép file thu âm chuẩn vào thư mục audio/pinyin/ để tự động phát.`,
+                    `🎙️ 暂未找到音频文件“${audioPath}”（${label}）——将标准真人录音放入 audio/pinyin/ 目录后即可自动播放。`
+                  )
+                : ft(
+                    `🔊 Âm thanh cho "${label}" đang được cập nhật.`,
+                    `🔊 “${label}”的标准发音正在更新中。`
+                  ),
+              "gold"
+            );
+          };
+          audio.addEventListener("error", onFail);
+          const p = audio.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(onFail);
+          }
         };
-        audio.addEventListener("error", notifyMissing);
-        const p = audio.play();
-        if (p && typeof p.catch === "function") {
-          p.catch(notifyMissing);
-        }
+        tryPlay(audioPath, fallbackKey ? `./audio/pinyin/${fallbackKey}.mp3` : null);
       };
 
       window.answerPinyinQuiz = function (lessonId, qIdx, optIdx) {
@@ -25707,10 +25714,10 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const zh = isZhLang();
         const isAdmin = typeof isCurrentUserAdmin === "function" && isCurrentUserAdmin();
         const tones = [
-          { sym: "mā", key: "ma1", name: zh ? "第一声（阴平 55）" : "Thanh 1 (55 · Cao đều)", desc: zh ? "高平不降" : "Cao, phẳng, đều", ex: zh ? "妈（妈妈）" : "妈 (mẹ)", path: "M12,18 L88,18", color: "#059669" },
-          { sym: "má", key: "ma2", name: zh ? "第二声（阳平 35）" : "Thanh 2 (35 · Đi lên)", desc: zh ? "由中升到高" : "Lên cao như dấu sắc", ex: zh ? "麻（芝麻）" : "麻 (vừng/tê)", path: "M12,48 L88,18", color: "#D97706" },
-          { sym: "mǎ", key: "ma3", name: zh ? "第三声（上声 214）" : "Thanh 3 (214 · Xuống rồi lên)", desc: zh ? "先降后升" : "Hạ trầm rồi vút lên", ex: zh ? "马（白马）" : "马 (con ngựa)", path: "M12,50 Q42,74 88,28", color: "#DC2626" },
-          { sym: "mà", key: "ma4", name: zh ? "第四声（去声 51）" : "Thanh 4 (51 · Đi xuống)", desc: zh ? "全降到底" : "Rơi nhanh dứt khoát", ex: zh ? "骂（批评）" : "骂 (mắng)", path: "M12,16 L88,68", color: "#7C3AED" }
+          { sym: "ā", key: "a1", name: zh ? "第一声（阴平 55）" : "Thanh 1 (55 · Cao đều)", desc: zh ? "高平不降" : "Cao, phẳng, đều", path: "M12,18 L88,18", color: "#059669" },
+          { sym: "á", key: "a2", name: zh ? "第二声（阳平 35）" : "Thanh 2 (35 · Đi lên)", desc: zh ? "由中升到高" : "Lên cao như dấu sắc", path: "M12,48 L88,18", color: "#D97706" },
+          { sym: "ǎ", key: "a3", name: zh ? "第三声（上声 214）" : "Thanh 3 (214 · Xuống rồi lên)", desc: zh ? "先降后升" : "Hạ trầm rồi vút lên", path: "M12,50 Q42,74 88,28", color: "#DC2626" },
+          { sym: "à", key: "a4", name: zh ? "第四声（去声 51）" : "Thanh 4 (51 · Đi xuống)", desc: zh ? "全降到底" : "Rơi nhanh dứt khoát", path: "M12,16 L88,68", color: "#7C3AED" }
         ];
         return `
           <div class="p-4 rounded-2xl bg-paperWarm/80 border border-amber-300 space-y-3">
@@ -25733,7 +25740,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                     <path d="${t.path}" fill="none" stroke="${t.color}" stroke-width="4.5" stroke-linecap="round" />
                   </svg>
                   <div class="text-[11px] font-extrabold text-inkCharcoal">${t.name}</div>
-                  <div class="text-[10px] text-stone-500">${t.desc} • <b class="font-hanzi text-inkCharcoal">${t.ex}</b></div>
+                  <div class="text-[10px] text-stone-500">${t.desc}</div>
                 </button>
               `).join("")}
             </div>
@@ -25799,7 +25806,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                 const symSizeCls = displaySym.length > 6 ? "text-base sm:text-lg" : "text-xl";
                 const audioPillLabel = isAdmin ? `🎙️ ${it.key}.mp3` : (zh ? "🔊 听读" : "🔊 Nghe");
                 return `
-                <button type="button" onclick="playPinyinSampleAudio('${it.key}', '${displaySym.replace(/'/g, "\\'")}')"
+                <button type="button" onclick="playPinyinSampleAudio('${it.key}', '${displaySym.replace(/'/g, "\\'")}', '${it.altKey || ""}')"
                   class="p-3.5 rounded-2xl bg-white hover:bg-amber-50 border border-bambooLine hover:border-amber-400 text-left flex flex-col justify-between gap-1.5 transition cursor-pointer group">
                   <div class="flex items-center justify-between gap-2">
                     <span class="${symSizeCls} font-black text-lanternRed leading-tight">${displaySym}</span>
@@ -25910,7 +25917,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const box = document.getElementById("fnd-audio-manifest-box");
         if (!box) return;
         const zh = isZhLang();
-        const files = ["ma1.mp3", "ma2.mp3", "ma3.mp3", "ma4.mp3"];
+        const files = ["a1.mp3", "a2.mp3", "a3.mp3", "a4.mp3"];
         PINYIN_LESSONS.forEach(l => l.sections.forEach(s => s.items.forEach(it => files.push(`${it.key}.mp3`))));
         const uniqueFiles = Array.from(new Set(files));
         box.innerHTML = `
@@ -25927,7 +25934,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       }
 
       window.copyPinyinAudioManifest = function () {
-        const files = ["ma1.mp3", "ma2.mp3", "ma3.mp3", "ma4.mp3"];
+        const files = ["a1.mp3", "a2.mp3", "a3.mp3", "a4.mp3"];
         PINYIN_LESSONS.forEach(l => l.sections.forEach(s => s.items.forEach(it => files.push(`${it.key}.mp3`))));
         const text = Array.from(new Set(files)).map(f => `audio/pinyin/${f}`).join("\n");
         if (navigator.clipboard && navigator.clipboard.writeText) {
