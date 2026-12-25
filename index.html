@@ -1266,9 +1266,8 @@
     <!-- Thanh công cụ con của Phân Khu 1: Học HSK -->
     <div id="nav-subtabs-hsk" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-1.5 sm:gap-2 bg-paperWarm p-1.5 rounded-2xl border border-bambooLine">
       <button type="button" onclick="switchMainTab('foundation')" id="tab-btn-foundation"
-        class="main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-stone-400 bg-stone-100/90 opacity-60 grayscale cursor-not-allowed"
-        title="Sắp ra mắt">
-        <i id="tab-icon-foundation" class="fa-solid fa-lock text-stone-400"></i>
+        class="main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-inkCharcoal hover:bg-white/80 cursor-pointer">
+        <i id="tab-icon-foundation" class="fa-solid fa-language text-lanternRed"></i>
         <span id="tab-label-foundation">Nhập Môn</span>
       </button>
       <button onclick="switchMainTab('hsk_index')" id="tab-btn-hsk_index"
@@ -1364,8 +1363,8 @@
             </p>
             <div class="grid grid-cols-2 gap-1.5 pt-0.5 text-xs font-bold">
               <button type="button" id="hub-hsk-foundation-btn" onclick="openFoundationSubTab('pinyin')"
-                class="px-2.5 py-2 rounded-xl bg-stone-100/90 border border-bambooLine/60 text-left text-stone-400 opacity-60 grayscale cursor-not-allowed transition" title="Đang hoàn thiện (Sắp ra mắt)">
-                <span id="hub-hsk-foundation-btn-label">🔒 Nhập môn Pinyin &amp; Chữ Hán (Sắp ra mắt)</span>
+                class="px-2.5 py-2 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-lanternDark transition cursor-pointer">
+                <span id="hub-hsk-foundation-btn-label">🔤 Nhập môn Pinyin &amp; Chữ Hán</span>
               </button>
               <button onclick="selectLearningTrack('hsk', 'hsk_index')" class="px-2.5 py-2 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-lanternDark transition">
                 📚 Từ vựng HSK 1–9
@@ -1487,11 +1486,11 @@
         </button>
       </div>
 
-      <!-- Thẻ Chặng 0: Nhập Môn Phiên Âm & Chữ Hán nằm ngay trong Phân Khu 1 Học HSK (Chỉ Admin xem trước; Học viên thấy xám Sắp ra mắt) -->
-      <div id="hsk-foundation-card" class="scroll-card rounded-3xl p-4 sm:p-5 border-2 border-stone-300 bg-stone-100/80 opacity-65 grayscale select-none flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition">
+      <!-- Thẻ Chặng 0: Nhập Môn Phiên Âm & Chữ Hán nằm ngay trong Phân Khu 1 Học HSK (Đã mở chính thức cho tất cả học viên) -->
+      <div id="hsk-foundation-card" class="scroll-card rounded-3xl p-4 sm:p-5 border-2 border-amber-300 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition">
         <div class="space-y-1.5 max-w-3xl">
           <div class="flex flex-wrap items-center gap-2">
-            <span id="hsk-foundation-badge" class="px-3 py-1 rounded-xl bg-stone-500 text-white text-[11px] font-black">🔒 CHẶNG 0 • SẮP RA MẮT</span>
+            <span id="hsk-foundation-badge" class="px-3 py-1 rounded-xl bg-[#059669] text-white text-[11px] font-black">🌱 CHẶNG 0 • NHẬP MÔN</span>
           </div>
           <h3 class="text-base sm:text-lg font-black text-inkCharcoal">🔤 Nhập Môn Phiên Âm (Pinyin) &amp; Chữ Hán (Nét Viết Động)</h3>
           <p class="text-xs text-stone-600 leading-relaxed">
@@ -1499,12 +1498,12 @@
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button type="button" id="hsk-foundation-btn-pinyin" onclick="openFoundationSubTab('pinyin')" disabled
-            class="px-4 py-2 rounded-xl bg-stone-200 text-stone-500 font-extrabold text-xs border border-stone-300 cursor-not-allowed transition">
+          <button type="button" id="hsk-foundation-btn-pinyin" onclick="openFoundationSubTab('pinyin')"
+            class="px-4 py-2.5 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs shadow cursor-pointer transition">
             🎵 Phiên âm (6 bài)
           </button>
-          <button type="button" id="hsk-foundation-btn-hanzi" onclick="openFoundationSubTab('hanzi')" disabled
-            class="px-4 py-2 rounded-xl bg-stone-200 text-stone-500 font-extrabold text-xs border border-stone-300 cursor-not-allowed transition">
+          <button type="button" id="hsk-foundation-btn-hanzi" onclick="openFoundationSubTab('hanzi')"
+            class="px-4 py-2.5 rounded-xl bg-lanternRed hover:bg-lanternDark text-white font-extrabold text-xs shadow cursor-pointer transition">
             ✍️ Chữ Hán &amp; Nét viết
           </button>
         </div>
@@ -8502,11 +8501,6 @@
     window.setModernChinaCategory = window.setModernChinaCategory || function() {};
     window.MODERN_CHINA_STATE = window.MODERN_CHINA_STATE || { category: "all" };
     function switchMainTab(tabName, skipHistory = false) {
-      if (tabName === "foundation" && !isCurrentUserAdmin()) {
-        const isZh = (localStorage.getItem("yaoguang_site_lang_v1") === "zh");
-        showToast(isZh ? "🔒 拼音与汉字入门模块即将上线！" : "🔒 Mục Nhập môn Pinyin & Chữ Hán sắp ra mắt!", "gold");
-        return;
-      }
       if (!skipHistory && !isCurrentUserAdmin()) {
         pushStudentHistoryStep();
       }
@@ -8544,9 +8538,7 @@
             (tabName === "exam" && t === "exam_index") ||
             ((tabName === "practice" || tabName === "games") && t === "games_hub");
 
-          if (t === "foundation" && !isCurrentUserAdmin()) {
-            btn.className = "main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-stone-400 bg-stone-100/90 opacity-60 grayscale cursor-not-allowed";
-          } else if (isSelected) {
+          if (isSelected) {
             btn.className = "main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition bg-lanternRed text-white shadow border border-amber-300/30";
           } else {
             const isSoon = t === "soon_ai" || t === "soon_club";
@@ -16701,6 +16693,37 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
 
     let serverWebAppUrl = DEFAULT_SERVER_WEBAPP_URL;
     let currentAuthUser = null;
+    const USER_LEVEL_META_STORAGE_KEY = "yaoguang_user_levels_v1";
+
+    function readUserLevelMeta(email) {
+      const key = String(email || "").trim().toLowerCase();
+      if (!key) return { currentLevel: "", levelUpdatedAt: "" };
+      try {
+        const all = JSON.parse(localStorage.getItem(USER_LEVEL_META_STORAGE_KEY) || "{}");
+        const rec = all && all[key];
+        if (rec && typeof rec === "object") {
+          return {
+            currentLevel: String(rec.currentLevel || "").trim(),
+            levelUpdatedAt: String(rec.levelUpdatedAt || "").trim()
+          };
+        }
+      } catch (e) {}
+      return { currentLevel: "", levelUpdatedAt: "" };
+    }
+
+    function writeUserLevelMeta(email, patch = {}) {
+      const key = String(email || "").trim().toLowerCase();
+      if (!key) return;
+      try {
+        const all = JSON.parse(localStorage.getItem(USER_LEVEL_META_STORAGE_KEY) || "{}");
+        const prev = (all && all[key]) || {};
+        all[key] = {
+          currentLevel: patch.currentLevel !== undefined ? String(patch.currentLevel || "").trim() : String(prev.currentLevel || "").trim(),
+          levelUpdatedAt: patch.levelUpdatedAt !== undefined ? String(patch.levelUpdatedAt || "").trim() : String(prev.levelUpdatedAt || "").trim()
+        };
+        localStorage.setItem(USER_LEVEL_META_STORAGE_KEY, JSON.stringify(all));
+      } catch (e) {}
+    }
 
     function initAuthSystem() {
       try {
@@ -16708,9 +16731,41 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         if (savedUrl) serverWebAppUrl = savedUrl;
         const savedUser = localStorage.getItem(AUTH_USER_STORAGE_KEY);
         if (savedUser) currentAuthUser = JSON.parse(savedUser);
+        if (currentAuthUser && currentAuthUser.email) {
+          const meta = readUserLevelMeta(currentAuthUser.email);
+          let dirty = false;
+          if (!currentAuthUser.currentLevel && meta.currentLevel) {
+            currentAuthUser.currentLevel = meta.currentLevel;
+            dirty = true;
+          }
+          if (!currentAuthUser.levelUpdatedAt && meta.levelUpdatedAt) {
+            currentAuthUser.levelUpdatedAt = meta.levelUpdatedAt;
+            dirty = true;
+          }
+          if (currentAuthUser.currentLevel || currentAuthUser.levelUpdatedAt) {
+            writeUserLevelMeta(currentAuthUser.email, {
+              currentLevel: currentAuthUser.currentLevel || "",
+              levelUpdatedAt: currentAuthUser.levelUpdatedAt || ""
+            });
+          }
+          if (dirty) {
+            localStorage.setItem(AUTH_USER_STORAGE_KEY, JSON.stringify(currentAuthUser));
+          }
+        }
       } catch (e) {}
       updateAuthHeaderUI();
       updateServerBadgeUI();
+      // Tự đồng bộ trình độ lên Server (tab USERS) hoặc khôi phục từ COMMUNITY_PROFILES nếu thiếu
+      if (currentAuthUser && currentAuthUser.email && serverWebAppUrl) {
+        setTimeout(() => {
+          if (!currentAuthUser || !currentAuthUser.email) return;
+          if (currentAuthUser.currentLevel) {
+            syncUserProgressToCloud(false);
+          } else if (window.CommunityAPI && typeof window.CommunityAPI.loadAll === "function") {
+            window.CommunityAPI.loadAll().catch(() => {});
+          }
+        }, 1600);
+      }
     }
 
     function updateServerBadgeUI() {
@@ -16751,17 +16806,29 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       }
       const compactPayload = { ...payload };
       if (compactPayload.initialProgress) {
+        const initLvl = compactPayload.currentLevel || compactPayload.initialProgress.currentLevel || "";
+        const initLvlAt = compactPayload.initialProgress.levelUpdatedAt || "";
         compactPayload.initialProgress = {
           xp: compactPayload.initialProgress.xp || 0,
           masteredIds: (compactPayload.initialProgress.masteredIds || []).slice(-200),
-          highScores: compactPayload.initialProgress.highScores || {}
+          highScores: compactPayload.initialProgress.highScores || {},
+          currentLevel: initLvl,
+          levelUpdatedAt: initLvlAt
         };
       }
       if (compactPayload.progress) {
+        const authLvl = (currentAuthUser && (currentAuthUser.currentLevel || currentAuthUser.level)) || "";
+        const authLvlAt = (currentAuthUser && currentAuthUser.levelUpdatedAt) || "";
         compactPayload.progress = {
           xp: compactPayload.progress.xp || 0,
           masteredIds: (compactPayload.progress.masteredIds || []).slice(-400),
-          highScores: compactPayload.progress.highScores || {}
+          highScores: compactPayload.progress.highScores || {},
+          currentLevel: compactPayload.progress.currentLevel || authLvl,
+          levelUpdatedAt: compactPayload.progress.levelUpdatedAt || authLvlAt,
+          unlockedHskLevels: Array.isArray(compactPayload.progress.unlockedHskLevels)
+            ? compactPayload.progress.unlockedHskLevels.slice(0, 10)
+            : undefined,
+          streak: compactPayload.progress.streak || undefined
         };
       }
 
@@ -16981,12 +17048,62 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         return;
       }
 
-      const finishLocalLogin = async (userObj) => {
-        currentAuthUser = userObj;
+      const finishLocalLogin = async (userObj, opts = {}) => {
+        const srvProg = (userObj && userObj.progress && typeof userObj.progress === "object") ? userObj.progress : {};
+        let prevLocalUser = {};
+        try {
+          const allLocal = JSON.parse(localStorage.getItem("yaoguang_local_users_v1") || "{}");
+          prevLocalUser = (allLocal && allLocal[email]) || {};
+        } catch (err) {}
+        const savedMeta = readUserLevelMeta(email);
+
+        const resolvedLevel = String(
+          userObj.currentLevel ||
+          userObj.level ||
+          srvProg.currentLevel ||
+          savedMeta.currentLevel ||
+          prevLocalUser.currentLevel ||
+          prevLocalUser.level ||
+          ""
+        ).trim();
+        const resolvedLevelUpdatedAt = String(
+          userObj.levelUpdatedAt ||
+          srvProg.levelUpdatedAt ||
+          savedMeta.levelUpdatedAt ||
+          prevLocalUser.levelUpdatedAt ||
+          ""
+        ).trim();
+
+        const mergedUser = {
+          ...prevLocalUser,
+          ...userObj,
+          currentLevel: resolvedLevel,
+          levelUpdatedAt: resolvedLevelUpdatedAt
+        };
+        currentAuthUser = mergedUser;
+
+        if (resolvedLevel || resolvedLevelUpdatedAt) {
+          writeUserLevelMeta(email, {
+            currentLevel: resolvedLevel,
+            levelUpdatedAt: resolvedLevelUpdatedAt
+          });
+        }
+
+        // Khôi phục tiến độ đã lưu trên Server (nếu có) mà không làm mất cấp độ đã mở
+        if (Array.isArray(srvProg.unlockedHskLevels) && srvProg.unlockedHskLevels.length > 0) {
+          userProgress.unlockedHskLevels = Array.from(new Set([
+            "HSK 1", "HSK 2", "HSK 3",
+            ...(userProgress.unlockedHskLevels || []),
+            ...srvProg.unlockedHskLevels
+          ]));
+        }
+        if (resolvedLevel) userProgress.currentLevel = resolvedLevel;
+        if (resolvedLevelUpdatedAt) userProgress.levelUpdatedAt = resolvedLevelUpdatedAt;
+
         try {
           localStorage.setItem(AUTH_USER_STORAGE_KEY, JSON.stringify(currentAuthUser));
           const localUsers = JSON.parse(localStorage.getItem("yaoguang_local_users_v1") || "{}");
-          localUsers[email] = userObj;
+          localUsers[email] = mergedUser;
           localStorage.setItem("yaoguang_local_users_v1", JSON.stringify(localUsers));
         } catch (err) {}
         updateAuthHeaderUI();
@@ -16997,6 +17114,16 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           selectLearningTrack("hub");
         }
         showToast(`🏮 Xin chào ${currentAuthUser.fullName}!`, "lantern");
+
+        // Nếu Server (tab USERS) chưa có trình độ nhưng local đã biết -> đồng bộ lên Server ngay;
+        // nếu cả hai đều trống -> tự đọc từ COMMUNITY_PROFILES trên Server để khôi phục (không ghi đè HSK 1)
+        if (serverWebAppUrl) {
+          if (resolvedLevel && !srvProg.currentLevel) {
+            syncUserProgressToCloud(false);
+          } else if (!resolvedLevel && window.CommunityAPI && typeof window.CommunityAPI.loadAll === "function") {
+            window.CommunityAPI.loadAll().catch(() => {});
+          }
+        }
       };
 
       if (btn) btn.disabled = true;
@@ -17056,10 +17183,12 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           gender,
           country,
           currentLevel: regLevel,
+          levelUpdatedAt: "",
           role: "STUDENT",
           passwordHash,
           xp: userProgress.xp || 0
         };
+        writeUserLevelMeta(email, { currentLevel: regLevel, levelUpdatedAt: "" });
         try {
           if (serverWebAppUrl) {
             await callServerApi({
@@ -17070,7 +17199,11 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
               country,
               currentLevel: regLevel,
               passwordHash,
-              initialProgress: userProgress
+              initialProgress: {
+                ...userProgress,
+                currentLevel: regLevel,
+                levelUpdatedAt: ""
+              }
             });
           }
         } catch (err) {}
@@ -17173,6 +17306,14 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         }
 
         const users = res.users || res.members || res.accounts || [];
+        const commLevelMap = {};
+        try {
+          if (Array.isArray(window.__ygLastCommProfiles)) {
+            window.__ygLastCommProfiles.forEach(p => {
+              if (p && p.email && p.level) commLevelMap[String(p.email).trim().toLowerCase()] = p.level;
+            });
+          }
+        } catch (e) {}
         usersWrap.innerHTML = `
           <div class="flex items-center justify-between mb-1.5">
             <span class="font-extrabold text-inkCharcoal">👥 Danh sách tài khoản (${users.length})</span>
@@ -17190,11 +17331,14 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
               </tr>
             </thead>
             <tbody>
-              ${users.map(u => `
+              ${users.map(u => {
+                const uEmail = String(u.email || "").trim().toLowerCase();
+                const uLvl = u.currentLevel || u.level || (u.progress && u.progress.currentLevel) || commLevelMap[uEmail] || "—";
+                return `
                 <tr>
                   <td class="border border-bambooLine p-1.5 font-bold">${escapeHtml(u.fullName || u.name || "")}</td>
                   <td class="border border-bambooLine p-1.5">${escapeHtml(u.email || "")}</td>
-                  <td class="border border-bambooLine p-1.5 text-center font-bold">${escapeHtml(u.currentLevel || u.level || "—")}</td>
+                  <td class="border border-bambooLine p-1.5 text-center font-bold">${escapeHtml(uLvl)}</td>
                   <td class="border border-bambooLine p-1.5 text-center font-bold">${escapeHtml(u.role || "STUDENT")}</td>
                   <td class="border border-bambooLine p-1.5 text-center font-extrabold text-lanternRed">${escapeHtml(String(u.xp ?? 0))}</td>
                   <td class="border border-bambooLine p-1.5 text-center">
@@ -17204,7 +17348,8 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                     </button>
                   </td>
                 </tr>
-              `).join("")}
+              `;
+              }).join("")}
             </tbody>
           </table>
         `;
@@ -23385,12 +23530,14 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         async loadAll() {
           const me = String((currentAuthUser && currentAuthUser.email) || "").trim().toLowerCase();
           const snap = getCurrentProgressSnapshot();
+          const knownLevel = String((currentAuthUser && (currentAuthUser.currentLevel || currentAuthUser.level)) || "").trim();
           try {
             const res = await postToAppsScript({
               action: "community_feed",
               email: me,
               fullName: currentAuthUser ? currentAuthUser.fullName : "",
-              currentLevel: snap.level,
+              // Chỉ gửi trình độ nếu đã biết chắc; nếu chưa biết gửi "" để Server GIỮ NGUYÊN trình độ đã lưu trong COMMUNITY_PROFILES
+              currentLevel: knownLevel,
               streak: snap.streak,
               mastered: snap.mastered,
               xp: snap.xp,
@@ -23398,6 +23545,33 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             });
             if (res && res.ok && Array.isArray(res.posts)) {
               commState.mode = "server";
+              const srvProfiles = res.profiles || [];
+              window.__ygLastCommProfiles = srvProfiles;
+
+              // Nếu trình độ cục bộ đang trống mà Server (COMMUNITY_PROFILES) có lưu -> tự động khôi phục & đồng bộ về USERS
+              if (me && currentAuthUser && !knownLevel) {
+                const myProf = srvProfiles.find(p => String(p.email || "").trim().toLowerCase() === me);
+                if (myProf && myProf.level) {
+                  currentAuthUser.currentLevel = myProf.level;
+                  userProgress.currentLevel = myProf.level;
+                  if (typeof writeUserLevelMeta === "function") {
+                    writeUserLevelMeta(me, { currentLevel: myProf.level });
+                  }
+                  try {
+                    localStorage.setItem(AUTH_USER_STORAGE_KEY, JSON.stringify(currentAuthUser));
+                    const localUsers = JSON.parse(localStorage.getItem("yaoguang_local_users_v1") || "{}");
+                    if (localUsers[me]) {
+                      localUsers[me].currentLevel = myProf.level;
+                      localStorage.setItem("yaoguang_local_users_v1", JSON.stringify(localUsers));
+                    }
+                  } catch (e) {}
+                  const memLvlEl = document.getElementById("member-profile-level");
+                  if (memLvlEl) memLvlEl.textContent = myProf.level;
+                  if (typeof renderHubDailyStreakCard === "function") renderHubDailyStreakCard();
+                  if (typeof syncUserProgressToCloud === "function") syncUserProgressToCloud(false);
+                }
+              }
+
               if (typeof res.unreadNotifCount === "number" && typeof window.updateNotifBadgeCount === "function") {
                 window.updateNotifBadgeCount(res.unreadNotifCount);
               }
@@ -23405,7 +23579,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                 mode: "server",
                 posts: res.posts,
                 following: res.following || [],
-                profiles: res.profiles || [],
+                profiles: srvProfiles,
                 followerCounts: res.followerCounts || {},
                 followingCounts: res.followingCounts || {}
               };
@@ -23805,7 +23979,13 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
 
       function getLevelUpdateCooldown() {
         if (isCurrentUserAdmin()) return { canUpdate: true, daysLeft: 0, nextDateStr: "" };
-        const rawTs = (currentAuthUser && currentAuthUser.levelUpdatedAt) || (userProgress && userProgress.levelUpdatedAt) || "";
+        const me = String((currentAuthUser && currentAuthUser.email) || "").trim().toLowerCase();
+        const savedMeta = typeof readUserLevelMeta === "function" ? readUserLevelMeta(me) : { currentLevel: "", levelUpdatedAt: "" };
+        // Nếu trình độ chưa từng lưu (hoặc bị mất do lỗi cũ trước đây), luôn cho phép chọn lại ngay
+        const hasRealLevel = Boolean((currentAuthUser && (currentAuthUser.currentLevel || currentAuthUser.level)) || savedMeta.currentLevel);
+        if (!hasRealLevel) return { canUpdate: true, daysLeft: 0, nextDateStr: "" };
+
+        const rawTs = (currentAuthUser && currentAuthUser.levelUpdatedAt) || savedMeta.levelUpdatedAt || "";
         if (!rawTs) return { canUpdate: true, daysLeft: 0, nextDateStr: "" };
         const lastMs = Date.parse(rawTs);
         if (isNaN(lastMs)) return { canUpdate: true, daysLeft: 0, nextDateStr: "" };
@@ -23885,16 +24065,23 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const sel = document.getElementById(selectId);
         const newLvl = sel ? sel.value : "";
         if (!ALL_HSK_LEVEL_OPTIONS.includes(newLvl)) return;
-        const oldLvl = currentAuthUser.currentLevel || currentAuthUser.level || "HSK 1";
-        if (newLvl === oldLvl) {
-          showToast(`Trình độ hiện tại của bạn đang là ${newLvl}.`, "dark");
+        const oldLvl = currentAuthUser.currentLevel || currentAuthUser.level || "";
+        let isZh = false;
+        try { isZh = localStorage.getItem("yaoguang_site_lang_v1") === "zh"; } catch (e) {}
+        if (oldLvl && newLvl === oldLvl) {
+          showToast(isZh ? `你当前的水平已是 ${newLvl}。` : `Trình độ hiện tại của bạn đang là ${newLvl}.`, "dark");
           return;
         }
 
         const nowIso = new Date().toISOString();
+        const emailKey = currentAuthUser.email.toLowerCase();
         currentAuthUser.currentLevel = newLvl;
         currentAuthUser.levelUpdatedAt = nowIso;
+        userProgress.currentLevel = newLvl;
         userProgress.levelUpdatedAt = nowIso;
+        if (typeof writeUserLevelMeta === "function") {
+          writeUserLevelMeta(emailKey, { currentLevel: newLvl, levelUpdatedAt: nowIso });
+        }
         if (cd.oneTimeGranted) {
           try {
             localStorage.setItem("yaoguang_lvl_reset_used_" + ONE_TIME_LEVEL_RESET_TOKEN, "1");
@@ -23904,7 +24091,6 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         try {
           localStorage.setItem(AUTH_USER_STORAGE_KEY, JSON.stringify(currentAuthUser));
           const localUsers = JSON.parse(localStorage.getItem("yaoguang_local_users_v1") || "{}");
-          const emailKey = currentAuthUser.email.toLowerCase();
           if (localUsers[emailKey]) {
             localUsers[emailKey].currentLevel = newLvl;
             localUsers[emailKey].levelUpdatedAt = nowIso;
@@ -23913,6 +24099,10 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         } catch (e) {}
 
         saveProgress();
+        // Đồng bộ NGAY LẬP TỨC lên Server (tab USERS + COMMUNITY_PROFILES) để không bao giờ bị mất khi cập nhật HTML hay đăng nhập lại
+        if (typeof syncUserProgressToCloud === "function") {
+          syncUserProgressToCloud(false);
+        }
         const memLvlEl = document.getElementById("member-profile-level");
         if (memLvlEl) memLvlEl.textContent = newLvl;
         const memEd = document.getElementById("member-level-editor");
@@ -23920,7 +24110,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
 
         renderHubDailyStreakCard();
         renderWallProfileCard();
-        showToast(`✅ Đã cập nhật trình độ hiện tại thành ${newLvl}!`, "lantern");
+        showToast(isZh ? `✅ 已更新并将当前水平 ${newLvl} 保存到服务器！` : `✅ Đã cập nhật & lưu trình độ ${newLvl} lên máy chủ!`, "lantern");
         if (typeof refreshCommunityFeed === "function") refreshCommunityFeed(false);
       };
 
@@ -25490,7 +25680,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         "扌": { strokes: ["M 74 90 L 158 90", "M 122 36 L 122 204 L 96 184", "M 70 156 L 162 122"], width: 14 }
       };
 
-      // ---- 1. ĐỒNG BỘ QUYỀN XEM TRƯỚC ADMIN vs SẮP RA MẮT CỦA HỌC VIÊN ----
+      // ---- 1. ĐỒNG BỘ GIAO DIỆN CHẶNG 0 NHẬP MÔN (MỞ CHÍNH THỨC CHO TẤT CẢ HỌC VIÊN; CHỈ ẨN KHUNG FILE .MP3 VỚI HỌC VIÊN) ----
       window.syncFoundationAccessUI = function () {
         const isAdmin = typeof isCurrentUserAdmin === "function" && isCurrentUserAdmin();
         const zh = isZhLang();
@@ -25503,38 +25693,24 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const isFoundationActive = viewEl && !viewEl.classList.contains("hidden");
 
         if (tabBtn) {
-          if (isAdmin) {
-            tabBtn.title = "";
-            if (isFoundationActive) {
-              tabBtn.className = "main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition bg-lanternRed text-white shadow border border-amber-300/30 cursor-pointer";
-              if (tabIcon) tabIcon.className = "fa-solid fa-language";
-            } else {
-              tabBtn.className = "main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-inkCharcoal hover:bg-white/80 cursor-pointer";
-              if (tabIcon) tabIcon.className = "fa-solid fa-language text-lanternRed";
-            }
-            if (tabLbl) tabLbl.textContent = zh ? "入门" : "Nhập Môn";
+          tabBtn.title = "";
+          if (isFoundationActive) {
+            tabBtn.className = "main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition bg-lanternRed text-white shadow border border-amber-300/30 cursor-pointer";
+            if (tabIcon) tabIcon.className = "fa-solid fa-language";
           } else {
-            tabBtn.title = zh ? "即将上线" : "Sắp ra mắt";
-            tabBtn.className = "main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-stone-400 bg-stone-100/90 opacity-60 grayscale cursor-not-allowed";
-            if (tabIcon) tabIcon.className = "fa-solid fa-lock text-stone-400";
-            if (tabLbl) tabLbl.textContent = zh ? "入门" : "Nhập Môn";
-            if (isFoundationActive && viewEl) viewEl.classList.add("hidden");
+            tabBtn.className = "main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-inkCharcoal hover:bg-white/80 cursor-pointer";
+            if (tabIcon) tabIcon.className = "fa-solid fa-language text-lanternRed";
           }
+          if (tabLbl) tabLbl.textContent = zh ? "入门" : "Nhập Môn";
         }
 
         // 2) Nút lối tắt trong thẻ Phân Khu 1 ở Cổng chọn chương trình
         const hubBtn = document.getElementById("hub-hsk-foundation-btn");
         const hubLbl = document.getElementById("hub-hsk-foundation-btn-label");
         if (hubBtn) {
-          if (isAdmin) {
-            hubBtn.className = "p-2.5 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-lanternDark transition cursor-pointer";
-            hubBtn.title = "";
-            if (hubLbl) hubLbl.textContent = zh ? "🔤 拼音与汉字入门" : "🔤 Nhập môn Pinyin & Chữ Hán";
-          } else {
-            hubBtn.className = "p-2.5 rounded-xl bg-stone-100/90 border border-bambooLine/60 text-left text-stone-400 opacity-60 grayscale cursor-not-allowed transition";
-            hubBtn.title = zh ? "正在完善中（即将上线）" : "Đang hoàn thiện (Sắp ra mắt)";
-            if (hubLbl) hubLbl.textContent = zh ? "🔒 拼音与汉字入门（即将上线）" : "🔒 Nhập môn Pinyin & Chữ Hán (Sắp ra mắt)";
-          }
+          hubBtn.className = "px-2.5 py-2 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-left text-lanternDark transition cursor-pointer";
+          hubBtn.title = "";
+          if (hubLbl) hubLbl.textContent = zh ? "🔤 拼音与汉字入门" : "🔤 Nhập môn Pinyin & Chữ Hán";
         }
 
         // 3) Thẻ Chặng 0 ở đầu Mục Lục HSK 1–9 (#hsk-foundation-card)
@@ -25544,38 +25720,20 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const btnHz = document.getElementById("hsk-foundation-btn-hanzi");
 
         if (card) {
-          if (isAdmin) {
-            card.className = "scroll-card rounded-3xl p-4 sm:p-5 border-2 border-amber-300 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition";
-            if (badge) {
-              badge.className = "px-3 py-1 rounded-xl bg-[#059669] text-white text-[11px] font-black";
-              badge.textContent = zh ? "🌱 第0阶段 • 汉语入门" : "🌱 CHẶNG 0 • NHẬP MÔN";
-            }
-            if (btnPy) {
-              btnPy.disabled = false;
-              btnPy.className = "px-4 py-2.5 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs shadow cursor-pointer transition";
-              btnPy.textContent = zh ? "🎵 汉语拼音（6课）" : "🎵 Phiên âm (6 bài)";
-            }
-            if (btnHz) {
-              btnHz.disabled = false;
-              btnHz.className = "px-4 py-2.5 rounded-xl bg-lanternRed hover:bg-lanternDark text-white font-extrabold text-xs shadow cursor-pointer transition";
-              btnHz.textContent = zh ? "✍️ 汉字与动态笔顺" : "✍️ Chữ Hán & Nét viết";
-            }
-          } else {
-            card.className = "scroll-card rounded-3xl p-4 sm:p-5 border-2 border-stone-300 bg-stone-100/80 opacity-65 grayscale select-none flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition";
-            if (badge) {
-              badge.className = "px-3 py-1 rounded-xl bg-stone-500 text-white text-[11px] font-black";
-              badge.textContent = zh ? "🔒 第0阶段 • 即将上线" : "🔒 CHẶNG 0 • SẮP RA MẮT";
-            }
-            if (btnPy) {
-              btnPy.disabled = true;
-              btnPy.className = "px-4 py-2.5 rounded-xl bg-stone-200 text-stone-500 font-extrabold text-xs border border-stone-300 cursor-not-allowed transition";
-              btnPy.textContent = zh ? "🎵 汉语拼音（6课）" : "🎵 Phiên âm (6 bài)";
-            }
-            if (btnHz) {
-              btnHz.disabled = true;
-              btnHz.className = "px-4 py-2.5 rounded-xl bg-stone-200 text-stone-500 font-extrabold text-xs border border-stone-300 cursor-not-allowed transition";
-              btnHz.textContent = zh ? "✍️ 汉字与动态笔顺" : "✍️ Chữ Hán & Nét viết";
-            }
+          card.className = "scroll-card rounded-3xl p-4 sm:p-5 border-2 border-amber-300 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition";
+          if (badge) {
+            badge.className = "px-3 py-1 rounded-xl bg-[#059669] text-white text-[11px] font-black";
+            badge.textContent = zh ? "🌱 第0阶段 • 汉语入门" : "🌱 CHẶNG 0 • NHẬP MÔN";
+          }
+          if (btnPy) {
+            btnPy.disabled = false;
+            btnPy.className = "px-4 py-2.5 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs shadow cursor-pointer transition";
+            btnPy.textContent = zh ? "🎵 汉语拼音（6课）" : "🎵 Phiên âm (6 bài)";
+          }
+          if (btnHz) {
+            btnHz.disabled = false;
+            btnHz.className = "px-4 py-2.5 rounded-xl bg-lanternRed hover:bg-lanternDark text-white font-extrabold text-xs shadow cursor-pointer transition";
+            btnHz.textContent = zh ? "✍️ 汉字与动态笔顺" : "✍️ Chữ Hán & Nét viết";
           }
         }
 
@@ -25588,10 +25746,6 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
 
       // ---- 2. ĐIỀU HƯỚNG MỞ PHẦN 1 / PHẦN 2 TRONG PHÂN KHU 1 ----
       window.openFoundationSubTab = function (subTab) {
-        if (typeof isCurrentUserAdmin !== "function" || !isCurrentUserAdmin()) {
-          showToast(ft("🔒 Mục Nhập môn Pinyin & Chữ Hán sắp ra mắt!", "🔒 拼音与汉字入门模块即将上线！"), "gold");
-          return;
-        }
         fndState.subTab = subTab === "hanzi" ? "hanzi" : "pinyin";
         if (typeof selectLearningTrack === "function") {
           selectLearningTrack("hsk", "foundation");
@@ -25629,10 +25783,6 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       };
 
       window.initFoundationView = function () {
-        if (typeof isCurrentUserAdmin !== "function" || !isCurrentUserAdmin()) {
-          if (typeof switchMainTab === "function") switchMainTab("hsk_index", true);
-          return;
-        }
         if (typeof window.syncFoundationAccessUI === "function") window.syncFoundationAccessUI();
         bindCustomCharEnterKey();
         setFoundationMainTab(fndState.subTab || "pinyin");
