@@ -25666,28 +25666,35 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       };
 
       window.playPinyinSampleAudio = function (fileKey, label, fallbackKey) {
-        const audioPath = `./audio/pinyin/${fileKey}.mp3`;
         if (fndState.currentAudio) {
           try { fndState.currentAudio.pause(); } catch (e) {}
           fndState.currentAudio = null;
         }
-        const tryPlay = (path, nextFallbackPath) => {
-          const audio = new Audio(path);
+        const prefixes = location.protocol === "file:"
+          ? ["./audio/pinyin/", "./pinyin/"]
+          : ["./pinyin/", "./audio/pinyin/"];
+        const keys = fallbackKey ? [fileKey, fallbackKey] : [fileKey];
+        const candidates = [];
+        prefixes.forEach(dir => keys.forEach(k => candidates.push(`${dir}${k}.mp3`)));
+        const primaryPath = candidates[0];
+
+        const tryPlayAt = (idx) => {
+          const audio = new Audio(candidates[idx]);
           fndState.currentAudio = audio;
           let handledErr = false;
           const onFail = () => {
             if (handledErr) return;
             handledErr = true;
-            if (nextFallbackPath) {
-              tryPlay(nextFallbackPath, null);
+            if (idx + 1 < candidates.length) {
+              tryPlayAt(idx + 1);
               return;
             }
             const isAdmin = typeof isCurrentUserAdmin === "function" && isCurrentUserAdmin();
             showToast(
               isAdmin
                 ? ft(
-                    `🎙️ Chưa có file "${audioPath}" (${label}) — chép file thu âm chuẩn vào thư mục audio/pinyin/ để tự động phát.`,
-                    `🎙️ 暂未找到音频文件“${audioPath}”（${label}）——将标准真人录音放入 audio/pinyin/ 目录后即可自动播放。`
+                    `🎙️ Chưa có file "${primaryPath}" (${label}) — chép file thu âm chuẩn vào thư mục pinyin/ hoặc audio/pinyin/ để tự động phát.`,
+                    `🎙️ 暂未找到音频文件“${primaryPath}”（${label}）——将标准真人录音放入 pinyin/ 或 audio/pinyin/ 目录后即可自动播放。`
                   )
                 : ft(
                     `🔊 Âm thanh cho "${label}" đang được cập nhật.`,
@@ -25702,7 +25709,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             p.catch(onFail);
           }
         };
-        tryPlay(audioPath, fallbackKey ? `./audio/pinyin/${fallbackKey}.mp3` : null);
+        tryPlayAt(0);
       };
 
       window.answerPinyinQuiz = function (lessonId, qIdx, optIdx) {
