@@ -18901,50 +18901,107 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           : (isHeavyRain || isRain) ? "rgba(186, 230, 253, 0.35)"
           : "rgba(254, 249, 195, 0.42)";
 
-        // Helper vẽ đầu + búi tóc + trâm ngọc + dải lụa bay gió
-        function drawScholarHead(hx, hy, withStrawHat = false, extraWind = 1) {
+        // Helper làm mượt chuyển động giữa các pha hành động (smoothstep 0..1)
+        function smoothRange(v, a, b) {
+          const t = Math.max(0, Math.min(1, (v - a) / (b - a)));
+          return t * t * (3 - 2 * t);
+        }
+        // Đường cong dạng chuông (lên từ a->b, giữ từ b->c, hạ từ c->d)
+        function bellPhase(v, a, b, c, d) {
+          if (v <= a || v >= d) return 0;
+          if (v < b) return smoothRange(v, a, b);
+          if (v <= c) return 1;
+          return 1 - smoothRange(v, c, d);
+        }
+
+        // Helper vẽ đầu + búi tóc + trâm ngọc + dải lụa bay gió (có hỗ trợ nghiêng đầu tự nhiên)
+        function drawScholarHead(hx, hy, withStrawHat = false, extraWind = 1, headTilt = 0) {
+          ctx.save();
+          ctx.translate(hx, hy);
+          if (headTilt) ctx.rotate(headTilt);
           ctx.fillStyle = "#0b1720";
           ctx.beginPath();
-          ctx.arc(hx, hy, 8.0, 0, Math.PI * 2);
+          ctx.arc(0, 0, 8.0, 0, Math.PI * 2);
           ctx.fill();
           if (withStrawHat) {
             // Nón lá trúc cổ trang (斗笠) chắn mưa bão
             ctx.fillStyle = "#452715";
             ctx.beginPath();
-            ctx.moveTo(hx - 21, hy - 3);
-            ctx.quadraticCurveTo(hx, hy - 18, hx + 21, hy - 3);
-            ctx.quadraticCurveTo(hx, hy - 6, hx - 21, hy - 3);
+            ctx.moveTo(-21, -3);
+            ctx.quadraticCurveTo(0, -18, 21, -3);
+            ctx.quadraticCurveTo(0, -6, -21, -3);
             ctx.closePath();
             ctx.fill();
             ctx.strokeStyle = "rgba(253, 224, 71, 0.38)";
             ctx.lineWidth = 1.0;
             ctx.beginPath();
-            ctx.moveTo(hx - 19, hy - 3.5);
-            ctx.quadraticCurveTo(hx, hy - 16, hx + 19, hy - 3.5);
+            ctx.moveTo(-19, -3.5);
+            ctx.quadraticCurveTo(0, -16, 19, -3.5);
             ctx.stroke();
           } else {
             // Búi tóc + trâm vàng
             ctx.beginPath();
-            ctx.arc(hx + 3, hy - 9, 4.1, 0, Math.PI * 2);
+            ctx.arc(3, -9, 4.1, 0, Math.PI * 2);
             ctx.fill();
             ctx.strokeStyle = "rgba(253, 224, 71, 0.72)";
             ctx.lineWidth = 1.1;
             ctx.beginPath();
-            ctx.moveTo(hx - 3, hy - 10);
-            ctx.lineTo(hx + 10, hy - 8);
+            ctx.moveTo(-3, -10);
+            ctx.lineTo(10, -8);
             ctx.stroke();
             // Dải lụa tóc bay gió
             ctx.strokeStyle = isSunset ? "rgba(254, 215, 170, 0.65)" : "rgba(226, 232, 240, 0.55)";
             ctx.lineWidth = 1.4;
             ctx.beginPath();
-            ctx.moveTo(hx + 7, hy - 7);
-            ctx.quadraticCurveTo(hx + 20 + breeze * 4 * extraWind, hy - 4, hx + 33 + breeze * 7 * extraWind, hy - 8 + Math.sin(tick * 1.9) * 3);
+            ctx.moveTo(7, -7);
+            ctx.quadraticCurveTo(20 + breeze * 4 * extraWind, -4, 33 + breeze * 7 * extraWind, -8 + Math.sin(tick * 1.9) * 3);
             ctx.stroke();
             ctx.beginPath();
-            ctx.moveTo(hx + 7, hy - 5);
-            ctx.quadraticCurveTo(hx + 17 + breeze * 3 * extraWind, hy, hx + 27 + breeze * 5 * extraWind, hy - 2 + Math.cos(tick * 1.7) * 2.5);
+            ctx.moveTo(7, -5);
+            ctx.quadraticCurveTo(17 + breeze * 3 * extraWind, 0, 27 + breeze * 5 * extraWind, -2 + Math.cos(tick * 1.7) * 2.5);
             ctx.stroke();
           }
+          ctx.restore();
+        }
+
+        // Helper vẽ các chữ Hán thư pháp bay lững lờ từ miệng nhân vật như đang ngâm thơ (chỉ là hoạt ảnh trang trí)
+        function drawFloatingPoemChars(originX, originY, darkBg) {
+          const poemPool = ["春", "雨", "随", "风", "润", "无", "声", "烟", "江", "竹", "韵", "清", "诗", "意", "轻", "寒"];
+          const slotCount = 5;
+          const speed = 0.14;
+          ctx.save();
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          for (let i = 0; i < slotCount; i++) {
+            const raw = tick * speed + i / slotCount;
+            const prog = raw % 1;
+            const cycleIdx = Math.floor(raw);
+            const ch = poemPool[(cycleIdx * slotCount + i * 3) % poemPool.length];
+            const alpha = Math.sin(prog * Math.PI) * (darkBg ? 0.88 : 0.78);
+            if (alpha <= 0.03) continue;
+
+            // Quỹ đạo chữ bay từ miệng tỏa ra phía trước (hướng âm X trong hệ tọa độ lật) rồi bay bổng lên theo gió
+            const driftX = originX - 8 - prog * 78 + Math.sin(prog * Math.PI * 2 + i) * 7;
+            const driftY = originY - prog * 56 - Math.sin(prog * Math.PI) * 10 + Math.cos(tick * 1.3 + i * 1.7) * 3;
+            const fontSize = Math.round(10 + prog * 4.5);
+
+            ctx.save();
+            ctx.translate(driftX, driftY);
+            // Lật ngược trục X cục bộ để chữ Hán không bị ngược gương do ctx.scale(-s, s)
+            ctx.scale(-1, 1);
+            ctx.rotate(Math.sin(tick * 1.1 + i * 1.4) * 0.14 - prog * 0.08);
+            ctx.font = `600 ${fontSize}px "Kaiti SC", "STKaiti", "Songti SC", "Noto Serif SC", serif`;
+
+            // Quầng mực vàng nhạt/ngọc bích mờ ảo quanh chữ thơ
+            ctx.shadowColor = darkBg ? "rgba(253, 224, 71, 0.55)" : "rgba(255, 255, 255, 0.65)";
+            ctx.shadowBlur = darkBg ? 8 : 5;
+            ctx.fillStyle = darkBg
+              ? `rgba(254, 243, 199, ${alpha})`
+              : (isSunset ? `rgba(255, 237, 213, ${alpha})` : `rgba(241, 245, 249, ${alpha})`);
+            ctx.fillText(ch, 0, 0);
+            ctx.restore();
+          }
+          ctx.restore();
         }
 
         // Helper vẽ mái đình cổ lục giác (cho mưa bão & bão tuyết) + đèn lồng đung đưa (sáng rực vào Chiều/Tối)
@@ -19017,13 +19074,13 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           ctx.restore();
         }
 
-        // Helper vẽ lò than đun trà tuyết bập bùng ánh lửa cam ấm
-        function drawTeaBrazier(bx, by) {
-          const flick = 0.8 + 0.25 * Math.sin(tick * 5.2);
+        // Helper vẽ lò than đun trà tuyết bập bùng ánh lửa cam ấm (hỗ trợ bùng lửa khi khơi than & nhấc ấm rót trà)
+        function drawTeaBrazier(bx, by, fireBoost = 0, potLifted = false) {
+          const flick = 0.8 + 0.22 * Math.sin(tick * 5.6) + fireBoost * 0.35;
           // Ánh lửa cam tỏa rộng sưởi ấm
           const fg = ctx.createRadialGradient(bx, by - 4, 2, bx, by - 6, 46 * flick);
-          fg.addColorStop(0, "rgba(251, 146, 60, 0.58)");
-          fg.addColorStop(0.5, "rgba(239, 68, 68, 0.18)");
+          fg.addColorStop(0, `rgba(251, 146, 60, ${Math.min(0.85, 0.56 + fireBoost * 0.24)})`);
+          fg.addColorStop(0.5, `rgba(239, 68, 68, ${0.18 + fireBoost * 0.12})`);
           fg.addColorStop(1, "rgba(239, 68, 68, 0)");
           ctx.fillStyle = fg;
           ctx.beginPath();
@@ -19038,32 +19095,47 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           ctx.lineTo(bx + 10, by + 2);
           ctx.closePath();
           ctx.fill();
-          // Than hồng rực
+          // Than hồng rực + lưỡi lửa nhấp nhô khi khơi than
           ctx.fillStyle = "#f97316";
           ctx.beginPath();
-          ctx.ellipse(bx, by - 7, 8.5, 2.8, 0, 0, Math.PI * 2);
+          ctx.ellipse(bx, by - 7, 8.5 + fireBoost * 1.4, 2.8 + fireBoost * 1.1, 0, 0, Math.PI * 2);
           ctx.fill();
           ctx.fillStyle = "#fde047";
           ctx.beginPath();
-          ctx.ellipse(bx, by - 8, 4.8 * flick, 2.0, 0, 0, Math.PI * 2);
+          ctx.ellipse(bx, by - 8 - fireBoost * 1.4, 4.8 * flick, 2.0 + fireBoost * 1.4, 0, 0, Math.PI * 2);
           ctx.fill();
-          // Ấm trà đặt trên lò
-          ctx.fillStyle = "#44403c";
-          ctx.beginPath();
-          ctx.ellipse(bx, by - 13, 6.5, 4.8, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.strokeStyle = "#78716c";
-          ctx.lineWidth = 1.4;
-          ctx.beginPath();
-          ctx.arc(bx, by - 17, 4.5, Math.PI, 0);
-          ctx.stroke();
-          // Khói trà trắng ấm bay lên
-          ctx.strokeStyle = "rgba(248, 250, 252, 0.45)";
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.moveTo(bx - 5, by - 17);
-          ctx.bezierCurveTo(bx - 9 + breeze * 3, by - 30, bx - 2 - breeze * 3, by - 42, bx - 6 + breeze * 5, by - 56);
-          ctx.stroke();
+          if (fireBoost > 0.15) {
+            // Đốm tàn lửa nhỏ bay xoáy lên khi nhóm/khơi than
+            for (let sp = 0; sp < 4; sp++) {
+              const ep = (tick * 0.95 + sp * 0.25) % 1;
+              const ea = Math.sin(ep * Math.PI) * fireBoost * 0.9;
+              const sx = bx + Math.sin(tick * 4 + sp * 2.1) * (5 + ep * 8);
+              const sy = by - 10 - ep * 32;
+              ctx.fillStyle = sp % 2 === 0 ? `rgba(253, 224, 71, ${ea})` : `rgba(251, 146, 60, ${ea})`;
+              ctx.beginPath();
+              ctx.arc(sx, sy, 1.3 * (1 - ep * 0.4), 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          // Ấm trà đặt trên lò (ẩn khi nhân vật đang nhấc lên rót trà)
+          if (!potLifted) {
+            ctx.fillStyle = "#44403c";
+            ctx.beginPath();
+            ctx.ellipse(bx, by - 13, 6.5, 4.8, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = "#78716c";
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.arc(bx, by - 17, 4.5, Math.PI, 0);
+            ctx.stroke();
+            // Khói trà trắng ấm bay lên
+            ctx.strokeStyle = "rgba(248, 250, 252, 0.45)";
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(bx - 5, by - 17);
+            ctx.bezierCurveTo(bx - 9 + breeze * 3, by - 30, bx - 2 - breeze * 3, by - 42, bx - 6 + breeze * 5, by - 56);
+            ctx.stroke();
+          }
         }
 
         // Helper vẽ đèn lồng nhỏ đặt trên phiến đá (cho tuyết chiều/tối)
@@ -19088,19 +19160,36 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           ctx.fill();
         }
 
-        // Helper vẽ nhân vật ngồi bóng tùng phe phẩy quạt giấy cổ phong (Trưa nắng / Chiều nhiều mây)
+        // Helper vẽ nhân vật ngồi bóng tùng: luân phiên PHE PHẨY QUẠT & NÂNG CHÉN NHẤP TRÀ cực sống động (Trưa nắng / Chiều nhiều mây)
         function drawSittingFanScholar() {
+          // Chu kỳ 10 giây: 0..0.48 phẩy quạt tạo làn gió mát -> 0.48..0.88 tay kia nâng chén trà lên nhấp 1 ngụm -> đặt xuống -> phẩy quạt tiếp
+          const cycle = (tick * 0.085) % 1;
+          const drinkWeight = bellPhase(cycle, 0.46, 0.58, 0.74, 0.88);
+          const sipPeak = bellPhase(cycle, 0.58, 0.64, 0.70, 0.78);
+          const fanIntensity = 1 - drinkWeight * 0.65;
+
           // Bàn trà mát nhỏ trên mỏm đá
           ctx.fillStyle = isSunset ? "#3b2116" : "#183324";
           ctx.fillRect(-52, 4, 42, 4.5);
           ctx.fillRect(-46, 8, 5, 8);
           ctx.fillRect(-19, 8, 5, 8);
+          // Ấm trà gốm trên bàn + khói nhẹ
           ctx.fillStyle = "#7c2d12";
           ctx.beginPath();
           ctx.ellipse(-42, 0, 5, 3.6, 0, 0, Math.PI * 2);
           ctx.fill();
-          ctx.fillStyle = "#fef3c7";
-          ctx.fillRect(-31, 0.6, 4, 3.2);
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.38)";
+          ctx.lineWidth = 1.0;
+          ctx.beginPath();
+          ctx.moveTo(-42, -4);
+          ctx.bezierCurveTo(-45 + breeze * 2, -13, -39 - breeze * 2, -22, -43 + breeze * 3, -30);
+          ctx.stroke();
+
+          // Chén trà trên bàn (chỉ hiện trên bàn khi nhân vật chưa nhấc lên uống)
+          if (drinkWeight < 0.15) {
+            ctx.fillStyle = "#fef3c7";
+            ctx.fillRect(-31, 0.6, 4.4, 3.4);
+          }
 
           ctx.save();
           ctx.translate(14, 14);
@@ -19113,34 +19202,58 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           ctx.quadraticCurveTo(28, -10, 34, 0);
           ctx.closePath();
           ctx.fill();
-          // Thân trên hơi ngả nhẹ thư thái
+          // Thân trên hơi nghiêng nhẹ theo nhịp nhấp trà
+          const leanX = sway * 0.7 - drinkWeight * 2.2;
           ctx.fillStyle = isSunset ? "#331b13" : "#163338";
           ctx.beginPath();
           ctx.moveTo(-9, -8);
-          ctx.quadraticCurveTo(-8 + sway * 0.7, -34, 3 + sway * 0.7, -42);
-          ctx.quadraticCurveTo(16 + sway * 0.7, -38, 16, -8);
+          ctx.quadraticCurveTo(-8 + leanX, -34, 3 + leanX, -42);
+          ctx.quadraticCurveTo(16 + leanX, -38, 16, -8);
           ctx.closePath();
           ctx.fill();
           ctx.strokeStyle = rimColor;
           ctx.lineWidth = 1.2;
           ctx.beginPath();
           ctx.moveTo(16, -8);
-          ctx.quadraticCurveTo(15 + sway * 0.7, -36, 4 + sway * 0.7, -43);
+          ctx.quadraticCurveTo(15 + leanX, -36, 4 + leanX, -43);
           ctx.stroke();
 
-          // Tay cầm quạt xếp phe phẩy nhịp nhàng
-          const fanAngle = Math.sin(tick * 2.7) * 0.34;
+          // Tay sau (nâng chén trà từ bàn -45,-13 lên miệng -8,-45 khi drinkWeight > 0)
+          if (drinkWeight >= 0.08) {
+            const cupX = -43 + (35) * drinkWeight;
+            const cupY = -12 + (-33) * drinkWeight - sipPeak * 2.5;
+            ctx.fillStyle = isSunset ? "#3b2016" : "#12292d";
+            ctx.beginPath();
+            ctx.moveTo(-2 + leanX, -30);
+            ctx.quadraticCurveTo((cupX - 2) * 0.5, -18 - drinkWeight * 8, cupX + 3, cupY + 2);
+            ctx.quadraticCurveTo((cupX + 2) * 0.5, -12 - drinkWeight * 6, 4, -18);
+            ctx.closePath();
+            ctx.fill();
+            // Chén trà trên tay + làn khói ấm khi nâng lên
+            ctx.fillStyle = "#fef3c7";
+            ctx.fillRect(cupX - 2, cupY - 2, 4.6, 3.6);
+            ctx.strokeStyle = `rgba(255, 255, 255, ${0.42 * drinkWeight})`;
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.moveTo(cupX, cupY - 3);
+            ctx.quadraticCurveTo(cupX - 3, cupY - 10, cupX + 1, cupY - 17);
+            ctx.stroke();
+          }
+
+          // Tay cầm quạt xếp phe phẩy nhịp nhàng (chậm lại khi đang nhấp trà)
+          const fanAngle = Math.sin(tick * 2.9) * 0.36 * fanIntensity;
+          const fanDropY = drinkWeight * 6;
           ctx.fillStyle = robeDark;
           ctx.beginPath();
-          ctx.moveTo(-4, -33);
-          ctx.quadraticCurveTo(-14, -26, -21, -28);
-          ctx.quadraticCurveTo(-15, -18, -6, -20);
+          ctx.moveTo(-4 + leanX * 0.5, -33);
+          ctx.quadraticCurveTo(-14, -26 + fanDropY, -21, -28 + fanDropY);
+          ctx.quadraticCurveTo(-15, -18 + fanDropY, -6, -20);
           ctx.closePath();
           ctx.fill();
 
           ctx.save();
-          ctx.translate(-21, -28);
-          ctx.rotate(-0.45 + fanAngle);
+          ctx.translate(-21, -28 + fanDropY);
+          ctx.rotate(-0.45 + fanAngle + drinkWeight * 0.35);
           // Cánh quạt giấy xếp màu kem vàng thanh nhã
           ctx.fillStyle = isSunset ? "#fed7aa" : "#fef3c7";
           ctx.beginPath();
@@ -19160,47 +19273,110 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           });
           ctx.restore();
 
-          drawScholarHead(2 + sway * 0.6, -51, false, 0.8);
+          // Làn gió mát mảnh bay nhẹ ra khi đang phe phẩy quạt
+          if (fanIntensity > 0.55) {
+            for (let g = 0; g < 2; g++) {
+              const gp = (tick * 0.55 + g * 0.5) % 1;
+              const ga = Math.sin(gp * Math.PI) * 0.28 * fanIntensity;
+              ctx.strokeStyle = isSunset ? `rgba(254, 215, 170, ${ga})` : `rgba(241, 245, 249, ${ga})`;
+              ctx.lineWidth = 0.9;
+              ctx.beginPath();
+              ctx.moveTo(-18 + gp * 16, -34 - g * 6);
+              ctx.quadraticCurveTo(-10 + gp * 18, -37 - g * 6, -3 + gp * 20, -33 - g * 6);
+              ctx.stroke();
+            }
+          }
+
+          drawScholarHead(2 + leanX * 0.8, -51, false, 0.8, sipPeak * 0.16);
           ctx.restore();
         }
 
         // =========================================================================
-        // 4. HOẠT ĐỘNG TƯƠNG ỨNG TỪNG BUỔI × THỜI TIẾT
+        // 4. HOẠT ĐỘNG TƯƠNG ỨNG TỪNG BUỔI × THỜI TIẾT (CỬ ĐỘNG SINH ĐỘNG ĐA NHỊP)
         // =========================================================================
         if (isBlizzard) {
-          // 🌬️ BÃO TUYẾT: Mái đình phủ tuyết + lò lửa ấm (Chiều/Tối bật sáng đèn lồng đỏ)
+          // 🌬️ BÃO TUYẾT: Mái đình phủ tuyết — chu kỳ: Khơi lửa bùng cháy -> Xoa tay sưởi ấm -> Hà hơi ấm vào lòng bàn tay!
+          const bCycle = (tick * 0.08) % 1;
+          const stokePhase = bellPhase(bCycle, 0.04, 0.14, 0.28, 0.38); // Cời than cho lửa bùng
+          const breathPhase = bellPhase(bCycle, 0.52, 0.62, 0.78, 0.88); // Đưa tay gần miệng hà hơi ấm
+
           drawMountainPavilion(true, "#ef4444", "rgba(251, 146, 60, 0.58)", isDarkTime);
-          drawTeaBrazier(-24, 12);
+          drawTeaBrazier(-24, 12, stokePhase * 1.15, false);
+
           ctx.save();
           ctx.translate(10, 14);
+          const leanFwd = -stokePhase * 4.5;
           // Áo choàng bông mùa đông phủ rộng
           ctx.fillStyle = "#1e293b";
           ctx.beginPath();
           ctx.moveTo(-20, 0);
-          ctx.quadraticCurveTo(-16, -24, -4, -38);
-          ctx.quadraticCurveTo(10, -40, 22, -16);
+          ctx.quadraticCurveTo(-16 + leanFwd * 0.4, -24, -4 + leanFwd, -38);
+          ctx.quadraticCurveTo(10 + leanFwd * 0.6, -40, 22, -16);
           ctx.quadraticCurveTo(28, -4, 30, 0);
           ctx.closePath();
           ctx.fill();
           // Cổ áo lông trắng ấm áp
-          ctx.strokeStyle = "rgba(248, 250, 252, 0.75)";
+          ctx.strokeStyle = "rgba(248, 250, 252, 0.78)";
           ctx.lineWidth = 3.2;
           ctx.lineCap = "round";
           ctx.beginPath();
-          ctx.moveTo(-8, -37);
-          ctx.quadraticCurveTo(2, -33, 11, -37);
+          ctx.moveTo(-8 + leanFwd, -37);
+          ctx.quadraticCurveTo(2 + leanFwd, -33, 11 + leanFwd, -37);
           ctx.stroke();
-          // Hai tay đưa ra sưởi ấm gần lò than
-          ctx.strokeStyle = "rgba(253, 186, 116, 0.6)";
-          ctx.lineWidth = 2.0;
-          ctx.beginPath();
-          ctx.moveTo(-10, -22);
-          ctx.lineTo(-22, -16 + Math.sin(tick * 2) * 1.2);
-          ctx.stroke();
-          drawScholarHead(1 + sway * 0.4, -47, false, 0.5);
+
+          if (stokePhase > 0.1) {
+            // Đang cúi người cầm que trúc khơi than bập bùng
+            const poke = Math.sin(tick * 5.0) * 2.2 * stokePhase;
+            ctx.strokeStyle = "rgba(253, 186, 116, 0.75)";
+            ctx.lineWidth = 2.1;
+            ctx.beginPath();
+            ctx.moveTo(-8 + leanFwd, -24);
+            ctx.lineTo(-20 + leanFwd * 0.5, -18 + poke * 0.4);
+            ctx.stroke();
+            ctx.strokeStyle = "#a16207";
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(-18 + leanFwd * 0.5, -19);
+            ctx.lineTo(-34, -9 + poke);
+            ctx.stroke();
+          } else if (breathPhase > 0.1) {
+            // Đưa hai tay khum gần miệng hà hơi ấm (có làn hơi trắng mờ phả ra trong gió tuyết!)
+            const handLift = breathPhase;
+            ctx.strokeStyle = "rgba(253, 186, 116, 0.72)";
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(-8, -24);
+            ctx.quadraticCurveTo(-16, -30, -10 - (1 - handLift) * 6, -41 * handLift - 22 * (1 - handLift));
+            ctx.stroke();
+            // Làn hơi ấm phả ra từ miệng
+            for (let bf = 0; bf < 2; bf++) {
+              const bp = (tick * 0.9 + bf * 0.5) % 1;
+              const ba = Math.sin(bp * Math.PI) * 0.42 * breathPhase;
+              ctx.fillStyle = `rgba(241, 245, 249, ${ba})`;
+              ctx.beginPath();
+              ctx.ellipse(-11 - bp * 12, -43 - bp * 6, 3 + bp * 5, 2 + bp * 3, -0.2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          } else {
+            // Xoa hai bàn tay sưởi ấm trước lò than
+            const rub = Math.sin(tick * 4.5) * 1.6;
+            ctx.strokeStyle = "rgba(253, 186, 116, 0.65)";
+            ctx.lineWidth = 2.0;
+            ctx.beginPath();
+            ctx.moveTo(-10, -22);
+            ctx.lineTo(-22, -16 + rub);
+            ctx.moveTo(-9, -20);
+            ctx.lineTo(-21, -14 - rub);
+            ctx.stroke();
+          }
+          drawScholarHead(1 + leanFwd + sway * 0.4, -47 + stokePhase * 1.5, false, 0.5, -stokePhase * 0.14 + breathPhase * 0.08);
           ctx.restore();
         } else if (isHeavyRain) {
-          // ⛈️ MƯA LỚN / GIÔNG BÃO: Mái đình cổ & nón lá trúc (Chiều/Tối thắp đèn lồng sáng rực)
+          // ⛈️ MƯA LỚN / GIÔNG BÃO: Mái đình cổ & nón lá trúc — lúc giữ vành nón trước gió, lúc giơ tay thử hạt mưa / giơ đèn lồng soi bão
+          const hCycle = (tick * 0.09) % 1;
+          const holdHat = bellPhase(hCycle, 0.08, 0.18, 0.36, 0.48);
+          const testRain = bellPhase(hCycle, 0.56, 0.66, 0.82, 0.92);
+
           drawMountainPavilion(false, "#f59e0b", "rgba(251, 191, 36, 0.65)", isDarkTime);
           ctx.save();
           ctx.translate(4, 14);
@@ -19219,51 +19395,96 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           ctx.moveTo(10, -56);
           ctx.quadraticCurveTo(16 + breeze * 2, -26, 21 + breeze * 3, 0);
           ctx.stroke();
+
+          if (holdHat > 0.08) {
+            // Đưa tay lên giữ vành nón lá trúc khi gió giật mạnh
+            ctx.fillStyle = robeDark;
+            ctx.beginPath();
+            ctx.moveTo(-6, -48);
+            ctx.quadraticCurveTo(-16, -54, -14, -65 * holdHat - 48 * (1 - holdHat));
+            ctx.quadraticCurveTo(-8, -54, -3, -44);
+            ctx.closePath();
+            ctx.fill();
+          }
+
           if (isDarkTime) {
-            // Chiều/Tối: tay cầm gậy đèn lồng phát sáng ấm rực giữa màn mưa bão
+            // Chiều/Tối: tay cầm gậy đèn lồng khẽ nhấc cao soi màn mưa bão theo nhịp
+            const liftY = -testRain * 9;
             ctx.strokeStyle = "#78350f";
             ctx.lineWidth = 1.8;
             ctx.beginPath();
-            ctx.moveTo(-6, -40);
-            ctx.lineTo(-26, -42);
+            ctx.moveTo(-6, -40 + liftY * 0.4);
+            ctx.lineTo(-27, -43 + liftY);
             ctx.stroke();
             const hSwing = Math.sin(tick * 2.8) * 3;
-            const hlGlow = ctx.createRadialGradient(-26 + hSwing, -29, 2, -26 + hSwing, -29, 28);
-            hlGlow.addColorStop(0, "rgba(253, 224, 71, 0.65)");
+            const lY = -29 + liftY;
+            const hlGlow = ctx.createRadialGradient(-27 + hSwing, lY, 2, -27 + hSwing, lY, 29 + testRain * 6);
+            hlGlow.addColorStop(0, "rgba(253, 224, 71, 0.68)");
             hlGlow.addColorStop(1, "rgba(245, 158, 11, 0)");
             ctx.fillStyle = hlGlow;
             ctx.beginPath();
-            ctx.arc(-26 + hSwing, -29, 28, 0, Math.PI * 2);
+            ctx.arc(-27 + hSwing, lY, 29 + testRain * 6, 0, Math.PI * 2);
             ctx.fill();
             ctx.strokeStyle = "#fde68a";
             ctx.lineWidth = 1;
             ctx.beginPath();
-            ctx.moveTo(-26, -42);
-            ctx.lineTo(-26 + hSwing, -35);
+            ctx.moveTo(-27, -43 + liftY);
+            ctx.lineTo(-27 + hSwing, lY - 6);
             ctx.stroke();
             ctx.fillStyle = "#f97316";
             ctx.beginPath();
-            ctx.ellipse(-26 + hSwing, -29, 4.5, 6, 0, 0, Math.PI * 2);
+            ctx.ellipse(-27 + hSwing, lY, 4.5, 6, 0, 0, Math.PI * 2);
             ctx.fill();
             ctx.fillStyle = "#fef9c3";
             ctx.beginPath();
-            ctx.ellipse(-26 + hSwing, -29, 1.8, 3.4, 0, 0, Math.PI * 2);
+            ctx.ellipse(-27 + hSwing, lY, 1.8, 3.4, 0, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (testRain > 0.08) {
+            // Ban ngày mưa bão: giơ bàn tay ra ngoài hiên đình hứng hạt mưa (kèm vài tia nước bắn li ti!)
+            const reach = testRain * 18;
+            ctx.fillStyle = robeDark;
+            ctx.beginPath();
+            ctx.moveTo(-7, -42);
+            ctx.lineTo(-10 - reach, -38 - testRain * 2);
+            ctx.lineTo(-8 - reach * 0.7, -32);
+            ctx.lineTo(-5, -34);
+            ctx.closePath();
+            ctx.fill();
+            // Tia nước bắn li ti trên lòng bàn tay
+            const spP = (tick * 3.2) % 1;
+            ctx.fillStyle = `rgba(186, 230, 253, ${(1 - spP) * 0.75 * testRain})`;
+            ctx.beginPath();
+            ctx.arc(-10 - reach - spP * 4, -40 - spP * 5, 1.2, 0, Math.PI * 2);
+            ctx.arc(-9 - reach + spP * 3, -41 - spP * 4, 1.0, 0, Math.PI * 2);
             ctx.fill();
           }
-          drawScholarHead(1, -65, true, 1.4);
+          drawScholarHead(1, -65, true, 1.4, -holdHat * 0.08 + testRain * 0.06);
           ctx.restore();
         } else if (isSnow) {
-          // ❄️ TUYẾT RƠI / 🌨️ MƯA TUYẾT: Ngồi bên lò than đun trà ngắm hoa mai (Chiều/Tối thêm đèn lồng đá sáng ấm)
-          drawTeaBrazier(-28, 12);
+          // ❄️ TUYẾT RƠI / 🌨️ MƯA TUYẾT: Chu kỳ 3 động tác: Khơi lửa bùng sáng -> Nhấc ấm rót trà -> Nâng chén thưởng trà ngắm hoa mai rơi!
+          const sCycle = (tick * 0.075) % 1;
+          const stokeP = bellPhase(sCycle, 0.02, 0.12, 0.24, 0.34);
+          const pourP = bellPhase(sCycle, 0.36, 0.45, 0.56, 0.65);
+          const sipP = bellPhase(sCycle, 0.68, 0.77, 0.89, 0.98);
+
+          drawTeaBrazier(-28, 12, stokeP * 1.1, pourP > 0.22);
           if (isDarkTime) drawGroundLantern(-52, 13);
+
+          // Chén trà nhỏ đặt trên phiến đá bên lò khi đang rót trà hoặc chưa nhấc lên uống
+          if (sipP < 0.15) {
+            ctx.fillStyle = "#fef3c7";
+            ctx.fillRect(-16, 9, 4.6, 3.6);
+          }
+
           ctx.save();
           ctx.translate(12, 14);
+          const leanSnow = -stokeP * 3.8 - pourP * 3.0;
           // Áo choàng cổ phong ngồi xếp bằng trên phiến đá
           ctx.fillStyle = "#7f1d1d";
           ctx.beginPath();
           ctx.moveTo(-22, 0);
-          ctx.quadraticCurveTo(-18, -18, -6, -38);
-          ctx.quadraticCurveTo(8, -42, 18, -24);
+          ctx.quadraticCurveTo(-18 + leanSnow * 0.4, -18, -6 + leanSnow, -38);
+          ctx.quadraticCurveTo(8 + leanSnow * 0.5, -42, 18, -24);
           ctx.quadraticCurveTo(28, -10, 32, 0);
           ctx.closePath();
           ctx.fill();
@@ -19272,24 +19493,100 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           ctx.lineWidth = 3.2;
           ctx.lineCap = "round";
           ctx.beginPath();
-          ctx.moveTo(-7, -37);
-          ctx.quadraticCurveTo(2, -33, 12, -37);
+          ctx.moveTo(-7 + leanSnow, -37);
+          ctx.quadraticCurveTo(2 + leanSnow, -33, 12 + leanSnow, -37);
           ctx.stroke();
-          // Tay cầm chén trà nóng khẽ đưa lên
-          const sip = Math.sin(tick * 1.1) * 2.5;
-          ctx.fillStyle = "#7f1d1d";
-          ctx.beginPath();
-          ctx.moveTo(-6, -30);
-          ctx.quadraticCurveTo(-16, -24, -22, -24 + sip);
-          ctx.quadraticCurveTo(-15, -16, -6, -20);
-          ctx.closePath();
-          ctx.fill();
-          ctx.fillStyle = "#fef3c7";
-          ctx.fillRect(-26, -26 + sip, 4.5, 3.8);
-          drawScholarHead(1 + sway * 0.5, -48, false, 0.8);
+
+          if (stokeP > 0.1) {
+            // Pha 1: Khơi than nhóm lửa ấm trong lò
+            const poke = Math.sin(tick * 4.8) * 2.2 * stokeP;
+            ctx.fillStyle = "#7f1d1d";
+            ctx.beginPath();
+            ctx.moveTo(-6 + leanSnow, -30);
+            ctx.quadraticCurveTo(-18, -22, -26, -17);
+            ctx.quadraticCurveTo(-17, -13, -7, -19);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = "#b45309";
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(-24, -17);
+            ctx.lineTo(-39, -9 + poke);
+            ctx.stroke();
+          } else if (pourP > 0.12) {
+            // Pha 2: Nhấc ấm trà từ lò lên nghiêng rót dòng trà nóng hổ phách vào chén!
+            const lift = pourP;
+            const potX = -40 + lift * 16;
+            const potY = -15 - lift * 10;
+            ctx.fillStyle = "#7f1d1d";
+            ctx.beginPath();
+            ctx.moveTo(-6 + leanSnow, -30);
+            ctx.quadraticCurveTo(-14, -26, potX + 5, potY);
+            ctx.quadraticCurveTo(-15, -16, -6, -20);
+            ctx.closePath();
+            ctx.fill();
+            ctx.save();
+            ctx.translate(potX, potY);
+            ctx.rotate(0.45 * lift);
+            ctx.fillStyle = "#44403c";
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 6.2, 4.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+            if (lift > 0.55) {
+              // Tia trà nóng rót xuống chén + hơi nước bốc lên
+              ctx.strokeStyle = "rgba(251, 191, 36, 0.82)";
+              ctx.lineWidth = 1.4;
+              ctx.beginPath();
+              ctx.moveTo(potX - 3, potY + 3);
+              ctx.quadraticCurveTo(potX - 4, potY + 12, -26, -5);
+              ctx.stroke();
+              ctx.strokeStyle = "rgba(248, 250, 252, 0.55)";
+              ctx.lineWidth = 1.1;
+              ctx.beginPath();
+              ctx.moveTo(-26, -6);
+              ctx.quadraticCurveTo(-29 + breeze * 2, -16, -24 + breeze * 3, -24);
+              ctx.stroke();
+            }
+          } else {
+            // Pha 3: Nâng chén trà nóng nhấp một ngụm ngắm hoa mai đỏ rơi
+            const cupX = -26 + sipP * 17;
+            const cupY = -10 - sipP * 33;
+            ctx.fillStyle = "#7f1d1d";
+            ctx.beginPath();
+            ctx.moveTo(-6, -30);
+            ctx.quadraticCurveTo(-16, -24 - sipP * 8, cupX + 3, cupY + 2);
+            ctx.quadraticCurveTo(-15, -16 - sipP * 5, -6, -20);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = "#fef3c7";
+            ctx.fillRect(cupX - 2, cupY - 2, 4.6, 3.8);
+            ctx.strokeStyle = "rgba(248, 250, 252, 0.5)";
+            ctx.lineWidth = 1.0;
+            ctx.beginPath();
+            ctx.moveTo(cupX, cupY - 3);
+            ctx.quadraticCurveTo(cupX - 3, cupY - 11, cupX + 1, cupY - 19);
+            ctx.stroke();
+          }
+          drawScholarHead(1 + leanSnow + sway * 0.5, -48 + stokeP * 1.5, false, 0.8, sipP * 0.14 - stokeP * 0.12);
           ctx.restore();
+
+          // Cánh hoa mai đỏ rơi lất phất quanh lò trà tuyết
+          for (let mp = 0; mp < 4; mp++) {
+            const pp = (tick * 0.24 + mp * 0.25) % 1;
+            const px = 15 - pp * 78 + Math.sin(tick * 1.8 + mp * 2) * 8;
+            const py = -84 + pp * 98;
+            ctx.fillStyle = `rgba(244, 63, 94, ${Math.sin(pp * Math.PI) * 0.85})`;
+            ctx.beginPath();
+            ctx.ellipse(px, py, 2.2, 1.3, tick + mp, 0, Math.PI * 2);
+            ctx.fill();
+          }
         } else if (isRain) {
-          // 🌧️ MƯA NHẸ: Đứng che ô giấy dầu đỏ son ngắm mưa (Buổi tối xách thêm đèn lồng vàng sáng ấm!)
+          // 🌧️ MƯA NHẸ: Đứng che ô giấy dầu đỏ son NGÂM THƠ (chữ Hán thư pháp bay lững lờ từ miệng!) + khẽ đưa tay hứng mưa / xách đèn lồng đêm
+          const rCycle = (tick * 0.095) % 1;
+          const handOut = bellPhase(rCycle, 0.25, 0.36, 0.58, 0.70);
+          const reciteNod = Math.sin(tick * 1.45) * 0.09 + 0.05;
+
           ctx.save();
           ctx.translate(4, 14);
           ctx.fillStyle = robeDark;
@@ -19306,45 +19603,67 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           ctx.moveTo(9, -56);
           ctx.quadraticCurveTo(15 + breeze * 1.6, -26, 19 + breeze * 2.4, 0);
           ctx.stroke();
-          drawScholarHead(1, -65, false, 0.7);
 
-          // Đêm mưa: tay còn lại xách chiếc đèn lồng vàng tỏa sáng dịu ấm giữa màn mưa tối
+          // Đầu khẽ ngẩng gật gù theo vần thơ đang ngâm
+          drawScholarHead(1, -65, false, 0.7, reciteNod);
+
+          // ✨ Chữ Hán bay ra nhẹ nhàng từ miệng nhân vật như đang ngâm thơ giữa màn mưa!
+          drawFloatingPoemChars(-6, -63, isNight);
+
           if (isNight) {
+            // Đêm mưa: tay còn lại xách chiếc đèn lồng vàng khẽ đưa nhẹ soi màn mưa tối
             const nlSwing = Math.sin(tick * 2.2) * 2.2;
+            const liftLantern = -handOut * 6;
             ctx.strokeStyle = "#92400e";
             ctx.lineWidth = 1.5;
             ctx.beginPath();
-            ctx.moveTo(-8, -36);
-            ctx.lineTo(-24, -34);
+            ctx.moveTo(-8, -36 + liftLantern * 0.4);
+            ctx.lineTo(-24, -34 + liftLantern);
             ctx.stroke();
-            const nGlow = ctx.createRadialGradient(-24 + nlSwing, -22, 2, -24 + nlSwing, -22, 28);
+            const nGlow = ctx.createRadialGradient(-24 + nlSwing, -22 + liftLantern, 2, -24 + nlSwing, -22 + liftLantern, 28);
             nGlow.addColorStop(0, "rgba(253, 224, 71, 0.68)");
             nGlow.addColorStop(0.5, "rgba(249, 115, 22, 0.2)");
             nGlow.addColorStop(1, "rgba(249, 115, 22, 0)");
             ctx.fillStyle = nGlow;
             ctx.beginPath();
-            ctx.arc(-24 + nlSwing, -22, 28, 0, Math.PI * 2);
+            ctx.arc(-24 + nlSwing, -22 + liftLantern, 28, 0, Math.PI * 2);
             ctx.fill();
             ctx.strokeStyle = "#fde68a";
             ctx.lineWidth = 0.9;
             ctx.beginPath();
-            ctx.moveTo(-24, -34);
-            ctx.lineTo(-24 + nlSwing, -27);
+            ctx.moveTo(-24, -34 + liftLantern);
+            ctx.lineTo(-24 + nlSwing, -27 + liftLantern);
             ctx.stroke();
             ctx.fillStyle = "#f97316";
             ctx.beginPath();
-            ctx.ellipse(-24 + nlSwing, -22, 4.2, 5.5, 0, 0, Math.PI * 2);
+            ctx.ellipse(-24 + nlSwing, -22 + liftLantern, 4.2, 5.5, 0, 0, Math.PI * 2);
             ctx.fill();
             ctx.fillStyle = "#fef9c3";
             ctx.beginPath();
-            ctx.ellipse(-24 + nlSwing, -22, 1.8, 3.1, 0, 0, Math.PI * 2);
+            ctx.ellipse(-24 + nlSwing, -22 + liftLantern, 1.8, 3.1, 0, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (handOut > 0.08) {
+            // Ban ngày mưa nhẹ: khẽ vươn tay áo ra ngoài vành ô hứng giọt mưa rơi
+            const reach = handOut * 20;
+            ctx.fillStyle = robeDark;
+            ctx.beginPath();
+            ctx.moveTo(-7, -43);
+            ctx.quadraticCurveTo(-12 - reach * 0.5, -40, -10 - reach, -39 - handOut * 3);
+            ctx.quadraticCurveTo(-10 - reach * 0.5, -33, -6, -34);
+            ctx.closePath();
+            ctx.fill();
+            // Giọt nước mảnh nảy nhẹ trên bàn tay
+            const rp = (tick * 2.8) % 1;
+            ctx.fillStyle = `rgba(186, 230, 253, ${(1 - rp) * 0.78 * handOut})`;
+            ctx.beginPath();
+            ctx.arc(-10 - reach, -41 - rp * 4, 1.2, 0, Math.PI * 2);
             ctx.fill();
           }
 
-          // Chiếc ô giấy dầu đỏ son (油纸伞) nghiêng nhẹ che mưa
+          // Chiếc ô giấy dầu đỏ son (油纸伞) nghiêng nhẹ & khẽ xoay theo nhịp ngâm thơ
           ctx.save();
           ctx.translate(-8, -42);
-          ctx.rotate(-0.18 + breeze * 0.03);
+          ctx.rotate(-0.18 + breeze * 0.03 + Math.sin(tick * 1.1) * 0.035);
           ctx.strokeStyle = "#92400e";
           ctx.lineWidth = 2.0;
           ctx.beginPath();
@@ -19381,43 +19700,56 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           ctx.restore();
           ctx.restore();
         } else if (isCloudy && isAfternoon) {
-          // 🌇☁️ CHIỀU NHIỀU MÂY: Ngồi phe phẩy quạt giấy ngắm mây chiều (摇扇看晚云)
+          // 🌇☁️ CHIỀU NHIỀU MÂY: Ngồi phe phẩy quạt giấy & nhấp trà ngắm mây chiều (摇扇品茶看晚云)
           drawSittingFanScholar();
         } else if (isCloudy) {
-          // ☁️ SÁNG / TRƯA NHIỀU MÂY: Thả diều giấy cổ phong (放纸鸢)
+          // ☁️ SÁNG / TRƯA NHIỀU MÂY: Thả diều giấy cổ phong — hai tay nhịp nhàng kéo dây & cuộn ống chỉ trúc, đầu ngước theo cánh diều!
+          const tugCycle = (tick * 0.12) % 1;
+          const tug = bellPhase(tugCycle, 0.15, 0.28, 0.40, 0.55);
+          const pull = Math.sin(tick * 1.7) * 2.5 - tug * 5.5;
+          const reelSpin = tick * 2.6;
+
           ctx.save();
           ctx.translate(10, 14);
           ctx.fillStyle = robeDark;
           ctx.beginPath();
           ctx.moveTo(-14, 0);
-          ctx.quadraticCurveTo(-11, -28, -7, -54);
-          ctx.lineTo(9, -54);
+          ctx.quadraticCurveTo(-11 + tug * 2, -28, -7 + tug * 3, -54);
+          ctx.lineTo(9 + tug * 3, -54);
           ctx.quadraticCurveTo(16 + breeze * 1.5, -26, 20 + breeze * 2.2, 0);
           ctx.closePath();
           ctx.fill();
-          const pull = Math.sin(tick * 1.5) * 2;
+          // Tay trước kéo dây diều lên xuống linh hoạt
           ctx.fillStyle = robeDark;
           ctx.beginPath();
-          ctx.moveTo(-6, -46);
-          ctx.lineTo(-22, -52 + pull);
-          ctx.lineTo(-18, -42 + pull);
-          ctx.lineTo(-5, -36);
+          ctx.moveTo(-6 + tug * 2, -46);
+          ctx.lineTo(-22 + tug * 3, -52 + pull);
+          ctx.lineTo(-18 + tug * 3, -42 + pull);
+          ctx.lineTo(-5 + tug * 2, -36);
           ctx.closePath();
           ctx.fill();
-          drawScholarHead(0, -63, false, 1.0);
+          // Tay sau cầm cuộn chỉ trúc xoay tròn nhẹ
+          const reelX = -11 + Math.cos(reelSpin) * 1.8;
+          const reelY = -36 + Math.sin(reelSpin) * 1.8;
+          ctx.fillStyle = "#b45309";
+          ctx.beginPath();
+          ctx.arc(reelX, reelY, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+          drawScholarHead(tug * 2.5, -63, false, 1.0, 0.12 + tug * 0.08);
 
-          const kiteX = -128 + Math.sin(tick * 1.15) * 14;
-          const kiteY = -126 + Math.cos(tick * 1.5) * 9;
-          ctx.strokeStyle = "rgba(241, 245, 249, 0.55)";
+          const kiteX = -128 + Math.sin(tick * 1.15) * 16 + tug * 8;
+          const kiteY = -126 + Math.cos(tick * 1.5) * 10 - tug * 9;
+          ctx.strokeStyle = "rgba(241, 245, 249, 0.58)";
           ctx.lineWidth = 0.9;
           ctx.beginPath();
-          ctx.moveTo(-22, -52 + pull);
-          ctx.quadraticCurveTo(-72, -68 + Math.sin(tick) * 6, kiteX, kiteY);
+          ctx.moveTo(reelX, reelY);
+          ctx.lineTo(-22 + tug * 3, -52 + pull);
+          ctx.quadraticCurveTo(-72, -68 + Math.sin(tick) * 6 + tug * 6, kiteX, kiteY);
           ctx.stroke();
 
           ctx.save();
           ctx.translate(kiteX, kiteY);
-          ctx.rotate(-0.32 + Math.sin(tick * 1.7) * 0.12);
+          ctx.rotate(-0.32 + Math.sin(tick * 1.7) * 0.14 - tug * 0.1);
           ctx.fillStyle = "#dc2626";
           ctx.beginPath();
           ctx.moveTo(0, -11);
@@ -19429,13 +19761,13 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           ctx.strokeStyle = "#fef08a";
           ctx.lineWidth = 1.0;
           ctx.stroke();
-          ctx.strokeStyle = "rgba(254, 240, 138, 0.75)";
+          ctx.strokeStyle = "rgba(254, 240, 138, 0.78)";
           ctx.lineWidth = 1.2;
           ctx.beginPath();
           ctx.moveTo(0, 9);
           ctx.quadraticCurveTo(6 + breeze * 4, 20, 14 + breeze * 7, 29);
           ctx.stroke();
-          ctx.strokeStyle = "rgba(248, 113, 113, 0.72)";
+          ctx.strokeStyle = "rgba(248, 113, 113, 0.75)";
           ctx.beginPath();
           ctx.moveTo(0, 9);
           ctx.quadraticCurveTo(-4 + breeze * 3, 21, 5 + breeze * 6, 32);
@@ -19443,7 +19775,11 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           ctx.restore();
           ctx.restore();
         } else if (isAfternoon) {
-          // 🌇 CHIỀU NẮNG / TRỜI QUANG: Đứng tựa gốc tùng thổi sáo trúc ngang đón hoàng hôn (吹笛送夕阳)
+          // 🌇 CHIỀU NẮNG / TRỜI QUANG: Thổi sáo trúc ngang đón hoàng hôn — có nhịp hạ sáo nghỉ hơi ngắm chiều tà rồi thổi tiếp!
+          const fCycle = (tick * 0.085) % 1;
+          const restFlute = bellPhase(fCycle, 0.68, 0.76, 0.88, 0.96);
+          const playing = 1 - restFlute;
+
           ctx.save();
           ctx.translate(6, 14);
           ctx.fillStyle = robeDark;
@@ -19467,47 +19803,57 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           ctx.moveTo(11, -30);
           ctx.quadraticCurveTo(25 + breeze * 4, -27, 40 + breeze * 7, -32 + Math.sin(tick * 1.6) * 3);
           ctx.stroke();
-          const fluteBob = Math.sin(tick * 1.8) * 1.2;
+
+          const fluteBob = Math.sin(tick * 1.9) * 1.6 * playing + restFlute * 14;
           ctx.fillStyle = robeDark;
           ctx.beginPath();
           ctx.moveTo(-6, -48);
-          ctx.quadraticCurveTo(-16, -46, -22, -55 + fluteBob);
-          ctx.quadraticCurveTo(-14, -40, -5, -36);
+          ctx.quadraticCurveTo(-16, -46 + restFlute * 8, -22, -55 + fluteBob);
+          ctx.quadraticCurveTo(-14, -40 + restFlute * 6, -5, -36);
           ctx.closePath();
           ctx.fill();
+          // Cây sáo trúc (hạ nghiêng nhẹ khi nghỉ hơi ngắm hoàng hôn)
           ctx.strokeStyle = "#fde68a";
           ctx.lineWidth = 2.0;
           ctx.beginPath();
-          ctx.moveTo(-3, -59 + fluteBob * 0.4);
-          ctx.lineTo(-37, -54 + fluteBob);
+          ctx.moveTo(-3 - restFlute * 4, -59 + fluteBob * 0.55 + restFlute * 6);
+          ctx.lineTo(-37 + restFlute * 6, -54 + fluteBob + restFlute * 8);
           ctx.stroke();
+          // Tua đỏ đầu sáo bay gió
           ctx.strokeStyle = "#f43f5e";
           ctx.lineWidth = 1.3;
           ctx.beginPath();
-          ctx.moveTo(-34, -54.5 + fluteBob);
-          ctx.quadraticCurveTo(-34 + breeze * 3, -45, -32 + breeze * 5, -39);
+          ctx.moveTo(-34 + restFlute * 5, -54.5 + fluteBob + restFlute * 7.5);
+          ctx.quadraticCurveTo(-34 + restFlute * 5 + breeze * 3, -45 + fluteBob + restFlute * 7, -32 + restFlute * 5 + breeze * 5, -39 + fluteBob + restFlute * 7);
           ctx.stroke();
-          drawScholarHead(1 + sway * 0.4, -65, false, 1.3);
+          drawScholarHead(1 + sway * 0.4, -65, false, 1.3, Math.sin(tick * 1.5) * 0.08 * playing + restFlute * 0.14);
           ctx.restore();
 
-          for (let w = 0; w < 3; w++) {
-            const phase = (tick * 0.34 + w * 0.33) % 1;
-            const alpha = Math.sin(phase * Math.PI) * 0.44;
-            const rx = -34 - phase * 48 + Math.sin(tick + w * 2) * 5;
-            const ry = -44 - phase * 42;
-            ctx.strokeStyle = w % 2 === 0
-              ? `rgba(254, 215, 170, ${alpha})`
-              : `rgba(251, 146, 60, ${alpha})`;
-            ctx.lineWidth = 1.2;
-            ctx.beginPath();
-            ctx.arc(rx, ry, 5 + phase * 9, -Math.PI * 0.75, Math.PI * 0.15);
-            ctx.stroke();
+          // Sóng âm thanh bay ra nhẹ nhàng khi đang thổi sáo
+          if (playing > 0.25) {
+            for (let w = 0; w < 3; w++) {
+              const phase = (tick * 0.34 + w * 0.33) % 1;
+              const alpha = Math.sin(phase * Math.PI) * 0.44 * playing;
+              const rx = -34 - phase * 48 + Math.sin(tick + w * 2) * 5;
+              const ry = -44 - phase * 42;
+              ctx.strokeStyle = w % 2 === 0
+                ? `rgba(254, 215, 170, ${alpha})`
+                : `rgba(251, 146, 60, ${alpha})`;
+              ctx.lineWidth = 1.2;
+              ctx.beginPath();
+              ctx.arc(rx, ry, 5 + phase * 9, -Math.PI * 0.75, Math.PI * 0.15);
+              ctx.stroke();
+            }
           }
         } else if (isNoon) {
-          // ☀️ TRƯA NẮNG / TRỜI QUANG: Ngồi dưới tán tùng phe phẩy quạt giấy tránh nắng trưa (午阴摇扇)
+          // ☀️ TRƯA NẮNG / TRỜI QUANG: Ngồi dưới tán tùng vừa phe phẩy quạt giấy vừa nhấp trà mát (午阴摇扇品茗)
           drawSittingFanScholar();
         } else {
-          // 🌅 SÁNG NẮNG / TRỜI QUANG: Ngồi đọc sách cuộn & thưởng trà sớm (晨读品茶)
+          // 🌅 SÁNG NẮNG / TRỜI QUANG: Ngồi đọc sách cuộn, lật trang & thỉnh thoảng nâng chén trà sớm lên nhấp!
+          const mCycle = (tick * 0.08) % 1;
+          const sipMorning = bellPhase(mCycle, 0.52, 0.62, 0.76, 0.88);
+          const pageTurn = bellPhase(mCycle, 0.20, 0.26, 0.30, 0.36);
+
           ctx.fillStyle = "#183324";
           ctx.fillRect(-52, 4, 46, 4.5);
           ctx.fillRect(-46, 8, 5, 8);
@@ -19516,13 +19862,15 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           ctx.beginPath();
           ctx.ellipse(-44, 0, 5.2, 3.8, 0, 0, Math.PI * 2);
           ctx.fill();
-          ctx.fillStyle = "#fef3c7";
-          ctx.fillRect(-33, 0.5, 4.2, 3.4);
+          if (sipMorning < 0.15) {
+            ctx.fillStyle = "#fef3c7";
+            ctx.fillRect(-33, 0.5, 4.4, 3.5);
+          }
           ctx.strokeStyle = "rgba(255, 255, 255, 0.52)";
           ctx.lineWidth = 1.1;
           ctx.beginPath();
-          ctx.moveTo(-31, -1);
-          ctx.bezierCurveTo(-34 + breeze * 3, -12, -28 - breeze * 3, -24, -32 + breeze * 4, -36);
+          ctx.moveTo(-44, -4);
+          ctx.bezierCurveTo(-47 + breeze * 3, -15, -41 - breeze * 3, -26, -45 + breeze * 4, -36);
           ctx.stroke();
 
           ctx.save();
@@ -19548,12 +19896,35 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           ctx.moveTo(16, -8);
           ctx.quadraticCurveTo(15 + sway, -36, 4 + sway, -43);
           ctx.stroke();
-          const readBob = Math.sin(tick * 1.1) * 1.2;
+
+          // Nếu đang nhấp trà sớm: tay sau nâng chén từ bàn lên miệng
+          if (sipMorning >= 0.08) {
+            const cX = -45 + 37 * sipMorning;
+            const cY = -12 - 33 * sipMorning;
+            ctx.fillStyle = "#11282c";
+            ctx.beginPath();
+            ctx.moveTo(-2 + sway, -31);
+            ctx.quadraticCurveTo((cX - 2) * 0.5, -20 - sipMorning * 7, cX + 3, cY + 2);
+            ctx.quadraticCurveTo((cX + 2) * 0.5, -13 - sipMorning * 5, 4, -18);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = "#fef3c7";
+            ctx.fillRect(cX - 2, cY - 2, 4.6, 3.6);
+            ctx.strokeStyle = `rgba(255, 255, 255, ${0.45 * sipMorning})`;
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.moveTo(cX, cY - 3);
+            ctx.quadraticCurveTo(cX - 3, cY - 11, cX + 1, cY - 18);
+            ctx.stroke();
+          }
+
+          // Tay cầm sách cuộn (khẽ hạ thấp chút khi nhấp trà, khẽ lật trang ở nhịp pageTurn)
+          const readBob = Math.sin(tick * 1.15) * 1.2 + sipMorning * 5.5;
           ctx.fillStyle = robeDark;
           ctx.beginPath();
           ctx.moveTo(-4 + sway, -34);
-          ctx.quadraticCurveTo(-16, -26, -28, -22 + readBob);
-          ctx.quadraticCurveTo(-20, -13, -9, -18);
+          ctx.quadraticCurveTo(-16, -26 + sipMorning * 4, -28, -22 + readBob);
+          ctx.quadraticCurveTo(-20, -13 + sipMorning * 3, -9, -18);
           ctx.closePath();
           ctx.fill();
           ctx.fillStyle = "#fef3c7";
@@ -19567,7 +19938,16 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           ctx.strokeStyle = "#b45309";
           ctx.lineWidth = 1.0;
           ctx.stroke();
-          drawScholarHead(1 + sway, -51, false, 0.9);
+          // Trang sách khẽ cong lật sang khi đọc tới nhịp lật trang
+          if (pageTurn > 0.08) {
+            ctx.strokeStyle = "#fef9c3";
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(-30, -15 + readBob);
+            ctx.quadraticCurveTo(-30 + (0.5 - pageTurn) * 12, -31 + readBob, -30 + (0.5 - pageTurn) * 15, -27 + readBob);
+            ctx.stroke();
+          }
+          drawScholarHead(1 + sway, -51, false, 0.9, Math.sin(tick * 1.0) * 0.05 + sipMorning * 0.14 - 0.05);
           ctx.restore();
         }
 
