@@ -2329,7 +2329,7 @@
           </div>
           <h2 class="text-lg sm:text-2xl font-black text-white">🔤 Nhập Môn Phiên Âm (Pinyin) &amp; Chữ Hán</h2>
           <p class="text-xs text-emerald-50 leading-relaxed">
-            Học phát âm Pinyin bài bản theo 6 bài kèm cấu trúc chờ gắn file audio chuẩn, và luyện viết chữ Hán qua bảng chạy nét tự động &amp; tô nét tương tác (Hanzi Stroke).
+            Học phát âm Pinyin bài bản theo 6 bài kèm âm thanh chuẩn, và luyện viết chữ Hán qua bảng chạy nét tự động &amp; tô nét tương tác (Hanzi Stroke).
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -2353,9 +2353,9 @@
 
       <!-- KHU VỰC PHẦN 1: PHIÊN ÂM PINYIN -->
       <div id="fnd-panel-pinyin" class="space-y-4">
-        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div id="fnd-admin-audio-banner" class="hidden p-3.5 rounded-2xl bg-amber-50 border border-amber-300 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="font-bold text-amber-950">
-            🎙️ <b>Ghi chú Audio Pinyin (Admin):</b> Đã để sẵn khung phát file giọng người thật tại thư mục <code class="px-1.5 py-0.5 rounded bg-white border border-amber-300">./audio/pinyin/*.mp3</code>. Hiện chưa gắn file audio nên bấm vào thẻ sẽ báo tên file dự kiến để sau này bạn chép audio chuẩn vào là tự phát ngay.
+            🎙️ <b>Ghi chú Audio Pinyin (chỉ hiện với Admin):</b> Chép file thu âm vào thư mục <code class="px-1.5 py-0.5 rounded bg-white border border-amber-300">./audio/pinyin/*.mp3</code> để phát. <i>(Học viên khi mở sẽ chỉ thấy nút 🔊 Nghe gọn đẹp, không hiện tên file .mp3 hay khung này.)</i>
           </div>
           <button type="button" onclick="togglePinyinAudioManifest()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-400 text-amber-950 font-extrabold text-[11px] cursor-pointer shrink-0">
             📋 Xem danh sách file .mp3
@@ -20378,10 +20378,11 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         "CHẶNG 0 • NHẬP MÔN HÁN NGỮ": "第0阶段 • 汉语基础入门",
         "👑 Chế độ xem trước Admin (Học viên đang thấy Sắp ra mắt)": "👑 管理员预览模式（学员端显示即将上线）",
         "🔤 Nhập Môn Phiên Âm (Pinyin) & Chữ Hán": "🔤 汉语拼音与汉字笔顺入门",
-        "Học phát âm Pinyin bài bản theo 6 bài kèm cấu trúc chờ gắn file audio chuẩn, và luyện viết chữ Hán qua bảng chạy nét tự động & tô nét tương tác (Hanzi Stroke).": "系统学习 6 节汉语拼音课程（已预留真人标准音频接口），并通过动态笔顺演示与交互式手写描红（Hanzi Stroke）掌握汉字书写。",
+        "Học phát âm Pinyin bài bản theo 6 bài kèm âm thanh chuẩn, và luyện viết chữ Hán qua bảng chạy nét tự động & tô nét tương tác (Hanzi Stroke).": "系统学习 6 节标准音频汉语拼音课程，并通过动态笔顺演示与交互式手写描红（Hanzi Stroke）掌握汉字书写。",
         "← Về Mục Lục HSK 1–9": "← 返回 HSK 1–9 目录",
         "🎵 Phần 1: Nhập Môn Phiên Âm (6 bài)": "🎵 第一部分：汉语拼音入门（6课）",
         "✍️ Phần 2: Chữ Hán & Nét Viết Động (Hanzi Stroke)": "✍️ 第二部分：汉字与动态笔顺（Hanzi Stroke）",
+        "Ghi chú Audio Pinyin (chỉ hiện với Admin):": "拼音音频说明（仅管理员可见）：",
         "Ghi chú Audio Pinyin (Admin):": "拼音音频说明（管理员）：",
         "📋 Xem danh sách file .mp3": "📋 查看 .mp3 文件清单",
         "Bảng Chạy Nét & Tập Viết": "动态笔顺与手写练习板",
@@ -25577,6 +25578,12 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             }
           }
         }
+
+        // 4) Khung ghi chú & danh sách file .mp3 chỉ hiện với Admin (học viên không thấy tên file)
+        const adminAudioBanner = document.getElementById("fnd-admin-audio-banner");
+        const manifestBox = document.getElementById("fnd-audio-manifest-box");
+        if (adminAudioBanner) adminAudioBanner.classList.toggle("hidden", !isAdmin);
+        if (manifestBox && !isAdmin) manifestBox.classList.add("hidden");
       };
 
       // ---- 2. ĐIỀU HƯỚNG MỞ PHẦN 1 / PHẦN 2 TRONG PHÂN KHU 1 ----
@@ -25626,6 +25633,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           if (typeof switchMainTab === "function") switchMainTab("hsk_index", true);
           return;
         }
+        if (typeof window.syncFoundationAccessUI === "function") window.syncFoundationAccessUI();
         bindCustomCharEnterKey();
         setFoundationMainTab(fndState.subTab || "pinyin");
       };
@@ -25669,11 +25677,17 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const notifyMissing = () => {
           if (handledErr) return;
           handledErr = true;
+          const isAdmin = typeof isCurrentUserAdmin === "function" && isCurrentUserAdmin();
           showToast(
-            ft(
-              `🎙️ Chưa có file "${audioPath}" (${label}) — chép file thu âm chuẩn vào thư mục audio/pinyin/ để tự động phát.`,
-              `🎙️ 暂未找到音频文件“${audioPath}”（${label}）——将标准真人录音放入 audio/pinyin/ 目录后即可自动播放。`
-            ),
+            isAdmin
+              ? ft(
+                  `🎙️ Chưa có file "${audioPath}" (${label}) — chép file thu âm chuẩn vào thư mục audio/pinyin/ để tự động phát.`,
+                  `🎙️ 暂未找到音频文件“${audioPath}”（${label}）——将标准真人录音放入 audio/pinyin/ 目录后即可自动播放。`
+                )
+              : ft(
+                  `🔊 Âm thanh cho "${label}" đang được cập nhật.`,
+                  `🔊 “${label}”的标准发音正在更新中。`
+                ),
             "gold"
           );
         };
@@ -25691,6 +25705,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
 
       function buildToneChartHtml() {
         const zh = isZhLang();
+        const isAdmin = typeof isCurrentUserAdmin === "function" && isCurrentUserAdmin();
         const tones = [
           { sym: "mā", key: "ma1", name: zh ? "第一声（阴平 55）" : "Thanh 1 (55 · Cao đều)", desc: zh ? "高平不降" : "Cao, phẳng, đều", ex: zh ? "妈（妈妈）" : "妈 (mẹ)", path: "M12,18 L88,18", color: "#059669" },
           { sym: "má", key: "ma2", name: zh ? "第二声（阳平 35）" : "Thanh 2 (35 · Đi lên)", desc: zh ? "由中升到高" : "Lên cao như dấu sắc", ex: zh ? "麻（芝麻）" : "麻 (vừng/tê)", path: "M12,48 L88,18", color: "#D97706" },
@@ -25700,7 +25715,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         return `
           <div class="p-4 rounded-2xl bg-paperWarm/80 border border-amber-300 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="text-xs sm:text-sm font-black text-inkCharcoal">🎶 ${zh ? "四声调值曲线图（点击卡片试听预留音频）" : "Biểu đồ cao độ 4 Thanh điệu (bấm vào thẻ để nghe file audio khi đã gắn)"}</div>
+              <div class="text-xs sm:text-sm font-black text-inkCharcoal">🎶 ${zh ? "四声调值曲线图（点击卡片试听发音）" : "Biểu đồ cao độ 4 Thanh điệu (bấm vào thẻ để nghe phát âm)"}</div>
               <span class="text-[11px] font-bold text-stone-500">${zh ? "五度标记法：5最高 → 1最低" : "Thang 5 bậc: 5 cao nhất → 1 thấp nhất"}</span>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -25709,7 +25724,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                   class="p-3 rounded-2xl bg-white hover:bg-amber-50 border border-bambooLine text-left space-y-1.5 transition cursor-pointer group">
                   <div class="flex items-center justify-between">
                     <span class="text-xl font-black text-lanternRed">${t.sym}</span>
-                    <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-stone-100 text-stone-600 group-hover:bg-amber-200">🔊 ${t.key}.mp3</span>
+                    <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-stone-100 text-stone-600 group-hover:bg-amber-200">${isAdmin ? `🔊 ${t.key}.mp3` : (zh ? "🔊 听读" : "🔊 Nghe")}</span>
                   </div>
                   <svg viewBox="0 0 100 80" class="w-full h-12 bg-[#FFFDF7] rounded-lg border border-amber-200/70">
                     <line x1="8" y1="16" x2="92" y2="16" stroke="#E5E7EB" stroke-dasharray="3,3" />
@@ -25768,6 +25783,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         if (!box) return;
         const l = PINYIN_LESSONS[fndState.pinyinLessonIdx];
         const zh = isZhLang();
+        const isAdmin = typeof isCurrentUserAdmin === "function" && isCurrentUserAdmin();
         if (!l) return;
 
         const sectionsHtml = l.sections.map(sec => {
@@ -25781,12 +25797,13 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
               ${sec.items.map(it => {
                 const displaySym = (zh && it.symZh) ? it.symZh : it.sym;
                 const symSizeCls = displaySym.length > 6 ? "text-base sm:text-lg" : "text-xl";
+                const audioPillLabel = isAdmin ? `🎙️ ${it.key}.mp3` : (zh ? "🔊 听读" : "🔊 Nghe");
                 return `
                 <button type="button" onclick="playPinyinSampleAudio('${it.key}', '${displaySym.replace(/'/g, "\\'")}')"
                   class="p-3.5 rounded-2xl bg-white hover:bg-amber-50 border border-bambooLine hover:border-amber-400 text-left flex flex-col justify-between gap-1.5 transition cursor-pointer group">
                   <div class="flex items-center justify-between gap-2">
                     <span class="${symSizeCls} font-black text-lanternRed leading-tight">${displaySym}</span>
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-stone-100 text-stone-600 group-hover:bg-amber-200 group-hover:text-amber-950 whitespace-nowrap shrink-0">🎙️ ${it.key}.mp3</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-stone-100 text-stone-600 group-hover:bg-amber-200 group-hover:text-amber-950 whitespace-nowrap shrink-0">${audioPillLabel}</span>
                   </div>
                   <div class="text-[11px] text-stone-700 leading-snug">${zh ? it.tipZh : it.tipVi}</div>
                   <div class="text-[11px] font-bold text-emerald-800 pt-0.5 font-hanzi">${zh ? it.exZh : it.ex}</div>
@@ -25870,7 +25887,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             </div>
 
             <div class="p-4 rounded-2xl bg-paperWarm/70 border border-amber-300 space-y-2.5">
-              <div class="text-xs font-black text-amber-950">🎯 ${zh ? "本课小测（不依赖机器朗读）" : "Kiểm tra nhanh kiến thức bài học"}</div>
+              <div class="text-xs font-black text-amber-950">🎯 ${zh ? "本课知识小测" : "Kiểm tra nhanh kiến thức bài học"}</div>
               ${quizHtml}
             </div>
           </div>
@@ -25878,6 +25895,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       }
 
       window.togglePinyinAudioManifest = function () {
+        if (typeof isCurrentUserAdmin !== "function" || !isCurrentUserAdmin()) return;
         const box = document.getElementById("fnd-audio-manifest-box");
         if (!box) return;
         if (!box.classList.contains("hidden")) {
