@@ -2960,7 +2960,7 @@
               <span id="server-conn-badge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-stone-200 text-stone-700">Chưa gắn URL</span>
             </div>
             <p class="text-xs text-stone-600">
-              Dán đường link <b>Web App URL</b> (kết thúc bằng <code>/exec</code>) sau khi triển khai file <code>YaoguangHSK_Server_Code.gs</code> trong Google Sheet để bật tính năng Đăng ký/Đăng nhập và lưu điểm học viên lên máy chủ.
+              Dán đường link <b>Web App URL</b> (kết thúc bằng <code>/exec</code>) sau khi triển khai file <code>serverauth.gs</code> trong Google Sheet để bật tính năng Đăng ký/Đăng nhập và lưu điểm học viên lên máy chủ.
             </p>
             <div class="flex gap-2">
               <input id="admin-server-url" type="text" placeholder="https://script.google.com/macros/s/...../exec"
@@ -20737,7 +20737,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
   "Chibi Chạy Hội Trống Làng": "Q版鼓队跑酷",
   "← Quay về Mục Lục Học HSK 1–9": "HSK 课程目录",
   "Cài Đặt Giọng Đọc Tiếng Trung": "设置",
-  "trong Google Sheet để bật tính năng Đăng ký/Đăng nhập và lưu điểm học viên lên máy chủ.": "登录 / 注册",
+  "trong Google Sheet để bật tính năng Đăng ký/Đăng nhập và lưu điểm học viên lên máy chủ.": "（在 Google 表格中）以启用注册/登录及云端保存学员成绩功能。",
   "Đăng nhập": "登录 / 注册",
   "🏮 Đăng nhập vào lớp học": "登录 / 注册"
 };
@@ -21369,7 +21369,89 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         "🎁 Giáo viên đã mở thêm 1 lượt cập nhật trình độ cho bạn lần này (sau khi lưu sẽ đợi 30 ngày tiếp).": "🎁 老师已为你额外开放 1 次水平更新机会（保存后将重新计算 30 天冷却期）。",
         "Chạm vào Diệu Diệu để đổi lời chào!": "戳一戳小耀耀换一句问候！",
         "Mở lời chào hôm nay từ linh vật Diệu Diệu": "打开来自吉祥物小耀耀的今日问候",
-        "Bấm \"▶ Chạy nét\" để xem bút thuận hoặc \"✍️ Tập viết\" để tự tô bằng chuột/tay.": "点击“▶ 自动演示笔顺”观看笔画顺序，或点击“✍️ 手写描红测试”用鼠标/手指描红。"
+        "Bấm \"▶ Chạy nét\" để xem bút thuận hoặc \"✍️ Tập viết\" để tự tô bằng chuột/tay.": "点击“▶ 自动演示笔顺”观看笔画顺序，或点击“✍️ 手写描红测试”用鼠标/手指描红。",
+        "Phân quyền học viên • Mã kích hoạt & Lớp học • Kiểm duyệt Cộng đồng • Google Sheets & AI": "学员权限管理 • 激活码与班级 • 社区审核 • Google 表格与 AI",
+        "Làm mới dữ liệu": "刷新数据",
+        "Làm mới bảng phân quyền & mã kích hoạt": "刷新权限表与激活码",
+        "Tải dữ liệu mới nhất từ Google Sheet": "从 Google 表格加载最新数据",
+        "Tìm theo họ tên, email, mã lớp, Zalo hoặc ghi chú...": "按姓名、邮箱、班级编号、Zalo 或备注搜索……",
+        "🏫 Tất cả lớp học": "🏫 全部班级",
+        "🔄 Tải lại danh sách": "🔄 重新加载列表",
+        "Đang tải bảng phân quyền thành viên...": "正在加载成员权限表……",
+        "🏫 Quản Lý Danh Sách Lớp Học": "🏫 班级列表管理",
+        "Tự động hiện ở form đăng ký": "自动同步至注册表单",
+        "Mã lớp (vd: ZT02-H2(35))": "班级编号（如：Z02T-H2(35)）",
+        "Mô tả (vd: Zoom tối 02 • HSK2 T3-T5)": "备注说明（如：晚间 Zoom 02 • HSK2 周三周五）",
+        "➕ Thêm / Cập nhật lớp học": "➕ 添加 / 更新班级",
+        "Đang tải danh sách lớp...": "正在加载班级列表……",
+        "🎟️ Tạo Mã Lớp Cho Học Viên VIP (Tự Mở 24/7)": "🎟️ 生成班内学员 VIP 激活码（24小时自动开通）",
+        "Mỗi mã dùng 1 lần • Mở Full 5/5 mục": "一码一用 • 自动解锁全部 5/5 项",
+        "Chọn lớp học:": "选择班级：",
+        "Số lượng mã tạo (1 – 50):": "生成数量（1 – 50）：",
+        "Ghi chú đợt mã (tùy chọn):": "批次备注（可选）：",
+        "vd: Khai giảng lớp Z01T-H1(24) tháng 12...": "如：12月开班 Z01T-H1(24) 班……",
+        "✨ Sinh mã học viên theo lớp ngay": "✨ 立即生成班级 VIP 激活码",
+        "Mẹo:": "提示：",
+        "Mã kích hoạt dành riêng cho học viên lớp thầy tự lên VIP 24/7. Với": "激活码专供全老师班内学员 24 小时自助开通 VIP。对于",
+        "người ngoài mời trà sữa": "打赏解锁的自学用户",
+        ", thầy chỉ cần tìm email và gạt trực tiếp 5 công tắc ở": "，老师只需搜索邮箱并在",
+        "Tab 1 — Phân Quyền & Thành Viên": "标签页 1 — 权限与成员管理",
+        "là mở ngay!": "直接拨动 5 个开关即可开通！",
+        "📋 Kho Mã Kích Hoạt Đã Tạo": "📋 已生成的激活码库",
+        "Đang tải danh sách mã...": "正在加载激活码列表……",
+        "Duyệt Bài Cộng Đồng, Bảng Điểm Thi & Tài Khoản Gốc (Chủ Server)": "社区动态审核、考试成绩与原始账号表（服务器管理员）",
+        "👥 Xem bảng tài khoản gốc (Tab USERS) & Khóa đăng nhập khẩn cấp": "👥 查看原始账号表（Tab USERS）与紧急锁定登录",
+        "Cấm đăng bài Cộng đồng": "社区发帖禁言",
+        "Chưa gắn URL": "未配置 URL",
+        "Dán Gemini API Key (AIzaSy...) nếu có...": "如有，请粘贴 Gemini API Key (AIzaSy...)……",
+        "Ví dụ: Nguyễn Minh Anh": "例如：阮明英 / 张小明",
+        "Ví dụ: YY-XXXX-XXXX (có thể bỏ trống nếu chưa có)": "例如：YY-XXXX-XXXX（如暂无可留空）",
+        "Ví dụ: Minh Anh - 09xx... (nhập khi chưa có mã)": "例如：明英 - 09xx…（暂无激活码时填写）",
+        "Nhập mật khẩu...": "请输入密码……",
+        "✨ Tạo tài khoản & Bắt đầu học": "✨ 创建账号并开始学习",
+        "🪪 Thông tin dự thi IBT:": "🪪 IBT 报考信息：",
+        "🐉 Kinh nghiệm đám mây:": "🐉 云端经验值：",
+        "☁️ Đồng bộ tiến độ lên máy chủ ngay": "☁️ 立即同步进度到服务器",
+        "🛡️ Mở Bảng Quản Trị Chủ Server (Thành viên & Điểm thi)": "🛡️ 打开管理员控制中心（成员与成绩）",
+        "🚪 Đăng xuất tài khoản": "🚪 退出登录",
+        "HỌC VIÊN": "学员",
+        "⭐ Đang theo dõi": "⭐ 正在关注",
+        "🏡 Tường của tôi": "🏡 我的主页",
+        "🌍 Cộng đồng": "🌍 社区动态",
+        "Tất cả chủ đề": "全部主题",
+        "Mọi trình độ": "所有级别",
+        "📊 Đính kèm thẻ tiến độ hôm nay": "📊 附带今日学习进度卡",
+        "Chia sẻ từ mới, điểm ngữ pháp, kinh nghiệm ôn thi hoặc tiến trình học tiếng Trung hôm nay của bạn...": "分享今天学到的新词、语法要点、备考经验或学习进度……",
+        "📝 Mẹo nhớ chữ & ngữ pháp": "📝 记字与语法技巧",
+        "🎯 Kinh nghiệm luyện thi HSK": "🎯 HSK 备考经验",
+        "💼 Tiếng Trung chuyên ngành": "💼 专业汉语",
+        "📚 Chia sẻ tài liệu học": "📚 学习资料分享",
+        "📤 Chia sẻ tiến trình hôm nay": "📤 分享今日进度",
+        "HSK 1–3 mở tự do; từ HSK 4 trở lên cần học đều mỗi ngày & ôn nhớ cấp trước (hoặc vượt bài đánh giá năng lực 6 kỹ năng) để mở khóa.": "HSK 1–3 自由开放；HSK 4 及以上需每日坚持学习并掌握前一级词汇（或通过六项技能综合测评）解锁。",
+        "← Quay về tường của tôi": "← 返回我的主页",
+        "Từ đã thuộc": "已掌握词汇",
+        "Người theo dõi": "粉丝",
+        "Đang theo dõi": "正在关注",
+        "📅 7 ngày học gần nhất của bạn": "📅 最近 7 天学习记录",
+        "+ Theo dõi": "+ 关注",
+        "+ Theo dõi hành trình học": "+ 关注学习动态",
+        "✓ Đang theo dõi hành trình học": "✓ 已关注学习动态",
+        "Chế độ học tập thuần túy: chỉ theo dõi tiến trình, không nhắn tin riêng.": "纯粹学习模式：仅关注学习进度，不设私信。",
+        "📍 Đang xác định vị trí...": "📍 正在定位……",
+        "Chào mừng bạn trở lại! 🍯": "欢迎回来！🍯",
+        "Hôm nay cùng Diệu Diệu gom thêm thật nhiều mật ngọt Hán ngữ nhé!": "今天继续和小耀耀一起积累满满中文收获吧！",
+        "Lưu": "保存",
+        "Mỗi học viên có thể tự cập nhật trình độ 1 lần mỗi 30 ngày.": "每位学员每 30 天可自主更新一次水平。",
+        "Chưa có bài chia sẻ nào trong mục này": "该栏目暂无动态",
+        "👑 Nhận xét từ Giáo viên": "👑 教师点评",
+        "💬 Nhận xét": "💬 点评",
+        "Gửi nhận xét": "发送点评",
+        "Viết nhận xét, góp ý hoặc chữa câu tiếng Trung cho học viên...": "输入给学员的点评、建议或中文纠错……",
+        "🤖 Đã kiểm duyệt nội dung học tập": "🤖 已通过学习内容审核",
+        "⏳ Chờ thầy duyệt": "⏳ 等待老师审核",
+        "📌 Đã ghim": "📌 已置顶",
+        "👑 Giáo viên": "👑 老师",
+        "👑 GV": "👑 老师"
       });
       PHRASE_REPLACEMENTS.push(
         [/Luyện phản xạ giao tiếp tiếng Trung theo đúng trình độ HSK 1–9[^]*/g, "按HSK 1–9对应水平练习中文交际反应，自动纠正语法错误、提示地道说法，并评估目标词汇的运用。"],
@@ -21395,8 +21477,10 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         [/Đồng Sinh/g, "童生"], [/Tú Tài Hán Ngữ/g, "汉语秀才"], [/Tú Tài/g, "秀才"], [/Cử Nhân/g, "举人"],
         [/Tiến Sĩ/g, "进士"], [/Trạng Nguyên/g, "状元"]
       );
-      // Ưu tiên chạy các cụm câu chi tiết TRƯỚC các quy tắc thay từ đơn lẻ (như "đã thuộc", "từ vựng", "Chương Trình")
+      // Ưu tiên chạy các cụm câu chi tiết TRƯỚC các quy tắc thay từ đơn lẻ (như "đã thuộc", "từ vựng", "Chương Trình", "trang")
       PHRASE_REPLACEMENTS.unshift(
+        [/Mặc định\s+trang\s+web\s+đã\s+tự\s+động\s+sinh\s+câu\s+mẫu\s+ngữ\s+pháp\s+cho\s+toàn\s+bộ\s+(\S+)\s+từ\s+HSK\s+(\S+)\s+mà/g, "网站默认已为 HSK $2 的全部 $1 个词自动生成语法例句，"],
+        [/🛡️\s*Chờ duyệt\s*\(/g, "🛡️ 待审核（"],
         [/Từ vựng\s*(HSK\s*[\d–-]+)\s*đã thuộc/g, "已掌握 $1 词汇"],
         [/📚 Về học\s*&\s*ôn từ vựng\s*(HSK\s*[\d–-]+)/g, "📚 返回复习 $1 词汇"],
         [/🔓 Mở Khóa Chương Trình\s*(HSK\s*[\d–-]+)/g, "🔓 解锁 $1 课程"],
@@ -21452,7 +21536,8 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         [/🔥\s*(\d+)\s*ngày\b/g, "🔥 $1 天"],
         [/(\d+)\s*ngày\b/g, "$1 天"],
         [/Thanh\s*([1-4])/g, "第$1声"],
-        [/Thanh nhẹ/g, "轻声"]
+        [/Thanh nhẹ/g, "轻声"],
+        [/([\d,\.]+)\s*từ(?=\s|$|[.,!?)])/g, "$1 词"]
       );
 
       function isMeaningOrTranslationNode(node) {
@@ -29349,10 +29434,11 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         });
         const admClassFilter = document.getElementById("admin-access-class-filter");
         if (admClassFilter) {
+          const zh = isZh();
           const prev = state.admin.classFilter || "ALL";
-          admClassFilter.innerHTML = `<option value="ALL">🏫 Tất cả lớp học</option>` +
+          admClassFilter.innerHTML = `<option value="ALL">🏫 ${zh ? "全部班级" : "Tất cả lớp học"}</option>` +
             list.map(c => `<option value="${escapeHtml(c.classCode)}">🏫 ${escapeHtml(c.classCode)}</option>`).join("") +
-            `<option value="NONE">🌱 Chưa có lớp</option>`;
+            `<option value="NONE">🌱 ${zh ? "未分配班级" : "Chưa có lớp"}</option>`;
           admClassFilter.value = prev;
         }
       }
@@ -29805,6 +29891,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       }
 
       function renderAdminAccessAll() {
+        const zh = isZh();
         const members = state.admin.members || [];
         const pendingCnt = members.filter(m => m.tier === "PENDING_STUDENT").length;
         const studentCnt = members.filter(m => m.tier === "STUDENT").length;
@@ -29825,12 +29912,12 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const statsEl = document.getElementById("admin-access-stats");
         if (statsEl) {
           const cards = [
-            { label: "👥 Tổng thành viên", val: members.length, cls: "bg-white border-bambooLine text-inkCharcoal", filter: "ALL" },
-            { label: "⏳ Chờ duyệt HS", val: pendingCnt, cls: pendingCnt > 0 ? "bg-amber-100 border-amber-400 text-amber-950 ring-2 ring-amber-300/60" : "bg-white border-bambooLine text-stone-600", filter: "PENDING_STUDENT" },
-            { label: "🎓 Học sinh VIP", val: studentCnt, cls: "bg-emerald-50 border-emerald-300 text-emerald-900", filter: "STUDENT" },
-            { label: "🌱 Người ngoài", val: guestCnt, cls: "bg-stone-50 border-stone-300 text-stone-800", filter: "GUEST" },
-            { label: "💎 Mở lẻ mục", val: partialCnt, cls: "bg-sky-50 border-sky-300 text-sky-900", filter: "PARTIAL" },
-            { label: "🔇 Đang cấm đăng", val: mutedCnt, cls: mutedCnt > 0 ? "bg-rose-50 border-rose-300 text-rose-900" : "bg-white border-bambooLine text-stone-600", filter: "MUTED" }
+            { label: zh ? "👥 成员总数" : "👥 Tổng thành viên", val: members.length, cls: "bg-white border-bambooLine text-inkCharcoal", filter: "ALL" },
+            { label: zh ? "⏳ 待审核学员" : "⏳ Chờ duyệt HS", val: pendingCnt, cls: pendingCnt > 0 ? "bg-amber-100 border-amber-400 text-amber-950 ring-2 ring-amber-300/60" : "bg-white border-bambooLine text-stone-600", filter: "PENDING_STUDENT" },
+            { label: zh ? "🎓 班内 VIP 学员" : "🎓 Học sinh VIP", val: studentCnt, cls: "bg-emerald-50 border-emerald-300 text-emerald-900", filter: "STUDENT" },
+            { label: zh ? "🌱 自学用户" : "🌱 Người ngoài", val: guestCnt, cls: "bg-stone-50 border-stone-300 text-stone-800", filter: "GUEST" },
+            { label: zh ? "💎 已解锁单项" : "💎 Mở lẻ mục", val: partialCnt, cls: "bg-sky-50 border-sky-300 text-sky-900", filter: "PARTIAL" },
+            { label: zh ? "🔇 禁言中" : "🔇 Đang cấm đăng", val: mutedCnt, cls: mutedCnt > 0 ? "bg-rose-50 border-rose-300 text-rose-900" : "bg-white border-bambooLine text-stone-600", filter: "MUTED" }
           ];
           statsEl.innerHTML = cards.map(c => `
             <button type="button" onclick="window.AccessCtrl.setFilter('${c.filter}')"
@@ -29844,12 +29931,12 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const pillsEl = document.getElementById("admin-access-filter-pills");
         if (pillsEl) {
           const defs = [
-            { key: "ALL", label: `Tất cả (${members.length})` },
-            { key: "PENDING_STUDENT", label: `⏳ Chờ duyệt (${pendingCnt})` },
-            { key: "STUDENT", label: `🎓 Học sinh VIP (${studentCnt})` },
-            { key: "GUEST", label: `🌱 Người ngoài (${guestCnt})` },
-            { key: "PARTIAL", label: `💎 Đã mở lẻ (${partialCnt})` },
-            { key: "MUTED", label: `🔇 Đang cấm (${mutedCnt})` }
+            { key: "ALL", label: zh ? `全部 (${members.length})` : `Tất cả (${members.length})` },
+            { key: "PENDING_STUDENT", label: zh ? `⏳ 待审核 (${pendingCnt})` : `⏳ Chờ duyệt (${pendingCnt})` },
+            { key: "STUDENT", label: zh ? `🎓 班内 VIP (${studentCnt})` : `🎓 Học sinh VIP (${studentCnt})` },
+            { key: "GUEST", label: zh ? `🌱 自学用户 (${guestCnt})` : `🌱 Người ngoài (${guestCnt})` },
+            { key: "PARTIAL", label: zh ? `💎 单项已开 (${partialCnt})` : `💎 Đã mở lẻ (${partialCnt})` },
+            { key: "MUTED", label: zh ? `🔇 禁言中 (${mutedCnt})` : `🔇 Đang cấm (${mutedCnt})` }
           ];
           pillsEl.innerHTML = defs.map(d => {
             const act = state.admin.filter === d.key;
@@ -29897,6 +29984,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const wrap = document.getElementById("admin-access-members-wrap");
         const pagEl = document.getElementById("admin-access-pagination");
         if (!wrap) return;
+        const zh = isZh();
 
         const filtered = getFilteredAdminMembers();
         const total = filtered.length;
@@ -29908,7 +29996,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const slice = filtered.slice(start, start + pageSize);
 
         if (slice.length === 0) {
-          wrap.innerHTML = `<div class="p-8 text-center text-stone-500 font-bold">Không tìm thấy thành viên nào khớp bộ lọc hiện tại.</div>`;
+          wrap.innerHTML = `<div class="p-8 text-center text-stone-500 font-bold">${zh ? "没有找到符合当前筛选条件的成员。" : "Không tìm thấy thành viên nào khớp bộ lọc hiện tại."}</div>`;
           if (pagEl) pagEl.innerHTML = "";
           return;
         }
@@ -29920,10 +30008,10 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             <table class="w-full border-collapse text-xs">
               <thead>
                 <tr class="bg-paperWarm text-lanternDark border-b-2 border-amber-200 text-[11px] uppercase tracking-wide">
-                  <th class="p-3 text-left min-w-[235px]">Thành viên &amp; Thông tin</th>
-                  <th class="p-3 text-left min-w-[210px]">Hạng &amp; Lớp học</th>
-                  <th class="p-3 text-left min-w-[390px]">5 Công Tắc Mở Mục Lẻ</th>
-                  <th class="p-3 text-center min-w-[165px]">Cộng đồng &amp; Tài khoản</th>
+                  <th class="p-3 text-left min-w-[235px]">${zh ? "成员与信息" : "Thành viên &amp; Thông tin"}</th>
+                  <th class="p-3 text-left min-w-[210px]">${zh ? "等级与班级" : "Hạng &amp; Lớp học"}</th>
+                  <th class="p-3 text-left min-w-[390px]">${zh ? "5 项权限独立开关" : "5 Công Tắc Mở Mục Lẻ"}</th>
+                  <th class="p-3 text-center min-w-[165px]">${zh ? "社区与账号" : "Cộng đồng &amp; Tài khoản"}</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-bambooLine/70">
@@ -29936,37 +30024,37 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
 
                   let tierBadge = "";
                   if (isAdm) tierBadge = `<span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black">👑 ADMIN</span>`;
-                  else if (isStu) tierBadge = `<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black">🎓 Học sinh VIP</span>`;
-                  else if (isPend) tierBadge = `<span class="px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-black animate-pulse">⏳ Chờ duyệt HS</span>`;
-                  else tierBadge = `<span class="px-2 py-0.5 rounded-full bg-stone-500 text-white text-[10px] font-black">🌱 Người ngoài</span>`;
+                  else if (isStu) tierBadge = `<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black">🎓 ${zh ? "班内 VIP" : "Học sinh VIP"}</span>`;
+                  else if (isPend) tierBadge = `<span class="px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-black animate-pulse">⏳ ${zh ? "待审核学员" : "Chờ duyệt HS"}</span>`;
+                  else tierBadge = `<span class="px-2 py-0.5 rounded-full bg-stone-500 text-white text-[10px] font-black">🌱 ${zh ? "自学用户" : "Người ngoài"}</span>`;
 
                   const pendingBox = isPend ? `
                     <div class="mt-2 p-2 rounded-xl bg-amber-100/90 border border-amber-400 space-y-1.5">
                       <div class="text-[11px] font-extrabold text-amber-950">
-                        📩 Xin vào lớp: <b>${escapeHtml(m.pendingClass || "1:1")}</b>
+                        📩 ${zh ? "申请班级：" : "Xin vào lớp:"} <b>${escapeHtml(m.pendingClass || "1:1")}</b>
                         ${m.pendingZalo ? ` • 💬 Zalo: <b>${escapeHtml(m.pendingZalo)}</b>` : ""}
                       </div>
                       <div class="flex flex-wrap gap-1.5">
                         <button type="button" onclick="window.AccessCtrl.adminApprovePending('${em}', '${escapeHtml(m.pendingClass || "1:1")}')"
                           class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] cursor-pointer transition">
-                          ✅ Duyệt HS VIP
+                          ✅ ${zh ? "批准 VIP" : "Duyệt HS VIP"}
                         </button>
                         <button type="button" onclick="window.AccessCtrl.adminRejectPending('${em}')"
                           class="px-2.5 py-1 rounded-lg bg-stone-600 hover:bg-stone-700 text-white font-extrabold text-[11px] cursor-pointer transition">
-                          ❌ Về Người ngoài
+                          ❌ ${zh ? "设为自学" : "Về Người ngoài"}
                         </button>
                       </div>
                     </div>
                   ` : "";
 
                   const permsCellHtml = isAdm
-                    ? `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-950 font-extrabold text-[11px]">👑 Toàn quyền Quản trị viên</span>`
+                    ? `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-950 font-extrabold text-[11px]">👑 ${zh ? "管理员全部权限" : "Toàn quyền Quản trị viên"}</span>`
                     : isStu
                       ? `<div class="space-y-1">
                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-emerald-100 to-amber-100 border border-emerald-400 text-emerald-900 font-black text-[11px]">
-                             ✨ FULL VIP — Tự động mở cả 5/5 hạng mục
+                             ✨ ${zh ? "FULL VIP — 自动解锁全部 5/5 项" : "FULL VIP — Tự động mở cả 5/5 hạng mục"}
                            </span>
-                           <div class="text-[10px] text-stone-500">Chuyển về Người ngoài nếu muốn bật/tắt lẻ từng mục.</div>
+                           <div class="text-[10px] text-stone-500">${zh ? "如需单独开关权限，请切换为自学用户。" : "Chuyển về Người ngoài nếu muốn bật/tắt lẻ từng mục."}</div>
                          </div>`
                       : `<div class="flex flex-wrap gap-1.5">
                            ${FEATURE_ORDER.map(fk => {
@@ -29974,8 +30062,8 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                              const isOn = Array.isArray(m.perms) && m.perms.includes(fk);
                              return `
                                <button type="button" onclick="window.AccessCtrl.adminTogglePerm('${em}', '${fk}')"
-                                 class="yg-perm-switch ${isOn ? "is-on" : ""}" title="Bấm để bật/tắt quyền ${escapeHtml(fm.vi)}">
-                                 <span>${fm.icon} ${escapeHtml(fm.shortVi)}</span>
+                                 class="yg-perm-switch ${isOn ? "is-on" : ""}" title="${zh ? `点击开关权限：${escapeHtml(fm.zh)}` : `Bấm để bật/tắt quyền ${escapeHtml(fm.vi)}`}">
+                                 <span>${fm.icon} ${escapeHtml(zh ? fm.shortZh : fm.shortVi)}</span>
                                  <span class="yg-sw-track"><span class="yg-sw-knob"></span></span>
                                </button>
                              `;
@@ -29984,7 +30072,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
 
                   const muteUntilStr = formatMuteRemaining(m.muteUntil);
                   const classSelectOpts = [
-                    `<option value="">— Chưa gán lớp —</option>`,
+                    `<option value="">${zh ? "— 未分配班级 —" : "— Chưa gán lớp —"}</option>`,
                     ...classOptions.map(c => `<option value="${escapeHtml(c.classCode)}" ${m.classLabel === c.classCode ? "selected" : ""}>${escapeHtml(c.classCode)}</option>`)
                   ];
                   if (m.classLabel && !classOptions.some(c => c.classCode === m.classLabel)) {
@@ -30011,7 +30099,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                               class="px-2 py-0.5 rounded-lg border text-[10px] font-extrabold cursor-pointer transition ${
                                 isStu ? "bg-white hover:bg-stone-100 border-stone-300 text-stone-700" : "bg-emerald-50 hover:bg-emerald-100 border-emerald-400 text-emerald-800"
                               }">
-                              ${isStu ? "⇄ Về Người ngoài" : "⇄ Lên HS VIP"}
+                              ${isStu ? (zh ? "⇄ 设为自学" : "⇄ Về Người ngoài") : (zh ? "⇄ 升为 VIP" : "⇄ Lên HS VIP")}
                             </button>
                           ` : ""}
                         </div>
@@ -30022,7 +30110,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                               ${classSelectOpts.join("")}
                             </select>
                             <button type="button" onclick="window.AccessCtrl.adminEditNote('${em}')"
-                              class="px-2 py-1 rounded-lg bg-paperWarm hover:bg-amber-100 border border-bambooLine text-[11px] font-bold cursor-pointer" title="Thêm/sửa ghi chú riêng của Admin">
+                              class="px-2 py-1 rounded-lg bg-paperWarm hover:bg-amber-100 border border-bambooLine text-[11px] font-bold cursor-pointer" title="${zh ? "添加/修改管理员备注" : "Thêm/sửa ghi chú riêng của Admin"}">
                               📝
                             </button>
                           </div>
@@ -30037,7 +30125,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                                 ? "bg-rose-600 hover:bg-rose-700 text-white border-rose-700"
                                 : "bg-white hover:bg-rose-50 text-rose-700 border-rose-300"
                             }">
-                            ${m.isMuted ? `🔴 Cấm (${escapeHtml(muteUntilStr)})` : "🔇 Cấm đăng bài"}
+                            ${m.isMuted ? (zh ? `🔴 禁言中（${escapeHtml(muteUntilStr)}）` : `🔴 Cấm (${escapeHtml(muteUntilStr)})`) : (zh ? "🔇 禁言发帖" : "🔇 Cấm đăng bài")}
                           </button>
                           <button type="button" onclick="adminToggleMemberStatus('${em}')"
                             class="w-full px-2.5 py-1 rounded-xl text-[10px] font-bold border cursor-pointer transition ${
@@ -30045,9 +30133,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                                 ? "bg-paperWarm hover:bg-bambooLine text-stone-700 border-bambooLine"
                                 : "bg-stone-800 text-amber-200 border-stone-900"
                             }">
-                            TK: ${escapeHtml(m.status || "ACTIVE")} ⇄
+                            ${zh ? "账号：" : "TK: "}${escapeHtml(m.status || "ACTIVE")} ⇄
                           </button>
-                        ` : `<span class="text-[11px] text-stone-400 font-bold">Chủ Server</span>`}
+                        ` : `<span class="text-[11px] text-stone-400 font-bold">${zh ? "服务器管理员" : "Chủ Server"}</span>`}
                       </td>
                     </tr>
                   `;
@@ -30060,14 +30148,14 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         if (pagEl) {
           pagEl.innerHTML = `
             <div class="text-stone-600 font-bold">
-              Hiển thị <b>${start + 1}–${Math.min(total, start + pageSize)}</b> / <b>${total}</b> thành viên
+              ${zh ? `显示第 <b>${start + 1}–${Math.min(total, start + pageSize)}</b> 位 / 共 <b>${total}</b> 位成员` : `Hiển thị <b>${start + 1}–${Math.min(total, start + pageSize)}</b> / <b>${total}</b> thành viên`}
             </div>
             <div class="flex items-center gap-1.5">
               <button type="button" ${state.admin.page <= 1 ? "disabled" : ""} onclick="window.AccessCtrl.setPage(${state.admin.page - 1})"
-                class="px-3 py-1.5 rounded-xl border border-bambooLine bg-white hover:bg-paperWarm font-bold disabled:opacity-40 cursor-pointer">← Trước</button>
-              <span class="px-3 py-1.5 rounded-xl bg-paperWarm border border-bambooLine font-black text-lanternDark">Trang ${state.admin.page} / ${totalPages}</span>
+                class="px-3 py-1.5 rounded-xl border border-bambooLine bg-white hover:bg-paperWarm font-bold disabled:opacity-40 cursor-pointer">${zh ? "← 上一页" : "← Trước"}</button>
+              <span class="px-3 py-1.5 rounded-xl bg-paperWarm border border-bambooLine font-black text-lanternDark">${zh ? `第 ${state.admin.page} / ${totalPages} 页` : `Trang ${state.admin.page} / ${totalPages}`}</span>
               <button type="button" ${state.admin.page >= totalPages ? "disabled" : ""} onclick="window.AccessCtrl.setPage(${state.admin.page + 1})"
-                class="px-3 py-1.5 rounded-xl border border-bambooLine bg-white hover:bg-paperWarm font-bold disabled:opacity-40 cursor-pointer">Sau →</button>
+                class="px-3 py-1.5 rounded-xl border border-bambooLine bg-white hover:bg-paperWarm font-bold disabled:opacity-40 cursor-pointer">${zh ? "下一页 →" : "Sau →"}</button>
             </div>
           `;
         }
@@ -30154,6 +30242,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const body = document.getElementById("admin-mute-modal-body");
         const m = state.admin.members.find(x => x.email === email);
         if (!modal || !body || !m) return;
+        const zh = isZh();
         state.admin.muteTargetEmail = email;
         const em = escapeHtml(email);
         const untilStr = formatMuteRemaining(m.muteUntil);
@@ -30162,30 +30251,30 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           <div class="p-3 rounded-2xl bg-paperWarm border border-bambooLine">
             <div class="font-black text-inkCharcoal" data-keep-vi="true">${escapeHtml(m.fullName || email)}</div>
             <div class="text-[11px] text-stone-500 font-mono">${em}</div>
-            ${m.isMuted ? `<div class="mt-1.5 text-[11px] font-extrabold text-rose-700">🔴 Đang bị cấm đăng bài ${escapeHtml(untilStr)}${m.muteReason ? ` • Lý do: ${escapeHtml(m.muteReason)}` : ""}</div>` : ""}
+            ${m.isMuted ? `<div class="mt-1.5 text-[11px] font-extrabold text-rose-700">🔴 ${zh ? "当前禁言中：" : "Đang bị cấm đăng bài "}${escapeHtml(untilStr)}${m.muteReason ? ` • ${zh ? "原因：" : "Lý do: "}${escapeHtml(m.muteReason)}` : ""}</div>` : ""}
           </div>
 
           <div class="space-y-1.5">
-            <label class="block font-extrabold text-stone-700">Chọn nhanh thời hạn cấm đăng bài:</label>
+            <label class="block font-extrabold text-stone-700">${zh ? "快捷选择禁言时长：" : "Chọn nhanh thời hạn cấm đăng bài:"}</label>
             <div class="grid grid-cols-5 gap-1.5">
               ${[1, 3, 7, 30].map(d => `
                 <button type="button" onclick="document.getElementById('admin-mute-days-input').value='${d}'"
-                  class="py-1.5 rounded-xl bg-white hover:bg-rose-50 border border-bambooLine font-extrabold text-inkCharcoal cursor-pointer">${d} ngày</button>
+                  class="py-1.5 rounded-xl bg-white hover:bg-rose-50 border border-bambooLine font-extrabold text-inkCharcoal cursor-pointer">${d}${zh ? " 天" : " ngày"}</button>
               `).join("")}
               <button type="button" onclick="window.AccessCtrl.submitMuteAction('permanent')"
-                class="py-1.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-extrabold cursor-pointer">Vĩnh viễn</button>
+                class="py-1.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-extrabold cursor-pointer">${zh ? "永久" : "Vĩnh viễn"}</button>
             </div>
           </div>
 
           <div class="grid grid-cols-3 gap-2">
             <div class="col-span-1">
-              <label class="block font-bold text-stone-600 mb-1">Số ngày tùy chỉnh:</label>
+              <label class="block font-bold text-stone-600 mb-1">${zh ? "自定义天数：" : "Số ngày tùy chỉnh:"}</label>
               <input id="admin-mute-days-input" type="number" min="1" max="3650" value="7"
                 class="w-full px-3 py-2 rounded-xl bg-white border border-bambooLine font-black text-center focus:outline-none focus:border-rose-500" />
             </div>
             <div class="col-span-2">
-              <label class="block font-bold text-stone-600 mb-1">Lý do (tùy chọn):</label>
-              <input id="admin-mute-reason-input" type="text" value="${escapeHtml(m.muteReason || "")}" placeholder="vd: Đăng bài spam / sai chủ đề"
+              <label class="block font-bold text-stone-600 mb-1">${zh ? "禁言原因（可选）：" : "Lý do (tùy chọn):"}</label>
+              <input id="admin-mute-reason-input" type="text" value="${escapeHtml(m.muteReason || "")}" placeholder="${zh ? "如：发布广告 / 无关内容" : "vd: Đăng bài spam / sai chủ đề"}"
                 class="w-full px-3 py-2 rounded-xl bg-white border border-bambooLine focus:outline-none focus:border-rose-500" />
             </div>
           </div>
@@ -30194,14 +30283,14 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             ${m.isMuted ? `
               <button type="button" onclick="window.AccessCtrl.submitMuteAction('unmute')"
                 class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold cursor-pointer mr-auto">
-                🔊 Gỡ cấm ngay
+                🔊 ${zh ? "立即解除禁言" : "Gỡ cấm ngay"}
               </button>
             ` : ""}
             <button type="button" onclick="window.AccessCtrl.closeMuteModal()"
-              class="px-3.5 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold cursor-pointer">Hủy</button>
+              class="px-3.5 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold cursor-pointer">${zh ? "取消" : "Hủy"}</button>
             <button type="button" onclick="window.AccessCtrl.submitMuteAction('days')"
               class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold cursor-pointer">
-              🔇 Áp dụng cấm đăng
+              🔇 ${zh ? "确认禁言" : "Áp dụng cấm đăng"}
             </button>
           </div>
         `;
@@ -30230,6 +30319,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       function renderAdminClassesList() {
         const wrap = document.getElementById("admin-classes-list-wrap");
         if (!wrap) return;
+        const zh = isZh();
         const list = normalizeClassList(state.classes);
         state.classes = list;
         wrap.innerHTML = list.map(c => `
@@ -30239,8 +30329,8 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
               ${c.label ? `<div class="text-[11px] text-stone-600 truncate">${escapeHtml(c.label)}</div>` : ""}
             </div>
             <button type="button" onclick="window.AccessCtrl.adminDeleteClass('${escapeHtml(c.classCode)}')"
-              class="px-2 py-1 rounded-lg bg-white hover:bg-rose-50 border border-rose-200 text-rose-700 text-[10px] font-extrabold cursor-pointer shrink-0" title="Xóa lớp này khỏi danh sách">
-              🗑️ Xóa
+              class="px-2 py-1 rounded-lg bg-white hover:bg-rose-50 border border-rose-200 text-rose-700 text-[10px] font-extrabold cursor-pointer shrink-0" title="${zh ? "从列表中删除此班级" : "Xóa lớp này khỏi danh sách"}">
+              🗑️ ${zh ? "删除" : "Xóa"}
             </button>
           </div>
         `).join("");
@@ -30359,31 +30449,31 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         } catch (err) {
           showToast("⚠️ Lỗi kết nối máy chủ khi tạo mã.", "gold");
         } finally {
-          if (btn) { btn.disabled = false; btn.textContent = "✨ Sinh mã học viên theo lớp ngay"; }
+          if (btn) { btn.disabled = false; btn.textContent = isZh() ? "✨ 立即生成班级 VIP 激活码" : "✨ Sinh mã học viên theo lớp ngay"; }
         }
       }
 
       function renderFreshCodesBox() {
         const box = document.getElementById("admin-fresh-codes-box");
         if (!box) return;
+        const zh = isZh();
         const list = state.admin.freshCodes || [];
         if (list.length === 0) { box.classList.add("hidden"); return; }
         box.classList.remove("hidden");
-        const plainAll = list.map((c, i) => `${i + 1}. ${c.code}`).join("\n");
         box.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-black text-emerald-900 text-xs">✅ Vừa tạo ${list.length} mã kích hoạt 1 lần (sẵn sàng gửi Zalo):</span>
-            <button type="button" onclick="window.AccessCtrl.copyText(window.AccessCtrl.getFreshCodesPlain(), '📋 Đã copy toàn bộ ${list.length} mã mới!')"
+            <span class="font-black text-emerald-900 text-xs">✅ ${zh ? `已生成 ${list.length} 个一次性激活码（可直接发送给学员）：` : `Vừa tạo ${list.length} mã kích hoạt 1 lần (sẵn sàng gửi Zalo):`}</span>
+            <button type="button" onclick="window.AccessCtrl.copyText(window.AccessCtrl.getFreshCodesPlain(), '${zh ? `📋 已复制全部 ${list.length} 个激活码！` : `📋 Đã copy toàn bộ ${list.length} mã mới!`}')"
               class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] cursor-pointer">
-              📋 Copy tất cả (${list.length} mã)
+              📋 ${zh ? `复制全部 (${list.length} 个)` : `Copy tất cả (${list.length} mã)`}
             </button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1.5 max-h-40 overflow-y-auto">
             ${list.map(c => `
-              <button type="button" onclick="window.AccessCtrl.copyText('${escapeHtml(c.code)}', '📋 Đã copy mã ${escapeHtml(c.code)}')"
+              <button type="button" onclick="window.AccessCtrl.copyText('${escapeHtml(c.code)}', '${zh ? `📋 已复制激活码 ${escapeHtml(c.code)}` : `📋 Đã copy mã ${escapeHtml(c.code)}`}')"
                 class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-amber-50 border border-emerald-300 flex items-center justify-between gap-1 text-[11px] font-mono font-black text-inkCharcoal cursor-pointer">
                 <span>${escapeHtml(c.code)}</span>
-                <span class="text-[10px] font-sans text-emerald-700">Copy</span>
+                <span class="text-[10px] font-sans text-emerald-700">${zh ? "复制" : "Copy"}</span>
               </button>
             `).join("")}
           </div>
@@ -30394,6 +30484,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const wrap = document.getElementById("admin-codes-table-wrap");
         const pillsEl = document.getElementById("admin-codes-filter-pills");
         if (!wrap) return;
+        const zh = isZh();
         const all = state.admin.codes || [];
         const unusedCnt = all.filter(c => c.status === "UNUSED").length;
         const usedCnt = all.filter(c => c.status === "USED").length;
@@ -30401,10 +30492,10 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
 
         if (pillsEl) {
           const defs = [
-            { k: "ALL", l: `Tất cả (${all.length})` },
-            { k: "UNUSED", l: `🟢 Chưa dùng (${unusedCnt})` },
-            { k: "USED", l: `✅ Đã dùng (${usedCnt})` },
-            { k: "REVOKED", l: `⛔ Đã thu hồi (${revCnt})` }
+            { k: "ALL", l: zh ? `全部 (${all.length})` : `Tất cả (${all.length})` },
+            { k: "UNUSED", l: zh ? `🟢 未使用 (${unusedCnt})` : `🟢 Chưa dùng (${unusedCnt})` },
+            { k: "USED", l: zh ? `✅ 已使用 (${usedCnt})` : `✅ Đã dùng (${usedCnt})` },
+            { k: "REVOKED", l: zh ? `⛔ 已撤回 (${revCnt})` : `⛔ Đã thu hồi (${revCnt})` }
           ];
           pillsEl.innerHTML = defs.map(d => `
             <button type="button" onclick="window.AccessCtrl.setCodeFilter('${d.k}')"
@@ -30416,7 +30507,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
 
         const filtered = state.admin.codeFilter === "ALL" ? all : all.filter(c => c.status === state.admin.codeFilter);
         if (filtered.length === 0) {
-          wrap.innerHTML = `<div class="p-4 text-center text-stone-500 italic">Chưa có mã kích hoạt nào ở mục này.</div>`;
+          wrap.innerHTML = `<div class="p-4 text-center text-stone-500 italic">${zh ? "此分类暂无激活码。" : "Chưa có mã kích hoạt nào ở mục này."}</div>`;
           return;
         }
 
@@ -30424,30 +30515,30 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           <table class="w-full border-collapse text-[11px]">
             <thead>
               <tr class="bg-paperWarm text-lanternDark border-b border-bambooLine">
-                <th class="p-2 text-left">Mã kích hoạt</th>
-                <th class="p-2 text-left">Loại &amp; Quyền mở</th>
-                <th class="p-2 text-center">Trạng thái</th>
-                <th class="p-2 text-left">Người đã dùng</th>
-                <th class="p-2 text-left">Ghi chú</th>
-                <th class="p-2 text-center">Thao tác</th>
+                <th class="p-2 text-left">${zh ? "激活码" : "Mã kích hoạt"}</th>
+                <th class="p-2 text-left">${zh ? "类型与权限" : "Loại &amp; Quyền mở"}</th>
+                <th class="p-2 text-center">${zh ? "状态" : "Trạng thái"}</th>
+                <th class="p-2 text-left">${zh ? "使用者" : "Người đã dùng"}</th>
+                <th class="p-2 text-left">${zh ? "备注" : "Ghi chú"}</th>
+                <th class="p-2 text-center">${zh ? "操作" : "Thao tác"}</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-bambooLine/60">
               ${filtered.slice(0, 120).map(c => {
                 const desc = c.codeType === "STUDENT"
-                  ? `<span class="font-extrabold text-emerald-800">🎓 HS VIP • Lớp ${escapeHtml(c.classLabel || "1:1")}</span>`
-                  : `<span class="font-extrabold text-amber-900">🧋 Mở lẻ: ${(c.perms || []).map(p => FEATURE_META[p] ? FEATURE_META[p].shortVi : p).join(", ")}</span>`;
+                  ? `<span class="font-extrabold text-emerald-800">🎓 ${zh ? `班内 VIP • 班级 ${escapeHtml(c.classLabel || "1:1")}` : `HS VIP • Lớp ${escapeHtml(c.classLabel || "1:1")}`}</span>`
+                  : `<span class="font-extrabold text-amber-900">🧋 ${zh ? "单项解锁：" : "Mở lẻ: "}${(c.perms || []).map(p => FEATURE_META[p] ? (zh ? FEATURE_META[p].shortZh : FEATURE_META[p].shortVi) : p).join(", ")}</span>`;
                 const stBadge = c.status === "UNUSED"
-                  ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-black">🟢 Chưa dùng</span>`
+                  ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-black">🟢 ${zh ? "未使用" : "Chưa dùng"}</span>`
                   : c.status === "USED"
-                    ? `<span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-900 font-black">✅ Đã dùng</span>`
-                    : `<span class="px-2 py-0.5 rounded-full bg-stone-200 text-stone-600 font-black">⛔ Thu hồi</span>`;
+                    ? `<span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-900 font-black">✅ ${zh ? "已使用" : "Đã dùng"}</span>`
+                    : `<span class="px-2 py-0.5 rounded-full bg-stone-200 text-stone-600 font-black">⛔ ${zh ? "已撤回" : "Thu hồi"}</span>`;
                 return `
                   <tr class="hover:bg-paperWarm/50">
                     <td class="p-2 font-mono font-black text-inkCharcoal whitespace-nowrap">
                       <span>${escapeHtml(c.code)}</span>
-                      <button type="button" onclick="window.AccessCtrl.copyText('${escapeHtml(c.code)}', '📋 Đã copy mã ${escapeHtml(c.code)}')"
-                        class="ml-1.5 px-1.5 py-0.5 rounded bg-paperWarm hover:bg-amber-100 border border-bambooLine font-sans text-[10px] font-bold cursor-pointer">Copy</button>
+                      <button type="button" onclick="window.AccessCtrl.copyText('${escapeHtml(c.code)}', '${zh ? `📋 已复制激活码 ${escapeHtml(c.code)}` : `📋 Đã copy mã ${escapeHtml(c.code)}`}')"
+                        class="ml-1.5 px-1.5 py-0.5 rounded bg-paperWarm hover:bg-amber-100 border border-bambooLine font-sans text-[10px] font-bold cursor-pointer">${zh ? "复制" : "Copy"}</button>
                     </td>
                     <td class="p-2">${desc}</td>
                     <td class="p-2 text-center whitespace-nowrap">${stBadge}</td>
@@ -30455,7 +30546,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                     <td class="p-2 text-stone-600" data-keep-vi="true">${escapeHtml(c.note || "—")}</td>
                     <td class="p-2 text-center">
                       ${c.status === "UNUSED"
-                        ? `<button type="button" onclick="window.AccessCtrl.adminRevokeCode('${escapeHtml(c.code)}')" class="px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 font-bold cursor-pointer">Thu hồi</button>`
+                        ? `<button type="button" onclick="window.AccessCtrl.adminRevokeCode('${escapeHtml(c.code)}')" class="px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 font-bold cursor-pointer">${zh ? "撤回" : "Thu hồi"}</button>`
                         : `<span class="text-stone-400">—</span>`}
                     </td>
                   </tr>
@@ -30505,8 +30596,19 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       }
 
       function refreshLanguageUI() {
+        populateClassSelects();
         syncCommunityComposerUI();
         renderMemberProfileAccessBox();
+        if (state.admin.members && state.admin.members.length > 0) {
+          renderAdminAccessAll();
+        }
+        renderAdminClassesList();
+        renderFreshCodesBox();
+        renderAdminCodesTable();
+        const muteModal = document.getElementById("admin-mute-modal");
+        if (muteModal && !muteModal.classList.contains("hidden") && state.admin.muteTargetEmail) {
+          openMuteModal(state.admin.muteTargetEmail);
+        }
         const lockModal = document.getElementById("access-lock-modal");
         if (lockModal && !lockModal.classList.contains("hidden") && state.currentLockFeature) {
           window.openAccessLockModal(state.currentLockFeature);
