@@ -2639,7 +2639,7 @@
 
       <div class="scroll-card rounded-3xl p-5 space-y-4">
         <h3 class="font-extrabold text-base text-inkCharcoal flex items-center gap-2">
-          <i class="fa-solid fa-trophy text-imperialGold"></i> Bảng Kỷ Lục 10 Trò Chơi Hán Ngữ
+          <i class="fa-solid fa-trophy text-imperialGold"></i> Bảng Kỷ Lục Trò Chơi Hán Ngữ
         </h3>
         <div id="game-highscores-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <!-- Populated by JS -->
@@ -10684,7 +10684,7 @@
       { id: "dragon",     icon: "🐲", title: "Cá Chép Hóa Rồng",       tag: "Chinh phục 9 ải",  desc: "Vượt qua 9 thử thách vui nhộn để đưa chú cá chép nhỏ hóa rồng vàng." },
       { id: "woodcutter", icon: "🪓", title: "Tiểu Phu Giải Cứu Công Chúa", tag: "Phiêu lưu 30 ải", desc: "Vượt 30 màn chơi 4 mùa đầy bẫy bất ngờ; giải câu đố từ vựng để hồi sinh!" },
       { id: "inkrun",     icon: "🥁", title: "Chibi Chạy Hội Trống Làng", tag: "Chạy 3 làn vui",   desc: "Điều khiển bé Chibi chạy rẽ 3 làn, né chướng ngại và gom đúng thẻ từ vựng!" },
-      { id: "bee_pk",     icon: "🥊", title: "Lôi Đài Ong Quyền Anh",     tag: "Đấu Đôi Bạn Bè",   desc: "Mời bạn bè đã theo dõi lẫn nhau lên đài 2 bé ong đeo găng quyền anh so tài 10 hiệp đa dạng đề và so kỷ lục 10 trò chơi!", wide: true }
+      { id: "bee_pk",     icon: "🥊", title: "Lôi Đài Ong Quyền Anh",     tag: "Đấu Đôi Bạn Bè",   desc: "Mời bạn bè đã theo dõi lẫn nhau lên đài 2 bé ong đeo găng quyền anh so tài 10 hiệp đa dạng đề và so kỷ lục các trò chơi!", wide: true }
     ];
     const GAME_ACCENTS = { fruit: "#ef4444", mole: "#a16207", space: "#6366f1", lantern: "#f97316", bamboo: "#16a34a",
       mahjong: "#eab308", tower: "#ec4899", dragon: "#0ea5e9", woodcutter: "#78350f", inkrun: "#7c3aed", bee_pk: "#f59e0b" };
@@ -23961,7 +23961,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
   "Danh hiệu hiện tại": "当前头衔",
   "Xuất tiến độ (.CSV)": "导出进度 (.CSV)",
   "Tiến Độ Chinh Phục Từng Cấp Độ (HSK 1 – HSK 7-9)": "各级别掌握进度（HSK 1–9级）",
-  "Bảng Kỷ Lục 10 Trò Chơi Hán Ngữ": "十大汉语游戏纪录榜",
+  "Bảng Kỷ Lục Trò Chơi Hán Ngữ": "汉语游戏纪录榜",
   "Trước": "上一页",
   "Sau": "下一页",
   "Trang trước": "上一页",
@@ -24044,7 +24044,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
   "Chibi Chạy Hội Trống Làng": "Q版鼓队跑酷",
   "Lôi Đài Ong Quyền Anh": "小蜜蜂拳击擂台",
   "Đấu Đôi Bạn Bè": "互关好友对决",
-  "Mời bạn bè đã theo dõi lẫn nhau lên đài 2 bé ong đeo găng quyền anh so tài 10 hiệp đa dạng đề và so kỷ lục 10 trò chơi!": "邀请已互相关注的好友登上小蜜蜂拳击擂台，10回合多题型同卷对战，还能对比彼此10款游戏纪录！",
+  "Mời bạn bè đã theo dõi lẫn nhau lên đài 2 bé ong đeo găng quyền anh so tài 10 hiệp đa dạng đề và so kỷ lục các trò chơi!": "邀请已互相关注的好友登上小蜜蜂拳击擂台，10回合多题型同卷对战，还能对比彼此游戏纪录！",
   "← Quay về Mục Lục Học HSK 1–9": "HSK 课程目录",
   "Cài Đặt Giọng Đọc Tiếng Trung": "设置",
   "trong Google Sheet để bật tính năng Đăng ký/Đăng nhập và lưu điểm học viên lên máy chủ.": "（在 Google 表格中）以启用注册/登录及云端保存学员成绩功能。",
@@ -36310,7 +36310,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             <div class="flex flex-wrap items-center gap-1.5">
               ${tabBtn("lobby", "🥊", t("Lên Đài Thách Đấu", "发起擂台对战"))}
               ${tabBtn("matches", "📩", t("Lời Mời & Lịch Sử", "战帖与战绩"), pendingIncoming)}
-              ${tabBtn("compare", "🏆", t("So Tiến Độ & 10 Trò Chơi", "对比进度与10款游戏"))}
+              ${tabBtn("compare", "🏆", t("So Tiến Độ & Kỷ Lục Game", "对比进度与游戏纪录"))}
             </div>
             <button type="button" onclick="window.BeePkArena.refresh()"
               class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-amber-50 border border-bambooLine text-[11px] font-extrabold text-lanternDark cursor-pointer">
@@ -36588,7 +36588,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
               <div class="text-3xl">🏆</div>
               <div class="text-sm font-black text-inkCharcoal">${t("Chưa có bạn bè theo dõi lẫn nhau để so tiến độ", "暂无互关好友可对比进度")}</div>
               <p class="text-xs text-stone-600 max-w-md mx-auto">
-                ${t("Khi bạn và bạn bè theo dõi lẫn nhau trong mục Cộng Đồng, hai bạn có thể xem tiến độ học tập và so kỷ lục cả 10 trò chơi ngay tại đây!", "在学习社区与好友互相关注后，即可在此查看彼此学习进度并对比 10 款互动游戏纪录！")}
+                ${t("Khi bạn và bạn bè theo dõi lẫn nhau trong mục Cộng Đồng, hai bạn có thể xem tiến độ học tập và so kỷ lục các trò chơi ngay tại đây!", "在学习社区与好友互相关注后，即可在此查看彼此学习进度并对比各类互动游戏纪录！")}
               </p>
               <button type="button" onclick="selectLearningTrack('community')"
                 class="px-4 py-2 rounded-xl bg-[#059669] text-white text-xs font-extrabold cursor-pointer">
@@ -36681,10 +36681,10 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
               </div>
             </div>
 
-            <!-- So kỷ lục 10 trò chơi -->
+            <!-- So kỷ lục trò chơi -->
             <div class="space-y-1.5">
               <div class="grid grid-cols-12 items-center gap-2 px-3 py-1.5 text-[11px] font-black text-lanternDark uppercase">
-                <div class="col-span-6">🎮 ${t("So kỷ lục 10 trò chơi", "10 款游戏纪录对比")} (${myTopCount} — ${frTopCount})</div>
+                <div class="col-span-6">🎮 ${t("So kỷ lục trò chơi", "互动游戏纪录对比")} (${myTopCount} — ${frTopCount})</div>
                 <div class="col-span-3 text-center truncate">${esc(myName)}</div>
                 <div class="col-span-3 text-center truncate">${esc(friend.fullName)}</div>
               </div>
@@ -37406,8 +37406,8 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
               ? "我是小蜜蜂耀耀！花 30 秒带你快速认识各个学习专区与实用小工具，立刻就能顺手开始学汉语。如果你想自己慢慢探索，也可以随时点击「跳过」哦！"
               : "Mình là ong Diệu Diệu! Dành 30 giây cùng mình điểm qua nhanh các phân khu học tập và tiện ích hay trên web nhé. Nếu bạn thích tự do khám phá, có thể bấm «Bỏ qua» bất cứ lúc nào!",
             highlights: zh
-              ? ["🎓 HSK 1–9 全阶段系统学习与模拟考场", "🎮 10 种练习模式、10 款单人游戏与小蜜蜂拳击擂台", "🌤️ 实时天气山河画卷，支持关闭动态飘落专注考试"]
-              : ["🎓 Lộ trình HSK 1–9 bài bản kèm Phòng Thi Thử IBT", "🎮 10 chế độ luyện tập, 10 trò chơi & Lôi Đài Ong Quyền Anh", "🌤️ Phong cảnh núi sông đổi theo thời tiết & bật/tắt hiệu ứng khi thi"]
+              ? ["🎓 HSK 1–9 全阶段系统学习与模拟考场", "🎮 多种练习模式、趣味互动游戏与小蜜蜂拳击擂台", "🌤️ 实时天气山河画卷，支持关闭动态飘落专注考试"]
+              : ["🎓 Lộ trình HSK 1–9 bài bản kèm Phòng Thi Thử IBT", "🎮 Đa dạng chế độ luyện tập, trò chơi tương tác & Lôi Đài Ong Quyền Anh", "🌤️ Phong cảnh núi sông đổi theo thời tiết & bật/tắt hiệu ứng khi thi"]
           },
           {
             id: "streak",
