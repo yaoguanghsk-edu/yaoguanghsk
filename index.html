@@ -1517,14 +1517,14 @@
           <span id="header-bgm-dot" class="hidden absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 border border-emerald-950 animate-pulse"></span>
         </button>
 
-        <button onclick="openVoiceModal()" class="flex items-center justify-center bg-black/25 hover:bg-black/40 text-amber-100 px-2.5 py-1.5 rounded-xl text-xs font-bold transition shadow-sm border border-amber-300/40 whitespace-nowrap shrink-0 cursor-pointer" title="Cài đặt giọng đọc tiếng Trung">
+        <button id="header-voice-btn" onclick="openVoiceModal()" class="flex items-center justify-center bg-black/25 hover:bg-black/40 text-amber-100 px-2.5 py-1.5 rounded-xl text-xs font-bold transition shadow-sm border border-amber-300/40 whitespace-nowrap shrink-0 cursor-pointer" title="Cài đặt giọng đọc tiếng Trung">
           <span>🎙️</span>
         </button>
 
         <button id="header-tour-btn" type="button" onclick="window.YaoYueTour && window.YaoYueTour.start(true)"
           class="flex items-center justify-center bg-black/25 hover:bg-black/40 text-amber-100 px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition shadow-sm border border-amber-300/40 whitespace-nowrap shrink-0 cursor-pointer"
           title="Hướng dẫn sử dụng trang web cho người mới">
-          <span>❓</span>
+          <span>🧭</span>
         </button>
 
         <button id="header-admin-btn" onclick="openAdminModal()" class="hidden items-center gap-1 bg-[#FACC15] hover:from-amber-400 hover:to-yellow-500 text-slate-950 px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition shadow-sm border border-amber-200 whitespace-nowrap shrink-0" title="Quản trị & Tùy chỉnh Server">
@@ -12069,7 +12069,7 @@
 
         <div class="bg-paperWarm px-3 sm:px-4 py-2.5 border-t border-bambooLine flex flex-wrap items-center justify-between gap-2">
           <div class="text-[11px] sm:text-xs text-stone-600 font-semibold">
-            ⌨️ <b>A / D</b> hoặc <b>← / →</b> chạy • <b>W / ↑ / Space</b> nhảy • Bẫy <b>ngụy trang</b>: sàn giả, gai ngầm, đá trên trần, tên từ bóng tối… Mỗi lần hồi sinh, <b>địa hình & bẫy đổi 100%</b>!
+            ⌨️ <b>A / D</b> hoặc <b>← / →</b> chạy • <b>Nhấn W / ↑ / Space</b> nhảy (nhấn nhanh nhảy thấp, giữ lâu nhảy cao) • Địa hình <b>đa tầng kiểu Mario &amp; bẫy lừa Cat Mario</b>: ống hoa ăn thịt, cầu vực, lò xo, khối tàng hình, mây lừa, thanh lửa xoay… Hồi sinh là <b>đổi mới 100%</b>!
           </div>
           <div class="flex items-center gap-2">
             <button id="wc-btn-left" class="w-12 h-10 rounded-xl bg-white active:bg-amber-200 border-2 border-bambooLine font-black text-base text-inkCharcoal shadow-2xs">◀</button>
@@ -12173,8 +12173,12 @@
       let prevZoneTypes = [];   // kiểu vùng bẫy của lần dựng trước (để lần sau khác 100%)
       let shakeT = 0;
       let dust = [];
+      let popEffects = [];      // hiệu ứng chữ/xu bật lên (+25 🪙, BOING!, 😏...)
       let goal = {};
       let frameTick = 0;
+      let jumpBufferFrames = 0;
+      let coyoteFrames = 0;
+      let jumpHeld = false;
 
       const randRange = (min, max) => min + Math.random() * (max - min);
       const randInt = (min, max) => Math.floor(randRange(min, max + 1));
@@ -12211,8 +12215,11 @@
 
         const theme = STAGE_THEMES[idx];
         const difficulty = Math.min(1, idx / 29);
-        WORLD_W = 1650 + idx * 28; // Bản đồ dài trải rộng ra ngoài khung nhìn -> Camera cuốn theo nhân vật!
+        WORLD_W = 1920 + idx * 36; // Bản đồ dài đa tầng kiểu Mario -> Camera cuốn mượt theo nhân vật!
         camX = 0;
+        jumpBufferFrames = 0;
+        coyoteFrames = 0;
+        popEffects = [];
 
         initAtmosphere(theme);
         isDead = false;
@@ -12226,7 +12233,7 @@
         updateGameHUD(score, quizSolved, `💀 ${deaths}`);
 
         player = {
-          x: 34,
+          x: 30,
           y: GROUND_Y - 28,
           w: 20,
           h: 28,
@@ -12240,193 +12247,431 @@
         platforms = [];
         traps = [];
 
-        // Chia bản đồ thành các khu vực (Zones) nối tiếp nhau để tạo bất ngờ khi camera cuốn tới
-        let cursorX = 0;
-        const zones = [];
-        let zoneIdx = 0;
-        const classicTypes = ["pit_jump", "boar_field", "snake_nest", "bat_canyon", "rockfall_pass"];
-        const trickTypes = ["trapdoor_run", "spike_garden", "thwomp_hall", "arrow_gallery"];
-        const trickChance = 0.35 + 0.4 * difficulty;
-        const curTypes = [];
+        const hiddenSpike = (x, surfaceY = GROUND_Y) => ({
+          kind: "hidden_spike",
+          x,
+          y: surfaceY,
+          w: 30,
+          h: 14,
+          triggerDist: randInt(48, 62),
+          warn: 0,
+          popped: false,
+          pop: 0,
+          msg: "Gai nhọn giấu dưới nền đất bật lên đâm tiểu phu!"
+        });
 
-        while (cursorX < WORLD_W - 260) {
-          const segLen = randInt(230, 310);
-          const nextX = Math.min(WORLD_W - 150, cursorX + segLen);
-          let zType = "pit_jump";
-          for (let tries = 0; tries < 14; tries++) {
-            const poolT = Math.random() < trickChance ? trickTypes : classicTypes;
-            zType = poolT[Math.floor(Math.random() * poolT.length)];
-            if (zoneIdx === 0 && zType === "bat_canyon") zType = "pit_jump";
-            if (zType !== prevZoneTypes[zoneIdx]) break;
+        const addMysteryBlock = (x, y, trollChance = 0.5) => {
+          const isTroll = Math.random() < trollChance;
+          platforms.push({
+            x, y, w: 22, h: 22,
+            type: "mystery",
+            hit: false,
+            bumpY: 0,
+            isTroll,
+            trollKind: Math.random() < 0.55 ? "mushroom" : "spike_drop"
+          });
+        };
+
+        const addInvisibleBlock = (x, y) => {
+          platforms.push({
+            x, y, w: 22, h: 22,
+            type: "invisible",
+            revealed: false,
+            bumpY: 0
+          });
+        };
+
+        const addPipeWithPiranha = (x, baseY, pipeH, hasPiranha = true) => {
+          const py = baseY - pipeH;
+          platforms.push({ x, y: py, w: 34, h: pipeH, type: "pipe" });
+          if (hasPiranha) {
+            traps.push({
+              kind: "piranha",
+              x: x + 7,
+              baseY: py,
+              y: py + 4,
+              w: 20,
+              h: 24,
+              phase: Math.random() * Math.PI * 2,
+              speed: 0.036 + difficulty * 0.018,
+              msg: "Hoa Ăn Thịt từ ống trúc bất ngờ ngoạm trúng tiểu phu!"
+            });
+          }
+        };
+
+        const addPitFish = (pitCenterX) => {
+          traps.push({
+            kind: "pit_fish",
+            x: pitCenterX - 10,
+            y: VIEW_H + 14,
+            baseX: pitCenterX - 10,
+            w: 20,
+            h: 18,
+            vy: 0,
+            active: false,
+            cooldown: 0,
+            triggerDist: 88,
+            msg: "Cá Gai phóng thẳng từ dưới vực lên đớp trúng tiểu phu!"
+          });
+        };
+
+        // Đoạn xuất phát an toàn (0 -> 145) có thêm 1 khối ? khởi động
+        let cursorX = 145;
+        platforms.push({ x: 0, y: GROUND_Y, w: cursorX, h: 46, type: "solid" });
+        addMysteryBlock(88, GROUND_Y - 66, 0.25);
+
+        // 8 kiểu địa hình Mario & Cat Mario đa tầng hoàn toàn khác nhau — chấm dứt đường thẳng nhảy mãi!
+        const allZoneTypes = [
+          "stair_climb",      // Bậc thang cổ thành leo cao + hố vực sâu + cao nguyên trên cao
+          "pipe_alley",       // Đường ống trúc cản đường + Hoa ăn thịt + khối ? trên không
+          "sky_bridge",       // Vực thẳm hoàn toàn + cầu gỗ nhiều tầng (đứng, di chuyển ngang/dọc, sụp)
+          "brick_maze",       // Tường gạch cao quá đầu + lò xo nảy + đường trên mái có thanh lửa xoay
+          "cat_mario_troll",  // Bẫy lừa Cat Mario: mây cười độc, khối tàng hình 😏, sàn giả, cá phóng vực
+          "pendulum_cliff",   // Trụ đá lơ lửng trên vực ở độ cao zíc-zắc + thanh lửa xoay kiểu lâu đài Mario
+          "boulder_hill",     // Địa hình bậc dốc + đá lăn dọc bậc + hầm trần thấp gắn gai (chống spam nhảy!)
+          "thwomp_bridge"     // Cầu nâng bậc + khối đá Thwomp + mũi tên 2 tầng (thấp & tầm nhảy) + thú dữ
+        ];
+
+        const curTypes = [];
+        let zoneIdx = 0;
+
+        while (cursorX < WORLD_W - 310) {
+          let zType = allZoneTypes[0];
+          for (let tries = 0; tries < 16; tries++) {
+            zType = allZoneTypes[Math.floor(Math.random() * allZoneTypes.length)];
+            if (zType !== prevZoneTypes[zoneIdx] && zType !== curTypes[curTypes.length - 1]) break;
           }
           curTypes.push(zType);
-          let zoneExtra = null;
 
-          if (zType === "pit_jump" && cursorX > 130) {
-            const solidBefore = randInt(55, 95);
-            const pitW = randInt(56, 78 + Math.round(difficulty * 14));
-            platforms.push({ x: cursorX, y: GROUND_Y, w: solidBefore, h: 46, type: "solid" });
-            const afterStart = cursorX + solidBefore + pitW;
-            if (nextX > afterStart) {
-              platforms.push({ x: afterStart, y: GROUND_Y, w: nextX - afterStart, h: 46, type: "solid" });
+          if (zType === "stair_climb") {
+            // 1. BẬC THANG CỔ THÀNH + NHẢY VỰC LÊN CAO NGUYÊN
+            const leadW = 48;
+            platforms.push({ x: cursorX, y: GROUND_Y, w: leadW + 96, h: 46, type: "solid" });
+            // 3 bậc gạch leo cao 26 -> 52 -> 78px
+            platforms.push({ x: cursorX + leadW,      y: GROUND_Y - 26, w: 32, h: 26, type: "brick" });
+            platforms.push({ x: cursorX + leadW + 32, y: GROUND_Y - 52, w: 32, h: 52, type: "brick" });
+            platforms.push({ x: cursorX + leadW + 64, y: GROUND_Y - 78, w: 32, h: 78, type: "brick" });
+            // Khối tàng hình Cat Mario đặt khéo phía trên bậc 2 (trừng phạt spam nhảy quá sớm, nhưng vẫn dễ vượt)
+            if (Math.random() < 0.55 + difficulty * 0.25) {
+              addInvisibleBlock(cursorX + leadW + 34, GROUND_Y - 122);
             }
-            // Bệ gỗ hoặc bệ trượt phía trên hố
-            const platX = cursorX + solidBefore - 8 + randInt(0, 16);
-            platforms.push({
-              x: platX,
-              baseX: platX,
-              y: GROUND_Y - randInt(54, 74),
-              w: randInt(56, 72),
-              h: 14,
-              type: Math.random() < 0.45 ? "moving" : "crumble",
-              moveAmp: randInt(16, 30),
-              moveSpeed: randRange(0.025, 0.045),
-              movePhase: Math.random() * Math.PI * 2,
-              crumbleTimer: 0,
-              broken: false
-            });
-          } else if (zType === "trapdoor_run" && cursorX > 130) {
-            // SÀN GIẢ: nhìn như đất liền nhưng sụp xuống ngay khi đứng lên
-            const solidBefore = randInt(50, 80);
-            const fakeW = randInt(70, 105);
-            platforms.push({ x: cursorX, y: GROUND_Y, w: solidBefore, h: 46, type: "solid" });
-            platforms.push({ x: cursorX + solidBefore, y: GROUND_Y, w: fakeW, h: 46, type: "crumble", fake: true, crumbleTimer: 0, broken: false });
-            const afterStart = cursorX + solidBefore + fakeW;
-            if (nextX > afterStart) platforms.push({ x: afterStart, y: GROUND_Y, w: nextX - afterStart, h: 46, type: "solid" });
-            zoneExtra = { fakeX: cursorX + solidBefore, fakeW };
-          } else {
-            platforms.push({ x: cursorX, y: GROUND_Y, w: nextX - cursorX, h: 46, type: "solid" });
-          }
+            const pitStart = cursorX + leadW + 96;
+            const pitW = randInt(74, 94 + Math.round(difficulty * 12));
+            addPitFish(pitStart + pitW / 2);
+            // Cao nguyên đáp xuống ở độ cao -44px (cao hơn mặt đất!) rồi hạ bậc xuống
+            const platStart = pitStart + pitW;
+            const highW = randInt(100, 128);
+            const highY = GROUND_Y - 44;
+            platforms.push({ x: platStart, y: highY, w: highW, h: 90, type: "solid" });
+            if (Math.random() < 0.65) {
+              traps.push(hiddenSpike(platStart + Math.round(highW * 0.52), highY));
+            } else {
+              traps.push({
+                kind: "cobra_snake",
+                x: platStart + highW / 2 - 12,
+                baseX: platStart + highW / 2 - 12,
+                y: highY - 18,
+                w: 26, h: 18,
+                patrolAmp: Math.max(16, Math.round(highW * 0.28)),
+                patrolSpeed: 0.036 + difficulty * 0.015,
+                phase: Math.random() * Math.PI * 2,
+                dir: -1,
+                msg: "Tiểu phu giẫm phải Rắn Hổ Mang canh gác trên vách đá!"
+              });
+            }
+            const endFlat = platStart + highW;
+            platforms.push({ x: endFlat, y: GROUND_Y, w: 46, h: 46, type: "solid" });
+            cursorX = endFlat + 46;
 
-          zones.push({ startX: cursorX, endX: nextX, type: zType, extra: zoneExtra });
-          cursorX = nextX;
-          zoneIdx++;
-        }
-        // Đoạn đất đích cuối bản đồ
-        platforms.push({ x: cursorX, y: GROUND_Y, w: WORLD_W - cursorX, h: 46, type: "solid" });
+          } else if (zType === "pipe_alley") {
+            // 2. ĐƯỜNG ỐNG TRÚC MARIO & HOA ĂN THỊT + KHỐI GẠCH HỎI CHẤM
+            const segW = 310;
+            platforms.push({ x: cursorX, y: GROUND_Y, w: 120, h: 46, type: "solid" });
+            // Ống 1 thấp hơn (cao 40px) có Hoa Ăn Thịt
+            addPipeWithPiranha(cursorX + 46, GROUND_Y, 42, true);
+            // Hố nhỏ giữa ống 1 và ống 2 (hoặc sàn giả!)
+            const gapX = cursorX + 120;
+            const gapW = 58;
+            if (Math.random() < 0.5) {
+              platforms.push({ x: gapX, y: GROUND_Y, w: gapW, h: 46, type: "crumble", fake: true, crumbleTimer: 0, broken: false });
+            }
+            // Dải gạch & khối ? lơ lửng phía trên
+            platforms.push({ x: gapX - 6, y: GROUND_Y - 76, w: 22, h: 22, type: "brick" });
+            addMysteryBlock(gapX + 16, GROUND_Y - 76, 0.45);
+            platforms.push({ x: gapX + 38, y: GROUND_Y - 76, w: 22, h: 22, type: "brick" });
+            // Nền sau hố + Ống 2 cao hơn (58px)
+            platforms.push({ x: gapX + gapW, y: GROUND_Y, w: segW - 120 - gapW, h: 46, type: "solid" });
+            addPipeWithPiranha(gapX + gapW + 44, GROUND_Y, 58, true);
+            // Mây lừa bay tầm trung phía trên ống 2 để ai nhảy bừa quá cao sẽ giật mình!
+            if (Math.random() < 0.55 + difficulty * 0.25) {
+              traps.push({
+                kind: "troll_cloud",
+                x: gapX + gapW + 38,
+                y: GROUND_Y - 142,
+                w: 38, h: 20,
+                angry: false,
+                msg: "Mây Cười Cat Mario hóa ác quỷ giật điện trúng tiểu phu!"
+              });
+            }
+            cursorX += segW;
 
-        // Sinh quái vật & chướng ngại vật rõ nét trong từng Zone (chỉ xuất hiện khi nhân vật tiến tới!)
-        const hiddenSpike = (x) => ({ kind: "hidden_spike", x, y: GROUND_Y, w: 30, h: 14, triggerDist: randInt(50, 64), warn: 0, popped: false, pop: 0, msg: "Gai nhọn giấu dưới nền đất bật lên đâm tiểu phu!" });
-        zones.forEach((z, idxZ) => {
-          const midX = Math.round((z.startX + z.endX) / 2);
-          if (z.startX < 130) return; // Vùng xuất phát an toàn
+          } else if (zType === "sky_bridge") {
+            // 3. CẦU TREO ĐA TẦNG TRÊN VỰC THẲM (KHÔNG CÓ ĐẤT BÊN DƯỚI!)
+            platforms.push({ x: cursorX, y: GROUND_Y, w: 46, h: 46, type: "solid" });
+            let px = cursorX + 46;
+            const stepsCount = 4;
+            const heights = [GROUND_Y - 26, GROUND_Y - 64, GROUND_Y - 40, GROUND_Y - 74];
+            for (let s = 0; s < stepsCount; s++) {
+              const gap = randInt(44, 58 + Math.round(difficulty * 8));
+              px += gap;
+              const pw = randInt(50, 64);
+              const py = heights[s];
+              let pType = "wood";
+              if (s === 1) pType = Math.random() < 0.55 ? "moving" : "moving_y";
+              else if (s === 2) pType = "crumble";
+              else if (s === 3) pType = Math.random() < 0.5 ? "moving_y" : "wood";
 
-          if (z.type === "boar_field") {
-            // HEO RỪNG HÚC TỚI (Wild Boar): đứng gầm gừ, thấy tiểu phu lại gần thì lao húc!
+              platforms.push({
+                x: px, baseX: px,
+                y: py, baseY: py,
+                w: pw, h: 14,
+                type: pType,
+                moveAmp: pType === "moving" ? randInt(16, 24) : 0,
+                moveAmpY: pType === "moving_y" ? randInt(18, 28) : 0,
+                moveSpeed: randRange(0.028, 0.046) + difficulty * 0.01,
+                movePhase: Math.random() * Math.PI * 2,
+                crumbleTimer: 0,
+                broken: false
+              });
+              if (s === 1 && Math.random() < 0.6) {
+                addPitFish(px - gap / 2);
+              }
+              if (s === 2 && Math.random() < 0.55) {
+                traps.push({
+                  kind: "giant_bat",
+                  x: px + pw / 2, baseX: px + pw / 2,
+                  y: py - 46, baseY: py - 46,
+                  w: 28, h: 18,
+                  ampX: 26, ampY: 14,
+                  speed: 0.04 + difficulty * 0.015,
+                  phase: Math.random() * Math.PI * 2,
+                  msg: "Tiểu phu bị Dơi Quỷ trên vực thẳm lao trúng!"
+                });
+              }
+              px += pw;
+            }
+            const landX = px + randInt(48, 62);
+            platforms.push({ x: landX, y: GROUND_Y, w: 54, h: 46, type: "solid" });
+            cursorX = landX + 54;
+
+          } else if (zType === "brick_maze") {
+            // 4. TƯỜNG GẠCH CAO QUÁ ĐẦU + LÒ XO NẢY + MÁI GẠCH CÓ THANH LỬA XOAY
+            platforms.push({ x: cursorX, y: GROUND_Y, w: 320, h: 46, type: "solid" });
+            // Bệ lò xo nảy trước bức tường cao 112px (không thể nhảy thường qua, bắt buộc bật lò xo!)
             traps.push({
-              kind: "wild_boar",
-              x: midX + 35,
-              baseX: midX + 35,
-              y: GROUND_Y - 22,
-              w: 30,
-              h: 22,
-              vx: 0,
-              dir: -1,
-              charging: false,
-              triggerDist: randInt(155, 210),
-              chargeSpeed: randRange(2.9, 3.8) + difficulty * 0.9,
-              anim: 0,
-              msg: "Tiểu phu bị Heo Rừng nổi điên húc văng!"
+              kind: "spring_pad",
+              x: cursorX + 36,
+              y: GROUND_Y - 14,
+              w: 26, h: 14,
+              bounceTimer: 0
             });
-          } else if (z.type === "snake_nest") {
-            // RẮN HỔ MANG BÒ (Cobra): trườn qua lại trên mặt đất, ngóc đầu phun nọc
+            // Tường gạch + cầu mái trên cao (GROUND_Y - 104)
+            const wallX = cursorX + 92;
+            const roofY = GROUND_Y - 104;
+            platforms.push({ x: wallX, y: roofY, w: 144, h: 104, type: "brick" });
+            // Thanh lửa xoay kiểu lâu đài Mario ngay giữa mái gạch!
             traps.push({
-              kind: "cobra_snake",
-              x: midX,
-              baseX: midX,
-              y: GROUND_Y - 18,
-              w: 26,
-              h: 18,
-              patrolAmp: randInt(32, 55),
-              patrolSpeed: randRange(0.028, 0.048) + difficulty * 0.015,
-              phase: Math.random() * Math.PI * 2,
-              dir: -1,
-              msg: "Tiểu phu giẫm phải Rắn Hổ Mang trong bụi cỏ!"
+              kind: "firebar",
+              cx: wallX + 72,
+              cy: roofY - 10,
+              count: 4,
+              spacing: 13,
+              angle: Math.random() * Math.PI * 2,
+              speed: (Math.random() < 0.5 ? 1 : -1) * (0.04 + difficulty * 0.022),
+              msg: "Tiểu phu bị Thanh Lửa Xoay trên đỉnh thành thiêu trúng!"
             });
-          } else if (z.type === "bat_canyon") {
-            // DƠI QUỶ BAY LƯỢN (Giant Bat): vỗ cánh bay lượn hình sin trên không trung
+            // Gai ngầm đón sẵn ở bãi đáp bên kia tường
+            if (Math.random() < 0.7) {
+              traps.push(hiddenSpike(wallX + 158, GROUND_Y));
+            }
+            cursorX += 320;
+
+          } else if (zType === "cat_mario_troll") {
+            // 5. BẪY LỪA ĐẶC SẢN CAT MARIO: KHỐI TÀNG HÌNH 😏 + MÂY LỪA 😈 + SÀN GIẢ + KHỐI ? BẪY
+            platforms.push({ x: cursorX, y: GROUND_Y, w: 72, h: 46, type: "solid" });
+            // Khối gạch tàng hình Cat Mario đặt ngang tầm nhảy trước sàn giả!
+            addInvisibleBlock(cursorX + 54, GROUND_Y - 62);
+            // Sàn giả sụp ngay dưới chân
+            const fakeX = cursorX + 72;
+            const fakeW = randInt(72, 92);
+            platforms.push({ x: fakeX, y: GROUND_Y, w: fakeW, h: 46, type: "crumble", fake: true, crumbleTimer: 0, broken: false });
+            // Bệ gỗ nhỏ cứu hộ lơ lửng cao phía trên sàn giả
+            platforms.push({ x: fakeX + 16, y: GROUND_Y - 68, w: 54, h: 14, type: "wood" });
+            // Khối ? lừa (tỉ lệ troll cao!)
+            addMysteryBlock(fakeX + 32, GROUND_Y - 122, 0.72);
+            // Nền đáp + Mây lừa + Gai ngầm chờ sẵn
+            const landX = fakeX + fakeW;
+            const landW = 148;
+            platforms.push({ x: landX, y: GROUND_Y, w: landW, h: 46, type: "solid" });
             traps.push({
-              kind: "giant_bat",
-              x: midX,
-              baseX: midX,
-              y: GROUND_Y - randInt(46, 68),
-              baseY: GROUND_Y - randInt(46, 68),
-              w: 28,
-              h: 18,
-              ampX: randInt(28, 52),
-              ampY: randInt(14, 24),
-              speed: randRange(0.032, 0.052) + difficulty * 0.015,
-              phase: Math.random() * Math.PI * 2,
-              msg: "Tiểu phu bị Dơi Quỷ trên không lao trúng!"
+              kind: "troll_cloud",
+              x: landX + 26,
+              y: GROUND_Y - 76,
+              w: 40, h: 20,
+              angry: false,
+              msg: "Mây Cười Cat Mario gài bẫy hạ gục tiểu phu!"
             });
-          } else if (z.type === "rockfall_pass") {
-            // TẢNG ĐÁ RƠI / NHŨ BĂNG RƠI (Falling Boulder / Icicle) + BẪY GẤU SẮT (Bear Trap)
+            traps.push(hiddenSpike(landX + 86, GROUND_Y));
+            cursorX = landX + landW;
+
+          } else if (zType === "pendulum_cliff") {
+            // 6. TRỤ ĐÁ ZÍC-ZẮC TRÊN VỰC + THANH LỬA XOAY KIỂU LÂU ĐÀI MARIO
+            platforms.push({ x: cursorX, y: GROUND_Y, w: 44, h: 46, type: "solid" });
+            const p1X = cursorX + 94;
+            const p1Y = GROUND_Y - 26;
+            const p2X = p1X + 96;
+            const p2Y = GROUND_Y - 56;
+            const p3X = p2X + 96;
+            const p3Y = GROUND_Y - 28;
+            platforms.push({ x: p1X, y: p1Y, w: 46, h: VIEW_H - p1Y + 20, type: "brick" });
+            platforms.push({ x: p2X, y: p2Y, w: 50, h: VIEW_H - p2Y + 20, type: "brick" });
+            platforms.push({ x: p3X, y: p3Y, w: 46, h: VIEW_H - p3Y + 20, type: "brick" });
+            // Thanh lửa xoay gắn ngay tâm trụ giữa
             traps.push({
-              kind: "falling_boulder",
-              x: midX + randInt(-15, 25),
-              y: 16,
+              kind: "firebar",
+              cx: p2X + 25,
+              cy: p2Y + 8,
+              count: 4 + (difficulty > 0.5 ? 1 : 0),
+              spacing: 13,
+              angle: Math.random() * Math.PI * 2,
+              speed: (Math.random() < 0.5 ? 1 : -1) * (0.036 + difficulty * 0.022),
+              msg: "Thanh Lửa Xoay gác vực đánh trúng tiểu phu!"
+            });
+            // Cá phóng lên từ hố đầu hoặc hố cuối
+            addPitFish(p1X + 46 + 25);
+            const landX = p3X + 94;
+            platforms.push({ x: landX, y: GROUND_Y, w: 52, h: 46, type: "solid" });
+            cursorX = landX + 52;
+
+          } else if (zType === "boulder_hill") {
+            // 7. HẦM TRẦN THẤP GẮN GAI (CHỐNG SPAM NHẢY!) + ĐÁ LĂN TỪ BẬC CAO XUỐNG
+            const segW = 320;
+            platforms.push({ x: cursorX, y: GROUND_Y, w: 196, h: 46, type: "solid" });
+            // Trần gạch thấp treo ở GROUND_Y - 68 (đáy ở GROUND_Y - 46 -> chạy qua an toàn, nhảy lên là đụng gai trần!)
+            const roofX = cursorX + 32;
+            const roofW = 128;
+            const roofBottom = GROUND_Y - 46;
+            platforms.push({ x: roofX, y: roofBottom - 22, w: roofW, h: 22, type: "brick" });
+            traps.push({
+              kind: "ceiling_spike",
+              x: roofX + 12,
+              y: roofBottom,
+              w: roofW - 24,
+              h: 10,
+              msg: "Tiểu phu nhảy quá cao đâm thẳng vào Gai Trần Nhà!"
+            });
+            // Bệ cao cuối hầm + Đá lăn từ trên cao lao xuống dọc sàn!
+            const ledgeX = cursorX + 196;
+            const ledgeY = GROUND_Y - 38;
+            platforms.push({ x: ledgeX, y: ledgeY, w: 124, h: 84, type: "solid" });
+            traps.push({
+              kind: "rolling_boulder",
+              x: ledgeX + 96,
+              baseX: ledgeX + 96,
+              y: ledgeY - 12,
+              baseY: ledgeY - 12,
+              r: 12,
+              vx: -(2.6 + difficulty * 1.15),
               vy: 0,
-              accel: randRange(0.42, 0.62),
-              r: 13,
-              triggerDist: randInt(55, 85),
+              rot: 0,
               triggered: false,
-              msg: theme.season === "winter" ? "Tảng băng nhọn trên vách núi rơi trúng tiểu phu!" : "Tảng đá lớn trên vách núi lăn rơi trúng tiểu phu!"
+              triggerDist: 245,
+              msg: "Tảng đá khổng lồ lăn từ trên dốc đè bẹp tiểu phu!"
             });
-          } else if (z.type === "trapdoor_run") {
-            // gai ngầm chờ sẵn ở chỗ tiếp đất sau sàn giả
-            if (z.extra && Math.random() < 0.6) {
-              const lx = z.extra.fakeX + z.extra.fakeW + randInt(14, 40);
-              if (lx + 30 < z.endX) traps.push(hiddenSpike(lx));
-            }
-          } else if (z.type === "spike_garden") {
-            const n = randInt(2, 3);
-            let sx = z.startX + randInt(50, 80);
-            for (let i = 0; i < n && sx + 30 < z.endX; i++) { traps.push(hiddenSpike(sx)); sx += randInt(110, 140); }
-          } else if (z.type === "thwomp_hall") {
-            const n = randInt(1, 2);
-            let tx = z.startX + randInt(70, 110);
-            for (let i = 0; i < n && tx + 34 < z.endX; i++) {
-              traps.push({ kind: "thwomp", x: tx, y: -50, w: 34, h: 30, vy: 0, accel: randRange(0.55, 0.7), triggerDist: randInt(22, 34), triggered: false, landed: false, rest: 0, gone: false, msg: "Khối đá ẩn trên trần giáng xuống đập trúng tiểu phu!" });
-              tx += randInt(90, 120);
-            }
-          } else if (z.type === "arrow_gallery") {
-            traps.push({ kind: "arrow_gallery", x: z.startX + randInt(50, 90), triggered: false, volleys: randInt(1, 3), arrows: [], msg: "Mũi tên từ bóng tối bắn xuyên tiểu phu!" });
-          }
+            cursorX += segW;
 
-          // Xen kẽ Bẫy Gấu Sắt hoặc Nấm Độc Debuff ở các đoạn đường
-          if (idxZ % 2 === 1 && z.type !== "pit_jump" && !trickTypes.includes(z.type)) {
+          } else {
+            // 8. THWOMP TRÊN CẦU NÂNG BẬC + MŨI TÊN 2 TẦNG + HEO RỪNG / BẪY GẤU
+            const segW = 310;
+            platforms.push({ x: cursorX, y: GROUND_Y, w: 72, h: 46, type: "solid" });
+            const deckY = GROUND_Y - 32;
+            platforms.push({ x: cursorX + 72, y: deckY, w: 168, h: 78, type: "solid" });
+            platforms.push({ x: cursorX + 240, y: GROUND_Y, w: 70, h: 46, type: "solid" });
+
+            traps.push({
+              kind: "thwomp",
+              x: cursorX + 114,
+              y: -50,
+              landY: deckY,
+              w: 34, h: 30,
+              vy: 0,
+              accel: randRange(0.55, 0.72),
+              triggerDist: randInt(24, 36),
+              triggered: false,
+              landed: false,
+              rest: 0,
+              gone: false,
+              msg: "Khối đá Thwomp ẩn trên trần giáng xuống đập trúng tiểu phu!"
+            });
+
             if (Math.random() < 0.55) {
               traps.push({
+                kind: "arrow_gallery",
+                x: cursorX + 90,
+                baseY: deckY,
+                triggered: false,
+                volleys: randInt(2, 3),
+                arrows: [],
+                msg: "Mũi tên hai tầng bắn xuyên tiểu phu!"
+              });
+            } else {
+              traps.push({
+                kind: "wild_boar",
+                x: cursorX + 196,
+                baseX: cursorX + 196,
+                y: deckY - 22,
+                w: 30, h: 22,
+                vx: 0, dir: -1,
+                charging: false,
+                triggerDist: 145,
+                chargeSpeed: randRange(2.8, 3.6) + difficulty * 0.85,
+                anim: 0,
+                msg: "Tiểu phu bị Heo Rừng nổi điên húc văng khỏi cầu đá!"
+              });
+            }
+
+            if (Math.random() < 0.5) {
+              traps.push({
                 kind: "bear_trap",
-                x: z.startX + 35,
+                x: cursorX + 258,
                 y: GROUND_Y - 12,
-                w: 24,
-                h: 12,
+                w: 24, h: 12,
                 snapped: false,
                 msg: "Tiểu phu dẫm trúng Bẫy Gấu Răng Cưa của thợ săn!"
               });
-            } else {
-              const debuffTypes = ["reverse", "slow", "heavy", "wind"];
-              traps.push({
-                kind: "poison_mushroom",
-                debuffType: debuffTypes[Math.floor(Math.random() * debuffTypes.length)],
-                x: z.startX + 40,
-                y: GROUND_Y - 18,
-                w: 20,
-                h: 18,
-                bobPhase: Math.random() * Math.PI * 2,
-                consumed: false
-              });
             }
+            cursorX += segW;
           }
-        });
+
+          zoneIdx++;
+        }
+
+        // KHU VỰC ĐÍCH CUỐI BẢN ĐỒ: Bậc thang Mario leo lên cờ/Công chúa!
+        const finalStart = cursorX;
+        platforms.push({ x: finalStart, y: GROUND_Y, w: WORLD_W - finalStart, h: 46, type: "solid" });
+        if (WORLD_W - finalStart >= 180) {
+          const stX = finalStart + 26;
+          platforms.push({ x: stX,      y: GROUND_Y - 22, w: 26, h: 22, type: "brick" });
+          platforms.push({ x: stX + 26, y: GROUND_Y - 44, w: 26, h: 44, type: "brick" });
+          platforms.push({ x: stX + 52, y: GROUND_Y - 66, w: 26, h: 66, type: "brick" });
+        }
 
         prevZoneTypes = curTypes;
 
-        // CỔNG ẢI / CÔNG CHÚA ở cuối bản đồ (khuất ngoài màn hình lúc đầu, đi hết đường mới thấy!)
+        // CỔNG ẢI / CÔNG CHÚA ở cuối bản đồ
         const gateMoves = idx >= 4 && Math.random() < 0.55;
-        const baseGoalX = WORLD_W - 88;
-        const baseGoalY = gateMoves ? GROUND_Y - 72 : GROUND_Y - 46;
+        const baseGoalX = WORLD_W - 84;
+        const baseGoalY = gateMoves ? GROUND_Y - 76 : GROUND_Y - 46;
         goal = {
           x: baseGoalX,
           baseX: baseGoalX,
@@ -12435,8 +12680,8 @@
           w: 32,
           h: 46,
           moving: gateMoves,
-          moveAmp: gateMoves ? randInt(20, 34) : 0,
-          moveSpeed: randRange(0.03, 0.05),
+          moveAmp: gateMoves ? randInt(20, 32) : 0,
+          moveSpeed: randRange(0.03, 0.048),
           movePhase: 0
         };
       }
@@ -12544,14 +12789,21 @@
         if (["ArrowLeft", "a", "A"].includes(e.key)) keys.left = true;
         if (["ArrowRight", "d", "D"].includes(e.key)) keys.right = true;
         if (["ArrowUp", "w", "W", " "].includes(e.key)) {
+          if (!keys.jump) jumpBufferFrames = 7; // Yêu cầu bấm nhịp mới (không giữ lì tự nhảy mãi!)
           keys.jump = true;
+          jumpHeld = true;
           e.preventDefault();
         }
       }
       function onKeyUp(e) {
         if (["ArrowLeft", "a", "A"].includes(e.key)) keys.left = false;
         if (["ArrowRight", "d", "D"].includes(e.key)) keys.right = false;
-        if (["ArrowUp", "w", "W", " "].includes(e.key)) keys.jump = false;
+        if (["ArrowUp", "w", "W", " "].includes(e.key)) {
+          keys.jump = false;
+          jumpHeld = false;
+          // Nhả phím nhảy sớm -> nhảy thấp linh hoạt kiểu Mario (né gai trần & mây lừa!)
+          if (player && player.vy < -4.2) player.vy *= 0.56;
+        }
       }
       window.addEventListener("keydown", onKeyDown);
       window.addEventListener("keyup", onKeyUp);
@@ -12559,9 +12811,24 @@
       const bindTouchBtn = (id, keyName) => {
         const el = document.getElementById(id);
         if (!el) return;
-        el.addEventListener("pointerdown", (e) => { e.preventDefault(); keys[keyName] = true; });
-        el.addEventListener("pointerup", () => { keys[keyName] = false; });
-        el.addEventListener("pointerleave", () => { keys[keyName] = false; });
+        el.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          if (keyName === "jump") {
+            if (!keys.jump) jumpBufferFrames = 7;
+            jumpHeld = true;
+          }
+          keys[keyName] = true;
+        });
+        const release = () => {
+          if (keyName === "jump") {
+            jumpHeld = false;
+            if (player && player.vy < -4.2) player.vy *= 0.56;
+          }
+          keys[keyName] = false;
+        };
+        el.addEventListener("pointerup", release);
+        el.addEventListener("pointerleave", release);
+        el.addEventListener("pointercancel", release);
       };
       bindTouchBtn("wc-btn-left", "left");
       bindTouchBtn("wc-btn-right", "right");
@@ -12920,14 +13187,15 @@
       }
 
       function drawPixelHiddenSpike(tr) {
+        const sy = tr.y || GROUND_Y;
         if (!tr.popped) {
           ctx.fillStyle = "rgba(0,0,0,.16)";
-          ctx.fillRect(Math.round(tr.x) + 4, GROUND_Y + 2, tr.w - 8, 1);
+          ctx.fillRect(Math.round(tr.x) + 4, sy + 2, tr.w - 8, 1);
           if (tr.warn > 0) {
             ctx.fillStyle = "rgba(0,0,0,.45)";
-            ctx.fillRect(Math.round(tr.x) + 2, GROUND_Y + 1, tr.w - 4, 2);
+            ctx.fillRect(Math.round(tr.x) + 2, sy + 1, tr.w - 4, 2);
             ctx.fillStyle = "#E7D8B1";
-            for (let k = 0; k < 4; k++) ctx.fillRect(Math.round(tr.x) + 3 + k * 8 + ((tr.warn + k) % 3), GROUND_Y - 2 - ((tr.warn * 2 + k * 3) % 7), 2, 2);
+            for (let k = 0; k < 4; k++) ctx.fillRect(Math.round(tr.x) + 3 + k * 8 + ((tr.warn + k) % 3), sy - 2 - ((tr.warn * 2 + k * 3) % 7), 2, 2);
           }
           return;
         }
@@ -12935,10 +13203,151 @@
         for (let i = 0; i < 3; i++) {
           const bx = Math.round(tr.x) + i * 10;
           ctx.fillStyle = "#CBD5E1";
-          ctx.beginPath(); ctx.moveTo(bx, GROUND_Y); ctx.lineTo(bx + 5, GROUND_Y - hh); ctx.lineTo(bx + 10, GROUND_Y); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(bx, sy); ctx.lineTo(bx + 5, sy - hh); ctx.lineTo(bx + 10, sy); ctx.closePath(); ctx.fill();
           ctx.fillStyle = "#64748B";
-          ctx.beginPath(); ctx.moveTo(bx + 5, GROUND_Y - hh); ctx.lineTo(bx + 10, GROUND_Y); ctx.lineTo(bx + 5, GROUND_Y); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(bx + 5, sy - hh); ctx.lineTo(bx + 10, sy); ctx.lineTo(bx + 5, sy); ctx.closePath(); ctx.fill();
         }
+      }
+
+      // 7. Vẽ HOA ĂN THỊT (Piranha Plant) thò ra thụt vào từ ống trúc Mario
+      function drawPixelPiranha(tr) {
+        const visibleH = Math.max(0, tr.baseY - tr.y);
+        if (visibleH <= 1) return;
+        const x = Math.round(tr.x);
+        const y = Math.round(tr.y);
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x - 4, y - 4, tr.w + 8, visibleH + 4);
+        ctx.clip();
+        // Cuống xanh & 2 lá
+        ctx.fillStyle = "#16A34A";
+        ctx.fillRect(x + 8, y + 12, 4, 20);
+        ctx.fillStyle = "#22C55E";
+        ctx.fillRect(x + 3, y + 16, 5, 4);
+        ctx.fillRect(x + 12, y + 18, 5, 4);
+        // Đầu hoa đỏ chấm trắng há miệng cắn
+        ctx.fillStyle = "#DC2626";
+        ctx.fillRect(x + 2, y + 2, 16, 12);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(x + 4, y + 5, 3, 3);
+        ctx.fillRect(x + 13, y + 6, 3, 3);
+        const bite = Math.sin(frameTick * 0.28) > 0 ? 3 : 1;
+        ctx.fillStyle = "#FEF2F2";
+        ctx.fillRect(x + 3, y + 1, 14, 2);
+        ctx.fillStyle = "#450A0A";
+        ctx.fillRect(x + 5, y + 1, 10, bite + 1);
+        ctx.restore();
+      }
+
+      // 8. Vẽ THANH LỬA XOAY (Mario Castle Firebar)
+      function drawPixelFirebar(tr) {
+        // Trục đá giữa
+        ctx.fillStyle = "#334155";
+        ctx.fillRect(Math.round(tr.cx) - 5, Math.round(tr.cy) - 5, 10, 10);
+        ctx.fillStyle = "#F59E0B";
+        ctx.fillRect(Math.round(tr.cx) - 2, Math.round(tr.cy) - 2, 4, 4);
+        for (let i = 1; i <= tr.count; i++) {
+          const fx = Math.round(tr.cx + Math.cos(tr.angle) * (i * tr.spacing));
+          const fy = Math.round(tr.cy + Math.sin(tr.angle) * (i * tr.spacing));
+          ctx.fillStyle = "rgba(239,68,68,0.35)";
+          ctx.beginPath(); ctx.arc(fx, fy, 7, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = i % 2 === 0 ? "#F97316" : "#EF4444";
+          ctx.fillRect(fx - 4, fy - 4, 8, 8);
+          ctx.fillStyle = "#FEF08A";
+          ctx.fillRect(fx - 2, fy - 2, 4, 4);
+        }
+      }
+
+      // 9. Vẽ MÂY CƯỜI LỪA ĐẢO (Cat Mario Troll Cloud)
+      function drawPixelTrollCloud(tr) {
+        const x = Math.round(tr.x);
+        const y = Math.round(tr.y + Math.sin(frameTick * 0.08) * 1.5);
+        ctx.fillStyle = tr.angry ? "#FCA5A5" : "#FFFFFF";
+        ctx.fillRect(x + 4, y + 6, tr.w - 8, 12);
+        ctx.fillRect(x, y + 9, tr.w, 8);
+        ctx.fillRect(x + 8, y + 2, 12, 8);
+        ctx.fillRect(x + 18, y + 4, 12, 7);
+        ctx.fillStyle = tr.angry ? "#991B1B" : "#1E293B";
+        // Hai mắt
+        ctx.fillRect(x + 11, y + 9, 3, 3);
+        ctx.fillRect(x + 23, y + 9, 3, 3);
+        if (tr.angry) {
+          // Lông mày xếch ác quỷ + miệng cười nham hiểm
+          ctx.fillRect(x + 10, y + 7, 4, 1.5);
+          ctx.fillRect(x + 23, y + 7, 4, 1.5);
+          ctx.fillStyle = "#DC2626";
+          ctx.fillRect(x + 13, y + 14, 12, 3);
+        } else {
+          // Nụ cười ngây thơ đánh lừa
+          ctx.fillRect(x + 15, y + 14, 7, 1.5);
+        }
+      }
+
+      // 10. Vẽ BỆ LÒ XO NẢY (Mario Springboard)
+      function drawPixelSpringPad(tr) {
+        const x = Math.round(tr.x);
+        const comp = tr.bounceTimer > 0 ? Math.sin((tr.bounceTimer / 14) * Math.PI) * 5 : 0;
+        const y = Math.round(tr.y + comp);
+        // Lò xo zíc-zắc thép
+        ctx.fillStyle = "#CBD5E1";
+        ctx.fillRect(x + 5, y + 5, tr.w - 10, 8 - comp);
+        ctx.fillStyle = "#475569";
+        ctx.fillRect(x + 7, y + 7, tr.w - 14, 2);
+        // Mặt đệm đỏ vàng
+        ctx.fillStyle = "#DC2626";
+        ctx.fillRect(x, y, tr.w, 5);
+        ctx.fillStyle = "#FACC15";
+        ctx.fillRect(x + 2, y + 1, tr.w - 4, 2);
+        // Đế sắt
+        ctx.fillStyle = "#334155";
+        ctx.fillRect(x + 2, Math.round(tr.y) + tr.h - 3, tr.w - 4, 3);
+      }
+
+      // 11. Vẽ CÁ GAI PHÓNG VỰC (Jumping Pit Fish)
+      function drawPixelPitFish(tr) {
+        if (!tr.active && tr.y > VIEW_H + 6) return;
+        const x = Math.round(tr.x), y = Math.round(tr.y);
+        ctx.fillStyle = "#EF4444";
+        ctx.fillRect(x + 3, y + 2, 14, 12);
+        ctx.fillStyle = "#F97316";
+        ctx.fillRect(x + 6, y, 8, 3); // Vây gai lưng
+        ctx.fillRect(x + 5, y + 14, 10, 4); // Đuôi cá
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(x + 6, y + 4, 4, 4);
+        ctx.fillStyle = "#0F172A";
+        ctx.fillRect(x + 7, y + 5, 2, 2);
+      }
+
+      // 12. Vẽ GAI TRẦN NHÀ (Ceiling Spikes)
+      function drawPixelCeilingSpike(tr) {
+        const x0 = Math.round(tr.x), y0 = Math.round(tr.y);
+        const count = Math.floor(tr.w / 10);
+        for (let i = 0; i < count; i++) {
+          const bx = x0 + i * 10;
+          ctx.fillStyle = "#CBD5E1";
+          ctx.beginPath(); ctx.moveTo(bx, y0); ctx.lineTo(bx + 5, y0 + tr.h); ctx.lineTo(bx + 10, y0); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#64748B";
+          ctx.beginPath(); ctx.moveTo(bx + 5, y0 + tr.h); ctx.lineTo(bx + 10, y0); ctx.lineTo(bx + 5, y0); ctx.closePath(); ctx.fill();
+        }
+      }
+
+      // 13. Vẽ ĐÁ LĂN DỌC BẬC (Rolling Spiked Boulder)
+      function drawPixelRollingBoulder(tr) {
+        if (!tr.triggered || tr.y > VIEW_H + 24) return;
+        const cx = Math.round(tr.x), cy = Math.round(tr.y);
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(tr.rot);
+        ctx.fillStyle = "#57534E";
+        ctx.beginPath(); ctx.arc(0, 0, tr.r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#A8A29E";
+        ctx.fillRect(-5, -6, 6, 4);
+        ctx.fillStyle = "#292524";
+        ctx.fillRect(2, 2, 5, 4);
+        ctx.strokeStyle = "#CBD5E1";
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(-tr.r, 0); ctx.lineTo(tr.r, 0); ctx.moveTo(0, -tr.r); ctx.lineTo(0, tr.r); ctx.stroke();
+        ctx.restore();
       }
 
       function drawPixelThwomp(tr) {
@@ -13002,8 +13411,9 @@
           clearDebuff();
         }
 
-        // Cập nhật bệ di chuyển ngang
+        // Cập nhật bệ di chuyển ngang / dọc & độ nảy của khối ? / khối tàng hình
         for (const plat of platforms) {
+          if (plat.bumpY && plat.bumpY < 0) plat.bumpY = Math.min(0, plat.bumpY + 0.9);
           if (plat.broken && plat.fake) {
             plat.fallV = (plat.fallV || 0) + 0.7;
             plat.fallY = (plat.fallY || 0) + plat.fallV;
@@ -13013,12 +13423,20 @@
             const prevX = plat.x;
             plat.x = plat.baseX + Math.sin(plat.movePhase) * plat.moveAmp;
             plat.dx = plat.x - prevX;
+            plat.dy = 0;
+          } else if (plat.type === "moving_y" && !plat.broken) {
+            plat.movePhase += plat.moveSpeed;
+            const prevY = plat.y;
+            plat.y = plat.baseY + Math.sin(plat.movePhase) * plat.moveAmpY;
+            plat.dx = 0;
+            plat.dy = plat.y - prevY;
           } else {
             plat.dx = 0;
+            plat.dy = 0;
           }
         }
 
-        // Điều khiển tiểu phu
+        // Điều khiển tiểu phu kiểu Mario chuẩn (Coyote time + Jump buffer + Nhảy cao/thấp theo lực giữ)
         const isReversed = activeDebuff && activeDebuff.type === "reverse";
         const isSlowed = activeDebuff && activeDebuff.type === "slow";
         const isHeavy = activeDebuff && activeDebuff.type === "heavy";
@@ -13027,7 +13445,7 @@
         const moveLeft = isReversed ? keys.right : keys.left;
         const moveRight = isReversed ? keys.left : keys.right;
         const moveSpeed = isSlowed ? 1.75 : 3.35;
-        const jumpPower = isHeavy ? -7.2 : -10.2;
+        const jumpPower = isHeavy ? -7.4 : -10.2;
 
         if (moveLeft) {
           player.vx = -moveSpeed;
@@ -13043,13 +13461,19 @@
 
         if (isWind) player.vx -= 1.25;
 
-        if (keys.jump && player.onGround) {
+        if (player.onGround) coyoteFrames = 6;
+        else if (coyoteFrames > 0) coyoteFrames--;
+        if (jumpBufferFrames > 0) jumpBufferFrames--;
+
+        if (jumpBufferFrames > 0 && coyoteFrames > 0) {
           player.vy = jumpPower;
           player.onGround = false;
+          jumpBufferFrames = 0;
+          coyoteFrames = 0;
         }
 
         player.vy += isHeavy ? 0.65 : 0.49;
-        if (player.vy > 11) player.vy = 11;
+        if (player.vy > 11.5) player.vy = 11.5;
 
         player.x += player.vx;
         if (player.x < 4) player.x = 4;
@@ -13057,30 +13481,82 @@
 
         for (const plat of platforms) {
           if (plat.broken) continue;
+          if (plat.type === "invisible" && !plat.revealed) continue;
           if (rectsOverlap(player, plat)) {
             if (player.vx > 0) player.x = plat.x - player.w;
             else if (player.vx < 0) player.x = plat.x + plat.w;
           }
         }
 
+        const prevPlayerTop = player.y;
         player.y += player.vy;
         player.onGround = false;
 
         for (const plat of platforms) {
           if (plat.broken) continue;
+          if (plat.type === "invisible" && !plat.revealed) {
+            // Khối tàng hình Cat Mario: CHỈ hiện ra khi nhảy húc từ dưới lên!
+            if (player.vy < 0 && prevPlayerTop >= plat.y + plat.h - 4 && rectsOverlap(player, plat)) {
+              plat.revealed = true;
+              plat.bumpY = -6;
+              player.y = plat.y + plat.h;
+              player.vy = 2.0;
+              shakeT = 5;
+              popEffects.push({ x: plat.x + 11, y: plat.y - 6, text: "😏", color: "#FACC15", life: 32 });
+            }
+            continue;
+          }
           if (rectsOverlap(player, plat)) {
             if (player.vy > 0) {
               player.y = plat.y - player.h;
               player.vy = 0;
               player.onGround = true;
               if (plat.type === "moving") player.x += plat.dx;
+              if (plat.type === "moving_y") player.y += plat.dy;
               if (plat.type === "crumble") {
                 plat.crumbleTimer++;
-                if (plat.crumbleTimer > (plat.fake ? 20 : 14)) plat.broken = true;
+                if (plat.crumbleTimer > (plat.fake ? 15 : 13)) plat.broken = true;
               }
             } else if (player.vy < 0) {
               player.y = plat.y + plat.h;
               player.vy = 0;
+              if (plat.type === "mystery" && !plat.hit) {
+                plat.hit = true;
+                plat.bumpY = -6;
+                if (plat.isTroll) {
+                  shakeT = 6;
+                  if (plat.trollKind === "mushroom") {
+                    const debuffTypes = ["reverse", "slow", "heavy", "wind"];
+                    traps.push({
+                      kind: "poison_mushroom",
+                      debuffType: debuffTypes[Math.floor(Math.random() * debuffTypes.length)],
+                      x: plat.x + 1,
+                      y: plat.y - 18,
+                      w: 20, h: 18,
+                      bobPhase: 0,
+                      consumed: false
+                    });
+                    popEffects.push({ x: plat.x + 11, y: plat.y - 10, text: "😈 BẪY!", color: "#F43F5E", life: 36 });
+                  } else {
+                    traps.push({
+                      kind: "falling_boulder",
+                      x: plat.x + 11,
+                      y: plat.y - 14,
+                      vy: -3.2,
+                      accel: 0.45,
+                      r: 10,
+                      triggerDist: 999,
+                      triggered: true,
+                      msg: "Khối ? lừa đảo thả tảng đá rơi thẳng xuống đầu tiểu phu!"
+                    });
+                    popEffects.push({ x: plat.x + 11, y: plat.y - 10, text: "😜 TROLL!", color: "#F97316", life: 36 });
+                  }
+                } else {
+                  score += 25;
+                  updateGameHUD(score, quizSolved, `💀 ${deaths}`);
+                  popEffects.push({ x: plat.x + 11, y: plat.y - 8, text: "+25 🪙", color: "#FACC15", life: 36 });
+                }
+              }
             }
           }
         }
@@ -13155,18 +13631,20 @@
               }
             }
           } else if (tr.kind === "hidden_spike") {
+            const sy = tr.y || GROUND_Y;
             const pcx = player.x + player.w / 2;
-            if (!tr.popped && tr.warn === 0 && Math.abs(pcx - (tr.x + tr.w / 2)) < tr.triggerDist && player.y + player.h > GROUND_Y - 6) tr.warn = 1;
-            if (tr.warn > 0 && !tr.popped) { tr.warn++; if (tr.warn > 14) tr.popped = true; }
-            if (tr.popped && tr.pop < 1) tr.pop = Math.min(1, tr.pop + 0.16);
-            if (tr.pop > 0.45 && rectsOverlap(player, { x: tr.x + 4, y: GROUND_Y - 14 * tr.pop + 2, w: tr.w - 8, h: 14 * tr.pop - 2 })) {
+            if (!tr.popped && tr.warn === 0 && Math.abs(pcx - (tr.x + tr.w / 2)) < tr.triggerDist && player.y + player.h > sy - 10 && player.y < sy) tr.warn = 1;
+            if (tr.warn > 0 && !tr.popped) { tr.warn++; if (tr.warn > 12) tr.popped = true; }
+            if (tr.popped && tr.pop < 1) tr.pop = Math.min(1, tr.pop + 0.17);
+            if (tr.pop > 0.45 && rectsOverlap(player, { x: tr.x + 4, y: sy - 14 * tr.pop + 2, w: tr.w - 8, h: 14 * tr.pop - 2 })) {
               triggerPlayerDeath(tr.msg);
             }
           } else if (tr.kind === "thwomp" && !tr.gone) {
+            const landY = tr.landY || GROUND_Y;
             if (!tr.triggered && player.x + player.w > tr.x - tr.triggerDist && player.x < tr.x + tr.w) tr.triggered = true;
             if (tr.triggered && !tr.landed) {
               tr.vy += tr.accel; tr.y += tr.vy;
-              if (tr.y >= GROUND_Y - tr.h) { tr.y = GROUND_Y - tr.h; tr.landed = true; shakeT = 9; }
+              if (tr.y >= landY - tr.h) { tr.y = landY - tr.h; tr.landed = true; shakeT = 9; }
             } else if (tr.landed) {
               tr.rest++;
               if (tr.rest > 55) tr.gone = true;
@@ -13177,13 +13655,103 @@
           } else if (tr.kind === "arrow_gallery") {
             if (!tr.triggered && player.x > tr.x) {
               tr.triggered = true;
-              for (let i = 0; i < tr.volleys; i++) tr.arrows.push({ x: camX + VIEW_W + 40 + i * 95, y: GROUND_Y - randInt(15, 24), len: 26, dead: false });
+              const by = tr.baseY || GROUND_Y;
+              for (let i = 0; i < tr.volleys; i++) {
+                const altH = i % 2 === 0 ? randInt(14, 22) : randInt(44, 58); // Bắn xen kẽ tầm thấp & tầm nhảy!
+                tr.arrows.push({ x: camX + VIEW_W + 40 + i * 92, y: by - altH, len: 26, dead: false });
+              }
             }
             for (const ar of tr.arrows) {
               if (ar.dead) continue;
-              ar.x -= 5.4;
+              ar.x -= 5.2;
               if (rectsOverlap(player, { x: ar.x, y: ar.y, w: ar.len, h: 5 })) triggerPlayerDeath(tr.msg);
               if (ar.x < camX - 60) ar.dead = true;
+            }
+          } else if (tr.kind === "piranha") {
+            tr.phase += tr.speed;
+            const s = Math.sin(tr.phase);
+            // Chỉ trồi lên khi người chơi không đứng sát mép ống (công bằng chuẩn Mario!)
+            const emerge = Math.max(0, s);
+            tr.y = tr.baseY + 4 - emerge * 25;
+            const visH = Math.max(0, tr.baseY - tr.y);
+            if (visH > 6 && rectsOverlap(player, { x: tr.x + 3, y: tr.y + 2, w: tr.w - 6, h: visH - 3 })) {
+              triggerPlayerDeath(tr.msg);
+            }
+          } else if (tr.kind === "firebar") {
+            tr.angle += tr.speed;
+            for (let i = 1; i <= tr.count; i++) {
+              const fx = tr.cx + Math.cos(tr.angle) * (i * tr.spacing);
+              const fy = tr.cy + Math.sin(tr.angle) * (i * tr.spacing);
+              if (circleRectOverlap(fx, fy, 4.5, player)) {
+                triggerPlayerDeath(tr.msg);
+                break;
+              }
+            }
+          } else if (tr.kind === "troll_cloud") {
+            const dist = Math.hypot((player.x + player.w / 2) - (tr.x + tr.w / 2), (player.y + player.h / 2) - (tr.y + tr.h / 2));
+            if (dist < 44) tr.angry = true;
+            if (rectsOverlap(player, { x: tr.x + 4, y: tr.y + 4, w: tr.w - 8, h: tr.h - 6 })) {
+              tr.angry = true;
+              triggerPlayerDeath(tr.msg);
+            }
+          } else if (tr.kind === "spring_pad") {
+            if (tr.bounceTimer > 0) tr.bounceTimer--;
+            if (player.vy >= 0 && rectsOverlap(player, { x: tr.x - 2, y: tr.y - 2, w: tr.w + 4, h: tr.h + 2 })) {
+              player.vy = -13.6;
+              player.onGround = false;
+              tr.bounceTimer = 14;
+              popEffects.push({ x: tr.x + tr.w / 2, y: tr.y - 10, text: "BOING!", color: "#38BDF8", life: 26 });
+            }
+          } else if (tr.kind === "pit_fish") {
+            if (!tr.active && tr.cooldown <= 0 && Math.abs((player.x + player.w / 2) - (tr.baseX + 10)) < tr.triggerDist) {
+              tr.active = true;
+              tr.y = VIEW_H + 8;
+              tr.vy = -11.4;
+            }
+            if (tr.cooldown > 0) tr.cooldown--;
+            if (tr.active) {
+              tr.vy += 0.34;
+              tr.y += tr.vy;
+              if (rectsOverlap(player, { x: tr.x + 3, y: tr.y + 3, w: tr.w - 6, h: tr.h - 6 })) {
+                triggerPlayerDeath(tr.msg);
+              }
+              if (tr.y > VIEW_H + 22 && tr.vy > 0) {
+                tr.active = false;
+                tr.cooldown = 42;
+              }
+            }
+          } else if (tr.kind === "ceiling_spike") {
+            if (rectsOverlap(player, { x: tr.x + 3, y: tr.y, w: tr.w - 6, h: tr.h - 1 })) {
+              triggerPlayerDeath(tr.msg);
+            }
+          } else if (tr.kind === "rolling_boulder") {
+            if (!tr.triggered && Math.abs(player.x - tr.x) < tr.triggerDist) {
+              tr.triggered = true;
+            }
+            if (tr.triggered) {
+              tr.x += tr.vx;
+              tr.rot += tr.vx * 0.1;
+              tr.vy += 0.48;
+              tr.y += tr.vy;
+              // Lăn bám theo từng bậc sàn bên dưới!
+              for (const plat of platforms) {
+                if (plat.broken || plat.type === "invisible") continue;
+                if (tr.x + tr.r * 0.5 > plat.x && tr.x - tr.r * 0.5 < plat.x + plat.w) {
+                  if (tr.y + tr.r >= plat.y && tr.y + tr.r - tr.vy <= plat.y + 10 && tr.vy >= 0) {
+                    tr.y = plat.y - tr.r;
+                    tr.vy = 0;
+                  }
+                }
+              }
+              if (circleRectOverlap(tr.x, tr.y, tr.r - 2, player)) {
+                triggerPlayerDeath(tr.msg);
+              }
+              if (tr.x < camX - 90 || tr.y > VIEW_H + 30) {
+                tr.x = tr.baseX;
+                tr.y = tr.baseY;
+                tr.vy = 0;
+                tr.triggered = false;
+              }
             }
           }
         }
@@ -13212,6 +13780,13 @@
         ctx.save();
         ctx.translate(-Math.round(camX) + (shakeT > 0.3 ? (Math.random() - 0.5) * shakeT : 0), shakeT > 0.3 ? (Math.random() - 0.5) * shakeT : 0);
 
+        // Vẽ Hoa Ăn Thịt TRƯỚC khi vẽ Ống Trúc để hoa chui mượt từ trong miệng ống ra!
+        for (const tr of traps) {
+          if (tr.kind === "piranha" && tr.x > camX - 60 && tr.x < camX + VIEW_W + 60) {
+            drawPixelPiranha(tr);
+          }
+        }
+
         for (const plat of platforms) {
           if (plat.broken) {
             if (plat.fake && (plat.fallY || 0) < VIEW_H) {
@@ -13222,13 +13797,86 @@
             }
             continue;
           }
+          if (plat.type === "invisible" && !plat.revealed) continue;
           if (plat.x + plat.w < camX - 40 || plat.x > camX + VIEW_W + 40) continue;
-          const px = Math.round(plat.x), py = Math.round(plat.y);
-          const isWood = plat.type === "moving" || (plat.type === "crumble" && !plat.fake);
-          if (isWood) {
-            ctx.fillStyle = plat.type === "crumble" ? "#B45309" : "#A16207";
+          const px = Math.round(plat.x), py = Math.round(plat.y + (plat.bumpY || 0));
+
+          if (plat.type === "pipe") {
+            // Ống trúc / ống ngọc kiểu Mario cổ phong
+            ctx.fillStyle = "#15803D";
+            ctx.fillRect(px + 2, py + 10, plat.w - 4, plat.h - 10);
+            ctx.fillStyle = "#4ADE80";
+            ctx.fillRect(px + 6, py + 10, 5, plat.h - 10);
+            ctx.fillStyle = "#14532D";
+            ctx.fillRect(px + plat.w - 7, py + 10, 5, plat.h - 10);
+            // Miệng ống rộng trên đỉnh
+            ctx.fillStyle = "#16A34A";
+            ctx.fillRect(px - 2, py, plat.w + 4, 11);
+            ctx.fillStyle = "#86EFAC";
+            ctx.fillRect(px + 3, py + 2, 6, 7);
+            ctx.fillStyle = "#14532D";
+            ctx.fillRect(px - 2, py, plat.w + 4, 2);
+            ctx.fillRect(px - 2, py + 10, plat.w + 4, 2);
+            continue;
+          }
+
+          if (plat.type === "brick") {
+            // Khối gạch thành cổ Mario
+            ctx.fillStyle = "#9A3412";
             ctx.fillRect(px, py, plat.w, plat.h);
-            ctx.fillStyle = plat.type === "crumble" ? "#F97316" : "#EAB308";
+            ctx.fillStyle = "#C2410C";
+            for (let by = 0; by < plat.h; by += 11) {
+              const rowShift = (Math.floor(by / 11) % 2) * 8;
+              for (let bx = -rowShift; bx < plat.w; bx += 16) {
+                const rx = Math.max(0, bx + 1);
+                const rw = Math.min(plat.w - rx, bx + 15 - rx);
+                if (rw > 1) ctx.fillRect(px + rx, py + by + 1, rw, Math.min(9, plat.h - by - 1));
+              }
+            }
+            ctx.fillStyle = "rgba(255,237,213,0.22)";
+            ctx.fillRect(px, py, plat.w, 2);
+            ctx.fillStyle = "rgba(28,12,3,0.45)";
+            ctx.fillRect(px, py + plat.h - 2, plat.w, 2);
+            continue;
+          }
+
+          if (plat.type === "mystery") {
+            // Khối ? vàng rực kiểu Mario
+            ctx.fillStyle = plat.hit ? "#78716C" : "#F59E0B";
+            ctx.fillRect(px, py, plat.w, plat.h);
+            ctx.fillStyle = plat.hit ? "#57534E" : "#B45309";
+            ctx.fillRect(px, py, plat.w, 2); ctx.fillRect(px, py + plat.h - 2, plat.w, 2);
+            ctx.fillRect(px, py, 2, plat.h); ctx.fillRect(px + plat.w - 2, py, 2, plat.h);
+            if (!plat.hit) {
+              ctx.fillStyle = "#FEF9C3";
+              ctx.font = "bold 13px monospace";
+              ctx.textAlign = "center";
+              ctx.textBaseline = "middle";
+              ctx.fillText("?", px + plat.w / 2, py + plat.h / 2 + 1);
+            }
+            continue;
+          }
+
+          if (plat.type === "invisible" && plat.revealed) {
+            // Khối tàng hình Cat Mario sau khi bị húc hiện nguyên hình 😏
+            ctx.fillStyle = "#E2E8F0";
+            ctx.fillRect(px, py, plat.w, plat.h);
+            ctx.fillStyle = "#475569";
+            ctx.fillRect(px, py, plat.w, 2); ctx.fillRect(px, py + plat.h - 2, plat.w, 2);
+            ctx.fillRect(px, py, 2, plat.h); ctx.fillRect(px + plat.w - 2, py, 2, plat.h);
+            ctx.fillStyle = "#0F172A";
+            ctx.fillRect(px + 5, py + 7, 3, 3);
+            ctx.fillRect(px + 14, py + 7, 3, 3);
+            ctx.fillRect(px + 7, py + 14, 8, 2);
+            ctx.fillRect(px + 15, py + 12, 2, 2);
+            continue;
+          }
+
+          const isWood = plat.type === "wood" || plat.type === "moving" || plat.type === "moving_y" || (plat.type === "crumble" && !plat.fake);
+          if (isWood) {
+            ctx.fillStyle = plat.type === "crumble" ? "#B45309" : plat.type === "moving_y" ? "#0369A1" : "#A16207";
+            ctx.fillRect(px, py, plat.w, plat.h);
+            ctx.fillStyle = plat.type === "crumble" ? "#F97316" : plat.type === "moving_y" ? "#38BDF8" : "#EAB308";
             ctx.fillRect(px, py, plat.w, 4);
             ctx.fillStyle = "rgba(0,0,0,.25)";
             for (let x = px + 14; x < px + plat.w - 4; x += 14) ctx.fillRect(x, py + 4, 1, plat.h - 4);
@@ -13257,11 +13905,21 @@
         }
 
         for (const tr of traps) {
+          if (tr.kind === "piranha") continue; // Đã vẽ trước ống trúc
           if (tr.kind === "arrow_gallery") { drawPixelArrows(tr); continue; }
+          if (tr.kind === "firebar") {
+            if (tr.cx > camX - 100 && tr.cx < camX + VIEW_W + 100) drawPixelFirebar(tr);
+            continue;
+          }
           const tx = tr.x;
-          if (tx < camX - 80 || tx > camX + VIEW_W + 80) continue;
+          if (tx < camX - 100 || tx > camX + VIEW_W + 100) continue;
           if (tr.kind === "hidden_spike") { drawPixelHiddenSpike(tr); continue; }
           if (tr.kind === "thwomp") { drawPixelThwomp(tr); continue; }
+          if (tr.kind === "troll_cloud") { drawPixelTrollCloud(tr); continue; }
+          if (tr.kind === "spring_pad") { drawPixelSpringPad(tr); continue; }
+          if (tr.kind === "pit_fish") { drawPixelPitFish(tr); continue; }
+          if (tr.kind === "ceiling_spike") { drawPixelCeilingSpike(tr); continue; }
+          if (tr.kind === "rolling_boulder") { drawPixelRollingBoulder(tr); continue; }
           if (tr.kind === "wild_boar") drawPixelWildBoar(tr);
           else if (tr.kind === "cobra_snake") drawPixelCobra(tr);
           else if (tr.kind === "giant_bat") drawPixelGiantBat(tr);
@@ -13270,6 +13928,22 @@
           else if (tr.kind === "falling_boulder" && tr.triggered && tr.y < VIEW_H + 20) {
             drawPixelFallingBoulder(tr, theme.season === "winter");
           }
+        }
+
+        for (let i = popEffects.length - 1; i >= 0; i--) {
+          const pe = popEffects[i];
+          pe.y -= 0.7;
+          pe.life--;
+          if (pe.life <= 0) { popEffects.splice(i, 1); continue; }
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, pe.life / 14);
+          ctx.font = "bold 10px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#0F172A";
+          ctx.fillText(pe.text, Math.round(pe.x) + 1, Math.round(pe.y) + 1);
+          ctx.fillStyle = pe.color || "#FACC15";
+          ctx.fillText(pe.text, Math.round(pe.x), Math.round(pe.y));
+          ctx.restore();
         }
 
         if (goal.x > camX - 80 && goal.x < camX + VIEW_W + 80) {
@@ -23067,13 +23741,28 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
   "Chuỗi học": "学习打卡",
   "Cập Nhật Chuỗi Ngày Học": "每日学习打卡",
   "Cộng Đồng": "学习社区",
-  "Hướng dẫn dùng web": "网站使用指南",
+  "✅ Hoàn thành": "✅ 已完成",
+  "Hoàn thành": "已完成",
   "Hướng dẫn sử dụng trang web cho người mới": "新手使用引导",
-  "Xem lại hướng dẫn sử dụng trang web": "重新查看网站使用指南",
   "Cộng Đồng & Tường Học Tập": "学习社区与动态墙",
   "Bảng Tin Cộng Đồng": "社区动态",
   "Đang Theo Dõi": "正在关注",
   "Tường Của Tôi": "我的主页",
+  "Chia sẻ tiến trình hôm nay": "分享今日学习进度",
+  "📤 Chia sẻ tiến trình hôm nay": "📤 分享今日学习进度",
+  "Hoa Ăn Thịt từ ống trúc bất ngờ ngoạm trúng tiểu phu!": "竹管里的食人花突然窜出咬中了樵夫！",
+  "Cá Gai phóng thẳng từ dưới vực lên đớp trúng tiểu phu!": "深渊里跃出的刺鱼一口咬中了樵夫！",
+  "Tiểu phu bị Thanh Lửa Xoay trên đỉnh thành thiêu trúng!": "樵夫被城顶的旋转火柱灼伤了！",
+  "Thanh Lửa Xoay gác vực đánh trúng tiểu phu!": "守卫深渊的旋转火柱击中了樵夫！",
+  "Mây Cười Cat Mario hóa ác quỷ giật điện trúng tiểu phu!": "微笑的陷阱云突然变脸电晕了樵夫！",
+  "Mây Cười Cat Mario gài bẫy hạ gục tiểu phu!": "陷阱云埋伏得手击倒了樵夫！",
+  "Khối ? lừa đảo thả tảng đá rơi thẳng xuống đầu tiểu phu!": "假问号砖砸下巨石正中樵夫头顶！",
+  "Tiểu phu nhảy quá cao đâm thẳng vào Gai Trần Nhà!": "樵夫跳得太高撞上了天花板尖刺！",
+  "Tảng đá khổng lồ lăn từ trên dốc đè bẹp tiểu phu!": "山坡滚落的巨石压中了樵夫！",
+  "Mũi tên hai tầng bắn xuyên tiểu phu!": "高低双层暗箭射中了樵夫！",
+  "Tiểu phu giẫm phải Rắn Hổ Mang canh gác trên vách đá!": "樵夫踩到了守在悬崖上的眼镜蛇！",
+  "Tiểu phu bị Dơi Quỷ trên vực thẳm lao trúng!": "樵夫被深渊上空的恶魔蝙蝠撞中了！",
+  "Tiểu phu bị Heo Rừng nổi điên húc văng khỏi cầu đá!": "樵夫被暴走野猪撞下了石桥！",
   "Danh Mục Chuyên Ngành": "专业目录",
   "Tiếng Trung Thương Mại": "商务汉语",
   "Tiếng Trung Logistics": "物流汉语",
@@ -25965,11 +26654,6 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                 class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-extrabold text-xs transition cursor-pointer"
                 title="Mở lời chào hôm nay từ linh vật Diệu Diệu">
                 🐝 Lời chào hôm nay
-              </button>
-              <button type="button" onclick="closeTopStreakPopover(); window.YaoYueTour && window.YaoYueTour.start(true)"
-                class="px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-950 border border-sky-300 font-extrabold text-xs transition cursor-pointer"
-                title="Xem lại hướng dẫn sử dụng trang web">
-                🧭 Hướng dẫn dùng web
               </button>
               ${!snap.todayDone ? `
                 <button type="button" onclick="manualDailyCheckIn()"
@@ -35150,10 +35834,15 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         return shuffleSeeded(Array.from(variants), rng);
       }
 
+      function getVocabHanzi(w) {
+        return String((w && (w.primaryHanzi || w.hanzi || w.word)) || "").trim();
+      }
+
       // Tạo bộ 10 hiệp đa dạng 6 kiểu đề theo seed chuẩn
       function buildSeededPkQuestions(levelKey, seedStr) {
         const rng = createSeededRng(seedStr + "|" + levelKey);
-        const source = Array.isArray(allVocab) ? allVocab : [];
+        const rawSource = Array.isArray(allVocab) ? allVocab : [];
+        const source = rawSource.filter(w => getVocabHanzi(w) && String(w.meaning || "").trim());
         let pool = levelKey === "MIX"
           ? source.slice()
           : source.filter(w => String(w.level || "").toUpperCase() === String(levelKey || "HSK 1").toUpperCase());
@@ -35166,59 +35855,90 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         ];
 
         return picked.map((w, idx) => {
-          let fmt = formatPattern[idx % formatPattern.length];
-          const hasCtx = w.example && w.word && String(w.example).indexOf(String(w.word)) !== -1 && String(w.example).length >= 5;
-          if (fmt === "context_blank" && !hasCtx) fmt = "hanzi_to_vi";
+          const hz = getVocabHanzi(w);
+          const py = String(w.pinyin || "").trim();
+          const mean = String(w.meaning || "").trim();
+          const ex = String(w.example || "").trim();
+          const exMeaning = String(w.exampleMeaning || w.exampleVi || "").trim();
 
-          // Chọn 3 từ nhiễu khác nghĩa và khác chữ
+          let fmt = formatPattern[idx % formatPattern.length];
+          const hasCtx = ex && hz && ex.indexOf(hz) !== -1 && ex.length > hz.length + 2;
+          if (fmt === "context_blank" && !hasCtx) fmt = "hanzi_to_vi";
+          if (fmt === "pinyin_tone" && !py) fmt = "hanzi_to_vi";
+
+          // Chọn đủ 3 từ nhiễu khác chữ và khác nghĩa (ưu tiên cùng cấp, thiếu thì bổ sung từ toàn kho)
           const distractors = [];
-          const usedWord = new Set([w.word]);
-          const usedMean = new Set([String(w.meaning || "").trim().toLowerCase()]);
-          const cand = shuffleSeeded(pool, rng);
-          for (let i = 0; i < cand.length && distractors.length < 3; i++) {
-            const c = cand[i];
-            const cm = String(c.meaning || "").trim().toLowerCase();
-            if (!c.word || usedWord.has(c.word) || !cm || usedMean.has(cm)) continue;
-            usedWord.add(c.word);
-            usedMean.add(cm);
-            distractors.push(c);
-          }
+          const usedWord = new Set([hz]);
+          const usedMean = new Set([mean.toLowerCase()]);
+          const tryCollect = (arr) => {
+            const cand = shuffleSeeded(arr, rng);
+            for (let i = 0; i < cand.length && distractors.length < 3; i++) {
+              const c = cand[i];
+              const ch = getVocabHanzi(c);
+              const cm = String(c.meaning || "").trim().toLowerCase();
+              if (!ch || usedWord.has(ch) || !cm || usedMean.has(cm)) continue;
+              usedWord.add(ch);
+              usedMean.add(cm);
+              distractors.push({
+                hanzi: ch,
+                pinyin: String(c.pinyin || "").trim(),
+                meaning: String(c.meaning || "").trim()
+              });
+            }
+          };
+          tryCollect(pool);
+          if (distractors.length < 3) tryCollect(source);
+
+          const wordObj = { hanzi: hz, pinyin: py, meaning: mean, example: ex, exampleMeaning: exMeaning };
 
           if (fmt === "pinyin_tone") {
-            const fakePys = mutatePinyinTone(w.pinyin, rng).slice(0, 3);
-            while (fakePys.length < 3 && distractors[fakePys.length]) {
-              fakePys.push(distractors[fakePys.length].pinyin || "nǐ hǎo");
+            const seenPy = new Set([py.toLowerCase()]);
+            const fakePys = [];
+            mutatePinyinTone(py, rng).forEach(fp => {
+              const k = String(fp || "").trim().toLowerCase();
+              if (k && !seenPy.has(k) && fakePys.length < 3) {
+                seenPy.add(k);
+                fakePys.push(fp);
+              }
+            });
+            for (let i = 0; i < distractors.length && fakePys.length < 3; i++) {
+              const dp = distractors[i].pinyin;
+              const k = dp.toLowerCase();
+              if (k && !seenPy.has(k)) {
+                seenPy.add(k);
+                fakePys.push(dp);
+              }
             }
             const opts = shuffleSeeded([
-              { label: w.pinyin, sub: "", correct: true },
+              { label: py, sub: "", correct: true },
               ...fakePys.slice(0, 3).map(fp => ({ label: fp, sub: "", correct: false }))
             ], rng);
-            return { idx, fmt, word: w, options: opts, isBoss: false };
+            return { idx, fmt, word: wordObj, options: opts, isBoss: false };
           }
 
           if (fmt === "hanzi_to_vi" || fmt === "boss_x2") {
             const opts = shuffleSeeded([
-              { label: w.meaning, sub: "", correct: true },
+              { label: mean, sub: "", correct: true },
               ...distractors.map(d => ({ label: d.meaning, sub: "", correct: false }))
             ], rng);
-            return { idx, fmt, word: w, options: opts, isBoss: fmt === "boss_x2" };
+            return { idx, fmt, word: wordObj, options: opts, isBoss: fmt === "boss_x2" };
           }
 
           if (fmt === "context_blank") {
-            const blanked = String(w.example).replace(String(w.word), " ____ ");
+            const blanked = ex.replace(hz, " ____ ");
             const opts = shuffleSeeded([
-              { label: w.word, sub: w.pinyin, correct: true },
-              ...distractors.map(d => ({ label: d.word, sub: d.pinyin, correct: false }))
+              { label: hz, sub: py, correct: true },
+              ...distractors.map(d => ({ label: d.hanzi, sub: d.pinyin, correct: false }))
             ], rng);
-            return { idx, fmt, word: w, blankSentence: blanked, options: opts, isBoss: false };
+            return { idx, fmt, word: wordObj, blankSentence: blanked, options: opts, isBoss: false };
           }
 
           // listen_hanzi hoặc vi_to_hanzi
           const opts = shuffleSeeded([
-            { label: w.word, sub: fmt === "vi_to_hanzi" ? "" : "", correct: true },
-            ...distractors.map(d => ({ label: d.word, sub: "", correct: false }))
+            { label: hz, sub: "", correct: true },
+            ...distractors.map(d => ({ label: d.hanzi, sub: "", correct: false }))
           ], rng);
-          return { idx, fmt, word: w, options: opts, isBoss: false };
+          return { idx, fmt, word: wordObj, options: opts, isBoss: false };
         });
       }
 
@@ -35931,7 +36651,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         renderBattleView();
 
         if (q.fmt === "listen_hanzi" && typeof speakChinese === "function") {
-          addBattleTimeout(() => speakChinese(q.word.word, 1), 200);
+          addBattleTimeout(() => speakChinese(q.word.hanzi, 1), 200);
         }
 
         const LIMIT_MS = q.isBoss ? 12000 : 10000;
@@ -36020,8 +36740,8 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           b.burstText = optIdx === -1 ? t("⏰ HẾT GIỜ!", "⏰ 超时被击中！") : t("💫 BỊ PHẢN ĐÒN!", "💫 被反击啦！");
           b.dmgLeft = `-${oppDmg}`;
           b.bannerCallout = t(
-            `Đáp án đúng: ${q.word.word} (${q.word.pinyin}) — ${q.word.meaning}`,
-            `正确答案：${q.word.word}（${q.word.pinyin}）— ${q.word.meaning}`
+            `Đáp án đúng: ${q.word.hanzi} (${q.word.pinyin}) — ${q.word.meaning}`,
+            `正确答案：${q.word.hanzi}（${q.word.pinyin}）— ${q.word.meaning}`
           );
           playPkSound("hit");
         }
@@ -36147,19 +36867,20 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         if (!q) return;
 
         const myName = getCurrentUserName();
+        const safeSpeakHz = String(q.word.hanzi || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
         let promptTag = "", promptMain = "", promptSub = "";
         if (q.fmt === "listen_hanzi") {
           promptTag = t("🎧 Nghe phát âm chọn chữ Hán", "🎧 听读音选汉字");
-          promptMain = `<button type="button" onclick="if(typeof speakChinese==='function')speakChinese('${esc(q.word.word)}',1)" class="px-4 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-950 font-black text-sm cursor-pointer shadow-xs">🔊 ${t("Bấm để nghe lại", "点击重听发音")}</button>`;
+          promptMain = `<button type="button" onclick="if(typeof speakChinese==='function')speakChinese('${safeSpeakHz}',1)" class="px-4 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-950 font-black text-sm cursor-pointer shadow-xs">🔊 ${t("Bấm để nghe lại", "点击重听发音")}</button>`;
           promptSub = t("Nghe thật kỹ và chọn đúng chữ Hán tương ứng!", "仔细听发音，选出对应的汉字！");
         } else if (q.fmt === "pinyin_tone") {
           promptTag = t("🎵 Bắt chuẩn Pinyin & thanh điệu", "🎵 辨析拼音与声调");
-          promptMain = `<span class="font-hanzi text-3xl sm:text-4xl font-black text-inkCharcoal">${esc(q.word.word)}</span>`;
+          promptMain = `<span class="font-hanzi text-3xl sm:text-4xl font-black text-inkCharcoal">${esc(q.word.hanzi)}</span>`;
           promptSub = esc(q.word.meaning);
         } else if (q.fmt === "context_blank") {
           promptTag = t("📖 Điền từ vào câu ví dụ", "📖 语境选词填空");
           promptMain = `<span class="font-hanzi text-base sm:text-xl font-extrabold text-inkCharcoal leading-snug">${esc(q.blankSentence)}</span>`;
-          promptSub = q.word.exampleVi ? esc(q.word.exampleVi) : t("Chọn từ thích hợp điền vào chỗ trống!", "选择最合适的词语填入空白处！");
+          promptSub = q.word.exampleMeaning ? esc(q.word.exampleMeaning) : t("Chọn từ thích hợp điền vào chỗ trống!", "选择最合适的词语填入空白处！");
         } else if (q.fmt === "vi_to_hanzi") {
           promptTag = t("⚡ Nhìn nghĩa chọn chữ Hán", "⚡ 看释义选汉字");
           promptMain = `<span class="text-lg sm:text-xl font-black text-lanternDark">${esc(q.word.meaning)}</span>`;
@@ -36168,7 +36889,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           promptTag = q.isBoss
             ? t("🔥 HIỆP CUỐI — CÚ ĐẤM QUYẾT ĐỊNH (×2 ĐIỂM!)", "🔥 决胜回合 — 双倍暴击！")
             : t("🀄 Chọn nghĩa đúng của từ", "🀄 选择准确释义");
-          promptMain = `<span class="font-hanzi text-3xl sm:text-4xl font-black text-inkCharcoal">${esc(q.word.word)}</span>`;
+          promptMain = `<span class="font-hanzi text-3xl sm:text-4xl font-black text-inkCharcoal">${esc(q.word.hanzi)}</span>`;
           promptSub = q.isBoss ? t("Ẩn phiên âm — trả lời nhanh để tung cú đấm quyết định!", "隐藏拼音——快速作答打出决胜一拳！") : esc(q.word.pinyin);
         }
 
@@ -36568,8 +37289,8 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             icon: "🎓",
             title: zh ? "专区一：HSK 1–9 级综合学习" : "Phân Khu 1: Học & Khảo thí HSK 1–9",
             desc: zh
-              ? "悬停或点击即可直达 8 大核心模块：拼音与动态笔顺入门、HSK 1–9 词库（内置快速搜词）、仿真模拟考场、自选级别的练习与游戏（含小蜜蜂拳击擂台）、古文、探索中国、AI 对话与荣誉榜。"
-              : "Rê chuột hoặc bấm để mở nhanh đủ 8 mục: Nhập Môn (Pinyin & nét viết), Học HSK 1–9 (có sẵn ô tìm từ nhanh), Thi Thử HSK, Luyện & Game (chọn cấp độ trực tiếp + Lôi Đài Ong Quyền Anh), Hán Cổ, Khám Phá TQ, Trò Chuyện AI và Bảng Vàng.",
+              ? "悬停或点击这里即可展开完整的 HSK 学习路线：从拼音笔顺入门、HSK 1–9 级词库与仿真考场，到趣味练习、互动游戏和小蜜蜂拳击擂台，还有古文、探索中国、AI 对话与荣誉榜等你解锁。"
+              : "Rê chuột hoặc bấm vào đây để mở trọn lộ trình HSK: từ Nhập Môn phiên âm và nét viết, kho từ vựng HSK 1–9, phòng thi thử IBT đến góc luyện tập, loạt trò chơi tương tác cùng Lôi Đài Ong Quyền Anh, Hán Cổ, Khám Phá Trung Quốc, Trò Chuyện AI và Bảng Vàng.",
             highlights: zh
               ? ["💡 刚零基础可先从「入门基础」学拼音与汉字笔顺哦"]
               : ["💡 Nếu mới bắt đầu, hãy mở ngay mục «Nhập Môn» để học Pinyin & tập viết nét"]
@@ -36581,11 +37302,11 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             icon: "💼",
             title: zh ? "专区二：专业汉语课程" : "Phân Khu 2: Tiếng Trung Chuyên Ngành",
             desc: zh
-              ? "悬停或点击即可直接进入实战商务汉语课程，围绕职场情境、高频专业术语与实用对话编排。"
-              : "Rê chuột hoặc bấm để vào thẳng giáo trình Tiếng Trung Thương Mại thực chiến theo tình huống công việc cùng các chuyên ngành nghề nghiệp.",
+              ? "悬停或点击这里即可探索各领域专业汉语课程，紧贴职场高频术语、真实对话与实际工作场景。"
+              : "Rê chuột hoặc bấm vào đây để khám phá các chương trình tiếng Trung chuyên ngành được biên soạn sát với thuật ngữ, hội thoại và tình huống công việc thực tế.",
             highlights: zh
-              ? ["💡 后续还会持续上线物流、航空航天等更多专业方向"]
-              : ["💡 Các chuyên ngành mở rộng khác cũng sẽ tiếp tục được cập nhật tại đây"]
+              ? ["💡 更多细分行业与专业方向也将持续在这里拓展更新"]
+              : ["💡 Nhiều lĩnh vực nghề nghiệp chuyên sâu sẽ tiếp tục được mở rộng và cập nhật tại đây"]
           },
           {
             id: "comm",
@@ -36602,16 +37323,16 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           },
           {
             id: "tools",
-            target: "#header-sky-wrap",
+            targets: ["#header-sky-wrap", "#header-lang-btn", "#header-bgm-btn", "#header-voice-btn", "#header-tour-btn"],
             badge: zh ? "个性化工具" : "Tiện ích tùy biến",
             icon: "🌤️",
             title: zh ? "天气画卷、专注模式与快捷工具" : "Bầu Trời, Chế Độ Tập Trung & Tiện Ích",
             desc: zh
-              ? "点击这里可自由切换早中晚四时、天气与四季山河；备考时还可一键关闭落叶、雨雪等动态飘落特效。旁边还有中越界面切换（🇨🇳）、古琴背景乐（🎵）、语音设置（🎙️）以及随时重看导览的「❓」按钮。"
-              : "Bấm vào đây để đổi 4 buổi, thời tiết, mùa của núi sông và tắt hiệu ứng lá rơi/mưa tuyết khi cần tập trung làm bài thi. Ngay cạnh là nút đổi ngôn ngữ Việt ⇄ Trung (🇨🇳), nhạc cổ cầm (🎵), cài đặt giọng đọc (🎙️) và nút «❓» để mở lại hướng dẫn bất cứ lúc nào.",
+              ? "这一排快捷工具可随时按喜好调整：自定义早中晚四时与天气、备考时一键关闭飘落特效，还可以切换中越界面（🇨🇳）、开关古琴背景乐（🎵）、调整发音语音（🎙️），或随时点击指南针图标（🧭）重看这份引导。"
+              : "Cụm tiện ích này giúp bạn tùy chỉnh không gian học theo ý thích: đổi 4 buổi – thời tiết và tắt hiệu ứng bay rơi khi cần tập trung thi, chuyển giao diện Việt ⇄ Trung (🇨🇳), bật tắt nhạc cổ cầm (🎵), chỉnh giọng đọc (🎙️), và có thể bấm vào biểu tượng la bàn (🧭) bất cứ lúc nào để xem lại hướng dẫn.",
             highlights: zh
-              ? ["🎉 导览完成！点击左上角「YaoYue Chinese」可随时回到全屏山水首页"]
-              : ["🎉 Hoàn tất! Bấm logo «YaoYue Chinese» góc trên trái để quay về màn hình phong cảnh bất cứ lúc nào"]
+              ? ["🎉 导览完成！点击左上角「YaoYue Chinese」可随时返回首页"]
+              : ["🎉 Hoàn tất! Bấm logo «YaoYue Chinese» góc trên trái để quay về trang chủ bất cứ lúc nào"]
           }
         ];
       }
@@ -36639,8 +37360,22 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const card = root.querySelector("#yy-tour-card");
         if (!card) return;
 
-        const targetEl = step.target ? document.querySelector(step.target) : null;
-        const rect = targetEl ? targetEl.getBoundingClientRect() : null;
+        let rect = null;
+        const selectors = Array.isArray(step.targets) && step.targets.length
+          ? step.targets
+          : (step.target ? [step.target] : []);
+        const visibleRects = selectors
+          .map(sel => document.querySelector(sel))
+          .filter(Boolean)
+          .map(el => el.getBoundingClientRect())
+          .filter(r => r.width > 0 && r.height > 0);
+        if (visibleRects.length) {
+          const left = Math.min(...visibleRects.map(r => r.left));
+          const top = Math.min(...visibleRects.map(r => r.top));
+          const right = Math.max(...visibleRects.map(r => r.right));
+          const bottom = Math.max(...visibleRects.map(r => r.bottom));
+          rect = { left, top, right, bottom, width: right - left, height: bottom - top };
+        }
         const hasVisibleTarget = Boolean(rect && rect.width > 0 && rect.height > 0);
         const vw = window.innerWidth;
         const vh = window.innerHeight;
@@ -36831,8 +37566,8 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             if (typeof showToast === "function") {
               showToast(
                 isZh()
-                  ? "🎉 导览已完成！随时可点击右上角「❓」再次查看哦"
-                  : "🎉 Đã hoàn tất hướng dẫn! Bạn luôn có thể bấm nút «❓» góc trên để xem lại nhé",
+                  ? "🎉 导览已完成！随时可点击右上角指南针（🧭）再次查看哦"
+                  : "🎉 Đã hoàn tất hướng dẫn! Bạn luôn có thể bấm vào biểu tượng la bàn (🧭) góc trên để xem lại nhé",
                 "lantern"
               );
             }
@@ -36859,8 +37594,8 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           if (typeof showToast === "function") {
             showToast(
               isZh()
-                ? "✨ 已跳过导览！需要时点击右上角「❓」即可重新打开"
-                : "✨ Đã bỏ qua hướng dẫn! Khi cần bạn bấm nút «❓» góc trên để mở lại nhé",
+                ? "✨ 已跳过导览！需要时点击右上角指南针（🧭）即可重新打开"
+                : "✨ Đã bỏ qua hướng dẫn! Khi cần bạn bấm vào biểu tượng la bàn (🧭) góc trên để mở lại nhé",
               "dark"
             );
           }
