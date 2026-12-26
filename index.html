@@ -19550,11 +19550,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         } catch (err) {}
         updateAuthHeaderUI();
         closeAuthModal();
-        if (isCurrentUserAdmin()) {
-          switchMainTab("hsk_index");
-        } else {
-          selectLearningTrack("hub");
-        }
+        selectLearningTrack("hub");
         showToast(`🏮 Xin chào ${currentAuthUser.fullName}!`, "lantern");
         if (window.AccessCtrl && typeof window.AccessCtrl.loadMyAccess === "function") {
           window.AccessCtrl.loadMyAccess(true);
@@ -19756,11 +19752,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         if (btn) btn.disabled = false;
         updateAuthHeaderUI();
         closeAuthModal();
-        if (isCurrentUserAdmin()) {
-          switchMainTab("hsk_index");
-        } else {
-          selectLearningTrack("hub");
-        }
+        selectLearningTrack("hub");
         if (window.AccessCtrl) {
           if (regAccessRes && regAccessRes.access) {
             window.AccessCtrl.applyAccessRecord(regAccessRes.access, email);
@@ -37470,6 +37462,26 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
               : ["💡 Rê chuột để vào thẳng: Bảng Tin Cộng Đồng, Đang Theo Dõi hoặc Tường Của Tôi"]
           },
           {
+            id: "honor",
+            target: "#home-honor-board-wrap",
+            preferLeft: true,
+            badge: zh ? "勤学荣耀" : "Vinh danh chăm chỉ",
+            icon: "🏆",
+            title: zh ? "金榜题名（经验榜 & 打卡榜）" : "Bảng Vàng Kiện Tướng (XP & Chuỗi Học)",
+            desc: zh
+              ? "首页右侧纵向排列的两张荣耀金榜，实时表彰全站最勤奋的学员：上方为「经验金榜」（记录通过背词、练习与游戏累计的 XP 经验值），下方为「打卡金榜」（记录每天坚持学习的连续天数）。"
+              : "Hai bảng xếp hạng dọc bên phải trang chủ vinh danh những học viên chăm chỉ nhất toàn hệ thống: khung trên là Bảng Vàng Điểm XP (tích lũy kinh nghiệm qua việc học, luyện tập và trò chơi), khung dưới là Bảng Vàng Chuỗi Học (duy trì học đều đặn mỗi ngày).",
+            highlights: zh
+              ? [
+                  "🏆 上方按 XP 经验值排行 · 🔥 下方按连续打卡天数排行",
+                  "💡 点击榜单右上角「✕」可随时收起为小按钮，想赏景或重新展开都很方便"
+                ]
+              : [
+                  "🏆 Khung trên xếp hạng theo điểm XP · 🔥 Khung dưới xếp hạng theo chuỗi ngày học",
+                  "💡 Bạn có thể bấm nút «✕» ở góc trên bảng để thu gọn bất cứ lúc nào khi muốn ngắm trọn phong cảnh"
+                ]
+          },
+          {
             id: "tools",
             targets: ["#header-sky-wrap", "#header-lang-btn", "#header-bgm-btn", "#header-voice-btn", "#header-tour-btn"],
             badge: zh ? "个性化工具" : "Tiện ích tùy biến",
@@ -37544,10 +37556,15 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           }
 
           let left = rect.left + rect.width / 2 - cw / 2;
-          left = Math.max(12, Math.min(vw - cw - 12, left));
           let top = rect.bottom + 18;
-          if (top + ch > vh - 16) {
-            top = Math.max(16, rect.top - ch - 18);
+          if (step.preferLeft && rect.left >= cw + 28) {
+            left = rect.left - cw - 20;
+            top = Math.max(16, Math.min(vh - ch - 16, rect.top + rect.height / 2 - ch / 2));
+          } else {
+            left = Math.max(12, Math.min(vw - cw - 12, left));
+            if (top + ch > vh - 16) {
+              top = Math.max(16, rect.top - ch - 18);
+            }
           }
           card.style.left = Math.round(left) + "px";
           card.style.top = Math.round(top) + "px";
@@ -37570,6 +37587,18 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const step = steps[idx];
         const isFirst = idx === 0;
         const isLast = idx === steps.length - 1;
+
+        // Khi tới bước giới thiệu Bảng Vàng Kiện Tướng: đảm bảo đang ở Trang chủ và mở rộng đủ cả 2 bảng XP & Chuỗi học
+        if (step.id === "honor") {
+          const hubEl = document.getElementById("view-track-hub");
+          if (hubEl && hubEl.classList.contains("hidden") && typeof selectLearningTrack === "function") {
+            selectLearningTrack("hub", null, null, true);
+          }
+          if (window.YaoYueHonorBoard && typeof window.YaoYueHonorBoard.setHidden === "function") {
+            window.YaoYueHonorBoard.setHidden(false);
+          }
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
 
         const root = ensureRoot();
         const card = root.querySelector("#yy-tour-card");
@@ -37647,6 +37676,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         `;
 
         requestAnimationFrame(() => positionCardAndRing(step));
+        if (step.id === "honor") {
+          setTimeout(() => { if (tourState.active) positionCardAndRing(step); }, 180);
+        }
       }
 
       function closeTour(markDone = true) {
