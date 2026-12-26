@@ -27678,19 +27678,40 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const pctD = Math.min(100, Math.round((st.totalStudyDays / st.reqDays) * 100));
 
         const is79 = targetLvl === "HSK 7-9";
-        if (titleEl) titleEl.textContent = is79 ? `🔓 Mở Khóa Khối HSK 7–9 (Từ Vựng & Hán Cổ)` : `🔓 Mở Khóa Chương Trình ${targetLvl}`;
+        const zhModal = (typeof isUiZhNow === "function" && isUiZhNow());
+        const shortLvl = String(targetLvl || "HSK 4").replace(/^HSK\s*/i, "");
+        const mascotSvg = (typeof window.renderDieuDieuScholarSvg === "function")
+          ? window.renderDieuDieuScholarSvg(shortLvl, "w-28 h-24 sm:w-32 sm:h-26 shrink-0 select-none overflow-visible")
+          : "";
+
+        if (titleEl) {
+          titleEl.textContent = is79
+            ? (zhModal ? "🔓 解锁 HSK 7–9 高阶专区（词汇与古汉语）" : "🔓 Mở Khóa Khối HSK 7–9 (Từ Vựng & Hán Cổ)")
+            : (zhModal ? `🔓 解锁 ${targetLvl} 课程` : `🔓 Mở Khóa Chương Trình ${targetLvl}`);
+        }
         bodyEl.innerHTML = `
-          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-300 space-y-2">
-            <div class="font-extrabold text-sm text-amber-950">
-              ${is79
-                ? "🐝 Diệu Diệu nhắn nhỏ: Để chinh phục HSK 7–9 & Hán Cổ, bạn cần nền tảng HSK 6 thật vững!"
-                : `Để học sâu hơn ở ${escapeHtml(targetLvl)}, bạn cần củng cố nền tảng ${escapeHtml(st.prev)}`}
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-[#ECFDF5] via-[#FFFBEB] to-[#FEF3C7] border-2 border-amber-300 flex flex-col sm:flex-row items-center gap-3.5" data-keep-vi="true">
+            ${mascotSvg ? `<div class="shrink-0 flex items-center justify-center">${mascotSvg}</div>` : ""}
+            <div class="space-y-1.5 text-center sm:text-left min-w-0 flex-1">
+              <div class="font-extrabold text-sm text-amber-950 leading-snug">
+                ${is79
+                  ? (zhModal
+                      ? "🐝 小耀耀悄悄提醒：开启 HSK 7–9 与古汉语前，先把 HSK 6 基础打稳哦！"
+                      : "🐝 Diệu Diệu nhắn nhỏ: Để chinh phục HSK 7–9 & Hán Cổ, bạn cần nền tảng HSK 6 thật vững!")
+                  : (zhModal
+                      ? `🐝 小耀耀悄悄提醒：解锁 ${escapeHtml(targetLvl)} 前，先巩固好 ${escapeHtml(st.prev)} 基础吧！`
+                      : `🐝 Diệu Diệu nhắn nhỏ: Để học sâu hơn ở ${escapeHtml(targetLvl)}, bạn cần củng cố nền tảng ${escapeHtml(st.prev)} nhé!`)}
+              </div>
+              <p class="text-xs text-stone-700 leading-relaxed">
+                ${is79
+                  ? (zhModal
+                      ? "<b>HSK 7–9 专区</b>（包含 <b>HSK 7–9 词库</b> 与 <b>古汉语：文言文 &amp; 中外名人</b>）面向所有学习者开放。只需满足下方<b>任意 1 种方式</b>即可自动解锁全部内容："
+                      : "Khối <b>HSK 7–9</b> (bao gồm cả <b>Kho từ vựng HSK 7–9</b> và toàn bộ <b>Chuyên mục Hán Cổ: Văn Ngôn Văn &amp; Danh Nhân</b>) mở cho mọi người học. Bạn chỉ cần đạt điều kiện <b>1 trong 2 cách</b> bên dưới để tự động mở khóa toàn bộ:")
+                  : (zhModal
+                      ? `你可以通过下方<b>任意 1 种方式</b>开启 <b>${escapeHtml(targetLvl)}</b> 课程：`
+                      : `Bạn có thể mở khóa <b>${escapeHtml(targetLvl)}</b> bằng <b>1 trong 2 cách</b> sau:`)}
+              </p>
             </div>
-            <p class="text-xs text-stone-700 leading-relaxed">
-              ${is79
-                ? "Khối <b>HSK 7–9</b> (bao gồm cả <b>Kho từ vựng HSK 7–9</b> và toàn bộ <b>Chuyên mục Hán Cổ: Văn Ngôn Văn &amp; Danh Nhân</b>) mở cho mọi người học. Bạn chỉ cần đạt điều kiện <b>1 trong 2 cách</b> bên dưới để tự động mở khóa toàn bộ:"
-                : `Bạn có thể mở khóa <b>${escapeHtml(targetLvl)}</b> bằng <b>1 trong 2 cách</b> sau:`}
-            </p>
           </div>
 
           <div class="p-4 rounded-2xl bg-white border border-bambooLine space-y-3">
@@ -33333,10 +33354,12 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         `;
       }
 
-      // Diệu Diệu 🐝🎓 Học Giả (dành cho pop-up nhắc nhẹ mốc HSK 4+)
-      function renderDieuDieuScholarSvg() {
+      // Diệu Diệu 🐝🎓 Học Giả (dành cho pop-up nhắc mở khóa cấp độ HSK 4 / 5 / 6 / 7-9 & mốc HSK 4+)
+      function renderDieuDieuScholarSvg(badgeText = "4+", sizeCls = "w-36 h-28 mx-auto select-none overflow-visible") {
+        const cleanBadge = String(badgeText || "4+").trim();
+        const badgeFontSize = cleanBadge.length >= 3 ? 10.5 : 13;
         return `
-          <svg viewBox="0 0 160 138" class="w-36 h-28 mx-auto select-none overflow-visible" aria-hidden="true">
+          <svg viewBox="0 0 160 138" class="${sizeCls}" aria-hidden="true">
             <defs>
               <radialGradient id="ddGlowScholar" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stop-color="#34D399" stop-opacity="0.42" />
@@ -33402,7 +33425,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
                 <rect x="102" y="62" width="38" height="6.5" rx="3.2" fill="#D97706" stroke="#78350F" stroke-width="1.8" />
                 <rect x="102" y="102" width="38" height="6.5" rx="3.2" fill="#D97706" stroke="#78350F" stroke-width="1.8" />
                 <text x="121" y="83" text-anchor="middle" font-size="9" font-weight="900" fill="#065F46">HSK</text>
-                <text x="121" y="96" text-anchor="middle" font-size="13" font-weight="900" fill="#B45309">4+</text>
+                <text x="121" y="96" text-anchor="middle" font-size="${badgeFontSize}" font-weight="900" fill="#B45309">${escapeHtml(cleanBadge)}</text>
               </g>
               <!-- Tay nhỏ ôm cuộn sách -->
               <path d="M97 82 Q102 86 106 85" fill="none" stroke="#451A03" stroke-width="3" stroke-linecap="round" />
@@ -33410,6 +33433,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           </svg>
         `;
       }
+      window.renderDieuDieuScholarSvg = renderDieuDieuScholarSvg;
 
       function getCurrentHskLevelStr() {
         const raw = (typeof currentAuthUser !== "undefined" && currentAuthUser && (currentAuthUser.currentLevel || currentAuthUser.level))
