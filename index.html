@@ -214,12 +214,12 @@
     /* ==================== HAPPY FARM SIGNPOST & MEADOW THEME (v162-farm4) ==================== */
     body::after {
       content: "";
-      position: fixed;
+      position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
       height: 40px;
-      z-index: 25;
+      z-index: 35;
       pointer-events: none;
       background:
         url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2796%27%20height=%2744%27%20viewBox=%270%200%2096%2044%27%3E%3Cpath%20d=%27M0%2044%20L0%2036%20Q4%2028%206%2036%20Q9%2026%2012%2036%20Q16%2030%2018%2038%20Q22%2027%2025%2037%20Q29%2031%2031%2038%20Q35%2028%2038%2037%20Q42%2030%2044%2039%20Q48%2027%2051%2037%20Q55%2031%2057%2038%20Q61%2028%2064%2037%20Q68%2030%2070%2039%20Q74%2027%2077%2037%20Q81%2031%2083%2038%20Q87%2028%2090%2037%20Q93%2031%2096%2036%20L96%2044Z%27%20fill=%27%234d7c0f%27%20fill-opacity=%27.85%27/%3E%3Crect%20x=%270%27%20y=%2715%27%20width=%2796%27%20height=%276%27%20rx=%272%27%20fill=%27%2392400e%27/%3E%3Crect%20x=%270%27%20y=%2715%27%20width=%2796%27%20height=%272%27%20fill=%27%23d97706%27%20fill-opacity=%27.7%27/%3E%3Crect%20x=%270%27%20y=%2720%27%20width=%2796%27%20height=%271.5%27%20fill=%27%23451a03%27%20fill-opacity=%27.5%27/%3E%3Crect%20x=%270%27%20y=%2728%27%20width=%2796%27%20height=%276%27%20rx=%272%27%20fill=%27%2392400e%27/%3E%3Crect%20x=%270%27%20y=%2728%27%20width=%2796%27%20height=%272%27%20fill=%27%23d97706%27%20fill-opacity=%27.7%27/%3E%3Crect%20x=%270%27%20y=%2733%27%20width=%2796%27%20height=%271.5%27%20fill=%27%23451a03%27%20fill-opacity=%27.5%27/%3E%3Cg%20id=%27p%27%3E%3Cpath%20d=%27M2%2044%20V10%20L9%202%20L16%2010%20V44Z%27%20fill=%27%23b45309%27/%3E%3Cpath%20d=%27M2%2044%20V10%20L9%202%20V44Z%27%20fill=%27%23d97706%27%20fill-opacity=%27.55%27/%3E%3Cpath%20d=%27M12%2044%20V8%20L16%2010%20V44Z%27%20fill=%27%2378350f%27%20fill-opacity=%27.5%27/%3E%3Ccircle%20cx=%279%27%20cy=%2718%27%20r=%271.4%27%20fill=%27%233b1b05%27/%3E%3Ccircle%20cx=%279%27%20cy=%2731%27%20r=%271.4%27%20fill=%27%233b1b05%27/%3E%3Cpath%20d=%27M6%2014%20V40%20M11%2012%20V42%27%20stroke=%27%2378350f%27%20stroke-opacity=%27.35%27%20stroke-width=%27.8%27/%3E%3C/g%3E%3Cuse%20href=%27%23p%27%20x=%2732%27/%3E%3Cuse%20href=%27%23p%27%20x=%2764%27/%3E%3Cpath%20d=%27M26%2040%20V34%27%20stroke=%27%233f6212%27%20stroke-width=%271.4%27/%3E%3Ccircle%20cx=%2726%27%20cy=%2733%27%20r=%272.6%27%20fill=%27%23f9a8d4%27/%3E%3Ccircle%20cx=%2726%27%20cy=%2733%27%20r=%271%27%20fill=%27%23fde047%27/%3E%3Cpath%20d=%27M58%2041%20V35%27%20stroke=%27%233f6212%27%20stroke-width=%271.4%27/%3E%3Ccircle%20cx=%2758%27%20cy=%2734%27%20r=%272.6%27%20fill=%27%23fde047%27/%3E%3Ccircle%20cx=%2758%27%20cy=%2734%27%20r=%271%27%20fill=%27%23f97316%27/%3E%3C/svg%3E") repeat-x left bottom / 96px 40px,
@@ -1226,7 +1226,7 @@
   </style>
 
 </head>
-<body class="min-h-screen flex flex-col font-sans selection:bg-lanternRed selection:text-white">
+<body class="relative min-h-screen flex flex-col font-sans selection:bg-lanternRed selection:text-white">
   <!-- ==================== NỀN BẦU TRỜI & LÁ RƠI ĐỘNG THEO THỜI GIAN THỰC ==================== -->
   <div id="dynamic-sky-backdrop" class="sky-day" aria-hidden="true">
     <canvas id="dynamic-sky-canvas"></canvas>
@@ -1276,6 +1276,40 @@
     .vnh-float { animation: vnhFloatGentle 3.6s ease-in-out infinite; }
     @media (max-width: 640px) {
       #vn-holiday-frame .vnh-corner-ornament { transform: scale(0.72); }
+    }
+    /* ==================== BẢNG VÀNG KIỆN TƯỚNG (PHẢI TRANG CHỦ) ==================== */
+    .yy-honor-glass {
+      background: linear-gradient(168deg, rgba(15, 23, 42, 0.50) 0%, rgba(28, 25, 23, 0.36) 100%);
+      backdrop-filter: blur(11px);
+      -webkit-backdrop-filter: blur(11px);
+      border: 1px solid rgba(253, 230, 138, 0.32);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 251, 235, 0.16);
+    }
+    .yy-honor-pill {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.54) 0%, rgba(28, 25, 23, 0.42) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(253, 230, 138, 0.42);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 251, 235, 0.2);
+    }
+    .yy-honor-scroll::-webkit-scrollbar { width: 4px; }
+    .yy-honor-scroll::-webkit-scrollbar-track { background: transparent; }
+    .yy-honor-scroll::-webkit-scrollbar-thumb {
+      background: rgba(253, 230, 138, 0.32);
+      border-radius: 9999px;
+    }
+    .yy-honor-scroll::-webkit-scrollbar-thumb:hover { background: rgba(253, 230, 138, 0.55); }
+    @keyframes yyHonorFadeIn {
+      from { opacity: 0; transform: translateX(10px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .yy-honor-enter { animation: yyHonorFadeIn 0.24s ease-out both; }
+    .yy-footer-glass {
+      background: linear-gradient(180deg, rgba(18, 22, 28, 0.58) 0%, rgba(30, 19, 11, 0.88) 52%, rgba(24, 14, 7, 0.96) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(253, 230, 138, 0.28);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.24);
     }
   </style>
   <canvas id="vn-holiday-canvas" class="hidden" aria-hidden="true"></canvas>
@@ -1534,21 +1568,14 @@
       </div>
     </div>
 
-    <!-- Quick Navigation Strip (Chuỗi học, Phân khu 1, Phân khu 2, Cộng đồng) -->
-    <div id="sync-status-strip" class="hidden bg-black/30 border-t border-amber-200/20 px-3 sm:px-6 py-1.5 text-[11px] sm:text-xs text-amber-50">
-      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-        <div id="sync-admin-mini-status" class="hidden items-center gap-1.5 text-[11px] text-amber-100/80 shrink-0">
-          <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-300 animate-pulse shrink-0"></span>
-          <span id="sync-status-text" class="truncate max-w-[200px] hidden xl:inline">Đang khởi tạo kho từ vựng HSK 1 → HSK 7-9...</span>
-        </div>
-        <div id="sync-level-summary" class="hidden"></div>
-
-        <div class="flex flex-wrap items-center justify-center sm:justify-end gap-1.5 sm:gap-2 flex-1">
+    <!-- Quick Navigation Strip (Chuỗi học, Phân khu 1, Phân khu 2, Cộng đồng — trải đều cân đối) -->
+    <div id="sync-status-strip" class="hidden bg-black/30 border-t border-amber-200/20 px-3 sm:px-6 py-2 text-xs text-amber-50">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2 sm:gap-4 md:gap-6">
           <!-- 1. Cập nhật chuỗi học (Hover + Click Popover) -->
           <div id="top-strip-streak-wrap" class="relative shrink-0"
             onmouseenter="onTopStripMenuEnter('streak')" onmouseleave="onTopStripMenuLeave('streak')">
             <button type="button" id="top-strip-streak-btn" onclick="toggleTopStripMenu('streak', event)" aria-expanded="false"
-              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/50 text-amber-100 font-extrabold text-[11px] sm:text-xs transition cursor-pointer whitespace-nowrap shadow-2xs">
+              class="inline-flex items-center gap-2 px-3.5 sm:px-5 py-1.5 rounded-full bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/50 text-amber-100 font-extrabold text-[11.5px] sm:text-[13px] transition cursor-pointer whitespace-nowrap shadow-2xs">
               <span>🔥</span>
               <span id="top-strip-streak-label">Chuỗi học</span>
               <span id="top-strip-streak-badge" class="px-1.5 py-0.5 rounded-full bg-amber-300/25 text-amber-200 text-[10px] font-black leading-none" data-keep-vi="true">0</span>
@@ -1578,7 +1605,7 @@
           <div id="top-strip-hsk-wrap" class="relative shrink-0"
             onmouseenter="onTopStripMenuEnter('hsk')" onmouseleave="onTopStripMenuLeave('hsk')">
             <button type="button" id="top-strip-hsk-btn" onclick="toggleTopStripMenu('hsk', event)" aria-expanded="false"
-              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/25 border border-amber-200/35 text-amber-50 font-extrabold text-[11px] sm:text-xs transition cursor-pointer whitespace-nowrap">
+              class="inline-flex items-center gap-2 px-3.5 sm:px-5 py-1.5 rounded-full bg-white/10 hover:bg-white/25 border border-amber-200/35 text-amber-50 font-extrabold text-[11.5px] sm:text-[13px] transition cursor-pointer whitespace-nowrap">
               <span>🎓</span>
               <span>Phân Khu 1: Học HSK</span>
               <span class="top-strip-caret text-[9px] opacity-80 inline-block transition-transform duration-150">▾</span>
@@ -1655,7 +1682,7 @@
           <div id="top-strip-spec-wrap" class="relative shrink-0"
             onmouseenter="onTopStripMenuEnter('spec')" onmouseleave="onTopStripMenuLeave('spec')">
             <button type="button" id="top-strip-spec-btn" onclick="toggleTopStripMenu('spec', event)" aria-expanded="false"
-              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/25 border border-amber-200/35 text-amber-50 font-extrabold text-[11px] sm:text-xs transition cursor-pointer whitespace-nowrap">
+              class="inline-flex items-center gap-2 px-3.5 sm:px-5 py-1.5 rounded-full bg-white/10 hover:bg-white/25 border border-amber-200/35 text-amber-50 font-extrabold text-[11.5px] sm:text-[13px] transition cursor-pointer whitespace-nowrap">
               <span>💼</span>
               <span>Phân Khu 2: Chuyên Ngành</span>
               <span data-lock-badge="specialized" class="hidden yg-feature-lock-pill">🔒</span>
@@ -1716,7 +1743,7 @@
           <div id="top-strip-comm-wrap" class="relative shrink-0"
             onmouseenter="onTopStripMenuEnter('comm')" onmouseleave="onTopStripMenuLeave('comm')">
             <button type="button" id="top-strip-comm-btn" onclick="toggleTopStripMenu('comm', event)" aria-expanded="false"
-              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/25 border border-amber-200/35 text-amber-50 font-extrabold text-[11px] sm:text-xs transition cursor-pointer whitespace-nowrap">
+              class="inline-flex items-center gap-2 px-3.5 sm:px-5 py-1.5 rounded-full bg-white/10 hover:bg-white/25 border border-amber-200/35 text-amber-50 font-extrabold text-[11.5px] sm:text-[13px] transition cursor-pointer whitespace-nowrap">
               <span>🌱</span>
               <span>Cộng Đồng</span>
               <span id="hub-community-holiday-badge" class="hidden px-1.5 py-0.5 rounded-full text-[9px] font-black shadow-2xs" data-keep-vi="true"></span>
@@ -1760,7 +1787,6 @@
               </div>
             </div>
           </div>
-        </div>
       </div>
     </div>
   </header>
@@ -1893,10 +1919,11 @@
   </nav>
 
   <!-- ==================== MAIN WORKSPACE ==================== -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 pt-4 sm:pt-6 pb-14">
 
-    <!-- ==================== TRANG CHỦ PHONG CẢNH TOÀN MÀN HÌNH (ĐIỀU HƯỚNG TRÊN THANH TRÊN CÙNG) ==================== -->
-    <section id="view-track-hub" class="pointer-events-none min-h-[24vh]" aria-label="Phong cảnh trang chủ">
+    <!-- ==================== TRANG CHỦ PHONG CẢNH TOÀN MÀN HÌNH (CUỘN XUỐNG ĐỂ XEM CHÂN TRANG) ==================== -->
+    <section id="view-track-hub" class="pointer-events-none min-h-[calc(100vh-148px)] flex justify-end items-start pt-1 sm:pt-2 pb-12" aria-label="Trang chủ">
+      <aside id="home-honor-board-wrap" class="pointer-events-auto relative z-20 flex flex-col items-end xl:-mr-2 2xl:-mr-8" aria-label="Bảng Vàng Kiện Tướng"></aside>
     </section>
 
     <!-- ==================== MỤC LỤC TIẾNG TRUNG CHUYÊN NGÀNH ==================== -->
@@ -2913,6 +2940,95 @@
 
   </div> <!-- /#logged-in-app-shell -->
 
+  <!-- ==================== CHÂN TRANG CHỦ & TRANG ĐĂNG NHẬP (KÍNH GỖ MỜ ĐỒNG BỘ PHONG CẢNH) ==================== -->
+  <footer id="site-legal-footer" class="relative z-30 w-full yy-footer-glass text-amber-50 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16">
+      <div class="flex flex-col md:flex-row md:items-stretch justify-between gap-6 md:gap-10">
+        <!-- Cột trái: Thông tin chủ website & Liên hệ trực tiếp -->
+        <div class="space-y-1.5 text-xs sm:text-[13px] text-amber-100/85 leading-relaxed max-w-2xl">
+          <div class="font-black text-sm sm:text-base text-amber-200 tracking-tight">
+            YaoYue Chinese <span class="font-hanzi font-bold text-amber-300/95">(耀越中文)</span>
+          </div>
+          <p class="text-xs text-amber-100/75 leading-relaxed">
+            Hệ thống đào tạo Hán ngữ toàn diện — Giáo viên phụ trách: <b class="text-amber-50 whitespace-nowrap">Đặng Việt Toàn (邓越全)</b>
+          </p>
+          <div class="space-y-1 pt-1 text-amber-100/80">
+            <div>
+              Zalo / Điện thoại:
+              <a href="https://zalo.me/0796041585" target="_blank" rel="noopener noreferrer" class="font-semibold text-amber-50 hover:text-amber-300 transition underline-offset-2 hover:underline">0796 041 585</a>
+            </div>
+            <div>
+              Email:
+              <a href="mailto:toandang111201@gmail.com" class="font-semibold text-amber-50 hover:text-amber-300 transition underline-offset-2 hover:underline">toandang111201@gmail.com</a>
+            </div>
+            <div>
+              Facebook:
+              <a href="https://www.facebook.com/dengquasn2001/" target="_blank" rel="noopener noreferrer" class="font-semibold text-amber-50 hover:text-amber-300 transition underline-offset-2 hover:underline" data-keep-vi="true">Đặng Việt Toàn (Noh)</a>
+            </div>
+          </div>
+          <div class="pt-1.5 flex flex-wrap items-center gap-3">
+            <button type="button" onclick="openTeacherProfile()"
+              class="font-extrabold text-amber-200 hover:text-amber-100 transition cursor-pointer underline-offset-4 hover:underline">
+              Thông tin chủ website
+            </button>
+            <span class="text-amber-200/35">•</span>
+            <button type="button" onclick="window.openSiteInfoModal && window.openSiteInfoModal('review')"
+              class="font-extrabold text-emerald-300 hover:text-emerald-200 transition cursor-pointer underline-offset-4 hover:underline">
+              ⭐ Đánh giá &amp; Góp ý
+            </button>
+          </div>
+        </div>
+
+        <!-- Cột phải: Các chính sách & thông tin dịch vụ (căn đều chiều cao với cột trái) -->
+        <div class="flex flex-col items-start md:items-end justify-between gap-2.5 text-xs sm:text-[13px] font-bold text-amber-100/85 shrink-0 py-0.5">
+          <button type="button" onclick="window.openSiteInfoModal && window.openSiteInfoModal('tuition')"
+            class="hover:text-amber-300 transition cursor-pointer text-left md:text-right leading-snug">
+            Học phí &amp; Quyền lợi học viên
+          </button>
+          <button type="button" onclick="window.openSiteInfoModal && window.openSiteInfoModal('privacy')"
+            class="hover:text-amber-300 transition cursor-pointer text-left md:text-right leading-snug">
+            Chính sách bảo mật
+          </button>
+          <button type="button" onclick="window.openSiteInfoModal && window.openSiteInfoModal('terms')"
+            class="hover:text-amber-300 transition cursor-pointer text-left md:text-right leading-snug">
+            Điều khoản sử dụng
+          </button>
+          <button type="button" onclick="window.openSiteInfoModal && window.openSiteInfoModal('review')"
+            class="hover:text-amber-300 transition cursor-pointer text-left md:text-right leading-snug">
+            Đánh giá từ học viên
+          </button>
+          <button type="button" onclick="window.openSiteInfoModal && window.openSiteInfoModal('support')"
+            class="hover:text-amber-300 transition cursor-pointer text-left md:text-right leading-snug">
+            Hỗ trợ &amp; Khiếu nại
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-5 pt-3.5 border-t border-amber-200/15 flex flex-wrap items-center justify-between gap-2 text-[11px] text-amber-100/55">
+        <span>© 2026 YaoYue Chinese (耀越中文). All rights reserved.</span>
+        <span>Nền tảng học tiếng Trung HSK 1–9 &amp; Tiếng Trung chuyên ngành</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal hiển thị Chi tiết Chính sách / Học phí / Đánh giá / Hỗ trợ -->
+  <div id="site-info-modal" class="hidden fixed inset-0 z-[75] bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4" onclick="if(event.target===this && window.closeSiteInfoModal)window.closeSiteInfoModal()">
+    <div class="bg-[#FFFDF7] border-2 border-amber-300 rounded-3xl max-w-lg w-full max-h-[82vh] flex flex-col shadow-2xl overflow-hidden animate-pop" data-keep-vi="true">
+      <div class="px-5 py-3.5 bg-[#059669] text-white flex items-center justify-between gap-2 border-b border-amber-200 shrink-0">
+        <div class="font-black text-sm sm:text-base flex items-center gap-2 min-w-0">
+          <span id="site-info-modal-icon">📄</span>
+          <span id="site-info-modal-title" class="truncate">Thông tin</span>
+        </div>
+        <button type="button" onclick="window.closeSiteInfoModal && window.closeSiteInfoModal()"
+          class="w-8 h-8 rounded-xl bg-black/20 hover:bg-black/35 text-xs font-black flex items-center justify-center transition cursor-pointer shrink-0">
+          ✕
+        </button>
+      </div>
+      <div id="site-info-modal-body" class="p-5 overflow-y-auto space-y-3 text-xs sm:text-[13px] text-stone-700 leading-relaxed">
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL CHÀO MỪNG MỖI NGÀY CÙNG LINH VẬT TIỂU ONG ==================== -->
   <style>
     @keyframes ygBeeFloat {
@@ -3114,6 +3230,15 @@
             <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
+      </div>
+
+      <!-- Trạng thái đồng bộ kho từ vựng HSK (chỉ hiện trong Quản trị) -->
+      <div id="admin-sync-live-bar" class="px-5 py-2 bg-emerald-950/90 text-amber-50 border-b border-amber-200/30 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-300 animate-pulse shrink-0"></span>
+          <span id="sync-status-text" class="font-bold truncate">Đang khởi tạo kho từ vựng HSK 1 → HSK 7-9...</span>
+        </div>
+        <div id="sync-level-summary" class="text-amber-300 font-bold truncate max-w-full"></div>
       </div>
 
       <!-- 4 Sub-tabs Navigation -->
@@ -6032,6 +6157,9 @@
       userProgress.xp += points;
       recordDailyStudyActivity({ xp: points });
       saveProgress();
+      if (window.YaoYueHonorBoard && typeof window.YaoYueHonorBoard.syncLocalMe === "function") {
+        window.YaoYueHonorBoard.syncLocalMe();
+      }
       if (reason) showToast(`+${points} XP • ${reason}`, "lantern");
     }
 
@@ -9033,6 +9161,7 @@
       const HSK_FILTER_TABS = new Set(["vocab"]);
       const showHskFilterBar = HSK_FILTER_TABS.has(tabName) && currentLearningTrack !== "specialized";
       if (typeof window.syncTopStripActiveState === "function") window.syncTopStripActiveState(tabName);
+      if (typeof window.syncSiteLegalFooterVisibility === "function") window.syncSiteLegalFooterVisibility(tabName);
 
       const syncNavWrapper = () => {
         if (!navWrap) return;
@@ -9609,6 +9738,9 @@
       if (tabName === "exam") initExamModule();
       if (tabName === "progress") renderProgressDashboard();
       if (tabName === "track_hub" && typeof renderHubDailyStreakCard === "function") renderHubDailyStreakCard();
+      if (tabName === "track_hub" && window.YaoYueHonorBoard && typeof window.YaoYueHonorBoard.onEnterHome === "function") {
+        window.YaoYueHonorBoard.onEnterHome();
+      }
       if (tabName === "community" && typeof initCommunityView === "function") initCommunityView();
       if (tabName === "foundation" && typeof initFoundationView === "function") initFoundationView();
       if (typeof syncFoundationAccessUI === "function") syncFoundationAccessUI();
@@ -18776,7 +18908,6 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       const landing = document.getElementById("home-landing-screen");
       const appShell = document.getElementById("logged-in-app-shell");
       const syncStrip = document.getElementById("sync-status-strip");
-      const syncAdminMini = document.getElementById("sync-admin-mini-status");
       const adminBtn = document.getElementById("header-admin-btn");
       const syncBtn = document.getElementById("header-sync-btn");
       const examAdminCtrl = document.getElementById("exam-admin-controls");
@@ -18788,12 +18919,11 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         if (currentAuthUser) syncStrip.classList.remove("hidden");
         else syncStrip.classList.add("hidden");
       }
-      if (syncAdminMini) {
-        if (isAdmin) { syncAdminMini.classList.remove("hidden"); syncAdminMini.classList.add("flex"); }
-        else { syncAdminMini.classList.add("hidden"); syncAdminMini.classList.remove("flex"); }
-      }
       if (!currentAuthUser && typeof window.closeTopStreakPopover === "function") {
         window.closeTopStreakPopover();
+      }
+      if (!currentAuthUser && typeof window.syncSiteLegalFooterVisibility === "function") {
+        window.syncSiteLegalFooterVisibility("landing");
       }
 
       [adminBtn, syncBtn, examAdminCtrl].forEach(el => {
@@ -18820,6 +18950,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         selectLearningTrack('hub');
         if (typeof syncFoundationAccessUI === "function") syncFoundationAccessUI();
         if (typeof syncNotificationBellVisibility === "function") syncNotificationBellVisibility();
+        if (window.YaoYueHonorBoard && typeof window.YaoYueHonorBoard.onEnterHome === "function") {
+          window.YaoYueHonorBoard.onEnterHome();
+        }
         const startedTour = (window.YaoYueTour && typeof window.YaoYueTour.maybeAutoStart === "function")
           ? window.YaoYueTour.maybeAutoStart()
           : false;
@@ -23748,6 +23881,16 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
   "Bảng Tin Cộng Đồng": "社区动态",
   "Đang Theo Dõi": "正在关注",
   "Tường Của Tôi": "我的主页",
+  "Thông tin chủ website": "网站负责人信息",
+  "⭐ Đánh giá & Góp ý": "⭐ 评价与建议",
+  "Học phí & Quyền lợi học viên": "课程费用与学员权益",
+  "Chính sách bảo mật": "隐私政策",
+  "Điều khoản sử dụng": "服务条款",
+  "Đánh giá từ học viên": "学员评价",
+  "Hỗ trợ & Khiếu nại": "帮助与反馈",
+  "Nền tảng học tiếng Trung HSK 1–9 & Tiếng Trung chuyên ngành": "HSK 1–9 级与专业汉语综合学习平台",
+  "Hệ thống đào tạo Hán ngữ toàn diện — Giáo viên phụ trách:": "综合汉语教学系统 — 主讲教师：",
+  "Zalo / Điện thoại:": "Zalo / 电话：",
   "Chia sẻ tiến trình hôm nay": "分享今日学习进度",
   "📤 Chia sẻ tiến trình hôm nay": "📤 分享今日学习进度",
   "Hoa Ăn Thịt từ ống trúc bất ngờ ngoạm trúng tiểu phu!": "竹管里的食人花突然窜出咬中了樵夫！",
@@ -26460,6 +26603,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           todayDone: Boolean(todayObj.checkedIn || (todayObj.xp || 0) >= 15 || (todayObj.words || 0) >= 3)
         };
       }
+      window.getCurrentProgressSnapshot = getCurrentProgressSnapshot;
 
       window.manualDailyCheckIn = function () {
         const snapBefore = getCurrentProgressSnapshot();
@@ -26578,10 +26722,10 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const btnHsk = document.getElementById("top-strip-hsk-btn");
         const btnSpec = document.getElementById("top-strip-spec-btn");
         const btnComm = document.getElementById("top-strip-comm-btn");
-        const idleCls = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/25 border border-amber-200/35 text-amber-50 font-extrabold text-[11px] sm:text-xs transition cursor-pointer whitespace-nowrap";
-        const activeHsk = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FACC15] text-slate-950 border border-amber-200 font-black text-[11px] sm:text-xs transition cursor-pointer whitespace-nowrap shadow-sm";
-        const activeSpec = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F59E0B] text-slate-950 border border-amber-200 font-black text-[11px] sm:text-xs transition cursor-pointer whitespace-nowrap shadow-sm";
-        const activeComm = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-300 text-emerald-950 border border-emerald-100 font-black text-[11px] sm:text-xs transition cursor-pointer whitespace-nowrap shadow-sm";
+        const idleCls = "inline-flex items-center gap-2 px-3.5 sm:px-5 py-1.5 rounded-full bg-white/10 hover:bg-white/25 border border-amber-200/35 text-amber-50 font-extrabold text-[11.5px] sm:text-[13px] transition cursor-pointer whitespace-nowrap";
+        const activeHsk = "inline-flex items-center gap-2 px-3.5 sm:px-5 py-1.5 rounded-full bg-[#FACC15] text-slate-950 border border-amber-200 font-black text-[11.5px] sm:text-[13px] transition cursor-pointer whitespace-nowrap shadow-sm";
+        const activeSpec = "inline-flex items-center gap-2 px-3.5 sm:px-5 py-1.5 rounded-full bg-[#F59E0B] text-slate-950 border border-amber-200 font-black text-[11.5px] sm:text-[13px] transition cursor-pointer whitespace-nowrap shadow-sm";
+        const activeComm = "inline-flex items-center gap-2 px-3.5 sm:px-5 py-1.5 rounded-full bg-emerald-300 text-emerald-950 border border-emerald-100 font-black text-[11.5px] sm:text-[13px] transition cursor-pointer whitespace-nowrap shadow-sm";
 
         const isHome = tabName === "track_hub";
         const isComm = tabName === "community" || (!isHome && currentLearningTrack === "community");
@@ -26616,6 +26760,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           topBadge.className = snap.todayDone
             ? "px-1.5 py-0.5 rounded-full bg-emerald-400/35 text-emerald-100 text-[10px] font-black leading-none"
             : "px-1.5 py-0.5 rounded-full bg-amber-300/25 text-amber-200 text-[10px] font-black leading-none";
+        }
+        if (window.YaoYueHonorBoard && typeof window.YaoYueHonorBoard.syncLocalMe === "function") {
+          window.YaoYueHonorBoard.syncLocalMe();
         }
         if (!box) return;
         const last7 = getLast7DateKeys();
@@ -27783,6 +27930,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           clearTimeout(timer);
         }
       }
+      window.postToAppsScript = postToAppsScript;
 
       function buildLocalProfiles(posts, follows) {
         const map = new Map();
@@ -37613,6 +37761,677 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           return r;
         };
       }
+    })();
+  </script>
+
+  <!-- ==================== CHÂN TRANG & MODAL CHÍNH SÁCH / ĐÁNH GIÁ / HỖ TRỢ ==================== -->
+  <script>
+    (function initSiteLegalFooter() {
+      let currentTopic = null;
+
+      function isZh() {
+        try { if (localStorage.getItem("yaoguang_site_lang_v1") === "zh") return true; } catch (e) {}
+        return document.documentElement.getAttribute("data-site-lang") === "zh" ||
+               document.documentElement.lang === "zh-CN";
+      }
+
+      window.syncSiteLegalFooterVisibility = function (tabName) {
+        const footer = document.getElementById("site-legal-footer");
+        if (!footer) return;
+        const loggedIn = typeof currentAuthUser !== "undefined" && Boolean(currentAuthUser);
+        const show = !loggedIn || tabName === "track_hub" || tabName === "landing";
+        footer.classList.toggle("hidden", !show);
+      };
+
+      function getTopicContent(topic, zh) {
+        const contactCard = `
+          <div class="p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200 space-y-1.5 text-xs">
+            <div class="font-extrabold text-amber-950">${zh ? "📬 直接联系邓越全老师" : "📬 Liên hệ trực tiếp thầy Đặng Việt Toàn"}</div>
+            <div>Zalo / ${zh ? "电话" : "Điện thoại"}: <a href="https://zalo.me/0796041585" target="_blank" rel="noopener noreferrer" class="font-extrabold text-emerald-700 hover:underline">0796 041 585</a></div>
+            <div>Email: <a href="mailto:toandang111201@gmail.com" class="font-extrabold text-emerald-700 hover:underline">toandang111201@gmail.com</a></div>
+            <div>Facebook: <a href="https://www.facebook.com/dengquasn2001/" target="_blank" rel="noopener noreferrer" class="font-extrabold text-emerald-700 hover:underline">Đặng Việt Toàn (Noh)</a></div>
+          </div>
+        `;
+
+        if (topic === "tuition") {
+          return {
+            icon: "🎓",
+            title: zh ? "课程费用与学员权益" : "Học phí & Quyền lợi học viên",
+            html: zh ? `
+              <p><b>YaoYue Chinese（耀越中文）</b>采用「半开放」学习模式，兼顾在班学员与自学者需求：</p>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><b>在班正式学员（含 1 对 1）：</b>凭老师发放的专属激活码一键解锁全部专区，包括 HSK 1–9、古文、探索中国、AI 汉语对话、专业汉语与学习社区发帖功能。</li>
+                <li><b>校外自学者：</b>免费开放拼音汉字入门、HSK 词汇、练习与互动游戏（含小蜜蜂拳击擂台）及社区浏览；如需体验高阶专区，可随时通过下方方式联系老师了解详情。</li>
+              </ul>
+              ${contactCard}
+            ` : `
+              <p><b>YaoYue Chinese (耀越中文)</b> vận hành theo mô hình học tập bán công khai, phù hợp cho cả học viên trong lớp và người tự học:</p>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><b>Học viên các lớp của thầy Toàn (nhóm &amp; 1:1):</b> nhận mã kích hoạt mở toàn bộ phân khu (HSK 1–9, Hán Cổ, Khám Phá TQ, Trò Chuyện AI, Tiếng Trung Chuyên Ngành &amp; đăng bài Cộng đồng).</li>
+                <li><b>Người tự học ngoài lớp:</b> sử dụng tự do Nhập Môn Pinyin &amp; nét viết, kho từ HSK, luyện tập – trò chơi tương tác (gồm cả Lôi Đài Ong Quyền Anh) và xem Tường Cộng đồng. Khi cần mở thêm hạng mục chuyên sâu, có thể nhắn trực tiếp qua Zalo để được hỗ trợ nhanh.</li>
+              </ul>
+              ${contactCard}
+            `
+          };
+        }
+
+        if (topic === "privacy") {
+          return {
+            icon: "🔒",
+            title: zh ? "隐私政策" : "Chính sách bảo mật",
+            html: zh ? `
+              <p>耀越中文高度重视每位学员的个人隐私与学习数据安全：</p>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><b>数据用途：</b>姓名、邮箱、班级信息、词汇进度与模考成绩仅用于同步学习记录、发放教师点评与维护社区互动。</li>
+                <li><b>绝不外泄：</b>我们不会向任何无关第三方出售、出租或共享学员个人信息。</li>
+                <li><b>自主管理：</b>学员可随时在个人账号页面修改密码，或选择永久注销并清除自己的账号与社区数据。</li>
+              </ul>
+            ` : `
+              <p>YaoYue Chinese tôn trọng và bảo vệ tuyệt đối thông tin cá nhân cùng dữ liệu học tập của học viên:</p>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><b>Mục đích lưu trữ:</b> Họ tên, email, mã lớp, tiến độ học từ vựng và điểm thi thử chỉ dùng để đồng bộ kết quả học tập, hỗ trợ giáo viên nhận xét và duy trì cộng đồng học tập.</li>
+                <li><b>Cam kết bảo mật:</b> Không chia sẻ, mua bán hay tiết lộ thông tin học viên cho bất kỳ bên thứ ba nào.</li>
+                <li><b>Quyền chủ động của người dùng:</b> Học viên có thể đổi mật khẩu hoặc tự xóa vĩnh viễn tài khoản cùng toàn bộ dữ liệu cá nhân bất cứ lúc nào trong mục Tài khoản.</li>
+              </ul>
+            `
+          };
+        }
+
+        if (topic === "terms") {
+          return {
+            icon: "📜",
+            title: zh ? "服务条款" : "Điều khoản sử dụng",
+            html: zh ? `
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><b>版权声明：</b>站内自编专业汉语教案、例句整理、古文导读与模拟题库仅供个人学习使用，未经允许请勿用于商业转载或二次分发。</li>
+                <li><b>社区公约：</b>学习社区专注汉语学习打卡与经验交流，严禁发布广告、垃圾信息或不友善言论；管理员有权对违规账号进行提醒、隐藏内容或限时禁言。</li>
+                <li><b>账号安全：</b>请妥善保管个人登录密码与班级激活码，切勿随意转借他人。</li>
+              </ul>
+            ` : `
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><b>Bản quyền học liệu:</b> Giáo trình tự biên soạn, đề thi thử, bài học Pinyin và tài liệu chuyên ngành trên YaoYue Chinese chỉ phục vụ mục đích học tập cá nhân, không sao chép thương mại khi chưa có sự đồng ý.</li>
+                <li><b>Quy tắc Cộng đồng:</b> Tường học tập dành riêng cho việc chia sẻ tiến độ và trao đổi kiến thức tiếng Trung; nội dung quảng cáo hoặc thiếu văn minh có thể bị kiểm duyệt, ẩn bài hoặc tạm khóa quyền đăng bài.</li>
+                <li><b>An toàn tài khoản:</b> Học viên vui lòng bảo mật mật khẩu và mã kích hoạt lớp học cá nhân.</li>
+              </ul>
+            `
+          };
+        }
+
+        if (topic === "review") {
+          return {
+            icon: "⭐",
+            title: zh ? "学员评价与反馈" : "Đánh giá & Góp ý từ học viên",
+            html: zh ? `
+              <p>每一条真实感受与改进建议，都是耀越中文变得更好的动力！</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="p-3 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-1">
+                  <div class="text-amber-500 text-xs">★★★★★</div>
+                  <p class="text-[11.5px] text-stone-700">“拼音真人录音配动态笔顺很直观，还有互动游戏和擂台对战，每天背词完全不枯燥！”</p>
+                  <div class="text-[10.5px] font-extrabold text-emerald-900">— HSK 基础班学员</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-1">
+                  <div class="text-amber-500 text-xs">★★★★★</div>
+                  <p class="text-[11.5px] text-stone-700">“模拟考场贴近机考节奏，考前还能一键关闭飘落特效，非常贴心。”</p>
+                  <div class="text-[10.5px] font-extrabold text-emerald-900">— HSK 备考学员</div>
+                </div>
+              </div>
+              <p class="text-xs text-stone-600">如果你想分享学习体会、提出功能建议或发现错字，欢迎直接发消息给老师：</p>
+              ${contactCard}
+            ` : `
+              <p>Mọi đánh giá và góp ý của bạn đều giúp YaoYue Chinese ngày càng hoàn thiện hơn!</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="p-3 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-1">
+                  <div class="text-amber-500 text-xs">★★★★★</div>
+                  <p class="text-[11.5px] text-stone-700">“Phần Nhập Môn có giọng thu âm chuẩn kèm nét viết động rất dễ theo, lại có loạt trò chơi ôn từ nên học mỗi ngày không bị chán.”</p>
+                  <div class="text-[10.5px] font-extrabold text-emerald-900">— Học viên lớp HSK cơ bản</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-1">
+                  <div class="text-amber-500 text-xs">★★★★★</div>
+                  <p class="text-[11.5px] text-stone-700">“Phòng thi thử sát nhịp thi thật, giao diện đẹp và còn có nút tắt hiệu ứng bay rơi để tập trung làm bài.”</p>
+                  <div class="text-[10.5px] font-extrabold text-emerald-900">— Học viên luyện thi HSK</div>
+                </div>
+              </div>
+              <p class="text-xs text-stone-600">Bạn muốn gửi đánh giá khóa học, đề xuất tính năng mới hoặc báo lỗi? Hãy nhắn trực tiếp cho thầy nhé:</p>
+              ${contactCard}
+            `
+          };
+        }
+
+        return {
+          icon: "🛟",
+          title: zh ? "帮助支持与反馈" : "Hỗ trợ & Khiếu nại",
+          html: zh ? `
+            <p>如遇登录问题、忘记密码、激活码核验、课程咨询或任何使用异常，请通过以下渠道联系老师，我们将在工作时间内尽快协助处理：</p>
+            ${contactCard}
+            <p class="text-[11px] text-stone-500">💡 建议附上你的注册邮箱或问题截图，以便老师更快为你定位与解决。</p>
+          ` : `
+            <p>Nếu bạn gặp sự cố đăng nhập, quên mật khẩu, cần cấp lại mã lớp, thắc mắc về khóa học hoặc khiếu nại dịch vụ, vui lòng liên hệ trực tiếp qua các kênh bên dưới:</p>
+            ${contactCard}
+            <p class="text-[11px] text-stone-500">💡 Bạn nên gửi kèm email đăng ký hoặc ảnh chụp màn hình để thầy kiểm tra và hỗ trợ nhanh nhất nhé.</p>
+          `
+        };
+      }
+
+      window.openSiteInfoModal = function (topic) {
+        currentTopic = topic || "support";
+        const modal = document.getElementById("site-info-modal");
+        const iconEl = document.getElementById("site-info-modal-icon");
+        const titleEl = document.getElementById("site-info-modal-title");
+        const bodyEl = document.getElementById("site-info-modal-body");
+        if (!modal || !bodyEl) return;
+        const data = getTopicContent(currentTopic, isZh());
+        if (iconEl) iconEl.textContent = data.icon;
+        if (titleEl) titleEl.textContent = data.title;
+        bodyEl.innerHTML = data.html;
+        modal.classList.remove("hidden");
+      };
+
+      window.closeSiteInfoModal = function () {
+        const modal = document.getElementById("site-info-modal");
+        if (modal) modal.classList.add("hidden");
+        currentTopic = null;
+      };
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && currentTopic) window.closeSiteInfoModal();
+      });
+
+      const prevToggleLangFooter = window.toggleSiteLanguageZh;
+      if (typeof prevToggleLangFooter === "function") {
+        window.toggleSiteLanguageZh = function () {
+          const r = prevToggleLangFooter.apply(this, arguments);
+          setTimeout(() => {
+            if (currentTopic) window.openSiteInfoModal(currentTopic);
+          }, 40);
+          return r;
+        };
+      }
+    })();
+  </script>
+
+  <!-- ==================== BẢNG VÀNG KIỆN TƯỚNG (金榜题名 — DỌC BÊN PHẢI TRANG CHỦ) ==================== -->
+  <script>
+    (function initYaoYueHonorBoard() {
+      const HIDDEN_KEY = "yaoguang_home_honor_hidden_v1";
+      const TAB_KEY = "yaoguang_home_honor_tab_v1";
+      const CACHE_KEY = "yaoguang_honor_cache_v2";
+      const CACHE_TTL_MS = 3 * 60 * 1000;
+
+      const state = {
+        tab: "xp", // "xp" | "streak"
+        hidden: false,
+        profiles: [],
+        loading: false,
+        lastFetchTs: 0,
+        fetchPromise: null
+      };
+
+      // Khởi tạo trạng thái bật/tắt & tab từ localStorage
+      try {
+        const savedTab = localStorage.getItem(TAB_KEY);
+        if (savedTab === "xp" || savedTab === "streak") state.tab = savedTab;
+        const savedHidden = localStorage.getItem(HIDDEN_KEY);
+        if (savedHidden === "1" || savedHidden === "0") {
+          state.hidden = savedHidden === "1";
+        } else {
+          // Mặc định mở trên máy tính, thu gọn thành nút nhỏ trên điện thoại nhỏ cho thoáng màn hình
+          state.hidden = window.innerWidth < 768;
+        }
+        const rawCache = localStorage.getItem(CACHE_KEY);
+        if (rawCache) {
+          const parsed = JSON.parse(rawCache);
+          if (parsed && Array.isArray(parsed.profiles)) {
+            state.profiles = parsed.profiles;
+            state.lastFetchTs = Number(parsed.ts || 0);
+          }
+        }
+      } catch (e) {}
+
+      function isZh() {
+        try { if (localStorage.getItem("yaoguang_site_lang_v1") === "zh") return true; } catch (e) {}
+        return document.documentElement.getAttribute("data-site-lang") === "zh" ||
+               document.documentElement.lang === "zh-CN";
+      }
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function getInitial(name) {
+        const raw = String(name || "").trim();
+        if (!raw) return "H";
+        const base = raw.includes("@") && !/\s/.test(raw) ? raw.split("@")[0] : raw;
+        const hanChars = base.match(/[\u4e00-\u9fff]/g);
+        if (hanChars && hanChars.length > 0) return hanChars[0];
+        const tokens = base.replace(/[()\[\]{}<>,.;:!?/\\|_~`"'“”‘’]+/g, " ").trim().split(/\s+/).filter(Boolean);
+        if (tokens.length === 0) return Array.from(base)[0].toLocaleUpperCase("vi-VN");
+        if (tokens.length === 1) return Array.from(tokens[0])[0].toLocaleUpperCase("vi-VN");
+        const stripAcc = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+        const VN_SURNAMES = new Set([
+          "nguyen", "tran", "le", "pham", "hoang", "huynh", "phan", "vu", "vo",
+          "dang", "bui", "do", "ho", "ngo", "duong", "ly", "dao", "doan", "vuong",
+          "trinh", "dinh", "truong", "phung", "mai", "lam", "ta", "ton", "chau",
+          "cao", "ha", "luong", "thai", "luu", "kieu", "quach", "chu", "bach",
+          "nghiem", "than", "mac", "la", "trieu", "diep", "tong", "tu", "khong",
+          "nghia", "to", "hua", "thach", "tieu", "tang", "ong", "quang", "cu",
+          "cam", "lo", "vi", "nong", "ma", "be"
+        ]);
+        const firstNorm = stripAcc(tokens[0]);
+        const lastNorm = stripAcc(tokens[tokens.length - 1]);
+        if (VN_SURNAMES.has(firstNorm)) return Array.from(tokens[0])[0].toLocaleUpperCase("vi-VN");
+        if (VN_SURNAMES.has(lastNorm)) return Array.from(tokens[tokens.length - 1])[0].toLocaleUpperCase("vi-VN");
+        const hasVnDiacritic = /[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/i.test(base);
+        const pick = hasVnDiacritic ? tokens[0] : tokens[tokens.length - 1];
+        return Array.from(pick)[0].toLocaleUpperCase("vi-VN");
+      }
+
+      function getLocalMeProfile() {
+        if (typeof currentAuthUser === "undefined" || !currentAuthUser || !currentAuthUser.email) return null;
+        const email = String(currentAuthUser.email || "").trim().toLowerCase();
+        if (!email) return null;
+        let xp = 0;
+        let streak = 0;
+        let mastered = 0;
+        let level = String(currentAuthUser.currentLevel || currentAuthUser.level || "HSK 1").trim();
+        try {
+          if (typeof window.getCurrentProgressSnapshot === "function") {
+            const snap = window.getCurrentProgressSnapshot();
+            if (snap) {
+              xp = Number(snap.xp) || 0;
+              streak = Number(snap.streak) || 0;
+              mastered = Number(snap.mastered) || 0;
+              if (snap.level) level = String(snap.level).trim();
+            }
+          } else if (typeof userProgress !== "undefined" && userProgress) {
+            xp = Number(userProgress.xp) || 0;
+            streak = Number((userProgress.streak && userProgress.streak.current) || 0) || 0;
+            mastered = Array.isArray(userProgress.masteredIds) ? userProgress.masteredIds.length : 0;
+          }
+        } catch (e) {}
+        return {
+          email,
+          fullName: String(currentAuthUser.fullName || email.split("@")[0]).trim(),
+          level: level || "HSK 1",
+          streak,
+          mastered,
+          xp,
+          role: (typeof isCurrentUserAdmin === "function" && isCurrentUserAdmin()) ? "ADMIN" : String(currentAuthUser.role || "STUDENT")
+        };
+      }
+
+      function mergeProfiles(incomingList) {
+        const map = new Map();
+        const upsert = (p, preferIncoming) => {
+          if (!p || !p.email) return;
+          const em = String(p.email).trim().toLowerCase();
+          if (!em) return;
+          const prev = map.get(em);
+          const nextName = String(p.fullName || "").trim();
+          const nextLevel = String(p.level || p.currentLevel || "").trim();
+          const nextXp = Number(p.xp) || 0;
+          const nextStreak = Number(p.streak) || 0;
+          const nextMastered = Number(p.mastered) || 0;
+          const nextRole = String(p.role || "STUDENT").trim().toUpperCase();
+          if (!prev) {
+            map.set(em, {
+              email: em,
+              fullName: nextName || em.split("@")[0],
+              level: nextLevel || "HSK 1",
+              streak: nextStreak,
+              mastered: nextMastered,
+              xp: nextXp,
+              role: nextRole
+            });
+          } else {
+            map.set(em, {
+              email: em,
+              fullName: (preferIncoming && nextName) ? nextName : (prev.fullName || nextName || em.split("@")[0]),
+              level: (preferIncoming && nextLevel) ? nextLevel : (nextLevel || prev.level || "HSK 1"),
+              streak: preferIncoming ? Math.max(prev.streak, nextStreak) : Math.max(prev.streak, nextStreak),
+              mastered: Math.max(prev.mastered, nextMastered),
+              xp: Math.max(prev.xp, nextXp),
+              role: (prev.role === "ADMIN" || nextRole === "ADMIN") ? "ADMIN" : "STUDENT"
+            });
+          }
+        };
+
+        (state.profiles || []).forEach(p => upsert(p, false));
+        if (Array.isArray(window.__ygLastCommProfiles)) {
+          window.__ygLastCommProfiles.forEach(p => upsert(p, false));
+        }
+        if (Array.isArray(incomingList)) {
+          incomingList.forEach(p => upsert(p, true));
+        }
+        const meProf = getLocalMeProfile();
+        if (meProf) {
+          // Luôn ưu tiên số liệu hiện tại của bản thân để cập nhật tức thì
+          const prevMe = map.get(meProf.email);
+          map.set(meProf.email, {
+            email: meProf.email,
+            fullName: meProf.fullName || (prevMe && prevMe.fullName) || meProf.email.split("@")[0],
+            level: meProf.level || (prevMe && prevMe.level) || "HSK 1",
+            streak: Math.max(meProf.streak, prevMe ? prevMe.streak : 0),
+            mastered: Math.max(meProf.mastered, prevMe ? prevMe.mastered : 0),
+            xp: Math.max(meProf.xp, prevMe ? prevMe.xp : 0),
+            role: meProf.role
+          });
+        }
+
+        state.profiles = Array.from(map.values());
+        if (state.lastFetchTs > 0) {
+          try {
+            localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: state.lastFetchTs, profiles: state.profiles.slice(0, 80) }));
+          } catch (e) {}
+        }
+      }
+
+      function getSortedRanking(mode) {
+        const list = (state.profiles || []).slice();
+        list.sort((a, b) => {
+          if (mode === "streak") {
+            if ((b.streak || 0) !== (a.streak || 0)) return (b.streak || 0) - (a.streak || 0);
+            if ((b.xp || 0) !== (a.xp || 0)) return (b.xp || 0) - (a.xp || 0);
+          } else {
+            if ((b.xp || 0) !== (a.xp || 0)) return (b.xp || 0) - (a.xp || 0);
+            if ((b.streak || 0) !== (a.streak || 0)) return (b.streak || 0) - (a.streak || 0);
+          }
+          if ((b.mastered || 0) !== (a.mastered || 0)) return (b.mastered || 0) - (a.mastered || 0);
+          return String(a.fullName || "").localeCompare(String(b.fullName || ""));
+        });
+        return list;
+      }
+
+      function formatNumber(n) {
+        const v = Number(n) || 0;
+        try { return v.toLocaleString("en-US"); } catch (e) { return String(v); }
+      }
+
+      function renderSingleCard(mode, zh, meEmail) {
+        const ranked = getSortedRanking(mode);
+        const topList = ranked.slice(0, 10);
+        const myIdx = ranked.findIndex(u => u.email === meEmail);
+        const myEntry = myIdx >= 0 ? ranked[myIdx] : getLocalMeProfile();
+
+        const isStreak = mode === "streak";
+        const dayUnit = zh ? "天" : "ngày";
+        const youLabel = zh ? "我" : "Bạn";
+        const emptyLabel = zh
+          ? "暂无排行数据，快去学习抢占榜首吧！"
+          : "Chưa có dữ liệu xếp hạng. Hãy học ngay nhé!";
+
+        const cardTitle = isStreak
+          ? (zh ? "打卡金榜" : "Bảng Vàng Chuỗi Học")
+          : (zh ? "经验金榜" : "Bảng Vàng Điểm XP");
+        const cardSub = isStreak
+          ? (zh ? "每日坚持排行" : "Kiên trì mỗi ngày")
+          : (zh ? "勤学经验排行" : "Tích lũy kinh nghiệm");
+        const iconBadge = isStreak
+          ? `<span class="w-7 h-7 rounded-xl bg-orange-400/20 border border-orange-300/45 flex items-center justify-center text-sm shrink-0 shadow-inner">🔥</span>`
+          : `<span class="w-7 h-7 rounded-xl bg-amber-400/20 border border-amber-300/45 flex items-center justify-center text-sm shrink-0 shadow-inner">🏆</span>`;
+
+        const rowsHtml = topList.length === 0
+          ? `<div class="py-5 px-3 text-center text-[11px] text-amber-100/75 leading-relaxed">${state.loading ? (zh ? "正在载入榜单…" : "Đang tải bảng vàng…") : emptyLabel}</div>`
+          : topList.map((u, idx) => {
+              const rank = idx + 1;
+              const isMe = u.email === meEmail;
+              const isAdm = u.role === "ADMIN";
+              const medalHtml = rank === 1
+                ? `<span class="text-sm leading-none drop-shadow">🥇</span>`
+                : rank === 2
+                  ? `<span class="text-sm leading-none drop-shadow">🥈</span>`
+                  : rank === 3
+                    ? `<span class="text-sm leading-none drop-shadow">🥉</span>`
+                    : `<span class="text-[10px] font-black text-amber-100/75 tabular-nums">#${rank}</span>`;
+
+              const rowTone = isMe
+                ? "bg-emerald-500/20 border-emerald-300/55"
+                : rank === 1
+                  ? (isStreak ? "bg-orange-400/20 border-orange-300/50" : "bg-amber-400/20 border-amber-300/50")
+                  : rank === 2
+                    ? "bg-slate-200/12 border-slate-200/30"
+                    : rank === 3
+                      ? "bg-orange-400/12 border-orange-300/35"
+                      : "bg-white/[0.05] border-white/10 hover:bg-white/[0.10]";
+
+              const avatarTone = rank === 1
+                ? (isStreak ? "bg-gradient-to-br from-orange-300 to-amber-500 text-amber-950 ring-1 ring-orange-200/80" : "bg-gradient-to-br from-amber-300 to-amber-500 text-amber-950 ring-1 ring-amber-200/80")
+                : rank === 2
+                  ? "bg-gradient-to-br from-slate-200 to-slate-400 text-slate-900"
+                  : rank === 3
+                    ? "bg-gradient-to-br from-orange-300 to-amber-600 text-amber-950"
+                    : isMe
+                      ? "bg-emerald-500/80 text-white ring-1 ring-emerald-200/70"
+                      : "bg-amber-900/65 text-amber-100 border border-amber-200/25";
+
+              const primaryMetric = isStreak
+                ? `<span class="text-[11px] font-black text-orange-200 tabular-nums whitespace-nowrap">🔥 ${u.streak || 0} ${dayUnit}</span>`
+                : `<span class="text-[11px] font-black text-amber-200 tabular-nums whitespace-nowrap">${formatNumber(u.xp || 0)} <span class="text-[9px] font-bold text-amber-200/80">XP</span></span>`;
+
+              const tooltipText = `${u.fullName} • ${u.level || "HSK 1"} • ${formatNumber(u.xp || 0)} XP • 🔥 ${u.streak || 0} ${dayUnit}`;
+
+              return `
+                <div title="${esc(tooltipText)}" class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl border ${rowTone} transition">
+                  <div class="w-5 shrink-0 flex items-center justify-center">${medalHtml}</div>
+                  <div class="w-6 h-6 rounded-full shrink-0 flex items-center justify-center text-[10.5px] font-black ${avatarTone} shadow-sm">
+                    ${esc(getInitial(u.fullName))}
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1 min-w-0">
+                      <span class="text-[11.5px] font-bold text-amber-50 truncate">${esc(u.fullName)}</span>
+                      ${isAdm ? `<span class="text-[9.5px] shrink-0" title="${zh ? "老师" : "Giáo viên"}">👑</span>` : ""}
+                      ${isMe ? `<span class="px-1 py-[0.5px] rounded bg-emerald-400/25 border border-emerald-300/50 text-[8.5px] font-extrabold text-emerald-100 shrink-0">${youLabel}</span>` : ""}
+                    </div>
+                    <div class="text-[9.5px] text-amber-200/80 font-semibold truncate leading-tight mt-0.5">
+                      ${esc(u.level || "HSK 1")}
+                    </div>
+                  </div>
+                  <div class="shrink-0 text-right">${primaryMetric}</div>
+                </div>
+              `;
+            }).join("");
+
+        const myRankNumText = myIdx >= 0
+          ? (zh ? `第 ${myIdx + 1} 名` : `#${myIdx + 1}`)
+          : (zh ? "暂未上榜" : "Chưa xếp hạng");
+        const myStatText = myEntry
+          ? (isStreak
+              ? `🔥 ${myEntry.streak || 0} ${dayUnit}`
+              : `${formatNumber(myEntry.xp || 0)} XP`)
+          : "";
+
+        const actionBtns = !isStreak ? `
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button"
+              onclick="window.YaoYueHonorBoard && window.YaoYueHonorBoard.refresh(true)"
+              title="${zh ? "刷新排行榜" : "Làm mới bảng xếp hạng"}"
+              class="w-6 h-6 rounded-lg bg-white/[0.08] hover:bg-white/[0.18] border border-amber-200/20 text-amber-100/85 hover:text-amber-50 flex items-center justify-center text-xs transition cursor-pointer ${state.loading ? "animate-spin" : ""}">
+              ↻
+            </button>
+            <button type="button"
+              onclick="window.YaoYueHonorBoard && window.YaoYueHonorBoard.setHidden(true)"
+              title="${zh ? "隐藏金榜" : "Ẩn bảng vàng"}"
+              class="w-6 h-6 rounded-lg bg-white/[0.08] hover:bg-white/[0.18] border border-amber-200/20 text-amber-100/85 hover:text-amber-50 flex items-center justify-center text-[11px] font-bold transition cursor-pointer">
+              ✕
+            </button>
+          </div>
+        ` : "";
+
+        const waitingHint = topList.length > 0 && topList.length < 3
+          ? `<div class="pt-1 pb-0.5 text-center text-[10px] text-amber-100/50 italic">${zh ? "✨ 虚位以待，更多同学上榜后自动展开" : "✨ Sẽ tự mở rộng khi có thêm kiện tướng ghi danh"}</div>`
+          : "";
+
+        return `
+          <div class="yy-honor-glass yy-honor-enter w-[278px] sm:w-[306px] rounded-3xl flex flex-col overflow-hidden text-amber-50 select-none ${isStreak ? "border-orange-300/35" : ""}">
+            <div class="px-3.5 py-2.5 border-b border-amber-200/20 flex items-center justify-between gap-2 shrink-0">
+              <div class="flex items-center gap-2 min-w-0">
+                ${iconBadge}
+                <div class="min-w-0">
+                  <div class="text-[12.5px] font-black ${isStreak ? "text-orange-200" : "text-amber-200"} tracking-wide truncate leading-tight">${cardTitle}</div>
+                  <div class="text-[9.5px] font-medium text-amber-100/70 truncate leading-tight mt-0.5">${cardSub}</div>
+                </div>
+              </div>
+              ${actionBtns}
+            </div>
+            <div class="yy-honor-scroll overflow-y-auto px-2.5 py-2 space-y-1.5 max-h-[240px]">
+              ${rowsHtml}
+              ${waitingHint}
+            </div>
+            <div class="px-3.5 py-1.5 border-t border-amber-200/15 bg-black/20 flex items-center justify-between gap-2 text-[10.5px] shrink-0">
+              <span class="text-amber-100/80 font-semibold truncate">${zh ? "我的排名：" : "Hạng của bạn:"} <b class="${isStreak ? "text-orange-200" : "text-amber-200"}">${myRankNumText}</b></span>
+              <span class="font-black text-emerald-200 tabular-nums shrink-0">${myStatText}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      function render() {
+        const wrap = document.getElementById("home-honor-board-wrap");
+        if (!wrap) return;
+        const loggedIn = typeof currentAuthUser !== "undefined" && Boolean(currentAuthUser);
+        if (!loggedIn) {
+          wrap.innerHTML = "";
+          return;
+        }
+
+        const zh = isZh();
+
+        // Chế độ thu gọn (người dùng tự tắt) -> hiện 1 viên thuốc mờ gọn ở góc phải để mở lại bất cứ lúc nào
+        if (state.hidden) {
+          wrap.innerHTML = `
+            <button type="button"
+              onclick="window.YaoYueHonorBoard && window.YaoYueHonorBoard.setHidden(false)"
+              title="${zh ? "展开金榜题名" : "Mở Bảng Vàng Kiện Tướng"}"
+              class="yy-honor-pill yy-honor-enter group flex items-center gap-2 px-3.5 py-2 rounded-2xl text-amber-100 hover:text-amber-50 hover:border-amber-300/70 transition cursor-pointer">
+              <span class="text-sm leading-none">🏆</span>
+              <span class="text-xs font-extrabold tracking-wide">${zh ? "金榜题名" : "Bảng Vàng"}</span>
+              <span class="text-[10px] text-amber-200/80 group-hover:translate-x-0.5 transition-transform">◂</span>
+            </button>
+          `;
+          return;
+        }
+
+        const meEmail = String((currentAuthUser && currentAuthUser.email) || "").trim().toLowerCase();
+        wrap.innerHTML = `
+          <div class="flex flex-col gap-3 items-end">
+            ${renderSingleCard("xp", zh, meEmail)}
+            ${renderSingleCard("streak", zh, meEmail)}
+          </div>
+        `;
+      }
+
+      async function fetchProfiles(force = false) {
+        if (typeof currentAuthUser === "undefined" || !currentAuthUser) return;
+        const now = Date.now();
+        if (!force && state.lastFetchTs > 0 && (now - state.lastFetchTs < CACHE_TTL_MS) && state.profiles.length > 1) {
+          mergeProfiles([]);
+          render();
+          return;
+        }
+        if (state.fetchPromise) return state.fetchPromise;
+
+        state.loading = true;
+        mergeProfiles([]);
+        render();
+
+        const meProf = getLocalMeProfile();
+        const basePayload = {
+          email: meProf ? meProf.email : "",
+          fullName: meProf ? meProf.fullName : "",
+          currentLevel: String((currentAuthUser && (currentAuthUser.currentLevel || currentAuthUser.level)) || "").trim(),
+          streak: meProf ? meProf.streak : 0,
+          mastered: meProf ? meProf.mastered : 0,
+          xp: meProf ? meProf.xp : 0
+        };
+
+        state.fetchPromise = (async () => {
+          try {
+            const postFn = typeof window.postToAppsScript === "function" ? window.postToAppsScript : null;
+            if (postFn) {
+              let res = null;
+              try {
+                res = await postFn({ action: "community_leaderboard", ...basePayload });
+              } catch (e) {}
+
+              // Nếu Apps Script chưa redeploy action community_leaderboard -> tự động fallback qua community_feed sẵn có
+              if (!res || !res.ok || !Array.isArray(res.profiles)) {
+                try {
+                  res = await postFn({
+                    action: "community_feed",
+                    ...basePayload,
+                    isAdmin: (typeof isCurrentUserAdmin === "function" && isCurrentUserAdmin())
+                  });
+                } catch (e) {}
+              }
+
+              if (res && res.ok && Array.isArray(res.profiles)) {
+                state.lastFetchTs = Date.now();
+                window.__ygLastCommProfiles = res.profiles;
+                mergeProfiles(res.profiles);
+              }
+            }
+          } finally {
+            state.loading = false;
+            state.fetchPromise = null;
+            render();
+          }
+        })();
+        return state.fetchPromise;
+      }
+
+      window.YaoYueHonorBoard = {
+        onEnterHome() {
+          mergeProfiles([]);
+          render();
+          if (!state.hidden) {
+            fetchProfiles(false);
+          }
+        },
+        syncLocalMe() {
+          mergeProfiles([]);
+          render();
+        },
+        refresh(force = true) {
+          fetchProfiles(Boolean(force));
+        },
+        setTab(tab) {
+          if (tab !== "xp" && tab !== "streak") return;
+          state.tab = tab;
+          try { localStorage.setItem(TAB_KEY, tab); } catch (e) {}
+          render();
+        },
+        setHidden(hide) {
+          state.hidden = Boolean(hide);
+          try { localStorage.setItem(HIDDEN_KEY, state.hidden ? "1" : "0"); } catch (e) {}
+          render();
+          if (!state.hidden) {
+            fetchProfiles(false);
+          }
+        },
+        render
+      };
+
+      const prevToggleLangHonor = window.toggleSiteLanguageZh;
+      if (typeof prevToggleLangHonor === "function") {
+        window.toggleSiteLanguageZh = function () {
+          const r = prevToggleLangHonor.apply(this, arguments);
+          setTimeout(() => {
+            render();
+          }, 45);
+          return r;
+        };
+      }
+
+      // Khởi tạo hiển thị nếu người dùng đã tự động đăng nhập sẵn
+      setTimeout(() => {
+        if (typeof currentAuthUser !== "undefined" && currentAuthUser) {
+          window.YaoYueHonorBoard.onEnterHome();
+        }
+      }, 650);
     })();
   </script>
 </body>
