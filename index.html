@@ -1127,6 +1127,93 @@
       white-space: nowrap;
     }
 
+    /* ==================== HOẠT ẢNH 2 BÉ ONG DIỆU DIỆU ĐEO GĂNG QUYỀN ANH ĐẤU ĐÔI ==================== */
+    @keyframes beePkBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(-1.5deg); }
+    }
+    @keyframes beePkBobR {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+    @keyframes beePkPunchL {
+      0% { transform: translate(0, 0) scale(1); }
+      28% { transform: translate(-12px, 3px) rotate(-8deg) scale(0.96); }
+      55% { transform: translate(62px, -8px) rotate(10deg) scale(1.1); }
+      78% { transform: translate(48px, -4px) rotate(5deg) scale(1.04); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+    @keyframes beePkPunchR {
+      0% { transform: translate(0, 0) scale(1); }
+      28% { transform: translate(12px, 3px) rotate(8deg) scale(0.96); }
+      55% { transform: translate(-62px, -8px) rotate(-10deg) scale(1.1); }
+      78% { transform: translate(-48px, -4px) rotate(-5deg) scale(1.04); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+    @keyframes beePkHitL {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      24% { transform: translate(-26px, -6px) rotate(-18deg) scale(0.92); filter: brightness(1.25); }
+      55% { transform: translate(-14px, 4px) rotate(-10deg); }
+      80% { transform: translate(4px, 0) rotate(4deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+    @keyframes beePkHitR {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      24% { transform: translate(26px, -6px) rotate(18deg) scale(0.92); filter: brightness(1.25); }
+      55% { transform: translate(14px, 4px) rotate(10deg); }
+      80% { transform: translate(-4px, 0) rotate(-4deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+    @keyframes beePkClashL {
+      0%, 100% { transform: translate(0, 0); }
+      45% { transform: translate(34px, -4px) rotate(6deg); }
+    }
+    @keyframes beePkClashR {
+      0%, 100% { transform: translate(0, 0); }
+      45% { transform: translate(-34px, -4px) rotate(-6deg); }
+    }
+    @keyframes beePkVictory {
+      0%, 100% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-14px) scale(1.07) rotate(-4deg); }
+      70% { transform: translateY(-4px) scale(1.03) rotate(4deg); }
+    }
+    @keyframes beeRingShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-6px, 3px); }
+      40% { transform: translate(6px, -3px); }
+      60% { transform: translate(-4px, -2px); }
+      80% { transform: translate(4px, 2px); }
+    }
+    @keyframes beeDmgPop {
+      0% { opacity: 0; transform: translate(-50%, 8px) scale(0.6); }
+      22% { opacity: 1; transform: translate(-50%, -14px) scale(1.18); }
+      78% { opacity: 1; transform: translate(-50%, -32px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -48px) scale(0.9); }
+    }
+    @keyframes beeBurstPop {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.35) rotate(-18deg); }
+      30% { opacity: 1; transform: translate(-50%, -50%) scale(1.18) rotate(6deg); }
+      75% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.02) rotate(0deg); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(1.35) rotate(10deg); }
+    }
+    @keyframes beeDizzySpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .bee-pk-idle-l { animation: beePkBob 1.7s ease-in-out infinite; }
+    .bee-pk-idle-r { animation: beePkBobR 1.7s ease-in-out infinite; }
+    .bee-pk-punch-l { animation: beePkPunchL 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .bee-pk-punch-r { animation: beePkPunchR 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .bee-pk-hit-l { animation: beePkHitL 0.62s ease-out forwards; }
+    .bee-pk-hit-r { animation: beePkHitR 0.62s ease-out forwards; }
+    .bee-pk-clash-l { animation: beePkClashL 0.52s ease-out forwards; }
+    .bee-pk-clash-r { animation: beePkClashR 0.52s ease-out forwards; }
+    .bee-pk-win { animation: beePkVictory 1.1s ease-in-out infinite; }
+    .bee-ring-shake { animation: beeRingShake 0.38s ease-out; }
+    .bee-dmg-pop { animation: beeDmgPop 0.95s ease-out forwards; }
+    .bee-burst-pop { animation: beeBurstPop 0.68s ease-out forwards; }
+    .bee-dizzy-spin { animation: beeDizzySpin 2.4s linear infinite; transform-origin: center; }
+
   </style>
 
   <style>
@@ -1430,8 +1517,14 @@
           <span id="header-bgm-dot" class="hidden absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 border border-emerald-950 animate-pulse"></span>
         </button>
 
-        <button onclick="openVoiceModal()" class="flex items-center justify-center bg-black/25 hover:bg-black/40 text-amber-100 px-2.5 py-1.5 rounded-xl text-xs font-bold transition shadow-sm border border-amber-300/40 whitespace-nowrap shrink-0" title="Cài đặt giọng đọc tiếng Trung">
+        <button onclick="openVoiceModal()" class="flex items-center justify-center bg-black/25 hover:bg-black/40 text-amber-100 px-2.5 py-1.5 rounded-xl text-xs font-bold transition shadow-sm border border-amber-300/40 whitespace-nowrap shrink-0 cursor-pointer" title="Cài đặt giọng đọc tiếng Trung">
           <span>🎙️</span>
+        </button>
+
+        <button id="header-tour-btn" type="button" onclick="window.YaoYueTour && window.YaoYueTour.start(true)"
+          class="flex items-center justify-center bg-black/25 hover:bg-black/40 text-amber-100 px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition shadow-sm border border-amber-300/40 whitespace-nowrap shrink-0 cursor-pointer"
+          title="Hướng dẫn sử dụng trang web cho người mới">
+          <span>❓</span>
         </button>
 
         <button id="header-admin-btn" onclick="openAdminModal()" class="hidden items-center gap-1 bg-[#FACC15] hover:from-amber-400 hover:to-yellow-500 text-slate-950 px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition shadow-sm border border-amber-200 whitespace-nowrap shrink-0" title="Quản trị & Tùy chỉnh Server">
@@ -1441,20 +1534,239 @@
       </div>
     </div>
 
-    <!-- Live Sync Status Strip -->
-    <div id="sync-status-strip" class="hidden bg-black/30 border-t border-amber-200/15 px-3 sm:px-6 py-1.5 text-[11px] sm:text-xs text-amber-50">
+    <!-- Quick Navigation Strip (Chuỗi học, Phân khu 1, Phân khu 2, Cộng đồng) -->
+    <div id="sync-status-strip" class="hidden bg-black/30 border-t border-amber-200/20 px-3 sm:px-6 py-1.5 text-[11px] sm:text-xs text-amber-50">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
-          <span id="sync-status-text">Đang khởi tạo kho từ vựng HSK 1 → HSK 7-9...</span>
+        <div id="sync-admin-mini-status" class="hidden items-center gap-1.5 text-[11px] text-amber-100/80 shrink-0">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-300 animate-pulse shrink-0"></span>
+          <span id="sync-status-text" class="truncate max-w-[200px] hidden xl:inline">Đang khởi tạo kho từ vựng HSK 1 → HSK 7-9...</span>
         </div>
-        <div id="sync-level-summary" class="text-amber-300 font-bold truncate max-w-full"></div>
+        <div id="sync-level-summary" class="hidden"></div>
+
+        <div class="flex flex-wrap items-center justify-center sm:justify-end gap-1.5 sm:gap-2 flex-1">
+          <!-- 1. Cập nhật chuỗi học (Hover + Click Popover) -->
+          <div id="top-strip-streak-wrap" class="relative shrink-0"
+            onmouseenter="onTopStripMenuEnter('streak')" onmouseleave="onTopStripMenuLeave('streak')">
+            <button type="button" id="top-strip-streak-btn" onclick="toggleTopStripMenu('streak', event)" aria-expanded="false"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/50 text-amber-100 font-extrabold text-[11px] sm:text-xs transition cursor-pointer whitespace-nowrap shadow-2xs">
+              <span>🔥</span>
+              <span id="top-strip-streak-label">Chuỗi học</span>
+              <span id="top-strip-streak-badge" class="px-1.5 py-0.5 rounded-full bg-amber-300/25 text-amber-200 text-[10px] font-black leading-none" data-keep-vi="true">0</span>
+              <span class="top-strip-caret text-[9px] opacity-80 inline-block transition-transform duration-150">▾</span>
+            </button>
+
+            <div id="top-streak-popover" class="hidden fixed sm:absolute left-3 sm:left-0 top-[96px] sm:top-full sm:pt-2 z-50 w-[calc(100vw-24px)] sm:w-[540px] max-w-[94vw]">
+              <div class="max-h-[78vh] flex flex-col rounded-3xl bg-[#FFFDF7] text-inkCharcoal border-2 border-amber-300 shadow-2xl overflow-hidden">
+                <div class="px-4 py-2.5 bg-[#059669] text-white flex items-center justify-between gap-2 border-b border-amber-200">
+                  <div class="font-black text-xs sm:text-sm flex items-center gap-1.5">
+                    <span>🔥</span>
+                    <span>Cập Nhật Chuỗi Ngày Học</span>
+                  </div>
+                  <button type="button" onclick="closeAllTopStripMenus()"
+                    class="w-7 h-7 rounded-lg bg-black/20 hover:bg-black/35 text-xs font-black flex items-center justify-center transition cursor-pointer">
+                    ✕
+                  </button>
+                </div>
+                <div id="hub-daily-streak-card" class="p-4 space-y-2.5 overflow-y-auto text-inkCharcoal bg-[#FFFDF7]">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Phân khu 1: Học HSK (Hover + Click Popover) -->
+          <div id="top-strip-hsk-wrap" class="relative shrink-0"
+            onmouseenter="onTopStripMenuEnter('hsk')" onmouseleave="onTopStripMenuLeave('hsk')">
+            <button type="button" id="top-strip-hsk-btn" onclick="toggleTopStripMenu('hsk', event)" aria-expanded="false"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/25 border border-amber-200/35 text-amber-50 font-extrabold text-[11px] sm:text-xs transition cursor-pointer whitespace-nowrap">
+              <span>🎓</span>
+              <span>Phân Khu 1: Học HSK</span>
+              <span class="top-strip-caret text-[9px] opacity-80 inline-block transition-transform duration-150">▾</span>
+            </button>
+
+            <div id="top-hsk-popover" class="hidden fixed sm:absolute left-3 sm:left-0 top-[96px] sm:top-full sm:pt-2 z-50 w-[calc(100vw-24px)] sm:w-[400px] max-w-[94vw]">
+              <div class="max-h-[78vh] flex flex-col rounded-3xl bg-[#FFFDF7] text-inkCharcoal border-2 border-amber-300 shadow-2xl overflow-hidden">
+                <div class="px-4 py-2.5 bg-[#059669] text-white flex items-center justify-between gap-2 border-b border-amber-200">
+                  <div class="font-black text-xs sm:text-sm flex items-center gap-1.5">
+                    <span>🎓</span>
+                    <span>Phân Khu 1: Học HSK</span>
+                  </div>
+                  <button type="button" onclick="closeAllTopStripMenus()"
+                    class="w-7 h-7 rounded-lg bg-black/20 hover:bg-black/35 text-xs font-black flex items-center justify-center transition cursor-pointer">
+                    ✕
+                  </button>
+                </div>
+                <div class="p-3 grid grid-cols-2 gap-2 overflow-y-auto bg-[#FFFDF7]">
+                  <button type="button" onclick="navigateTopMenuAction(() => selectLearningTrack('hsk', 'foundation'))"
+                    class="flex items-center gap-2 px-3 py-2.5 rounded-2xl bg-paperWarm/85 hover:bg-amber-100/90 border border-bambooLine text-left text-xs font-extrabold text-inkCharcoal transition cursor-pointer">
+                    <span class="text-base leading-none">🔤</span>
+                    <span class="truncate">Nhập Môn</span>
+                  </button>
+                  <button type="button" onclick="navigateTopMenuAction(() => selectLearningTrack('hsk', 'hsk_index'))"
+                    class="flex items-center gap-2 px-3 py-2.5 rounded-2xl bg-paperWarm/85 hover:bg-amber-100/90 border border-bambooLine text-left text-xs font-extrabold text-inkCharcoal transition cursor-pointer">
+                    <span class="text-base leading-none">📚</span>
+                    <span class="truncate">Học HSK 1–9</span>
+                  </button>
+                  <button type="button" onclick="navigateTopMenuAction(() => selectLearningTrack('hsk', 'exam_index'))"
+                    class="flex items-center gap-2 px-3 py-2.5 rounded-2xl bg-paperWarm/85 hover:bg-amber-100/90 border border-bambooLine text-left text-xs font-extrabold text-inkCharcoal transition cursor-pointer">
+                    <span class="text-base leading-none">📜</span>
+                    <span class="truncate">Thi Thử HSK</span>
+                  </button>
+                  <button type="button" onclick="navigateTopMenuAction(() => selectLearningTrack('hsk', 'games_hub'))"
+                    class="flex items-center gap-2 px-3 py-2.5 rounded-2xl bg-paperWarm/85 hover:bg-amber-100/90 border border-bambooLine text-left text-xs font-extrabold text-inkCharcoal transition cursor-pointer">
+                    <span class="text-base leading-none">🎮</span>
+                    <span class="truncate">Luyện &amp; Game</span>
+                  </button>
+                  <button type="button" onclick="navigateTopMenuAction(() => selectLearningTrack('hsk', 'wenyan'))"
+                    class="flex items-center justify-between gap-1.5 px-3 py-2.5 rounded-2xl bg-paperWarm/85 hover:bg-amber-100/90 border border-bambooLine text-left text-xs font-extrabold text-inkCharcoal transition cursor-pointer">
+                    <span class="flex items-center gap-2 min-w-0">
+                      <span class="text-base leading-none">🪶</span>
+                      <span class="truncate">Học Hán Cổ</span>
+                    </span>
+                    <span data-lock-badge="wenyan" class="hidden text-[10px] shrink-0">🔒</span>
+                  </button>
+                  <button type="button" onclick="navigateTopMenuAction(() => selectLearningTrack('hsk', 'modern_china'))"
+                    class="flex items-center justify-between gap-1.5 px-3 py-2.5 rounded-2xl bg-paperWarm/85 hover:bg-amber-100/90 border border-bambooLine text-left text-xs font-extrabold text-inkCharcoal transition cursor-pointer">
+                    <span class="flex items-center gap-2 min-w-0">
+                      <span class="text-base leading-none">🧭</span>
+                      <span class="truncate">Khám Phá TQ</span>
+                    </span>
+                    <span data-lock-badge="modern_china" class="hidden text-[10px] shrink-0">🔒</span>
+                  </button>
+                  <button type="button" onclick="navigateTopMenuAction(() => selectLearningTrack('hsk', 'ai_chat'))"
+                    class="flex items-center justify-between gap-1.5 px-3 py-2.5 rounded-2xl bg-paperWarm/85 hover:bg-amber-100/90 border border-bambooLine text-left text-xs font-extrabold text-inkCharcoal transition cursor-pointer">
+                    <span class="flex items-center gap-2 min-w-0">
+                      <span class="text-base leading-none">🤖</span>
+                      <span class="truncate">Trò Chuyện AI</span>
+                    </span>
+                    <span data-lock-badge="ai_chat" class="hidden text-[10px] shrink-0">🔒</span>
+                  </button>
+                  <button type="button" onclick="navigateTopMenuAction(() => selectLearningTrack('hsk', 'progress'))"
+                    class="flex items-center gap-2 px-3 py-2.5 rounded-2xl bg-paperWarm/85 hover:bg-amber-100/90 border border-bambooLine text-left text-xs font-extrabold text-inkCharcoal transition cursor-pointer">
+                    <span class="text-base leading-none">🏅</span>
+                    <span class="truncate">Bảng Vàng</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Phân khu 2: Chuyên ngành (Hover + Click Popover) -->
+          <div id="top-strip-spec-wrap" class="relative shrink-0"
+            onmouseenter="onTopStripMenuEnter('spec')" onmouseleave="onTopStripMenuLeave('spec')">
+            <button type="button" id="top-strip-spec-btn" onclick="toggleTopStripMenu('spec', event)" aria-expanded="false"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/25 border border-amber-200/35 text-amber-50 font-extrabold text-[11px] sm:text-xs transition cursor-pointer whitespace-nowrap">
+              <span>💼</span>
+              <span>Phân Khu 2: Chuyên Ngành</span>
+              <span data-lock-badge="specialized" class="hidden yg-feature-lock-pill">🔒</span>
+              <span class="top-strip-caret text-[9px] opacity-80 inline-block transition-transform duration-150">▾</span>
+            </button>
+
+            <div id="top-spec-popover" class="hidden fixed sm:absolute left-3 sm:right-0 sm:left-auto top-[96px] sm:top-full sm:pt-2 z-50 w-[calc(100vw-24px)] sm:w-[330px] max-w-[94vw]">
+              <div class="max-h-[78vh] flex flex-col rounded-3xl bg-[#FFFDF7] text-inkCharcoal border-2 border-amber-300 shadow-2xl overflow-hidden">
+                <div class="px-4 py-2.5 bg-[#059669] text-white flex items-center justify-between gap-2 border-b border-amber-200">
+                  <div class="font-black text-xs sm:text-sm flex items-center gap-1.5">
+                    <span>💼</span>
+                    <span>Phân Khu 2: Chuyên Ngành</span>
+                  </div>
+                  <button type="button" onclick="closeAllTopStripMenus()"
+                    class="w-7 h-7 rounded-lg bg-black/20 hover:bg-black/35 text-xs font-black flex items-center justify-center transition cursor-pointer">
+                    ✕
+                  </button>
+                </div>
+                <div class="p-3 space-y-2 overflow-y-auto bg-[#FFFDF7]">
+                  <button type="button" onclick="navigateTopMenuAction(() => selectLearningTrack('specialized', 'specialized_index', 'business'))"
+                    class="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-left text-xs font-extrabold text-inkCharcoal transition cursor-pointer">
+                    <span class="flex items-center gap-2">
+                      <span class="text-base leading-none">💼</span>
+                      <span>Tiếng Trung Thương Mại</span>
+                    </span>
+                    <span data-lock-badge="specialized" class="hidden text-[10px]">🔒</span>
+                  </button>
+                  <button type="button" onclick="navigateTopMenuAction(() => selectLearningTrack('specialized', 'specialized_index', 'logistics'))"
+                    class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-stone-100/90 border border-stone-200 text-left text-xs font-bold text-stone-500 hover:bg-stone-200/70 transition cursor-pointer">
+                    <span class="flex items-center gap-2">
+                      <span class="text-base leading-none grayscale">🚢</span>
+                      <span>Tiếng Trung Logistics</span>
+                    </span>
+                    <span class="px-2 py-0.5 rounded-full bg-stone-200 text-stone-600 text-[10px] font-extrabold">Sắp mở</span>
+                  </button>
+                  <button type="button" onclick="navigateTopMenuAction(() => selectLearningTrack('specialized', 'specialized_index', 'aerospace'))"
+                    class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-stone-100/90 border border-stone-200 text-left text-xs font-bold text-stone-500 hover:bg-stone-200/70 transition cursor-pointer">
+                    <span class="flex items-center gap-2">
+                      <span class="text-base leading-none grayscale">🚀</span>
+                      <span>Hàng Không – Vũ Trụ</span>
+                    </span>
+                    <span class="px-2 py-0.5 rounded-full bg-stone-200 text-stone-600 text-[10px] font-extrabold">Sắp mở</span>
+                  </button>
+                  <button type="button" onclick="navigateTopMenuAction(() => selectLearningTrack('specialized', 'specialized_index', 'more_majors'))"
+                    class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-stone-100/90 border border-stone-200 text-left text-xs font-bold text-stone-500 hover:bg-stone-200/70 transition cursor-pointer">
+                    <span class="flex items-center gap-2">
+                      <span class="text-base leading-none grayscale">➕</span>
+                      <span>Các Ngành Khác</span>
+                    </span>
+                    <span class="px-2 py-0.5 rounded-full bg-stone-200 text-stone-600 text-[10px] font-extrabold">Sắp mở</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Cộng đồng (Hover + Click Popover) -->
+          <div id="top-strip-comm-wrap" class="relative shrink-0"
+            onmouseenter="onTopStripMenuEnter('comm')" onmouseleave="onTopStripMenuLeave('comm')">
+            <button type="button" id="top-strip-comm-btn" onclick="toggleTopStripMenu('comm', event)" aria-expanded="false"
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/25 border border-amber-200/35 text-amber-50 font-extrabold text-[11px] sm:text-xs transition cursor-pointer whitespace-nowrap">
+              <span>🌱</span>
+              <span>Cộng Đồng</span>
+              <span id="hub-community-holiday-badge" class="hidden px-1.5 py-0.5 rounded-full text-[9px] font-black shadow-2xs" data-keep-vi="true"></span>
+              <span class="top-strip-caret text-[9px] opacity-80 inline-block transition-transform duration-150">▾</span>
+            </button>
+
+            <div id="top-comm-popover" class="hidden fixed sm:absolute left-3 sm:right-0 sm:left-auto top-[96px] sm:top-full sm:pt-2 z-50 w-[calc(100vw-24px)] sm:w-[320px] max-w-[94vw]">
+              <div class="max-h-[78vh] flex flex-col rounded-3xl bg-[#FFFDF7] text-inkCharcoal border-2 border-amber-300 shadow-2xl overflow-hidden">
+                <div class="px-4 py-2.5 bg-[#059669] text-white flex items-center justify-between gap-2 border-b border-amber-200">
+                  <div class="font-black text-xs sm:text-sm flex items-center gap-1.5">
+                    <span>🌱</span>
+                    <span>Cộng Đồng &amp; Tường Học Tập</span>
+                  </div>
+                  <button type="button" onclick="closeAllTopStripMenus()"
+                    class="w-7 h-7 rounded-lg bg-black/20 hover:bg-black/35 text-xs font-black flex items-center justify-center transition cursor-pointer">
+                    ✕
+                  </button>
+                </div>
+                <div class="p-3 space-y-2 overflow-y-auto bg-[#FFFDF7]">
+                  <button type="button" onclick="navigateTopMenuCommunity('all')"
+                    class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-2xl bg-emerald-50/90 hover:bg-emerald-100 border border-emerald-200 text-left text-xs font-extrabold text-inkCharcoal transition cursor-pointer">
+                    <span class="text-base leading-none">🌍</span>
+                    <span>Bảng Tin Cộng Đồng</span>
+                  </button>
+                  <button type="button" onclick="navigateTopMenuCommunity('following')"
+                    class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-2xl bg-paperWarm/85 hover:bg-amber-100/90 border border-bambooLine text-left text-xs font-extrabold text-inkCharcoal transition cursor-pointer">
+                    <span class="text-base leading-none">⭐</span>
+                    <span>Đang Theo Dõi</span>
+                  </button>
+                  <button type="button" onclick="navigateTopMenuCommunity('mine')"
+                    class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-2xl bg-paperWarm/85 hover:bg-amber-100/90 border border-bambooLine text-left text-xs font-extrabold text-inkCharcoal transition cursor-pointer">
+                    <span class="text-base leading-none">🏡</span>
+                    <span>Tường Của Tôi</span>
+                  </button>
+                  <button type="button" onclick="navigateTopMenuAction(() => openDailyShareToWall())"
+                    class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-left text-xs font-extrabold text-amber-950 transition cursor-pointer">
+                    <span class="text-base leading-none">📤</span>
+                    <span>Chia sẻ tiến trình hôm nay</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
   <!-- ==================== GLOBAL LEVEL & UNIT FILTER BAR ==================== -->
-  <section id="global-hsk-filter-bar" class="hidden bg-paperWarm/95 border-b border-bambooLine sticky top-[76px] sm:top-[82px] z-30 backdrop-blur-md">
+  <section id="global-hsk-filter-bar" class="hidden bg-paperWarm/95 border-b border-bambooLine sticky top-[96px] sm:top-[102px] z-30 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 space-y-2">
       <!-- Level Selector Pills -->
       <div class="hidden items-center gap-1.5 overflow-x-auto pb-1" id="level-pills-container">
@@ -1560,13 +1872,9 @@
     </div>
 
     <!-- Thanh công cụ con của Phân Khu 2: Tiếng Trung Chuyên Ngành -->
-    <div id="nav-subtabs-specialized" class="hidden grid-cols-2 sm:grid-cols-5 gap-1.5 sm:gap-2 bg-paperWarm p-1.5 rounded-2xl border border-bambooLine">
-      <button onclick="switchMainTab('specialized_index')" id="tab-btn-specialized_index"
-        class="spec-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition bg-lanternRed text-white shadow border border-amber-300/30">
-        <span>📚 Danh Mục Chuyên Ngành</span>
-      </button>
+    <div id="nav-subtabs-specialized" class="hidden grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 bg-paperWarm p-1.5 rounded-2xl border border-bambooLine">
       <button onclick="openSpecializedMajor('business')" id="tab-btn-spec-business"
-        class="spec-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-inkCharcoal hover:bg-white/80">
+        class="spec-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition bg-amber-600 text-white shadow border border-amber-300/30">
         <span>💼 Tiếng Trung Thương Mại</span>
       </button>
       <button type="button" disabled aria-disabled="true" id="tab-btn-spec-logistics"
@@ -1587,88 +1895,8 @@
   <!-- ==================== MAIN WORKSPACE ==================== -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
 
-    <!-- ==================== CỔNG CHỌN CHƯƠNG TRÌNH HỌC (HỌC HSK vs TIẾNG TRUNG CHUYÊN NGÀNH) ==================== -->
-    <section id="view-track-hub" class="space-y-5 pb-4">
-      <!-- Thẻ Chuỗi Ngày Học & Lối Tắt Tường Học Tập -->
-      <div id="hub-daily-streak-card" data-hub-card="streak" class="hub-collapsible-card scroll-card rounded-3xl px-4 pt-3 pb-4 border-2 border-amber-300">
-        <!-- Populated by JS -->
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
-        <!-- Thẻ Phân Khu 1: Học HSK -->
-        <div id="hub-track1-card" data-hub-card="track1" class="hub-collapsible-card scroll-card rounded-3xl px-4 sm:px-5 pt-4 sm:pt-5 pb-5 border-2 border-amber-300 flex flex-col">
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded-xl bg-lanternRed text-white text-[11px] font-black">PHÂN KHU 1 • TIÊU CHUẨN QUỐC TẾ</span>
-              <span class="text-xl">🎓</span>
-            </div>
-            <h3 class="text-lg sm:text-xl font-black text-inkCharcoal">Học & Khảo Thí HSK (HSK 1 – HSK 7-9)</h3>
-          </div>
-          <div class="hub-fold-body mt-2.5">
-            <div class="hub-fold-inner space-y-3.5">
-              <p class="text-xs sm:text-[13px] text-stone-600 leading-relaxed lg:min-h-[3.75rem]">
-                Chương trình học và luyện thi HSK 9 bậc toàn diện từ sơ cấp đến cao cấp, tích hợp nền tảng nhập môn, kho từ vựng chuẩn, phòng thi thử IBT, hệ thống luyện tập – trò chơi tương tác, Hán cổ và luyện hội thoại AI.
-              </p>
-              <button onclick="selectLearningTrack('hsk', 'foundation')"
-                class="w-full py-2.5 rounded-2xl bg-lanternRed hover:bg-lanternDark text-white font-extrabold text-xs sm:text-sm shadow transition cursor-pointer">
-                Vào Phân Khu Học HSK 1–9 →
-              </button>
-            </div>
-          </div>
-          <button type="button" class="hub-fold-handle" data-hub-toggle="track1" onclick="toggleHubCardCollapse('track1')" aria-expanded="true" title="Thu gọn / Mở rộng">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 L10 7.5 L15 12.5" /></svg>
-          </button>
-        </div>
-
-        <!-- Thẻ Phân Khu 2: Học Tiếng Trung Chuyên Ngành -->
-        <div id="hub-track2-card" data-hub-card="track2" class="hub-collapsible-card scroll-card rounded-3xl px-4 sm:px-5 pt-4 sm:pt-5 pb-5 border-2 border-amber-300 flex flex-col">
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded-xl bg-amber-600 text-white text-[11px] font-black">PHÂN KHU 2 • ỨNG DỤNG NGHỀ NGHIỆP</span>
-              <span class="text-xl">💼</span>
-            </div>
-            <h3 class="text-lg sm:text-xl font-black text-inkCharcoal">Học Tiếng Trung Chuyên Ngành</h3>
-          </div>
-          <div class="hub-fold-body mt-2.5">
-            <div class="hub-fold-inner space-y-3.5">
-              <p class="text-xs sm:text-[13px] text-stone-600 leading-relaxed lg:min-h-[3.75rem]">
-                Hệ thống học thuật ngữ, hội thoại thực chiến và giáo trình chuyên sâu tự biên soạn theo từng lĩnh vực nghề nghiệp như thương mại, logistics, hàng không và nhiều chuyên ngành khác.
-              </p>
-              <button id="hub-btn-specialized-enter" onclick="selectLearningTrack('specialized', 'specialized_index')"
-                class="w-full py-2.5 rounded-2xl bg-[#F59E0B] hover:bg-amber-500 text-slate-950 font-black text-xs sm:text-sm shadow transition flex items-center justify-center gap-1.5 cursor-pointer">
-                <span>Vào Phân Khu Tiếng Trung Chuyên Ngành →</span>
-                <span data-lock-badge="specialized" class="hidden yg-feature-lock-pill">🔒</span>
-              </button>
-            </div>
-          </div>
-          <button type="button" class="hub-fold-handle" data-hub-toggle="track2" onclick="toggleHubCardCollapse('track2')" aria-expanded="true" title="Thu gọn / Mở rộng">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 L10 7.5 L15 12.5" /></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Thẻ Cộng Đồng & Tường Học Tập -->
-      <div id="hub-community-card" data-hub-card="community" class="hub-collapsible-card scroll-card rounded-3xl px-4 sm:px-5 pt-4 pb-5 border-2 border-amber-300 transition">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2.5 py-0.5 rounded-xl bg-[#059669] text-white text-[11px] font-black">CỘNG ĐỒNG HỌC VIÊN • TƯỜNG HỌC TẬP</span>
-          <span id="hub-community-holiday-badge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-black shadow-2xs" data-keep-vi="true"></span>
-          <h3 class="text-base sm:text-lg font-black text-inkCharcoal">🌱 Cộng Đồng &amp; Tường Học Tập YaoYue Chinese</h3>
-        </div>
-        <div class="hub-fold-body mt-2">
-          <div class="hub-fold-inner flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
-            <p class="text-xs sm:text-[13px] text-stone-600 leading-relaxed max-w-3xl">
-              Ghi lại nhật ký học tiếng Trung mỗi ngày, chia sẻ kinh nghiệm ôn thi, nhận nhận xét trực tiếp từ giáo viên và theo dõi hành trình học tập của các học viên khác.
-            </p>
-            <button type="button" onclick="selectLearningTrack('community')"
-              class="px-5 py-2.5 rounded-2xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow transition cursor-pointer shrink-0">
-              Vào Cộng Đồng &amp; Tường Học Tập →
-            </button>
-          </div>
-        </div>
-        <button type="button" class="hub-fold-handle" data-hub-toggle="community" onclick="toggleHubCardCollapse('community')" aria-expanded="true" title="Thu gọn / Mở rộng">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 L10 7.5 L15 12.5" /></svg>
-        </button>
-      </div>
+    <!-- ==================== TRANG CHỦ PHONG CẢNH TOÀN MÀN HÌNH (ĐIỀU HƯỚNG TRÊN THANH TRÊN CÙNG) ==================== -->
+    <section id="view-track-hub" class="pointer-events-none min-h-[24vh]" aria-label="Phong cảnh trang chủ">
     </section>
 
     <!-- ==================== MỤC LỤC TIẾNG TRUNG CHUYÊN NGÀNH ==================== -->
@@ -1693,15 +1921,35 @@
 
     <!-- ==================== MỤC LỤC HỌC HSK 1–9 ==================== -->
     <section id="view-hsk-index" class="hidden space-y-4">
-      <div class="bg-[#059669] text-paper p-5 rounded-3xl border-2 border-amber-200 shadow-md flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-white"><span>📚 Mục Lục Chương Trình Học HSK 1 – HSK 7-9</span></h2>
-          <p class="text-xs text-emerald-50 mt-1"><span>HSK 1–3 mở tự do; từ HSK 4 trở lên cần học đều mỗi ngày &amp; ôn nhớ cấp trước (hoặc vượt bài đánh giá năng lực 6 kỹ năng) để mở khóa.</span></p>
+      <div class="bg-[#059669] text-paper p-5 rounded-3xl border-2 border-amber-200 shadow-md space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-white"><span>📚 Mục Lục Chương Trình Học HSK 1 – HSK 7-9</span></h2>
+            <p class="text-xs text-emerald-50 mt-1"><span>HSK 1–3 mở tự do; từ HSK 4 trở lên cần học đều mỗi ngày &amp; ôn nhớ cấp trước (hoặc vượt bài đánh giá năng lực 6 kỹ năng) để mở khóa.</span></p>
+          </div>
+          <button type="button" onclick="openDailyShareToWall()" class="px-3.5 py-2 rounded-xl bg-[#FACC15] hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow transition cursor-pointer shrink-0">
+            <span>📤 Chia sẻ tiến trình hôm nay</span>
+          </button>
         </div>
-        <button type="button" onclick="openDailyShareToWall()" class="px-3.5 py-2 rounded-xl bg-[#FACC15] hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow transition cursor-pointer shrink-0">
-          <span>📤 Chia sẻ tiến trình hôm nay</span>
-        </button>
+
+        <!-- Thanh tìm kiếm từ vựng tích hợp trực tiếp trên khung gỗ -->
+        <div class="pt-3 border-t border-amber-200/25 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <div class="relative flex-1">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-200/85 text-xs pointer-events-none"></i>
+            <input id="hsk-index-wood-search" type="text" oninput="onHskIndexWoodSearchInput()"
+              placeholder="Tìm chữ Hán, Pinyin hoặc nghĩa tiếng Việt..."
+              class="w-full pl-9 pr-9 py-2 rounded-xl bg-black/30 hover:bg-black/35 focus:bg-black/45 border border-amber-200/45 focus:border-amber-300 text-amber-50 placeholder-amber-200/75 text-xs sm:text-sm font-medium focus:outline-none transition shadow-inner" />
+            <button type="button" id="hsk-index-wood-search-clear" onclick="clearHskIndexWoodSearch()" title="Xóa tìm kiếm"
+              class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-amber-200/20 hover:bg-amber-200/40 text-amber-100 text-[11px] font-black items-center justify-center cursor-pointer transition">
+              ✕
+            </button>
+          </div>
+          <span id="hsk-index-wood-search-meta" class="hidden text-[11px] font-extrabold text-amber-200 px-3 py-1.5 rounded-xl bg-black/30 border border-amber-200/35 whitespace-nowrap text-center" data-keep-vi="true"></span>
+        </div>
       </div>
+
+      <!-- Kết quả tìm kiếm nhanh từ vựng HSK 1–9 -->
+      <div id="hsk-index-search-results" class="hidden space-y-3"></div>
 
       <div id="hsk-index-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
     </section>
@@ -1717,9 +1965,23 @@
 
     <!-- ==================== MỤC LỤC LUYỆN TẬP & TRÒ CHƠI ==================== -->
     <section id="view-games-hub" class="hidden space-y-4">
-      <div class="bg-[#059669] text-paper p-5 rounded-3xl border-2 border-amber-200 shadow-md">
-        <h2 class="text-lg sm:text-xl font-extrabold text-white"><span>🎮 Mục Lục Luyện Tập & Trò Chơi Tương Tác</span></h2>
-        <p class="text-xs text-emerald-50 mt-1"><span>Chọn chế độ luyện tập hoặc trò chơi bạn muốn vào ngay.</span></p>
+      <div class="bg-[#059669] text-paper p-5 rounded-3xl border-2 border-amber-200 shadow-md space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-white"><span>🎮 Mục Lục Luyện Tập & Trò Chơi Tương Tác</span></h2>
+            <p class="text-xs text-emerald-50 mt-1"><span>Chọn cấp độ HSK bên dưới cho luyện tập &amp; trò chơi tương tác (riêng Lôi Đài Ong Quyền Anh có bộ chọn cấp độ độc lập).</span></p>
+          </div>
+          <span id="games-hub-active-level-badge" class="px-3 py-1.5 rounded-xl bg-black/30 border border-amber-200/40 text-amber-200 text-xs font-extrabold whitespace-nowrap" data-keep-vi="true">
+            🎯 Tất cả
+          </span>
+        </div>
+
+        <!-- Chọn cấp độ HSK tích hợp thẳng trong khung gỗ Luyện Tập & Game -->
+        <div class="pt-3 border-t border-amber-200/25">
+          <div id="games-hub-level-pills" class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <button onclick="switchMainTab('practice')" class="scroll-card rounded-3xl p-6 text-left hover:scale-[1.01] transition space-y-2 border-2 border-amber-300">
@@ -2521,44 +2783,39 @@
       </div>
     </section>
 
-    <!-- ==================== CHẶNG 0: NHẬP MÔN PHIÊN ÂM & CHỮ HÁN (ADMIN PREVIEW) ==================== -->
+    <!-- ==================== CHẶNG 0: NHẬP MÔN PHIÊN ÂM & CHỮ HÁN ==================== -->
     <section id="view-foundation" class="hidden space-y-5">
-      <div class="farm-wood-panel text-paper p-5 sm:p-6 rounded-3xl border-2 border-amber-200 shadow-md flex flex-wrap items-center justify-between gap-3">
-        <div class="space-y-1 max-w-2xl">
-          <h2 class="text-lg sm:text-2xl font-black text-white" style="text-shadow: 0 2px 5px rgba(28, 12, 3, 0.72);">🔤 Nhập Môn Phiên Âm (Pinyin) &amp; Chữ Hán</h2>
-          <p class="text-xs text-amber-50/95 leading-relaxed">
-            Học phát âm Pinyin bài bản theo 6 bài kèm âm thanh chuẩn, và luyện viết chữ Hán qua bảng chạy nét tự động &amp; tô nét tương tác (Hanzi Stroke).
-          </p>
+      <div class="farm-wood-panel text-paper p-5 sm:p-6 rounded-3xl border-2 border-amber-200 shadow-md space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1 max-w-2xl">
+            <h2 class="text-lg sm:text-2xl font-black text-white" style="text-shadow: 0 2px 5px rgba(28, 12, 3, 0.72);">🔤 Nhập Môn Phiên Âm (Pinyin) &amp; Chữ Hán</h2>
+            <p class="text-xs text-amber-50/95 leading-relaxed">
+              Học phát âm Pinyin bài bản theo 6 bài kèm âm thanh chuẩn, và luyện viết chữ Hán qua bảng chạy nét tự động &amp; tô nét tương tác (Hanzi Stroke).
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="switchMainTab('hsk_index')" class="px-3.5 py-2 rounded-xl bg-black/30 hover:bg-black/45 text-amber-100 border border-amber-300/45 text-xs font-extrabold transition cursor-pointer">
+              ← Về Mục Lục HSK 1–9
+            </button>
+          </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="switchMainTab('hsk_index')" class="px-3.5 py-2 rounded-xl bg-black/30 hover:bg-black/45 text-amber-100 border border-amber-300/45 text-xs font-extrabold transition cursor-pointer">
-            ← Về Mục Lục HSK 1–9
+
+        <!-- Chuyển giữa Phần 1 (Phiên âm) và Phần 2 (Chữ Hán & Nét viết) tích hợp trực tiếp trên nền gỗ -->
+        <div class="pt-3.5 border-t border-amber-200/25 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="button" id="fnd-tab-pinyin" onclick="setFoundationMainTab('pinyin')"
+            class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-black bg-[#FACC15] text-slate-950 border border-amber-200 shadow transition cursor-pointer flex items-center justify-center gap-2">
+            <span>🎵 Phần 1: Nhập Môn Phiên Âm (6 bài)</span>
+          </button>
+          <button type="button" id="fnd-tab-hanzi" onclick="setFoundationMainTab('hanzi')"
+            class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-black/25 hover:bg-black/40 text-amber-50 border border-amber-200/40 transition cursor-pointer flex items-center justify-center gap-2">
+            <span>✍️ Phần 2: Chữ Hán &amp; Nét Viết Động (Hanzi Stroke)</span>
           </button>
         </div>
-      </div>
-
-      <!-- Chuyển giữa Phần 1 (Phiên âm) và Phần 2 (Chữ Hán & Nét viết) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-paperWarm p-2 rounded-2xl border-2 border-amber-200">
-        <button type="button" id="fnd-tab-pinyin" onclick="setFoundationMainTab('pinyin')"
-          class="py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-lanternRed text-white shadow transition cursor-pointer flex items-center justify-center gap-2">
-          <span>🎵 Phần 1: Nhập Môn Phiên Âm (6 bài)</span>
-        </button>
-        <button type="button" id="fnd-tab-hanzi" onclick="setFoundationMainTab('hanzi')"
-          class="py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-white text-inkCharcoal border border-bambooLine hover:bg-amber-50 transition cursor-pointer flex items-center justify-center gap-2">
-          <span>✍️ Phần 2: Chữ Hán &amp; Nét Viết Động (Hanzi Stroke)</span>
-        </button>
       </div>
 
       <!-- KHU VỰC PHẦN 1: PHIÊN ÂM PINYIN -->
       <div id="fnd-panel-pinyin" class="space-y-4">
-        <div id="fnd-admin-audio-banner" class="hidden p-3.5 rounded-2xl bg-amber-50 border border-amber-300 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="font-bold text-amber-950">
-            🎙️ <b>Ghi chú Audio Pinyin (chỉ hiện với Admin):</b> Chép file thu âm vào thư mục <code class="px-1.5 py-0.5 rounded bg-white border border-amber-300">./audio/pinyin/*.mp3</code> để phát. <i>(Học viên khi mở sẽ chỉ thấy nút 🔊 Nghe gọn đẹp, không hiện tên file .mp3 hay khung này.)</i>
-          </div>
-          <button type="button" onclick="togglePinyinAudioManifest()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-400 text-amber-950 font-extrabold text-[11px] cursor-pointer shrink-0">
-            📋 Xem danh sách file .mp3
-          </button>
-        </div>
+        <div id="fnd-admin-audio-banner" class="hidden"></div>
 
         <div id="fnd-audio-manifest-box" class="hidden p-4 rounded-2xl bg-white border-2 border-amber-300 space-y-2 text-xs"></div>
 
@@ -6146,6 +6403,168 @@
       }).join("");
     }
 
+    // ==================== TÌM TỪ NHANH TRONG KHUNG GỖ HỌC HSK 1–9 ====================
+    function isUiZhNow() {
+      try {
+        if (localStorage.getItem("yaoguang_site_lang_v1") === "zh") return true;
+      } catch (e) {}
+      return document.documentElement.getAttribute("data-site-lang") === "zh";
+    }
+
+    function onHskIndexWoodSearchInput() {
+      const inp = document.getElementById("hsk-index-wood-search");
+      const clearBtn = document.getElementById("hsk-index-wood-search-clear");
+      const metaEl = document.getElementById("hsk-index-wood-search-meta");
+      const resWrap = document.getElementById("hsk-index-search-results");
+      const idxGrid = document.getElementById("hsk-index-grid");
+      if (!inp || !resWrap || !idxGrid) return;
+
+      const raw = (inp.value || "").trim();
+      const q = raw.toLowerCase();
+      const zh = isUiZhNow();
+
+      if (!q) {
+        if (clearBtn) { clearBtn.classList.add("hidden"); clearBtn.classList.remove("flex"); }
+        if (metaEl) metaEl.classList.add("hidden");
+        resWrap.classList.add("hidden");
+        resWrap.innerHTML = "";
+        idxGrid.classList.remove("hidden");
+        return;
+      }
+
+      if (clearBtn) { clearBtn.classList.remove("hidden"); clearBtn.classList.add("flex"); }
+      idxGrid.classList.add("hidden");
+      resWrap.classList.remove("hidden");
+
+      const matches = allVocab.filter(w =>
+        (w.hanzi && w.hanzi.toLowerCase().includes(q)) ||
+        (w.pinyin && w.pinyin.toLowerCase().includes(q)) ||
+        (w.meaning && w.meaning.toLowerCase().includes(q))
+      );
+
+      if (metaEl) {
+        metaEl.classList.remove("hidden");
+        metaEl.textContent = zh ? `找到 ${matches.length.toLocaleString()} 个词` : `Tìm thấy ${matches.length.toLocaleString()} từ`;
+      }
+
+      if (!matches.length) {
+        resWrap.innerHTML = `
+          <div class="scroll-card rounded-3xl p-6 text-center space-y-2.5 border-2 border-amber-300" data-keep-vi="true">
+            <div class="text-3xl">🔍</div>
+            <div class="text-sm font-black text-inkCharcoal">
+              ${zh ? `未找到包含「${escapeHtml(raw)}」的 HSK 词汇` : `Không tìm thấy từ vựng HSK nào khớp với "${escapeHtml(raw)}"`}
+            </div>
+            <button type="button" onclick="clearHskIndexWoodSearch()"
+              class="px-4 py-2 rounded-xl bg-lanternRed hover:bg-lanternDark text-white text-xs font-extrabold shadow transition cursor-pointer">
+              ${zh ? "← 返回 HSK 1–9 课程目录" : "← Quay lại Mục lục HSK 1–9"}
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const shown = matches.slice(0, 60);
+      const isAdmin = isCurrentUserAdmin();
+      resWrap.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-white/90 px-4 py-2 rounded-2xl border border-bambooLine text-xs" data-keep-vi="true">
+          <span class="font-bold text-inkCharcoal">
+            ${zh
+              ? `共匹配 <b class="text-lanternRed">${matches.length.toLocaleString()}</b> 个词汇${matches.length > 60 ? "（显示前 60 条）" : ""}`
+              : `Khớp <b class="text-lanternRed">${matches.length.toLocaleString()}</b> từ vựng${matches.length > 60 ? " (hiển thị 60 kết quả đầu)" : ""}`}
+          </span>
+          <button type="button" onclick="clearHskIndexWoodSearch()"
+            class="px-3 py-1 rounded-lg bg-paperWarm hover:bg-amber-200/70 text-lanternDark font-extrabold border border-bambooLine transition cursor-pointer">
+            ${zh ? "← 返回目录" : "← Về mục lục cấp độ"}
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          ${shown.map(w => {
+            const locked = !isAdmin && !getHskLevelUnlockStatus(w.level).unlocked;
+            const mastered = userProgress.masteredIds.includes(w.id);
+            const safeHanzi = String(w.hanzi || "").replace(/'/g, "\\'");
+            return `
+              <div class="scroll-card rounded-2xl p-4 border-2 ${mastered ? "border-emerald-400" : "border-bambooLine"} space-y-2 flex flex-col justify-between">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="px-2 py-0.5 rounded-lg ${locked ? "bg-stone-500" : "bg-lanternRed"} text-white text-[10px] font-extrabold">${locked ? "🔒 " : ""}${escapeHtml(w.level)}</span>
+                      ${w.pos ? `<span class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 text-[10px] font-bold">${escapeHtml(w.pos)}</span>` : ""}
+                      ${mastered ? `<span class="px-1.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 text-[10px] font-extrabold" data-keep-vi="true">${zh ? "已掌握" : "Đã thuộc"}</span>` : ""}
+                    </div>
+                    <button type="button" onclick="speakChinese('${safeHanzi}', 1)"
+                      class="w-7 h-7 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs flex items-center justify-center cursor-pointer transition shrink-0"
+                      title="${zh ? "朗读发音" : "Nghe phát âm"}">🔊</button>
+                  </div>
+                  <div class="flex items-baseline gap-2 flex-wrap">
+                    <span class="text-xl font-black text-inkCharcoal font-hanzi">${escapeHtml(w.hanzi)}</span>
+                    <span class="text-xs font-bold text-lanternDark">${escapeHtml(w.pinyin || "")}</span>
+                  </div>
+                  <div class="text-xs text-stone-700 leading-snug font-medium">${escapeHtml(w.meaning || "")}</div>
+                </div>
+                <div class="pt-2 border-t border-bambooLine/60 flex items-center justify-end">
+                  <button type="button" onclick="openVocabLevelFromIndex('${escapeHtml(w.level)}')"
+                    class="text-[11px] font-extrabold text-lanternRed hover:text-lanternDark cursor-pointer transition" data-keep-vi="true">
+                    ${zh ? `打开 ${escapeHtml(w.level)} 词表 →` : `Mở bài học ${escapeHtml(w.level)} →`}
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function clearHskIndexWoodSearch() {
+      const inp = document.getElementById("hsk-index-wood-search");
+      if (inp) inp.value = "";
+      onHskIndexWoodSearchInput();
+    }
+
+    // ==================== CHỌN CẤP ĐỘ HSK TRONG KHUNG GỖ LUYỆN TẬP & GAME ====================
+    function renderGamesHubLevelPills() {
+      const wrap = document.getElementById("games-hub-level-pills");
+      const badge = document.getElementById("games-hub-active-level-badge");
+      if (!wrap) return;
+      const zh = isUiZhNow();
+      const isAdmin = isCurrentUserAdmin();
+      const levels = ["ALL", "HSK 1", "HSK 2", "HSK 3", "HSK 4", "HSK 5", "HSK 6", "HSK 7-9"];
+
+      wrap.innerHTML = levels.map(lvl => {
+        const active = currentLevel === lvl;
+        const locked = !isAdmin && lvl !== "ALL" && !getHskLevelUnlockStatus(lvl).unlocked;
+        const label = lvl === "ALL" ? (zh ? "全部" : "Tất cả") : `${locked ? "🔒 " : ""}${lvl}`;
+        return `
+          <button type="button" onclick="selectGamesHubLevel('${lvl}')" data-keep-vi="true"
+            class="px-3 py-1.5 rounded-xl text-xs whitespace-nowrap transition border cursor-pointer ${
+              locked
+                ? "bg-black/20 text-amber-100/50 border-amber-200/20 hover:border-amber-300/60 hover:text-amber-100 font-bold"
+                : active
+                  ? "bg-[#FACC15] text-slate-950 border-amber-200 shadow-sm font-black scale-[1.02]"
+                  : "bg-black/25 hover:bg-black/40 text-amber-50 border-amber-200/40 font-extrabold"
+            }">
+            ${label}
+          </button>
+        `;
+      }).join("");
+
+      if (badge) {
+        const curLbl = currentLevel === "ALL" ? (zh ? "全部级别" : "Tất cả cấp độ") : currentLevel;
+        const count = (currentLevel === "ALL" ? allVocab : allVocab.filter(w => w.level === currentLevel)).length;
+        badge.textContent = zh
+          ? `🎯 当前级别：${curLbl}（${count.toLocaleString()} 词）`
+          : `🎯 Đang chọn: ${curLbl} (${count.toLocaleString()} từ)`;
+      }
+    }
+
+    function selectGamesHubLevel(lvl) {
+      const searchEl = document.getElementById("global-search");
+      const posEl = document.getElementById("global-pos-filter");
+      if (searchEl) searchEl.value = "";
+      if (posEl) posEl.value = "ALL";
+      selectLevel(lvl);
+      renderGamesHubLevelPills();
+    }
+
     function openVocabLevelFromIndex(lvl) {
       const status = getHskLevelUnlockStatus(lvl);
       if (!status.unlocked) {
@@ -6167,8 +6586,8 @@
       const levels = ["ALL", "HSK 1", "HSK 2", "HSK 3", "HSK 4", "HSK 5", "HSK 6", "HSK 7-9"];
       const container = document.getElementById("level-pills-container");
       if (container) {
-        container.classList.remove("hidden");
-        container.classList.add("flex");
+        container.classList.add("hidden");
+        container.classList.remove("flex");
         container.innerHTML = levels.map(lvl => {
           const count = lvl === "ALL" ? allVocab.length : allVocab.filter(w => w.level === lvl).length;
           const active = currentLevel === lvl;
@@ -6224,6 +6643,7 @@
       updateUnitDropdown();
       applyGlobalFilters();
       renderHskIndexGrid();
+      renderGamesHubLevelPills();
     }
 
     function selectLevel(lvl) {
@@ -8608,14 +9028,11 @@
       // Luôn ẩn thanh chuyển phân khu ngang để màn hình thoáng gọn
       if (switcherBar) switcherBar.classList.add("hidden");
 
-      // Chỉ hiện thanh chọn cấp độ & tìm kiếm HSK khi đang ở trong Phân Khu 1 (Học HSK);
-      // Trang chủ (track_hub), Cộng đồng (community), Phân khu 2 (Chuyên ngành) và phòng thi IBT (exam) ẩn hết.
-      const HSK_FILTER_TABS = new Set([
-        "hsk_index", "vocab", "practice", "games", "games_hub",
-        "exam_index", "wenyan", "modern_china", "ai_chat", "progress",
-        "foundation", "soon_ai", "soon_club"
-      ]);
+      // Chỉ hiện thanh tìm kiếm/lọc từ khi đang ở trong danh sách từ vựng của 1 cấp độ (vocab);
+      // Các mục khác (Nhập môn, Học HSK 1–9, Thi thử, Luyện & Game, Hán cổ, Khám phá TQ, AI, Bảng vàng...) đều ẩn thanh này để đẩy thanh công cụ lên gọn đẹp.
+      const HSK_FILTER_TABS = new Set(["vocab"]);
       const showHskFilterBar = HSK_FILTER_TABS.has(tabName) && currentLearningTrack !== "specialized";
+      if (typeof window.syncTopStripActiveState === "function") window.syncTopStripActiveState(tabName);
 
       const syncNavWrapper = () => {
         if (!navWrap) return;
@@ -8982,7 +9399,7 @@
           ? "spec-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-stone-400 bg-stone-100/90 opacity-60 grayscale pointer-events-none select-none cursor-not-allowed"
           : "spec-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition text-inkCharcoal hover:bg-white/80";
       });
-      const activeSpecBtn = document.getElementById(tabMap[currentSelectedMajorId] || "tab-btn-specialized_index");
+      const activeSpecBtn = document.getElementById(tabMap[currentSelectedMajorId] || "tab-btn-spec-business");
       if (activeSpecBtn) {
         activeSpecBtn.className = "spec-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition bg-amber-600 text-white shadow border border-amber-300/30";
       }
@@ -9178,6 +9595,7 @@
 
       if (tabName === "specialized_index") renderSpecializedIndex();
       if (tabName === "hsk_index") renderHskIndexGrid();
+      if (tabName === "games_hub" && typeof renderGamesHubLevelPills === "function") renderGamesHubLevelPills();
       if (tabName === "wenyan") initWenyanModule();
       if (tabName === "modern_china" && typeof window.renderModernChinaView === "function") window.renderModernChinaView();
       if (tabName === "ai_chat" && typeof window.initAiChineseChat === "function") window.initAiChineseChat();
@@ -10133,10 +10551,11 @@
       { id: "tower",      icon: "🏰", title: "Bảo Vệ Lâu Đài Bánh Kem", tag: "Gõ nhanh Pinyin",  desc: "Gõ Pinyin (hoặc chạm nghĩa) để bắn pháo hoa bảo vệ cổng lâu đài ngọt ngào!" },
       { id: "dragon",     icon: "🐲", title: "Cá Chép Hóa Rồng",       tag: "Chinh phục 9 ải",  desc: "Vượt qua 9 thử thách vui nhộn để đưa chú cá chép nhỏ hóa rồng vàng." },
       { id: "woodcutter", icon: "🪓", title: "Tiểu Phu Giải Cứu Công Chúa", tag: "Phiêu lưu 30 ải", desc: "Vượt 30 màn chơi 4 mùa đầy bẫy bất ngờ; giải câu đố từ vựng để hồi sinh!" },
-      { id: "inkrun",     icon: "🥁", title: "Chibi Chạy Hội Trống Làng", tag: "Chạy 3 làn vui",   desc: "Điều khiển bé Chibi chạy rẽ 3 làn, né chướng ngại và gom đúng thẻ từ vựng!" }
+      { id: "inkrun",     icon: "🥁", title: "Chibi Chạy Hội Trống Làng", tag: "Chạy 3 làn vui",   desc: "Điều khiển bé Chibi chạy rẽ 3 làn, né chướng ngại và gom đúng thẻ từ vựng!" },
+      { id: "bee_pk",     icon: "🥊", title: "Lôi Đài Ong Quyền Anh",     tag: "Đấu Đôi Bạn Bè",   desc: "Mời bạn bè đã theo dõi lẫn nhau lên đài 2 bé ong đeo găng quyền anh so tài 10 hiệp đa dạng đề và so kỷ lục 10 trò chơi!", wide: true }
     ];
     const GAME_ACCENTS = { fruit: "#ef4444", mole: "#a16207", space: "#6366f1", lantern: "#f97316", bamboo: "#16a34a",
-      mahjong: "#eab308", tower: "#ec4899", dragon: "#0ea5e9", woodcutter: "#78350f", inkrun: "#7c3aed" };
+      mahjong: "#eab308", tower: "#ec4899", dragon: "#0ea5e9", woodcutter: "#78350f", inkrun: "#7c3aed", bee_pk: "#f59e0b" };
 
     let activeGameId = null;
     let activeTimers = [];
@@ -10159,30 +10578,46 @@
 
     function renderGameLobby() {
       const grid = document.getElementById("game-cards-grid");
+      const pkPending = (window.BeePkArena && typeof window.BeePkArena.getPendingCount === "function")
+        ? window.BeePkArena.getPendingCount()
+        : 0;
+      const isZhSite = (() => {
+        try { return localStorage.getItem("yaoguang_site_lang_v1") === "zh"; } catch (e) { return false; }
+      })();
       grid.innerHTML = GAME_CATALOG.map((g, i) => {
         const hs = userProgress.highScores[g.id] || 0;
         const gc = GAME_ACCENTS[g.id] || "#65a30d";
+        const wideCls = g.wide ? "sm:col-span-2 lg:col-span-2" : "";
+        const pendingBadge = g.id === "bee_pk" && pkPending > 0
+          ? `<span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black animate-pulse shadow-xs" data-keep-vi="true">${isZhSite ? `📩 ${pkPending} 个待战` : `📩 ${pkPending} lời mời!`}</span>`
+          : "";
         return `
-          <div class="scroll-card gm-card rounded-2xl p-4 flex flex-col justify-between transition" style="--gc:${gc}">
+          <div class="scroll-card gm-card rounded-2xl p-4 flex flex-col justify-between transition ${wideCls}" style="--gc:${gc}">
             <span class="gm-num">${i + 1}</span>
             <div>
-              <div class="flex items-center justify-between mb-2 mt-1">
-                <span class="gm-badge">${g.icon}</span>
+              <div class="flex items-center justify-between gap-2 mb-2 mt-1 flex-wrap">
+                <div class="flex items-center gap-2">
+                  <span class="gm-badge">${g.icon}</span>
+                  ${pendingBadge}
+                </div>
                 <span class="gm-tag">${g.tag}</span>
               </div>
               <h3 class="font-extrabold text-sm sm:text-base text-inkCharcoal">${g.title}</h3>
               <p class="text-xs text-stone-600 mt-1 leading-relaxed">${g.desc}</p>
             </div>
-            <div class="mt-4 pt-3 border-t border-bambooLine/70 flex items-center justify-between">
+            <div class="mt-4 pt-3 border-t border-bambooLine/70 flex items-center justify-between gap-2">
               <span class="gm-score text-[11px] font-bold text-goldDark">🏆 Kỷ lục: ${hs}</span>
               <button onclick="launchGame('${g.id}')"
-                class="gm-play px-3.5 py-1.5 rounded-xl text-white text-xs font-extrabold shadow-sm">
+                class="gm-play px-3.5 py-1.5 rounded-xl text-white text-xs font-extrabold shadow-sm cursor-pointer">
                 ▶ Vào chơi
               </button>
             </div>
           </div>
         `;
       }).join("");
+      if (window.BeePkArena && typeof window.BeePkArena.refreshPendingSilently === "function") {
+        window.BeePkArena.refreshPendingSilently();
+      }
     }
 
     function exitGameToLobby() {
@@ -10235,6 +10670,7 @@
       else if (gameId === "dragon") startDragonGateGame(stage, pool);
       else if (gameId === "woodcutter") startWoodcutterPrincessGame(stage, pool);
       else if (gameId === "inkrun") startInkEndlessRunGame(stage, pool);
+      else if (gameId === "bee_pk" && window.BeePkArena) window.BeePkArena.mount(stage);
     }
 
     function startFruitNinjaGame(stage, pool) {
@@ -17666,16 +18102,24 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       const landing = document.getElementById("home-landing-screen");
       const appShell = document.getElementById("logged-in-app-shell");
       const syncStrip = document.getElementById("sync-status-strip");
+      const syncAdminMini = document.getElementById("sync-admin-mini-status");
       const adminBtn = document.getElementById("header-admin-btn");
       const syncBtn = document.getElementById("header-sync-btn");
       const examAdminCtrl = document.getElementById("exam-admin-controls");
 
       const isAdmin = isCurrentUserAdmin();
 
-      // Chỉ Admin thấy thanh đồng bộ trực tuyến & số lượng từ từng HSK
+      // Thanh điều hướng nhanh trên cùng (Chuỗi học, Phân khu 1, Phân khu 2, Cộng đồng) hiện với mọi tài khoản đã đăng nhập
       if (syncStrip) {
-        if (isAdmin) syncStrip.classList.remove("hidden");
+        if (currentAuthUser) syncStrip.classList.remove("hidden");
         else syncStrip.classList.add("hidden");
+      }
+      if (syncAdminMini) {
+        if (isAdmin) { syncAdminMini.classList.remove("hidden"); syncAdminMini.classList.add("flex"); }
+        else { syncAdminMini.classList.add("hidden"); syncAdminMini.classList.remove("flex"); }
+      }
+      if (!currentAuthUser && typeof window.closeTopStreakPopover === "function") {
+        window.closeTopStreakPopover();
       }
 
       [adminBtn, syncBtn, examAdminCtrl].forEach(el => {
@@ -17702,8 +18146,12 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         selectLearningTrack('hub');
         if (typeof syncFoundationAccessUI === "function") syncFoundationAccessUI();
         if (typeof syncNotificationBellVisibility === "function") syncNotificationBellVisibility();
-        if (typeof maybeShowDailyBeeWelcome === "function") maybeShowDailyBeeWelcome();
+        const startedTour = (window.YaoYueTour && typeof window.YaoYueTour.maybeAutoStart === "function")
+          ? window.YaoYueTour.maybeAutoStart()
+          : false;
+        if (!startedTour && typeof maybeShowDailyBeeWelcome === "function") maybeShowDailyBeeWelcome();
       } else {
+        if (window.YaoYueTour && typeof window.YaoYueTour.close === "function") window.YaoYueTour.close(false);
         if (landing) landing.classList.remove("hidden");
         if (appShell) appShell.classList.add("hidden");
         if (lbl && btn) {
@@ -19106,6 +19554,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       const SKY_MODE_KEY = "yaoguang_sky_mode_v3";
       const WX_OVERRIDE_KEY = "yaoguang_wx_override_v3";
       const SEASON_OVERRIDE_KEY = "yaoguang_season_override_v1";
+      const SKY_PARTICLES_OFF_KEY = "yaoguang_sky_particles_off_v1";
 
       const SEASONS_LIST = [
         { key: "auto",   icon: "🌐", vi: "Tự động", zh: "自动" },
@@ -19191,6 +19640,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       let seasonPref = (() => {
         const saved = localStorage.getItem(SEASON_OVERRIDE_KEY) || "auto";
         return ["auto", "spring", "summer", "autumn", "winter"].includes(saved) ? saved : "auto";
+      })();
+      let particlesOff = (() => {
+        try { return localStorage.getItem(SKY_PARTICLES_OFF_KEY) === "1"; } catch (e) { return false; }
       })();
 
       // Xác định múi giờ chuẩn từ trình duyệt; nếu trình duyệt trả về UTC/trống hoặc sandbox, ưu tiên múi giờ thực tế
@@ -19600,6 +20052,25 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
             </div>
           </div>
 
+          <div class="p-2.5 rounded-2xl bg-sky-50/85 border border-sky-200/90 space-y-1.5 text-[11px]" data-keep-vi="true">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-extrabold text-sky-950">✨ ${zh ? "4. 飘落与动态特效" : "4. Hiệu ứng rơi & bay"}</span>
+              <button type="button" onclick="toggleSkyParticlesMotion()"
+                class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold border cursor-pointer transition ${
+                  particlesOff
+                    ? "bg-stone-200 text-stone-700 border-stone-300"
+                    : "bg-[#059669] text-white border-emerald-700"
+                }">
+                ${particlesOff ? (zh ? "已关闭" : "Đã tắt") : (zh ? "已开启" : "Đang bật")}
+              </button>
+            </div>
+            <div class="text-[10px] text-stone-600 leading-snug">
+              ${zh
+                ? "关闭落叶、萤火虫、雨雪等飘动特效以专注学习与考试（保留天空、山河与人物）。"
+                : "Tắt lá rơi, đom đóm, mưa, tuyết bay để tập trung học & thi (vẫn giữ nguyên bầu trời, núi sông & thi nhân)."}
+            </div>
+          </div>
+
           <div class="p-2.5 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 text-[11px] text-emerald-950 leading-relaxed space-y-1" data-keep-vi="true">
             <div>
               <b>🎭 ${zh ? "当前活动：" : "Hoạt cảnh hiện tại:"}</b>
@@ -19669,6 +20140,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const pop = document.getElementById("sky-picker-popover");
         if (!pop) return;
         if (typeof closeNotifPanel === "function") closeNotifPanel();
+        if (typeof closeTopStreakPopover === "function") closeTopStreakPopover();
         renderSkyPickerPopover();
         pop.classList.remove("hidden");
       };
@@ -19721,6 +20193,32 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const rCond = getRiverCondition(activeWeatherKey, sAct);
         if (typeof showToast === "function") {
           showToast(`🌊 ${getRiverCaption(rCond, sAct, zh)}`, "dark");
+        }
+      };
+
+      window.isSkyParticlesDisabled = function () {
+        return Boolean(particlesOff);
+      };
+
+      window.toggleSkyParticlesMotion = function () {
+        particlesOff = !particlesOff;
+        try { localStorage.setItem(SKY_PARTICLES_OFF_KEY, particlesOff ? "1" : "0"); } catch (e) {}
+        if (particlesOff) {
+          splashes.length = 0;
+          flash = 0;
+        }
+        evaluateAtmosphere();
+        if (window.VnHolidayCtrl && typeof window.VnHolidayCtrl.refresh === "function") {
+          window.VnHolidayCtrl.refresh();
+        }
+        const zh = isSkyZh();
+        if (typeof showToast === "function") {
+          showToast(
+            particlesOff
+              ? (zh ? "🧘 已关闭飘落特效，专注学习（保留山河与人物）" : "🧘 Đã tắt hiệu ứng lá rơi, đom đóm, mưa tuyết (vẫn giữ bầu trời, núi sông & thi nhân)")
+              : (zh ? "✨ 已开启落叶、萤火虫与雨雪动态特效" : "✨ Đã bật lại hiệu ứng lá rơi, đom đóm, mưa tuyết"),
+            "dark"
+          );
         }
       };
 
@@ -22411,99 +22909,101 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         } else {
           drawWeatherScholarScene(phase, wx);
         }
-        const curSeason = resolveActiveSeason();
-        const leafColor = curSeason === "spring" ? "rgba(244, 114, 182, 0.68)"
-          : curSeason === "autumn" ? "rgba(234, 88, 12, 0.78)"
-          : curSeason === "winter" ? "rgba(203, 213, 225, 0.55)"
-          : isAfternoon ? "rgba(234, 88, 12, 0.78)"
-          : isMorning ? "rgba(52, 211, 153, 0.72)"
-          : "rgba(16, 185, 129, 0.65)";
-        leaves.forEach(lf => {
-          lf.swayPhase += 0.03;
-          lf.x += lf.vx + Math.sin(lf.swayPhase) * 0.45;
-          lf.y += isNight ? Math.cos(lf.swayPhase) * 0.35 : lf.vy;
-          lf.angle += lf.spin;
+        if (!particlesOff) {
+          const curSeason = resolveActiveSeason();
+          const leafColor = curSeason === "spring" ? "rgba(244, 114, 182, 0.68)"
+            : curSeason === "autumn" ? "rgba(234, 88, 12, 0.78)"
+            : curSeason === "winter" ? "rgba(203, 213, 225, 0.55)"
+            : isAfternoon ? "rgba(234, 88, 12, 0.78)"
+            : isMorning ? "rgba(52, 211, 153, 0.72)"
+            : "rgba(16, 185, 129, 0.65)";
+          leaves.forEach(lf => {
+            lf.swayPhase += 0.03;
+            lf.x += lf.vx + Math.sin(lf.swayPhase) * 0.45;
+            lf.y += isNight ? Math.cos(lf.swayPhase) * 0.35 : lf.vy;
+            lf.angle += lf.spin;
 
-          if (lf.x < -20) lf.x = W + 20;
-          if (lf.x > W + 20) lf.x = -20;
-          if (lf.y > H + 20) { lf.y = -20; lf.x = Math.random() * W; }
-          if (lf.y < -20) { lf.y = H + 20; }
+            if (lf.x < -20) lf.x = W + 20;
+            if (lf.x > W + 20) lf.x = -20;
+            if (lf.y > H + 20) { lf.y = -20; lf.x = Math.random() * W; }
+            if (lf.y < -20) { lf.y = H + 20; }
 
-          if (!(isNight && (wx === "clear" || wx === "sunny"))) drawLeaf(lf, leafColor);
-        });
+            if (!(isNight && (wx === "clear" || wx === "sunny"))) drawLeaf(lf, leafColor);
+          });
 
-        if (isNight && (wx === "clear" || wx === "sunny" || wx === "cloudy")) drawFireflies(true);
-        else if (isAfternoon && (wx === "clear" || wx === "sunny")) drawFireflies(false);
+          if (isNight && (wx === "clear" || wx === "sunny" || wx === "cloudy")) drawFireflies(true);
+          else if (isAfternoon && (wx === "clear" || wx === "sunny")) drawFireflies(false);
 
-        if (wx === "rain" || wx === "heavy_rain") {
-          const heavy = wx === "heavy_rain";
-          const count = heavy ? weatherDrops.length : 55;
-          const spd = heavy ? 1.6 : 1.05;
-          ctx.save();
-          ctx.lineCap = "round";
-          for (let i = 0; i < count; i++) {
-            const d = weatherDrops[i];
-            d.x = (d.x % W + W) % W;
-            d.y = (d.y % H + H) % H;
-            const depth = 0.5 + (i % 5) * 0.12;
-            const x2 = d.x + d.vx * spd * 1.6, y2 = d.y + d.vy * spd * 1.6;
-            const g = ctx.createLinearGradient(d.x, d.y, x2, y2);
-            g.addColorStop(0, "rgba(224, 242, 254, 0)");
-            g.addColorStop(1, `rgba(186, 230, 253, ${(heavy ? 0.85 : 0.65) * depth})`);
-            ctx.strokeStyle = g;
-            ctx.lineWidth = (heavy ? 2.2 : 1.5) * depth + 0.3;
-            ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(x2, y2); ctx.stroke();
-            d.x += d.vx * spd;
-            d.y += d.vy * spd;
-            if (d.y > H - 30 && Math.random() < 0.08 && splashes.length < 60) splashes.push({ x: d.x, y: H - 12 - Math.random() * 14, r: 1, a: 0.55 });
-          }
-          ctx.restore();
-          if (heavy && Math.random() < 0.004) flash = 1;
-        } else if (wx === "snow" || wx === "blizzard" || wx === "sleet") {
-          const blizzard = wx === "blizzard";
-          const count = blizzard ? weatherDrops.length : 60;
-          ctx.save();
-          ctx.lineCap = "round";
-          for (let i = 0; i < count; i++) {
-            const d = weatherDrops[i];
-            d.x = (d.x % W + W) % W;
-            d.y = (d.y % H + H) % H;
-            if (wx === "sleet" && i % 2 === 0) {
-              ctx.strokeStyle = "rgba(186, 230, 253, 0.75)";
-              ctx.lineWidth = 1.5;
-              ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 2, d.y + 10); ctx.stroke();
-              d.x -= 1.2; d.y += 5.4;
-              continue;
+          if (wx === "rain" || wx === "heavy_rain") {
+            const heavy = wx === "heavy_rain";
+            const count = heavy ? weatherDrops.length : 55;
+            const spd = heavy ? 1.6 : 1.05;
+            ctx.save();
+            ctx.lineCap = "round";
+            for (let i = 0; i < count; i++) {
+              const d = weatherDrops[i];
+              d.x = (d.x % W + W) % W;
+              d.y = (d.y % H + H) % H;
+              const depth = 0.5 + (i % 5) * 0.12;
+              const x2 = d.x + d.vx * spd * 1.6, y2 = d.y + d.vy * spd * 1.6;
+              const g = ctx.createLinearGradient(d.x, d.y, x2, y2);
+              g.addColorStop(0, "rgba(224, 242, 254, 0)");
+              g.addColorStop(1, `rgba(186, 230, 253, ${(heavy ? 0.85 : 0.65) * depth})`);
+              ctx.strokeStyle = g;
+              ctx.lineWidth = (heavy ? 2.2 : 1.5) * depth + 0.3;
+              ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(x2, y2); ctx.stroke();
+              d.x += d.vx * spd;
+              d.y += d.vy * spd;
+              if (d.y > H - 30 && Math.random() < 0.08 && splashes.length < 60) splashes.push({ x: d.x, y: H - 12 - Math.random() * 14, r: 1, a: 0.55 });
             }
-            const depth = 0.55 + (i % 4) * 0.15;
-            const r = d.r * depth;
-            if (r > 2.6) {
-              drawFlake(d.x, d.y, r * 1.5, tick * 0.6 + d.phase, 0.92);
-            } else {
-              const g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, r * 1.8);
-              g.addColorStop(0, "rgba(255, 255, 255, 0.95)");
-              g.addColorStop(1, "rgba(255, 255, 255, 0)");
-              ctx.fillStyle = g;
-              ctx.beginPath(); ctx.arc(d.x, d.y, r * 1.8, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+            if (heavy && Math.random() < 0.004) flash = 1;
+          } else if (wx === "snow" || wx === "blizzard" || wx === "sleet") {
+            const blizzard = wx === "blizzard";
+            const count = blizzard ? weatherDrops.length : 60;
+            ctx.save();
+            ctx.lineCap = "round";
+            for (let i = 0; i < count; i++) {
+              const d = weatherDrops[i];
+              d.x = (d.x % W + W) % W;
+              d.y = (d.y % H + H) % H;
+              if (wx === "sleet" && i % 2 === 0) {
+                ctx.strokeStyle = "rgba(186, 230, 253, 0.75)";
+                ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 2, d.y + 10); ctx.stroke();
+                d.x -= 1.2; d.y += 5.4;
+                continue;
+              }
+              const depth = 0.55 + (i % 4) * 0.15;
+              const r = d.r * depth;
+              if (r > 2.6) {
+                drawFlake(d.x, d.y, r * 1.5, tick * 0.6 + d.phase, 0.92);
+              } else {
+                const g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, r * 1.8);
+                g.addColorStop(0, "rgba(255, 255, 255, 0.95)");
+                g.addColorStop(1, "rgba(255, 255, 255, 0)");
+                ctx.fillStyle = g;
+                ctx.beginPath(); ctx.arc(d.x, d.y, r * 1.8, 0, Math.PI * 2); ctx.fill();
+              }
+              d.x += (blizzard ? -4.2 : Math.sin(tick + d.phase) * 0.6) * depth;
+              d.y += (blizzard ? 2.6 : 1.3) * depth;
             }
-            d.x += (blizzard ? -4.2 : Math.sin(tick + d.phase) * 0.6) * depth;
-            d.y += (blizzard ? 2.6 : 1.3) * depth;
+            ctx.restore();
           }
-          ctx.restore();
-        }
 
-        for (let i = splashes.length - 1; i >= 0; i--) {
-          const s = splashes[i];
-          s.r += 0.6; s.a -= 0.035;
-          if (s.a <= 0) { splashes.splice(i, 1); continue; }
-          ctx.strokeStyle = `rgba(224, 242, 254, ${s.a})`;
-          ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.ellipse(s.x, s.y, s.r * 2, s.r * 0.7, 0, 0, Math.PI * 2); ctx.stroke();
-        }
-        if (flash > 0) {
-          ctx.fillStyle = `rgba(255, 255, 255, ${flash * 0.28})`;
-          ctx.fillRect(0, 0, W, H);
-          flash -= 0.06;
+          for (let i = splashes.length - 1; i >= 0; i--) {
+            const s = splashes[i];
+            s.r += 0.6; s.a -= 0.035;
+            if (s.a <= 0) { splashes.splice(i, 1); continue; }
+            ctx.strokeStyle = `rgba(224, 242, 254, ${s.a})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.ellipse(s.x, s.y, s.r * 2, s.r * 0.7, 0, 0, Math.PI * 2); ctx.stroke();
+          }
+          if (flash > 0) {
+            ctx.fillStyle = `rgba(255, 255, 255, ${flash * 0.28})`;
+            ctx.fillRect(0, 0, W, H);
+            flash -= 0.06;
+          }
         }
 
         requestAnimationFrame(animateSky);
@@ -22561,7 +23061,32 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
   "Toàn bộ từ trong cấp độ": "本级全部词汇",
   "Cổng Chọn Chương Trình": "课程中心",
   "🎓 Phân Khu 1: Học HSK (1–9)": "🎓 专区一：HSK 学习（1–9）",
+  "Phân Khu 1: Học HSK": "专区一：HSK 学习",
   "💼 Phân Khu 2: Tiếng Trung Chuyên Ngành": "💼 专区二：专业汉语",
+  "Phân Khu 2: Chuyên Ngành": "专区二：专业汉语",
+  "Chuỗi học": "学习打卡",
+  "Cập Nhật Chuỗi Ngày Học": "每日学习打卡",
+  "Cộng Đồng": "学习社区",
+  "Hướng dẫn dùng web": "网站使用指南",
+  "Hướng dẫn sử dụng trang web cho người mới": "新手使用引导",
+  "Xem lại hướng dẫn sử dụng trang web": "重新查看网站使用指南",
+  "Cộng Đồng & Tường Học Tập": "学习社区与动态墙",
+  "Bảng Tin Cộng Đồng": "社区动态",
+  "Đang Theo Dõi": "正在关注",
+  "Tường Của Tôi": "我的主页",
+  "Danh Mục Chuyên Ngành": "专业目录",
+  "Tiếng Trung Thương Mại": "商务汉语",
+  "Tiếng Trung Logistics": "物流汉语",
+  "Hàng Không – Vũ Trụ": "航空航天汉语",
+  "Các Ngành Khác": "其他专业",
+  "Sắp mở": "即将开放",
+  "Nhập Môn": "入门基础",
+  "Khám Phá TQ": "探索中国",
+  "Trò Chuyện AI": "AI 对话",
+  "Chọn cấp độ HSK bên dưới cho luyện tập & trò chơi tương tác (riêng Lôi Đài Ong Quyền Anh có bộ chọn cấp độ độc lập).": "在下方选择 HSK 级别即可同步应用于练习与单人游戏（小蜜蜂拳击擂台使用独立级别选择）。",
+  "Chọn cấp độ HSK bên dưới cho luyện tập &amp; trò chơi tương tác (riêng Lôi Đài Ong Quyền Anh có bộ chọn cấp độ độc lập).": "在下方选择 HSK 级别即可同步应用于练习与单人游戏（小蜜蜂拳击擂台使用独立级别选择）。",
+  "Tìm chữ Hán, Pinyin hoặc nghĩa tiếng Việt...": "搜索汉字、拼音或释义……",
+  "Xóa tìm kiếm": "清除搜索",
   "Đang ở:": "当前位置：",
   "Hệ thống Học & Khảo thí HSK 1–9": "HSK 1–9级学习与考试系统",
   "Học HSK 1–9": "HSK 1–9级",
@@ -22693,6 +23218,9 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
   "Cá Chép Hóa Rồng": "鲤鱼跃龙门",
   "Tiểu Phu Giải Cứu Công Chúa": "樵夫救公主",
   "Chibi Chạy Hội Trống Làng": "Q版鼓队跑酷",
+  "Lôi Đài Ong Quyền Anh": "小蜜蜂拳击擂台",
+  "Đấu Đôi Bạn Bè": "互关好友对决",
+  "Mời bạn bè đã theo dõi lẫn nhau lên đài 2 bé ong đeo găng quyền anh so tài 10 hiệp đa dạng đề và so kỷ lục 10 trò chơi!": "邀请已互相关注的好友登上小蜜蜂拳击擂台，10回合多题型同卷对战，还能对比彼此10款游戏纪录！",
   "← Quay về Mục Lục Học HSK 1–9": "HSK 课程目录",
   "Cài Đặt Giọng Đọc Tiếng Trung": "设置",
   "trong Google Sheet để bật tính năng Đăng ký/Đăng nhập và lưu điểm học viên lên máy chủ.": "（在 Google 表格中）以启用注册/登录及云端保存学员成绩功能。",
@@ -23710,7 +24238,16 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         } else {
           restoreVietnameseFromSnapshot();
         }
+        if (typeof renderGamesHubLevelPills === "function") renderGamesHubLevelPills();
+        const hskSearchEl = document.getElementById("hsk-index-wood-search");
+        if (hskSearchEl && hskSearchEl.value.trim() && typeof onHskIndexWoodSearchInput === "function") {
+          onHskIndexWoodSearchInput();
+        }
       }
+
+      window.applySiteLanguageNow = function () {
+        if (currentSiteLang === "zh") applyChineseSweep();
+      };
 
       window.toggleSiteLanguageZh = function () {
         setSiteLanguage(currentSiteLang === "zh" ? "vi" : "zh");
@@ -25249,68 +25786,204 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         showToast("🔥 Điểm danh ngày học thành công! (+15 XP)", "lantern");
       };
 
+      const TOP_STRIP_MENUS = {
+        streak: { wrap: "top-strip-streak-wrap", btn: "top-strip-streak-btn", pop: "top-streak-popover" },
+        hsk:    { wrap: "top-strip-hsk-wrap",    btn: "top-strip-hsk-btn",    pop: "top-hsk-popover" },
+        spec:   { wrap: "top-strip-spec-wrap",   btn: "top-strip-spec-btn",   pop: "top-spec-popover" },
+        comm:   { wrap: "top-strip-comm-wrap",   btn: "top-strip-comm-btn",   pop: "top-comm-popover" }
+      };
+      let activeTopStripMenu = null;
+      let topStripHoverCloseTimer = null;
+
+      function clearTopStripHoverTimer() {
+        if (topStripHoverCloseTimer) {
+          clearTimeout(topStripHoverCloseTimer);
+          topStripHoverCloseTimer = null;
+        }
+      }
+
+      function setTopStripCaretState(key, isOpen) {
+        const cfg = TOP_STRIP_MENUS[key];
+        if (!cfg) return;
+        const btn = document.getElementById(cfg.btn);
+        if (!btn) return;
+        btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        const caret = btn.querySelector(".top-strip-caret");
+        if (caret) caret.style.transform = isOpen ? "rotate(180deg)" : "";
+      }
+
+      window.closeAllTopStripMenus = function () {
+        clearTopStripHoverTimer();
+        Object.keys(TOP_STRIP_MENUS).forEach(k => {
+          const pop = document.getElementById(TOP_STRIP_MENUS[k].pop);
+          if (pop) pop.classList.add("hidden");
+          setTopStripCaretState(k, false);
+        });
+        activeTopStripMenu = null;
+      };
+
+      window.openTopStripMenu = function (key) {
+        const cfg = TOP_STRIP_MENUS[key];
+        if (!cfg) return;
+        clearTopStripHoverTimer();
+        if (typeof closeSkyPickerPopover === "function") closeSkyPickerPopover();
+        if (typeof closeNotifPanel === "function") closeNotifPanel();
+        Object.keys(TOP_STRIP_MENUS).forEach(k => {
+          if (k === key) return;
+          const otherPop = document.getElementById(TOP_STRIP_MENUS[k].pop);
+          if (otherPop) otherPop.classList.add("hidden");
+          setTopStripCaretState(k, false);
+        });
+        if (key === "streak" && typeof window.renderHubDailyStreakCard === "function") {
+          window.renderHubDailyStreakCard();
+        }
+        const pop = document.getElementById(cfg.pop);
+        if (pop) pop.classList.remove("hidden");
+        setTopStripCaretState(key, true);
+        activeTopStripMenu = key;
+        if (typeof window.applySiteLanguageNow === "function") window.applySiteLanguageNow();
+      };
+
+      window.toggleTopStripMenu = function (key, ev) {
+        if (ev && ev.stopPropagation) ev.stopPropagation();
+        const cfg = TOP_STRIP_MENUS[key];
+        if (!cfg) return;
+        const pop = document.getElementById(cfg.pop);
+        if (!pop) return;
+        if (pop.classList.contains("hidden")) window.openTopStripMenu(key);
+        else window.closeAllTopStripMenus();
+      };
+
+      window.onTopStripMenuEnter = function (key) {
+        if (window.matchMedia && !window.matchMedia("(hover: hover)").matches) return;
+        clearTopStripHoverTimer();
+        window.openTopStripMenu(key);
+      };
+
+      window.onTopStripMenuLeave = function (key) {
+        if (window.matchMedia && !window.matchMedia("(hover: hover)").matches) return;
+        clearTopStripHoverTimer();
+        topStripHoverCloseTimer = setTimeout(() => {
+          if (activeTopStripMenu === key) window.closeAllTopStripMenus();
+        }, 160);
+      };
+
+      window.navigateTopMenuAction = function (fn) {
+        window.closeAllTopStripMenus();
+        if (typeof fn === "function") fn();
+      };
+
+      window.navigateTopMenuCommunity = function (feedTab) {
+        window.closeAllTopStripMenus();
+        selectLearningTrack("community");
+        setTimeout(() => {
+          if (typeof setCommunityFeedTab === "function") setCommunityFeedTab(feedTab || "all");
+        }, 40);
+      };
+
+      window.openTopStreakPopover = function () { window.openTopStripMenu("streak"); };
+      window.closeTopStreakPopover = function () { window.closeAllTopStripMenus(); };
+      window.toggleTopStreakPopover = function (ev) { window.toggleTopStripMenu("streak", ev); };
+
+      window.syncTopStripActiveState = function (tabName) {
+        const btnHsk = document.getElementById("top-strip-hsk-btn");
+        const btnSpec = document.getElementById("top-strip-spec-btn");
+        const btnComm = document.getElementById("top-strip-comm-btn");
+        const idleCls = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/25 border border-amber-200/35 text-amber-50 font-extrabold text-[11px] sm:text-xs transition cursor-pointer whitespace-nowrap";
+        const activeHsk = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FACC15] text-slate-950 border border-amber-200 font-black text-[11px] sm:text-xs transition cursor-pointer whitespace-nowrap shadow-sm";
+        const activeSpec = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F59E0B] text-slate-950 border border-amber-200 font-black text-[11px] sm:text-xs transition cursor-pointer whitespace-nowrap shadow-sm";
+        const activeComm = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-300 text-emerald-950 border border-emerald-100 font-black text-[11px] sm:text-xs transition cursor-pointer whitespace-nowrap shadow-sm";
+
+        const isHome = tabName === "track_hub";
+        const isComm = tabName === "community" || (!isHome && currentLearningTrack === "community");
+        const isSpec = !isHome && !isComm && (tabName === "specialized_index" || currentLearningTrack === "specialized");
+        const isHsk = !isHome && !isComm && !isSpec && currentLearningTrack === "hsk";
+
+        if (btnHsk) btnHsk.className = isHsk ? activeHsk : idleCls;
+        if (btnSpec) btnSpec.className = isSpec ? activeSpec : idleCls;
+        if (btnComm) btnComm.className = isComm ? activeComm : idleCls;
+      };
+
+      document.addEventListener("click", (e) => {
+        if (!activeTopStripMenu) return;
+        const cfg = TOP_STRIP_MENUS[activeTopStripMenu];
+        const wrap = cfg && document.getElementById(cfg.wrap);
+        if (wrap && !wrap.contains(e.target)) {
+          window.closeAllTopStripMenus();
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && activeTopStripMenu) {
+          window.closeAllTopStripMenus();
+        }
+      });
+
       window.renderHubDailyStreakCard = function () {
         const box = document.getElementById("hub-daily-streak-card");
-        if (!box) return;
         const snap = getCurrentProgressSnapshot();
+        const topBadge = document.getElementById("top-strip-streak-badge");
+        if (topBadge) {
+          topBadge.textContent = snap.todayDone ? `✓ ${snap.streak}` : `${snap.streak}`;
+          topBadge.className = snap.todayDone
+            ? "px-1.5 py-0.5 rounded-full bg-emerald-400/35 text-emerald-100 text-[10px] font-black leading-none"
+            : "px-1.5 py-0.5 rounded-full bg-amber-300/25 text-amber-200 text-[10px] font-black leading-none";
+        }
+        if (!box) return;
         const last7 = getLast7DateKeys();
         const pctToday = snap.todayDone ? 100 : Math.min(95, Math.round(Math.max((snap.todayXp / 15) * 100, (snap.todayWords / 3) * 100)));
 
         box.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
               <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-extrabold">🔥 Chuỗi học: ${snap.streak} ngày liên tiếp</span>
               <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold">🎯 Trình độ: ${escapeHtml(snap.level)}</span>
               <span class="px-2.5 py-0.5 rounded-full bg-paperWarm text-stone-700 border border-bambooLine text-[11px] font-bold">📅 Tổng ${snap.totalDays} ngày học</span>
             </div>
             <span class="text-[11px] font-extrabold ${snap.todayDone ? 'text-emerald-700' : 'text-amber-800'}">${snap.todayDone ? "✅ Hoàn thành" : `⏳ ${snap.todayXp}/15 XP`}</span>
           </div>
-          <div class="hub-fold-body mt-2">
-            <div class="hub-fold-inner flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-              <div class="space-y-2 flex-1">
-                <div class="text-xs sm:text-sm font-extrabold text-inkCharcoal">
-                  ${snap.todayDone
-                    ? "✅ Tuyệt vời! Hôm nay bạn đã giữ vững chuỗi học — chia sẻ tiến trình lên Tường nhà nhé!"
-                    : "⏳ Mục tiêu hôm nay: học ít nhất 3 từ mới hoặc đạt 15 XP để giữ chuỗi & mở khóa HSK 4–9."}
-                </div>
-                <div class="flex items-center gap-2 max-w-md">
-                  <div class="flex-1 h-2 rounded-full bg-stone-200 overflow-hidden">
-                    <div class="h-full ${snap.todayDone ? 'bg-emerald-600' : 'bg-amber-500'} rounded-full transition-all" style="width:${pctToday}%"></div>
-                  </div>
-                  <span class="text-[11px] font-extrabold text-stone-600">${snap.todayDone ? "Hoàn thành" : `${snap.todayXp}/15 XP`}</span>
-                </div>
-                <div class="flex items-center gap-1.5 pt-0.5 flex-wrap">
-                  ${last7.map(d => {
-                    const rec = userProgress.studyDays && userProgress.studyDays[d.key];
-                    const done = Boolean(rec && (rec.checkedIn || (rec.xp || 0) >= 15 || (rec.words || 0) >= 3));
-                    return `<span title="${d.key}" class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold border ${done ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-white text-stone-400 border-bambooLine'}">${done ? '✓ ' : ''}${d.dayLabel}</span>`;
-                  }).join("")}
-                </div>
+          <div class="space-y-2.5 pt-1">
+            <div class="text-xs sm:text-sm font-extrabold text-inkCharcoal leading-snug">
+              ${snap.todayDone
+                ? "✅ Tuyệt vời! Hôm nay bạn đã giữ vững chuỗi học — chia sẻ tiến trình lên Tường nhà nhé!"
+                : "⏳ Mục tiêu hôm nay: học ít nhất 3 từ mới hoặc đạt 15 XP để giữ chuỗi & mở khóa HSK 4–9."}
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="flex-1 h-2 rounded-full bg-stone-200 overflow-hidden">
+                <div class="h-full ${snap.todayDone ? 'bg-emerald-600' : 'bg-amber-500'} rounded-full transition-all" style="width:${pctToday}%"></div>
               </div>
-              <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
-                <button type="button" onclick="openDailyBeeWelcome(true)"
-                  class="px-3 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-extrabold text-xs transition cursor-pointer"
-                  title="Mở lời chào hôm nay từ linh vật Diệu Diệu">
-                  🐝 Lời chào hôm nay
+              <span class="text-[11px] font-extrabold text-stone-600">${snap.todayDone ? "Hoàn thành" : `${snap.todayXp}/15 XP`}</span>
+            </div>
+            <div class="flex items-center gap-1.5 pt-0.5 flex-wrap">
+              ${last7.map(d => {
+                const rec = userProgress.studyDays && userProgress.studyDays[d.key];
+                const done = Boolean(rec && (rec.checkedIn || (rec.xp || 0) >= 15 || (rec.words || 0) >= 3));
+                return `<span title="${d.key}" class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold border ${done ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-white text-stone-400 border-bambooLine'}">${done ? '✓ ' : ''}${d.dayLabel}</span>`;
+              }).join("")}
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-1.5 border-t border-bambooLine/60">
+              <button type="button" onclick="closeTopStreakPopover(); openDailyBeeWelcome(true)"
+                class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 font-extrabold text-xs transition cursor-pointer"
+                title="Mở lời chào hôm nay từ linh vật Diệu Diệu">
+                🐝 Lời chào hôm nay
+              </button>
+              <button type="button" onclick="closeTopStreakPopover(); window.YaoYueTour && window.YaoYueTour.start(true)"
+                class="px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-950 border border-sky-300 font-extrabold text-xs transition cursor-pointer"
+                title="Xem lại hướng dẫn sử dụng trang web">
+                🧭 Hướng dẫn dùng web
+              </button>
+              ${!snap.todayDone ? `
+                <button type="button" onclick="manualDailyCheckIn()"
+                  class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-extrabold text-xs transition cursor-pointer">
+                  ✅ Điểm danh học hôm nay
                 </button>
-                ${!snap.todayDone ? `
-                  <button type="button" onclick="manualDailyCheckIn()"
-                    class="px-3.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-extrabold text-xs transition cursor-pointer">
-                    ✅ Điểm danh học hôm nay
-                  </button>
-                ` : ""}
-                <button type="button" onclick="openDailyShareToWall()"
-                  class="px-4 py-2.5 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs shadow transition cursor-pointer">
-                  📤 Chia sẻ lên Tường học tập
-                </button>
-              </div>
+              ` : ""}
+              <button type="button" onclick="closeTopStreakPopover(); openDailyShareToWall()"
+                class="px-3.5 py-2 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-extrabold text-xs shadow transition cursor-pointer">
+                📤 Chia sẻ lên Tường học tập
+              </button>
             </div>
           </div>
-          <button type="button" class="hub-fold-handle" data-hub-toggle="streak" onclick="toggleHubCardCollapse('streak')" aria-expanded="true" title="Thu gọn / Mở rộng">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 L10 7.5 L15 12.5" /></svg>
-          </button>
         `;
-        if (typeof syncAllHubCardCollapseUI === "function") syncAllHubCardCollapseUI();
       };
 
       // -------------------- 2. MODAL MỞ KHÓA HSK 4–9 & BÀI ĐÁNH GIÁ NĂNG LỰC 6 KỸ NĂNG (12 CÂU) --------------------
@@ -27966,6 +28639,18 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
               badgeBg: "bg-amber-100 text-amber-900 border-amber-300",
               text: zh ? `${actorHtml} 为你的账号解锁了新的学习栏目` : `${actorHtml} vừa mở khóa thêm tính năng cho tài khoản của bạn`
             };
+          case "pk_challenge":
+            return {
+              icon: "🥊",
+              badgeBg: "bg-rose-100 text-rose-800 border-rose-300",
+              text: zh ? `${actorHtml} 向你发起了小蜜蜂拳击擂台挑战！` : `${actorHtml} vừa gửi lời thách đấu tại Lôi Đài Ong Quyền Anh!`
+            };
+          case "pk_result":
+            return {
+              icon: "🏆",
+              badgeBg: "bg-emerald-100 text-emerald-800 border-emerald-400",
+              text: zh ? `${actorHtml} 已完成与你的小蜜蜂拳击对决！` : `${actorHtml} đã hoàn thành trận so tài Lôi Đài Ong Quyền Anh với bạn!`
+            };
           default:
             return {
               icon: "🔔",
@@ -28148,6 +28833,20 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           if (typeof openAuthModal === "function" && !isCurrentUserAdmin()) {
             openAuthModal();
           }
+          return;
+        }
+        if (n.type === "pk_challenge" || n.type === "pk_result") {
+          if (typeof selectLearningTrack === "function") {
+            selectLearningTrack("hsk", "games");
+          }
+          setTimeout(() => {
+            if (typeof launchGame === "function") launchGame("bee_pk");
+            setTimeout(() => {
+              if (window.BeePkArena && typeof window.BeePkArena.openTab === "function") {
+                window.BeePkArena.openTab("matches");
+              }
+            }, 140);
+          }, 120);
           return;
         }
         if (typeof selectLearningTrack === "function") {
@@ -28826,11 +29525,11 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           }
         }
 
-        // 4) Khung ghi chú & danh sách file .mp3 chỉ hiện với Admin (học viên không thấy tên file)
+        // 4) Ẩn vĩnh viễn khung ghi chú Audio Pinyin để giao diện Nhập Môn gọn gàng
         const adminAudioBanner = document.getElementById("fnd-admin-audio-banner");
         const manifestBox = document.getElementById("fnd-audio-manifest-box");
-        if (adminAudioBanner) adminAudioBanner.classList.toggle("hidden", !isAdmin);
-        if (manifestBox && !isAdmin) manifestBox.classList.add("hidden");
+        if (adminAudioBanner) adminAudioBanner.classList.add("hidden");
+        if (manifestBox) manifestBox.classList.add("hidden");
       };
 
       // ---- 2. ĐIỀU HƯỚNG MỞ PHẦN 1 / PHẦN 2 TRONG PHÂN KHU 1 ----
@@ -28850,8 +29549,8 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         const panPy = document.getElementById("fnd-panel-pinyin");
         const panHz = document.getElementById("fnd-panel-hanzi");
 
-        const activeCls = "py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold bg-lanternRed text-white shadow transition cursor-pointer flex items-center justify-center gap-2";
-        const idleCls = "py-3 px-4 rounded-xl text-xs sm:text-sm font-bold bg-white text-inkCharcoal border border-bambooLine hover:bg-amber-50 transition cursor-pointer flex items-center justify-center gap-2";
+        const activeCls = "py-2.5 px-4 rounded-xl text-xs sm:text-sm font-black bg-[#FACC15] text-slate-950 border border-amber-200 shadow transition cursor-pointer flex items-center justify-center gap-2";
+        const idleCls = "py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-black/25 hover:bg-black/40 text-amber-50 border border-amber-200/40 transition cursor-pointer flex items-center justify-center gap-2";
 
         if (fndState.subTab === "pinyin") {
           if (tabPy) tabPy.className = activeCls;
@@ -34089,7 +34788,12 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
           frame.innerHTML = buildHolidayFrameSvg(hState.activeHoliday.id);
           frame.classList.remove("hidden");
         }
-        startCanvasLoop(hState.activeHoliday.particleMode);
+        const particlesDisabled = typeof window.isSkyParticlesDisabled === "function" && window.isSkyParticlesDisabled();
+        if (particlesDisabled) {
+          stopCanvasLoop();
+        } else {
+          startCanvasLoop(hState.activeHoliday.particleMode);
+        }
         renderGreetingPill();
       }
 
@@ -34122,7 +34826,7 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
         return `
           <div class="p-2.5 rounded-2xl bg-rose-50/75 border border-amber-300/90 space-y-2 text-[11px]" data-keep-vi="true">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-extrabold text-lanternDark">🎊 ${zh ? "3. 越南节日氛围（按越南时间）" : "3. Trang trí Lễ Hội Việt Nam"}</span>
+              <span class="font-extrabold text-lanternDark">🎊 ${zh ? "5. 越南节日氛围（按越南时间）" : "5. Trang trí Lễ Hội Việt Nam"}</span>
               <button type="button" onclick="window.VnHolidayCtrl && window.VnHolidayCtrl.toggleUserHidden()"
                 class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold border cursor-pointer transition ${
                   hState.hiddenByUser
@@ -34293,6 +34997,1887 @@ const totalAnswered = Object.values(s.answers).filter(v => (v || "").trim().leng
       document.addEventListener("DOMContentLoaded", () => {
         setTimeout(syncAllHubCardCollapseUI, 100);
       });
+    })();
+  </script>
+
+  <!-- ==================== TRÒ CHƠI #11: LÔI ĐÀI ONG QUYỀN ANH (ĐẤU ĐÔI BẠN BÈ THEO DÕI LẪN NHAU) ==================== -->
+  <script>
+    (function initBeeBoxingPkArena() {
+      const PK_LEVEL_OPTIONS = ["HSK 1", "HSK 2", "HSK 3", "HSK 4", "HSK 5", "HSK 6", "HSK 7-9", "MIX"];
+      const PK_LOCAL_HISTORY_KEY = "yaoguang_bee_pk_local_v1";
+
+      const state = {
+        stageEl: null,
+        activeTab: "lobby", // "lobby" | "matches" | "compare" | "battle" | "result"
+        loading: false,
+        mutualFriends: [],
+        challenges: [],
+        myProfile: null,
+        selectedLevel: "HSK 1",
+        selectedCompareEmail: "",
+        botDifficulty: "normal", // "easy" | "normal" | "hard"
+        pendingCount: 0,
+        lastFetchAt: 0,
+        battle: null,
+        timers: []
+      };
+
+      function isZh() {
+        try { if (localStorage.getItem("yaoguang_site_lang_v1") === "zh") return true; } catch (e) {}
+        return document.documentElement.getAttribute("data-site-lang") === "zh" || document.documentElement.lang === "zh-CN";
+      }
+
+      function t(vi, zh) { return isZh() ? zh : vi; }
+
+      function esc(s) {
+        return typeof escapeHtml === "function"
+          ? escapeHtml(String(s == null ? "" : s))
+          : String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+      }
+
+      function clearBattleTimers() {
+        state.timers.forEach(id => { clearTimeout(id); clearInterval(id); });
+        state.timers = [];
+      }
+
+      function addBattleTimeout(fn, ms) {
+        const id = setTimeout(fn, ms);
+        state.timers.push(id);
+        return id;
+      }
+
+      function addBattleInterval(fn, ms) {
+        const id = setInterval(fn, ms);
+        state.timers.push(id);
+        return id;
+      }
+
+      // Âm thanh quyền anh dễ thương tổng hợp bằng Web Audio API
+      function playPkSound(kind) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!window.__beePkAudioCtx) window.__beePkAudioCtx = new AC();
+          const ac = window.__beePkAudioCtx;
+          if (ac.state === "suspended") ac.resume();
+          const now = ac.currentTime;
+          const beep = (freq, dur, type, gainVal, delay = 0, freqEnd = null) => {
+            const osc = ac.createOscillator();
+            const g = ac.createGain();
+            osc.type = type || "sine";
+            osc.frequency.setValueAtTime(freq, now + delay);
+            if (freqEnd) osc.frequency.exponentialRampToValueAtTime(freqEnd, now + delay + dur);
+            g.gain.setValueAtTime(gainVal, now + delay);
+            g.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+            osc.connect(g); g.connect(ac.destination);
+            osc.start(now + delay); osc.stop(now + delay + dur);
+          };
+          if (kind === "bell") {
+            beep(980, 0.42, "triangle", 0.14, 0);
+            beep(1470, 0.35, "sine", 0.08, 0.02);
+            beep(980, 0.45, "triangle", 0.12, 0.22);
+          } else if (kind === "punch") {
+            beep(210, 0.12, "triangle", 0.22, 0, 68);
+            beep(520, 0.09, "sine", 0.11, 0.03, 820);
+          } else if (kind === "crit") {
+            beep(240, 0.14, "sawtooth", 0.16, 0, 72);
+            beep(660, 0.12, "triangle", 0.12, 0.04, 1120);
+            beep(990, 0.16, "sine", 0.1, 0.12, 1320);
+          } else if (kind === "hit") {
+            beep(180, 0.18, "sawtooth", 0.15, 0, 62);
+            beep(130, 0.16, "square", 0.07, 0.06, 55);
+          } else if (kind === "win") {
+            [523, 659, 784, 1046].forEach((f, idx) => beep(f, 0.22, "triangle", 0.12, idx * 0.11));
+          } else if (kind === "lose") {
+            [392, 349, 311, 261].forEach((f, idx) => beep(f, 0.22, "sine", 0.1, idx * 0.13));
+          }
+        } catch (e) {}
+      }
+
+      // Bộ sinh số ngẫu nhiên theo seed (Mulberry32) để cả 2 người làm 100% cùng bộ 10 câu hỏi
+      function hashSeedStr(str) {
+        let h = 2166136261 >>> 0;
+        const s = String(str || "yaoyue");
+        for (let i = 0; i < s.length; i++) {
+          h ^= s.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      }
+
+      function createSeededRng(seedStr) {
+        let a = hashSeedStr(seedStr);
+        return function () {
+          a |= 0; a = (a + 0x6D2B79F5) | 0;
+          let r = Math.imul(a ^ (a >>> 15), 1 | a);
+          r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+          return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function shuffleSeeded(arr, rng) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      // Tạo phương án nhiễu thanh điệu Pinyin tự nhiên cho câu hỏi thanh điệu
+      function mutatePinyinTone(py, rng) {
+        const groups = [
+          ["ā", "á", "ǎ", "à"],
+          ["ē", "é", "ě", "è"],
+          ["ī", "í", "ǐ", "ì"],
+          ["ō", "ó", "ǒ", "ò"],
+          ["ū", "ú", "ǔ", "ù"],
+          ["ǖ", "ǘ", "ǚ", "ǜ"]
+        ];
+        const variants = new Set();
+        const chars = Array.from(String(py || ""));
+        for (let i = 0; i < chars.length; i++) {
+          const g = groups.find(arr => arr.indexOf(chars[i]) !== -1);
+          if (!g) continue;
+          g.forEach(alt => {
+            if (alt !== chars[i]) {
+              const next = chars.slice();
+              next[i] = alt;
+              variants.add(next.join(""));
+            }
+          });
+        }
+        return shuffleSeeded(Array.from(variants), rng);
+      }
+
+      // Tạo bộ 10 hiệp đa dạng 6 kiểu đề theo seed chuẩn
+      function buildSeededPkQuestions(levelKey, seedStr) {
+        const rng = createSeededRng(seedStr + "|" + levelKey);
+        const source = Array.isArray(allVocab) ? allVocab : [];
+        let pool = levelKey === "MIX"
+          ? source.slice()
+          : source.filter(w => String(w.level || "").toUpperCase() === String(levelKey || "HSK 1").toUpperCase());
+        if (pool.length < 16) pool = source.slice();
+        const picked = shuffleSeeded(pool, rng).slice(0, 10);
+
+        const formatPattern = [
+          "hanzi_to_vi", "listen_hanzi", "pinyin_tone", "vi_to_hanzi", "context_blank",
+          "listen_hanzi", "hanzi_to_vi", "pinyin_tone", "vi_to_hanzi", "boss_x2"
+        ];
+
+        return picked.map((w, idx) => {
+          let fmt = formatPattern[idx % formatPattern.length];
+          const hasCtx = w.example && w.word && String(w.example).indexOf(String(w.word)) !== -1 && String(w.example).length >= 5;
+          if (fmt === "context_blank" && !hasCtx) fmt = "hanzi_to_vi";
+
+          // Chọn 3 từ nhiễu khác nghĩa và khác chữ
+          const distractors = [];
+          const usedWord = new Set([w.word]);
+          const usedMean = new Set([String(w.meaning || "").trim().toLowerCase()]);
+          const cand = shuffleSeeded(pool, rng);
+          for (let i = 0; i < cand.length && distractors.length < 3; i++) {
+            const c = cand[i];
+            const cm = String(c.meaning || "").trim().toLowerCase();
+            if (!c.word || usedWord.has(c.word) || !cm || usedMean.has(cm)) continue;
+            usedWord.add(c.word);
+            usedMean.add(cm);
+            distractors.push(c);
+          }
+
+          if (fmt === "pinyin_tone") {
+            const fakePys = mutatePinyinTone(w.pinyin, rng).slice(0, 3);
+            while (fakePys.length < 3 && distractors[fakePys.length]) {
+              fakePys.push(distractors[fakePys.length].pinyin || "nǐ hǎo");
+            }
+            const opts = shuffleSeeded([
+              { label: w.pinyin, sub: "", correct: true },
+              ...fakePys.slice(0, 3).map(fp => ({ label: fp, sub: "", correct: false }))
+            ], rng);
+            return { idx, fmt, word: w, options: opts, isBoss: false };
+          }
+
+          if (fmt === "hanzi_to_vi" || fmt === "boss_x2") {
+            const opts = shuffleSeeded([
+              { label: w.meaning, sub: "", correct: true },
+              ...distractors.map(d => ({ label: d.meaning, sub: "", correct: false }))
+            ], rng);
+            return { idx, fmt, word: w, options: opts, isBoss: fmt === "boss_x2" };
+          }
+
+          if (fmt === "context_blank") {
+            const blanked = String(w.example).replace(String(w.word), " ____ ");
+            const opts = shuffleSeeded([
+              { label: w.word, sub: w.pinyin, correct: true },
+              ...distractors.map(d => ({ label: d.word, sub: d.pinyin, correct: false }))
+            ], rng);
+            return { idx, fmt, word: w, blankSentence: blanked, options: opts, isBoss: false };
+          }
+
+          // listen_hanzi hoặc vi_to_hanzi
+          const opts = shuffleSeeded([
+            { label: w.word, sub: fmt === "vi_to_hanzi" ? "" : "", correct: true },
+            ...distractors.map(d => ({ label: d.word, sub: "", correct: false }))
+          ], rng);
+          return { idx, fmt, word: w, options: opts, isBoss: false };
+        });
+      }
+
+      // Vẽ SVG 2 Bé Ong Diệu Diệu đeo găng quyền anh cực dễ thương theo từng biểu cảm
+      function buildBoxingBeeSvg(side, mood) {
+        const isLeft = side === "left";
+        const gloveMain = isLeft ? "#EF4444" : "#0EA5E9";
+        const gloveDark = isLeft ? "#B91C1C" : "#0369A1";
+        const gloveShine = isLeft ? "#FCA5A5" : "#BAE6FD";
+        const bandColor = isLeft ? "#DC2626" : "#0284C7";
+        const bodyGold = isLeft ? "#FACC15" : "#FDE047";
+        const bodyWarm = isLeft ? "#F59E0B" : "#FB923C";
+        const wingFill = isLeft ? "rgba(224,242,254,0.88)" : "rgba(243,232,255,0.88)";
+
+        const isPunch = mood === "punch" || mood === "crit";
+        const isHit = mood === "hit" || mood === "lose";
+        const isWin = mood === "win";
+        const isGuard = mood === "guard";
+
+        let eyesSvg = `
+          <g class="dd-eye-blink">
+            <circle cx="80" cy="70" r="4.6" fill="#291507"/>
+            <circle cx="96" cy="70" r="4.6" fill="#291507"/>
+            <circle cx="81.6" cy="68.3" r="1.7" fill="#FFFFFF"/>
+            <circle cx="97.6" cy="68.3" r="1.7" fill="#FFFFFF"/>
+          </g>
+          <path d="M74 63 L85 66" stroke="#451A03" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M101 63 L91 66" stroke="#451A03" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M84 79 Q88 83 92 79" fill="none" stroke="#451A03" stroke-width="2.1" stroke-linecap="round"/>
+        `;
+        if (isHit) {
+          eyesSvg = `
+            <path d="M75 67 L83 71 L75 75" fill="none" stroke="#451A03" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M100 67 L92 71 L100 75" fill="none" stroke="#451A03" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="88" cy="80" r="3.4" fill="#9A3412"/>
+            ${mood === "lose" ? `<rect x="67" y="76" width="11" height="5" rx="2" fill="#FED7AA" stroke="#B45309" stroke-width="0.9" transform="rotate(-14 72 78)"/>` : ""}
+          `;
+        } else if (isWin) {
+          eyesSvg = `
+            <path d="M75 71 Q80 64 85 71" fill="none" stroke="#451A03" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M91 71 Q96 64 101 71" fill="none" stroke="#451A03" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M82 78 Q88 86 94 78 Z" fill="#FB7185" stroke="#451A03" stroke-width="1.6"/>
+          `;
+        } else if (isPunch) {
+          eyesSvg = `
+            <circle cx="81" cy="70" r="4.8" fill="#291507"/>
+            <circle cx="97" cy="70" r="4.8" fill="#291507"/>
+            <circle cx="82.8" cy="68.2" r="1.9" fill="#FEF08A"/>
+            <circle cx="98.8" cy="68.2" r="1.9" fill="#FEF08A"/>
+            <path d="M74 62 L86 66" stroke="#451A03" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M103 62 L91 66" stroke="#451A03" stroke-width="2.6" stroke-linecap="round"/>
+            <ellipse cx="89" cy="80" rx="5" ry="3.8" fill="#EF4444" stroke="#451A03" stroke-width="1.6"/>
+          `;
+        }
+
+        const crownSvg = isWin ? `
+          <g transform="translate(74, 18) rotate(-6)">
+            <polygon points="0,16 4,4 12,11 18,0 24,11 32,4 36,16" fill="#FACC15" stroke="#92400E" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="18" cy="11" r="2.2" fill="#EF4444"/>
+          </g>
+        ` : "";
+
+        const dizzyStarsSvg = isHit ? `
+          <g transform="translate(80, 26)">
+            <g class="bee-dizzy-spin">
+              <text x="-20" y="0" font-size="11" fill="#FACC15">✦</text>
+              <text x="14" y="-6" font-size="10" fill="#FDE047">★</text>
+              <text x="0" y="10" font-size="9" fill="#FB923C">✦</text>
+            </g>
+          </g>
+        ` : "";
+
+        // Găng quyền anh trước (vươn mạnh khi đấm, thu trước mặt khi đỡ đòn)
+        const frontGloveX = isPunch ? 132 : (isGuard ? 102 : 114);
+        const frontGloveY = isPunch ? 76 : (isGuard ? 74 : 84);
+        const backGloveX = isGuard ? 90 : (isPunch ? 78 : 96);
+        const backGloveY = isGuard ? 78 : (isPunch ? 92 : 95);
+
+        const impactSparkSvg = isPunch ? `
+          <g transform="translate(${frontGloveX + 12}, ${frontGloveY})">
+            <path d="M0,-14 L4,-4 L14,-6 L6,2 L13,12 L2,6 L-4,15 L-3,4 L-12,2 L-3,-3 Z" fill="${mood === "crit" ? "#FEF08A" : "#FDE68A"}" stroke="#EA580C" stroke-width="1.5"/>
+          </g>
+        ` : "";
+
+        const flipWrapOpen = isLeft ? `<g>` : `<g transform="translate(160, 0) scale(-1, 1)">`;
+
+        return `
+          <svg viewBox="0 0 160 138" class="w-28 h-24 sm:w-36 sm:h-32 overflow-visible select-none drop-shadow-[0_6px_8px_rgba(69,26,3,0.22)]">
+            ${flipWrapOpen}
+              <!-- Bóng dưới sàn đấu -->
+              <ellipse cx="76" cy="126" rx="34" ry="7" fill="rgba(69,26,3,0.18)"/>
+
+              <!-- Đôi cánh ong vẫy sinh động -->
+              <g class="dd-wing-l" style="transform-origin: 62px 58px;">
+                <ellipse cx="48" cy="44" rx="22" ry="13" transform="rotate(-24 48 44)" fill="${wingFill}" stroke="#94A3B8" stroke-width="1.6"/>
+              </g>
+              <g class="dd-wing-r" style="transform-origin: 72px 58px;">
+                <ellipse cx="66" cy="39" rx="18" ry="11" transform="rotate(-12 66 39)" fill="${wingFill}" stroke="#94A3B8" stroke-width="1.5"/>
+              </g>
+
+              <!-- Ngòi ong nhỏ xinh sau đuôi -->
+              <polygon points="34,90 22,95 36,100" fill="#451A03"/>
+
+              <!-- Thân ong mũm mĩm sọc nâu mật ong -->
+              <ellipse cx="74" cy="84" rx="38" ry="32" fill="${bodyGold}" stroke="#451A03" stroke-width="2.8"/>
+              <path d="M44 68 Q56 84 44 102 Q51 108 58 109 Q68 84 58 58 Q50 61 44 68 Z" fill="#451A03"/>
+              <path d="M62 54 Q73 84 62 114 Q69 116 75 115 Q85 84 74 53 Q68 52 62 54 Z" fill="#451A03" fill-opacity="0.92"/>
+              <!-- Bụng ánh mật ong ấm -->
+              <ellipse cx="86" cy="82" rx="22" ry="24" fill="${bodyGold}"/>
+              <ellipse cx="88" cy="96" rx="15" ry="9" fill="${bodyWarm}" fill-opacity="0.32"/>
+
+              <!-- Băng đô võ sĩ quyền anh buộc trên trán (có 2 dải bay gió phía sau!) -->
+              <path d="M56 54 Q79 44 106 58 L104 65 Q79 52 55 61 Z" fill="${bandColor}" stroke="#451A03" stroke-width="1.8"/>
+              <path d="M55 57 Q40 54 32 61" fill="none" stroke="${bandColor}" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M55 60 Q43 63 35 71" fill="none" stroke="${bandColor}" stroke-width="3.6" stroke-linecap="round"/>
+              <circle cx="87" cy="54" r="3.4" fill="#FEF08A"/>
+
+              <!-- Râu ong đáng yêu -->
+              <path d="M77 48 Q73 34 65 32" fill="none" stroke="#451A03" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="64" cy="32" r="3.4" fill="#451A03"/>
+              <path d="M90 48 Q95 34 103 33" fill="none" stroke="#451A03" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="104" cy="33" r="3.4" fill="#451A03"/>
+
+              <!-- Má hồng + Biểu cảm khuôn mặt -->
+              <ellipse cx="73" cy="77" rx="4.5" ry="2.6" fill="#FB7185" fill-opacity="0.65"/>
+              <ellipse cx="102" cy="77" rx="4.5" ry="2.6" fill="#FB7185" fill-opacity="0.65"/>
+              ${eyesSvg}
+              ${crownSvg}
+              ${dizzyStarsSvg}
+
+              <!-- Găng quyền anh tay sau -->
+              <g transform="translate(${backGloveX}, ${backGloveY})">
+                <circle cx="0" cy="0" r="11" fill="${gloveDark}" stroke="#451A03" stroke-width="2.2"/>
+                <circle cx="2" cy="-2" r="9.5" fill="${gloveMain}"/>
+                <ellipse cx="4" cy="-5" rx="3.8" ry="2.2" fill="${gloveShine}" fill-opacity="0.75"/>
+                <rect x="-11" y="-5" width="6" height="10" rx="2.5" fill="#FEF3C7" stroke="#451A03" stroke-width="1.4"/>
+              </g>
+
+              <!-- Cánh tay vươn + Găng quyền anh tay trước -->
+              ${isPunch ? `<path d="M94 84 L${frontGloveX - 10} ${frontGloveY}" stroke="#451A03" stroke-width="5.5" stroke-linecap="round"/>` : ""}
+              <g transform="translate(${frontGloveX}, ${frontGloveY})">
+                <circle cx="0" cy="0" r="${isPunch ? 14.5 : 12.5}" fill="${gloveDark}" stroke="#451A03" stroke-width="2.4"/>
+                <circle cx="2" cy="-1.5" r="${isPunch ? 12.5 : 10.8}" fill="${gloveMain}"/>
+                <ellipse cx="5" cy="-5" rx="4.5" ry="2.6" fill="${gloveShine}" fill-opacity="0.82"/>
+                <rect x="-13" y="-6" width="6.5" height="12" rx="2.5" fill="#FEF3C7" stroke="#451A03" stroke-width="1.5"/>
+              </g>
+              ${impactSparkSvg}
+            </g>
+          </svg>
+        `;
+      }
+
+      async function callPkServer(payload) {
+        if (typeof callServerApi !== "function" || !serverWebAppUrl) {
+          return { ok: false, error: t("Chưa kết nối máy chủ.", "未连接服务器。") };
+        }
+        return await callServerApi(payload);
+      }
+
+      function getCurrentUserEmail() {
+        return currentAuthUser && currentAuthUser.email ? String(currentAuthUser.email).trim().toLowerCase() : "";
+      }
+
+      function getCurrentUserName() {
+        return (currentAuthUser && (currentAuthUser.name || currentAuthUser.fullName)) || t("Bạn", "你");
+      }
+
+      function readLocalBotHistory() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(PK_LOCAL_HISTORY_KEY) || "[]");
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) { return []; }
+      }
+
+      function saveLocalBotMatch(entry) {
+        try {
+          const arr = readLocalBotHistory();
+          arr.unshift(entry);
+          localStorage.setItem(PK_LOCAL_HISTORY_KEY, JSON.stringify(arr.slice(0, 20)));
+        } catch (e) {}
+      }
+
+      async function fetchPkOverview(force = false) {
+        const me = getCurrentUserEmail();
+        if (!me) {
+          state.mutualFriends = [];
+          state.challenges = [];
+          state.pendingCount = 0;
+          return;
+        }
+        if (!force && Date.now() - state.lastFetchAt < 6000 && state.lastFetchAt > 0) return;
+        state.loading = true;
+        if (state.stageEl && state.activeTab !== "battle" && state.activeTab !== "result") renderShell();
+        try {
+          const res = await callPkServer({ action: "community_pk_overview", email: me, lang: isZh() ? "zh" : "vi" });
+          if (res && res.ok) {
+            state.mutualFriends = Array.isArray(res.mutualFriends) ? res.mutualFriends : [];
+            state.challenges = Array.isArray(res.challenges) ? res.challenges : [];
+            state.myProfile = res.myProfile || null;
+            state.pendingCount = state.challenges.filter(c => c.status === "PENDING" && c.opponentEmail === me).length;
+            state.lastFetchAt = Date.now();
+            if (!state.selectedCompareEmail && state.mutualFriends.length > 0) {
+              state.selectedCompareEmail = state.mutualFriends[0].email;
+            }
+          }
+        } catch (e) {}
+        state.loading = false;
+        if (state.stageEl && state.activeTab !== "battle" && state.activeTab !== "result") renderShell();
+      }
+
+      function renderTabsBar() {
+        const me = getCurrentUserEmail();
+        const pendingIncoming = state.challenges.filter(c => c.status === "PENDING" && c.opponentEmail === me).length;
+        const tabBtn = (id, icon, label, badge = 0) => {
+          const on = state.activeTab === id;
+          return `
+            <button type="button" onclick="window.BeePkArena.openTab('${id}')"
+              class="px-3 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer flex items-center gap-1.5 ${
+                on ? "bg-lanternRed text-white shadow-sm" : "bg-white hover:bg-amber-50 text-inkCharcoal border border-bambooLine"
+              }">
+              <span>${icon}</span>
+              <span>${label}</span>
+              ${badge > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black leading-none">${badge}</span>` : ""}
+            </button>
+          `;
+        };
+        return `
+          <div class="bg-paperWarm px-3 sm:px-4 py-2.5 border-b border-bambooLine flex flex-wrap items-center justify-between gap-2" data-keep-vi="true">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${tabBtn("lobby", "🥊", t("Lên Đài Thách Đấu", "发起擂台对战"))}
+              ${tabBtn("matches", "📩", t("Lời Mời & Lịch Sử", "战帖与战绩"), pendingIncoming)}
+              ${tabBtn("compare", "🏆", t("So Tiến Độ & 10 Trò Chơi", "对比进度与10款游戏"))}
+            </div>
+            <button type="button" onclick="window.BeePkArena.refresh()"
+              class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-amber-50 border border-bambooLine text-[11px] font-extrabold text-lanternDark cursor-pointer">
+              🔄 ${t("Làm mới", "刷新")}
+            </button>
+          </div>
+        `;
+      }
+
+      function renderLobbyContent() {
+        const me = getCurrentUserEmail();
+        const levelPills = PK_LEVEL_OPTIONS.map(lv => {
+          const on = state.selectedLevel === lv;
+          const lbl = lv === "MIX" ? t("🎲 Hỗn hợp", "🎲 综合随机") : lv;
+          return `
+            <button type="button" onclick="window.BeePkArena.setLevel('${lv}')"
+              class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+                on ? "bg-[#059669] text-white border-[#059669] shadow-xs" : "bg-white hover:bg-amber-50 text-inkCharcoal border-bambooLine"
+              }">${lbl}</button>
+          `;
+        }).join("");
+
+        const botDiffBtns = [
+          { key: "easy",   vi: "🍯 Nhẹ nhàng", zh: "🍯 轻松热身" },
+          { key: "normal", vi: "⚡ Nhanh nhẹn", zh: "⚡ 灵敏对决" },
+          { key: "hard",   vi: "🔥 Cao thủ",   zh: "🔥 拳王挑战" }
+        ].map(d => {
+          const on = state.botDifficulty === d.key;
+          return `
+            <button type="button" onclick="window.BeePkArena.setBotDiff('${d.key}')"
+              class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold border transition cursor-pointer ${
+                on ? "bg-amber-500 text-slate-950 border-amber-600" : "bg-white text-stone-600 border-bambooLine hover:bg-amber-50"
+              }">${isZh() ? d.zh : d.vi}</button>
+          `;
+        }).join("");
+
+        let friendsHtml = "";
+        if (!me) {
+          friendsHtml = `
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-center space-y-2">
+              <div class="text-xs font-bold text-stone-700">${t("Hãy đăng nhập để kết bạn theo dõi lẫn nhau và mời đấu đôi nhé!", "请先登录账号，即可与互关好友发起擂台对战！")}</div>
+              <button type="button" onclick="openAuthModal()" class="px-4 py-2 rounded-xl bg-lanternRed text-white text-xs font-extrabold cursor-pointer">${t("Đăng nhập ngay", "立即登录")}</button>
+            </div>
+          `;
+        } else if (state.loading && state.mutualFriends.length === 0) {
+          friendsHtml = `<div class="p-6 text-center text-xs font-bold text-stone-500">⏳ ${t("Đang tải danh sách bạn bè đã theo dõi lẫn nhau...", "正在加载互关好友列表……")}</div>`;
+        } else if (state.mutualFriends.length === 0) {
+          friendsHtml = `
+            <div class="p-5 rounded-2xl bg-amber-50/80 border border-amber-200 text-center space-y-2.5">
+              <div class="text-2xl">🤝</div>
+              <div class="text-xs sm:text-sm font-extrabold text-inkCharcoal">${t("Chưa có bạn bè nào theo dõi lẫn nhau", "暂时还没有互相关注的好友")}</div>
+              <p class="text-[11px] text-stone-600 max-w-md mx-auto leading-relaxed">
+                ${t("Để bảo đảm môi trường học tập lịch sự, chỉ những người bạn đã theo dõi hai chiều (bạn theo dõi họ và họ theo dõi lại bạn) mới có thể mời nhau lên Lôi Đài.", "为了营造纯粹友善的学习氛围，只有互相关注的好友才能互相邀请登上拳击擂台哦。")}
+              </p>
+              <button type="button" onclick="selectLearningTrack('community')"
+                class="px-4 py-2 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs cursor-pointer">
+                🌱 ${t("Vào Cộng Đồng để theo dõi bạn bè", "前往学习社区关注好友")}
+              </button>
+            </div>
+          `;
+        } else {
+          friendsHtml = `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${state.mutualFriends.map(f => {
+                const h2h = f.h2h || { wins: 0, losses: 0, draws: 0 };
+                const initChar = typeof getAvatarInitialText === "function" ? getAvatarInitialText(f.fullName) : (f.fullName || "?").charAt(0);
+                return `
+                  <div class="p-3.5 rounded-2xl bg-white border-2 border-amber-200/90 shadow-2xs flex flex-col justify-between gap-3">
+                    <div class="flex items-start justify-between gap-2.5">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-white font-black text-sm flex items-center justify-center border-2 border-amber-200 shrink-0">
+                          ${esc(initChar)}
+                        </div>
+                        <div class="min-w-0">
+                          <div class="font-extrabold text-sm text-inkCharcoal truncate">${esc(f.fullName)}</div>
+                          <div class="flex flex-wrap items-center gap-1.5 text-[10.5px] font-bold text-stone-500 mt-0.5">
+                            <span class="px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200">${esc(f.currentLevel || "HSK 1")}</span>
+                            <span>🔥 ${f.streak || 0}</span>
+                            <span>⭐ ${f.xp || 0} XP</span>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="px-2 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-[10px] font-extrabold text-amber-900 shrink-0">
+                        ${t(`Đối đầu ${h2h.wins}T - ${h2h.losses}B`, `交锋 ${h2h.wins}胜 ${h2h.losses}负`)}
+                      </span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <button type="button" onclick="window.BeePkArena.startChallengeFriend('${esc(f.email)}')"
+                        class="flex-1 py-2 px-3 rounded-xl bg-lanternRed hover:bg-lanternDark text-white text-xs font-extrabold shadow-xs transition cursor-pointer">
+                        🥊 ${t("Gửi Lời Thách Đấu", "发起擂台挑战")}
+                      </button>
+                      <button type="button" onclick="window.BeePkArena.inspectFriend('${esc(f.email)}')"
+                        class="py-2 px-3 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-xs font-extrabold text-lanternDark transition cursor-pointer">
+                        📊 ${t("So Tiến Độ", "对比进度")}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="p-4 sm:p-5 space-y-4" data-keep-vi="true">
+            <!-- Khung giới thiệu 2 Bé Ong đeo găng quyền anh cực dễ thương -->
+            <div class="rounded-3xl bg-gradient-to-r from-amber-100 via-yellow-50 to-sky-100 border-2 border-amber-300 p-4 flex flex-col md:flex-row items-center justify-between gap-4 overflow-hidden">
+              <div class="flex items-center justify-center gap-2 shrink-0">
+                <div class="bee-pk-idle-l">${buildBoxingBeeSvg("left", "idle")}</div>
+                <div class="px-2.5 py-1 rounded-2xl bg-lanternRed text-white font-black text-sm shadow -rotate-6">VS</div>
+                <div class="bee-pk-idle-r">${buildBoxingBeeSvg("right", "idle")}</div>
+              </div>
+              <div class="flex-1 space-y-2 text-center md:text-left">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400 text-amber-950 text-[11px] font-black">
+                  🥊 ${t("10 HIỆP ĐA DẠNG ĐỀ • CÙNG BỘ CÂU HỎI CÔNG BẰNG", "10 回合多题型 • 同卷公平对战")}
+                </div>
+                <h3 class="text-base sm:text-lg font-black text-inkCharcoal">
+                  ${t("Lôi Đài Ong Quyền Anh — Thách Đấu Theo Lượt!", "小蜜蜂拳击擂台 — 回合制好友对决！")}
+                </h3>
+                <p class="text-xs text-stone-600 leading-relaxed">
+                  ${t("Trả lời đúng và càng nhanh, bé ong của bạn tung cú đấm càng mạnh (Hiệp 10 nhân đôi sát thương!). Bạn bè nhận thông báo vào đấu lại đúng 10 câu đó để phân thắng bại!", "答得越准越快，你的小蜜蜂出拳威力越强（第10回合双倍伤害！）。好友收到通知后用同一套题迎战，一决高下！")}
+                </p>
+              </div>
+            </div>
+
+            <!-- Chọn cấp độ đề -->
+            <div class="p-3.5 rounded-2xl bg-white border border-bambooLine space-y-2">
+              <div class="text-xs font-extrabold text-lanternDark">🎯 ${t("1. Chọn cấp độ đề thi đấu:", "1. 选择对战词库级别：")}</div>
+              <div class="flex flex-wrap gap-1.5">${levelPills}</div>
+            </div>
+
+            <!-- Đấu tập ngay với Ong Diệu Diệu -->
+            <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-50 to-amber-50 border-2 border-emerald-300/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="text-sm font-black text-emerald-950 flex items-center gap-1.5">
+                  <span>🐝</span>
+                  <span>${t("Khởi động ngay với Ong Diệu Diệu (Đấu tập 24/7)", "先和耀耀小蜜蜂热身对练（全天在线）")}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">${botDiffBtns}</div>
+              </div>
+              <button type="button" onclick="window.BeePkArena.startBotBattle()"
+                class="px-4 py-2.5 rounded-2xl bg-[#059669] hover:bg-emerald-700 text-white text-xs sm:text-sm font-black shadow transition cursor-pointer shrink-0">
+                🔔 ${t("Rung Chuông Đấu Tập!", "敲钟开打！")}
+              </button>
+            </div>
+
+            <!-- Danh sách bạn bè đã theo dõi lẫn nhau -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs sm:text-sm font-black text-inkCharcoal">
+                  👥 ${t(`2. Mời bạn bè đã theo dõi lẫn nhau (${state.mutualFriends.length})`, `2. 邀请互关好友上台（${state.mutualFriends.length}）`)}
+                </div>
+              </div>
+              ${friendsHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderMatchesContent() {
+        const me = getCurrentUserEmail();
+        const incoming = state.challenges.filter(c => c.status === "PENDING" && c.opponentEmail === me);
+        const outgoing = state.challenges.filter(c => c.status === "PENDING" && c.challengerEmail === me);
+        const finished = state.challenges.filter(c => c.status === "COMPLETED");
+        const localBots = readLocalBotHistory();
+
+        const incomingHtml = incoming.length === 0
+          ? `<div class="p-4 rounded-2xl bg-white border border-bambooLine text-xs text-stone-500 text-center">${t("Hiện chưa có lời mời thách đấu nào đang chờ bạn.", "目前没有等待你迎战的战帖。")}</div>`
+          : incoming.map(c => `
+            <div class="p-3.5 rounded-2xl bg-rose-50/90 border-2 border-rose-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-0.5">
+                <div class="text-xs sm:text-sm font-black text-rose-950">🥊 ${esc(c.challengerName)} ${t("đang chờ bạn lên đài!", "正在擂台等你迎战！")}</div>
+                <div class="text-[11px] font-bold text-stone-600">
+                  ${esc(c.level)} · ${t(`Điểm đối thủ: ${c.challengerScore} (${c.challengerCorrect}/10 đúng · ${(c.challengerTimeMs / 1000).toFixed(1)} giây)`, `对手得分：${c.challengerScore}（答对 ${c.challengerCorrect}/10 · 用时 ${(c.challengerTimeMs / 1000).toFixed(1)} 秒）`)}
+                </div>
+              </div>
+              <button type="button" onclick="window.BeePkArena.acceptChallenge('${esc(c.pkId)}')"
+                class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-black shadow transition cursor-pointer shrink-0">
+                🔔 ${t("Nhận Lời & Lên Đài Ngay!", "应战上台！")}
+              </button>
+            </div>
+          `).join("");
+
+        const outgoingHtml = outgoing.length === 0 ? "" : `
+          <div class="space-y-2">
+            <div class="text-xs font-black text-amber-900">⏳ ${t(`Lời mời bạn đã gửi (${outgoing.length})`, `你发出的战帖（${outgoing.length}）`)}</div>
+            ${outgoing.map(c => `
+              <div class="p-3 rounded-2xl bg-amber-50/80 border border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div>
+                  <span class="font-extrabold text-inkCharcoal">🥊 ${t("Đã gửi tới", "已发送给")} ${esc(c.opponentName)}</span>
+                  <span class="text-stone-500 ml-1.5">(${esc(c.level)} · ${c.challengerScore} ${t("điểm", "分")})</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-lg bg-amber-200/70 text-amber-950 text-[10.5px] font-extrabold">${t("Đang chờ bạn ấy lên đài", "等待对方应战")}</span>
+              </div>
+            `).join("")}
+          </div>
+        `;
+
+        const finishedHtml = finished.length === 0 && localBots.length === 0
+          ? `<div class="p-5 rounded-2xl bg-white border border-bambooLine text-xs text-stone-500 text-center">${t("Chưa có trận đấu hoàn thành nào. Hãy lên đài thử sức ngay nhé!", "暂无已完成的对局，快去擂台打响第一战吧！")}</div>`
+          : `
+            <div class="space-y-2">
+              ${finished.map(c => {
+                const iAmChallenger = c.challengerEmail === me;
+                const oppName = iAmChallenger ? c.opponentName : c.challengerName;
+                const oppEmail = iAmChallenger ? c.opponentEmail : c.challengerEmail;
+                const mySc = iAmChallenger ? c.challengerScore : c.opponentScore;
+                const opSc = iAmChallenger ? c.opponentScore : c.challengerScore;
+                const isDraw = !c.winnerEmail || c.winnerEmail === "draw";
+                const iWon = !isDraw && c.winnerEmail === me;
+                const badge = isDraw
+                  ? `<span class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-black">🤝 ${t("Hòa", "平局")}</span>`
+                  : iWon
+                    ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-black">👑 ${t("Thắng", "胜出")}</span>`
+                    : `<span class="px-2 py-0.5 rounded-lg bg-rose-100 text-rose-800 text-[11px] font-black">💪 ${t("Thua", "惜败")}</span>`;
+                return `
+                  <div class="p-3.5 rounded-2xl bg-white border border-bambooLine flex flex-wrap items-center justify-between gap-2.5">
+                    <div class="space-y-0.5">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        ${badge}
+                        <span class="text-xs sm:text-sm font-extrabold text-inkCharcoal">${t("Đấu với", "对战")} ${esc(oppName)}</span>
+                        <span class="text-[11px] font-bold text-stone-500">(${esc(c.level)})</span>
+                      </div>
+                      <div class="text-xs font-bold text-stone-700">
+                        ${t("Tỷ số:", "比分：")} <span class="text-lanternRed font-black">${mySc}</span> — <span class="text-sky-700 font-black">${opSc}</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" onclick="window.BeePkArena.startChallengeFriend('${esc(oppEmail)}', '${esc(c.level)}')"
+                        class="px-3 py-1.5 rounded-xl bg-paperWarm hover:bg-amber-100 border border-bambooLine text-[11px] font-extrabold text-lanternDark cursor-pointer">
+                        🔁 ${t("Đấu lại", "再来一局")}
+                      </button>
+                      <button type="button" onclick="window.BeePkArena.shareResultToWall('${esc(oppName)}', ${mySc}, ${opSc}, '${esc(c.level)}', '${isDraw ? "draw" : (iWon ? "win" : "lose")}')"
+                        class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[11px] font-extrabold text-emerald-800 cursor-pointer">
+                        📤 ${t("Chia sẻ", "分享")}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+              ${localBots.slice(0, 6).map(b => `
+                <div class="p-3 rounded-2xl bg-amber-50/40 border border-bambooLine/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="px-2 py-0.5 rounded-lg ${b.outcome === "win" ? "bg-emerald-100 text-emerald-800" : b.outcome === "draw" ? "bg-amber-100 text-amber-900" : "bg-rose-100 text-rose-800"} text-[10.5px] font-black">
+                      ${b.outcome === "win" ? `👑 ${t("Thắng", "胜")}` : b.outcome === "draw" ? `🤝 ${t("Hòa", "平")}` : `💪 ${t("Thua", "负")}`}
+                    </span>
+                    <span class="font-bold text-inkCharcoal">🐝 ${t("Đấu tập với Ong Diệu Diệu", "与耀耀小蜜蜂热身赛")} (${esc(b.level)})</span>
+                  </div>
+                  <span class="font-black text-stone-700">${b.myScore} — ${b.oppScore}</span>
+                </div>
+              `).join("")}
+            </div>
+          `;
+
+        return `
+          <div class="p-4 sm:p-5 space-y-4" data-keep-vi="true">
+            <div class="space-y-2">
+              <div class="text-xs sm:text-sm font-black text-rose-900">📩 ${t(`Lời mời đang chờ bạn nhận (${incoming.length})`, `待你应战的邀请（${incoming.length}）`)}</div>
+              ${incomingHtml}
+            </div>
+            ${outgoingHtml}
+            <div class="space-y-2">
+              <div class="text-xs sm:text-sm font-black text-inkCharcoal">📜 ${t("Lịch sử trận đấu gần đây", "近期对战记录")}</div>
+              ${finishedHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderCompareContent() {
+        const me = getCurrentUserEmail();
+        if (!me || state.mutualFriends.length === 0) {
+          return `
+            <div class="p-6 text-center space-y-2.5" data-keep-vi="true">
+              <div class="text-3xl">🏆</div>
+              <div class="text-sm font-black text-inkCharcoal">${t("Chưa có bạn bè theo dõi lẫn nhau để so tiến độ", "暂无互关好友可对比进度")}</div>
+              <p class="text-xs text-stone-600 max-w-md mx-auto">
+                ${t("Khi bạn và bạn bè theo dõi lẫn nhau trong mục Cộng Đồng, hai bạn có thể xem tiến độ học tập và so kỷ lục cả 10 trò chơi ngay tại đây!", "在学习社区与好友互相关注后，即可在此查看彼此学习进度并对比 10 款互动游戏纪录！")}
+              </p>
+              <button type="button" onclick="selectLearningTrack('community')"
+                class="px-4 py-2 rounded-xl bg-[#059669] text-white text-xs font-extrabold cursor-pointer">
+                🌱 ${t("Mở Cộng Đồng", "前往学习社区")}
+              </button>
+            </div>
+          `;
+        }
+
+        const friend = state.mutualFriends.find(f => f.email === state.selectedCompareEmail) || state.mutualFriends[0];
+        const myName = getCurrentUserName();
+        const myLvl = (currentAuthUser && (currentAuthUser.currentLevel || currentAuthUser.level)) || (state.myProfile && state.myProfile.currentLevel) || "HSK 1";
+        const myXp = (userProgress && userProgress.xp) || (state.myProfile && state.myProfile.xp) || 0;
+        const myMastered = (userProgress && Array.isArray(userProgress.masteredIds) ? userProgress.masteredIds.length : 0) || (state.myProfile && state.myProfile.mastered) || 0;
+        const myStreak = (state.myProfile && state.myProfile.streak) || (typeof getDailyStreakInfo === "function" ? (getDailyStreakInfo().streak || 0) : 0);
+        const myScores = (userProgress && userProgress.highScores) || {};
+        const frScores = friend.highScores || {};
+
+        const tenGames = (Array.isArray(GAME_CATALOG) ? GAME_CATALOG : []).filter(g => g.id !== "bee_pk");
+        const zhGameTitleMap = {
+          fruit: "汉字水果派对", mole: "仓鼠打地鼠", space: "流星战机", lantern: "祈愿灯笼猜音",
+          bamboo: "熊猫竹简拼句", mahjong: "奶酪棒配对", tower: "蛋糕城堡守卫",
+          dragon: "鲤鱼跃龙门", woodcutter: "樵夫救公主", inkrun: "Q版鼓队跑酷"
+        };
+
+        let myTopCount = 0, frTopCount = 0;
+        const rowsHtml = tenGames.map(g => {
+          const ms = Number(myScores[g.id] || 0);
+          const fs = Number(frScores[g.id] || 0);
+          if (ms > fs) myTopCount++;
+          else if (fs > ms) frTopCount++;
+          const gTitle = isZh() ? (zhGameTitleMap[g.id] || g.title) : g.title;
+          return `
+            <div class="grid grid-cols-12 items-center gap-2 px-3 py-2 rounded-xl bg-white border border-bambooLine/70 text-xs">
+              <div class="col-span-6 font-bold text-inkCharcoal flex items-center gap-1.5 min-w-0">
+                <span>${g.icon}</span>
+                <span class="truncate">${esc(gTitle)}</span>
+              </div>
+              <div class="col-span-3 text-center font-black ${ms > fs ? "text-emerald-700" : "text-stone-600"}">
+                ${ms > fs ? "👑 " : ""}${ms}
+              </div>
+              <div class="col-span-3 text-center font-black ${fs > ms ? "text-amber-700" : "text-stone-600"}">
+                ${fs > ms ? "👑 " : ""}${fs}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="p-4 sm:p-5 space-y-4" data-keep-vi="true">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${state.mutualFriends.map(f => {
+                  const on = f.email === friend.email;
+                  return `
+                    <button type="button" onclick="window.BeePkArena.inspectFriend('${esc(f.email)}')"
+                      class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+                        on ? "bg-amber-500 text-slate-950 border-amber-600 shadow-xs" : "bg-white hover:bg-amber-50 text-inkCharcoal border-bambooLine"
+                      }">
+                      ${esc(f.fullName)}
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+              <button type="button" onclick="window.BeePkArena.startChallengeFriend('${esc(friend.email)}')"
+                class="px-3.5 py-1.5 rounded-xl bg-lanternRed hover:bg-lanternDark text-white text-xs font-extrabold shadow-xs cursor-pointer">
+                🥊 ${t("Thách đấu bạn này", "向TA发起挑战")}
+              </button>
+            </div>
+
+            <!-- Bảng so chỉ số học tập tổng quan -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-2xl bg-emerald-50/90 border-2 border-emerald-300 space-y-1.5">
+                <div class="text-xs font-black text-emerald-900">🐝 ${esc(myName)} (${t("Bạn", "你")})</div>
+                <div class="grid grid-cols-2 gap-1.5 text-xs font-bold text-stone-700">
+                  <div>🎯 ${t("Trình độ:", "水平：")} <b>${esc(myLvl)}</b></div>
+                  <div>🔥 ${t("Chuỗi:", "连学：")} <b>${myStreak} ${t("ngày", "天")}</b></div>
+                  <div>📚 ${t("Đã thuộc:", "已掌握：")} <b>${myMastered}</b></div>
+                  <div>⭐ XP: <b>${myXp}</b></div>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-sky-50/90 border-2 border-sky-300 space-y-1.5">
+                <div class="text-xs font-black text-sky-900">🐝 ${esc(friend.fullName)}</div>
+                <div class="grid grid-cols-2 gap-1.5 text-xs font-bold text-stone-700">
+                  <div>🎯 ${t("Trình độ:", "水平：")} <b>${esc(friend.currentLevel || "HSK 1")}</b></div>
+                  <div>🔥 ${t("Chuỗi:", "连学：")} <b>${friend.streak || 0} ${t("ngày", "天")}</b></div>
+                  <div>📚 ${t("Đã thuộc:", "已掌握：")} <b>${friend.mastered || 0}</b></div>
+                  <div>⭐ XP: <b>${friend.xp || 0}</b></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- So kỷ lục 10 trò chơi -->
+            <div class="space-y-1.5">
+              <div class="grid grid-cols-12 items-center gap-2 px-3 py-1.5 text-[11px] font-black text-lanternDark uppercase">
+                <div class="col-span-6">🎮 ${t("So kỷ lục 10 trò chơi", "10 款游戏纪录对比")} (${myTopCount} — ${frTopCount})</div>
+                <div class="col-span-3 text-center truncate">${esc(myName)}</div>
+                <div class="col-span-3 text-center truncate">${esc(friend.fullName)}</div>
+              </div>
+              ${rowsHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      // ==================== BẮT ĐẦU TRẬN ĐẤU 10 HIỆP ====================
+      function startBattleSession(opts) {
+        clearBattleTimers();
+        const level = opts.level || state.selectedLevel || "HSK 1";
+        const seed = opts.seed || ("S" + Date.now() + "_" + Math.floor(1000 + Math.random() * 9000));
+        const questions = buildSeededPkQuestions(level, seed);
+        if (!questions || questions.length === 0) {
+          if (typeof showToast === "function") showToast(t("Kho từ vựng chưa sẵn sàng!", "词库尚未加载完成！"), "dark");
+          return;
+        }
+
+        // Nếu là đấu với máy (Ong Diệu Diệu), sinh sẵn lượt của máy theo độ khó
+        let ghostRounds = Array.isArray(opts.ghostRounds) ? opts.ghostRounds : null;
+        if (opts.mode === "bot") {
+          const diffCfg = state.botDifficulty === "hard"
+            ? { acc: 0.88, minMs: 1400, maxMs: 3600 }
+            : state.botDifficulty === "easy"
+              ? { acc: 0.56, minMs: 3400, maxMs: 7400 }
+              : { acc: 0.74, minMs: 2200, maxMs: 5400 };
+          const brng = createSeededRng(seed + "|BOT|" + state.botDifficulty);
+          let bCombo = 0;
+          ghostRounds = questions.map((q, i) => {
+            const ok = brng() < diffCfg.acc;
+            const ms = Math.round(diffCfg.minMs + brng() * (diffCfg.maxMs - diffCfg.minMs));
+            bCombo = ok ? bCombo + 1 : 0;
+            const mult = q.isBoss ? 2 : 1;
+            const spd = Math.max(0, Math.round((10000 - ms) / 800));
+            const pts = ok ? (12 + spd + Math.min(3, bCombo) * 3) * mult : 0;
+            return { ok, ms, pts };
+          });
+        }
+
+        state.battle = {
+          mode: opts.mode, // "bot" | "create" | "accept"
+          pkId: opts.pkId || "",
+          level,
+          seed,
+          opponentEmail: opts.opponentEmail || "",
+          opponentName: opts.opponentName || t("Ong Diệu Diệu", "耀耀小蜜蜂"),
+          ghostRounds,
+          questions,
+          roundIdx: 0,
+          myHp: 100,
+          oppHp: 100,
+          myScore: 0,
+          oppScore: 0,
+          myCombo: 0,
+          myCorrect: 0,
+          totalTimeMs: 0,
+          myRounds: [],
+          roundStartedAt: 0,
+          locked: false,
+          leftMood: "idle",
+          rightMood: "idle",
+          leftAnim: "bee-pk-idle-l",
+          rightAnim: "bee-pk-idle-r",
+          ringShake: false,
+          bannerCallout: t("🔔 Rung chuông! Sẵn sàng tung cú đấm đầu tiên!", "🔔 敲钟开赛！准备打出第一拳！"),
+          burstText: "",
+          dmgLeft: "",
+          dmgRight: "",
+          saving: false,
+          savedOk: false,
+          saveErr: ""
+        };
+
+        state.activeTab = "battle";
+        playPkSound("bell");
+        if (typeof updateGameHUD === "function") updateGameHUD(0, 0, "🥊 1/10");
+        renderBattleView();
+        beginCurrentRound();
+      }
+
+      function beginCurrentRound() {
+        clearBattleTimers();
+        const b = state.battle;
+        if (!b) return;
+        const q = b.questions[b.roundIdx];
+        if (!q) { finishBattle(); return; }
+
+        b.locked = false;
+        b.leftMood = "idle";
+        b.rightMood = "idle";
+        b.leftAnim = "bee-pk-idle-l";
+        b.rightAnim = "bee-pk-idle-r";
+        b.ringShake = false;
+        b.burstText = "";
+        b.dmgLeft = "";
+        b.dmgRight = "";
+        b.roundStartedAt = Date.now();
+
+        if (typeof updateGameHUD === "function") {
+          updateGameHUD(b.myScore, b.myCombo, `🥊 ${b.roundIdx + 1}/${b.questions.length}`);
+        }
+        renderBattleView();
+
+        if (q.fmt === "listen_hanzi" && typeof speakChinese === "function") {
+          addBattleTimeout(() => speakChinese(q.word.word, 1), 200);
+        }
+
+        const LIMIT_MS = q.isBoss ? 12000 : 10000;
+        addBattleInterval(() => {
+          const bar = document.getElementById("bee-pk-timer-bar");
+          const num = document.getElementById("bee-pk-timer-sec");
+          if (!state.battle || state.battle.locked) return;
+          const elapsed = Date.now() - state.battle.roundStartedAt;
+          const remain = Math.max(0, LIMIT_MS - elapsed);
+          if (bar) bar.style.width = ((remain / LIMIT_MS) * 100).toFixed(1) + "%";
+          if (num) num.textContent = (remain / 1000).toFixed(1) + "s";
+          if (remain <= 0) {
+            handleRoundAnswer(-1);
+          }
+        }, 80);
+      }
+
+      function handleRoundAnswer(optIdx) {
+        const b = state.battle;
+        if (!b || b.locked) return;
+        b.locked = true;
+        clearBattleTimers();
+
+        const q = b.questions[b.roundIdx];
+        const elapsed = Math.max(250, Math.min(12000, Date.now() - b.roundStartedAt));
+        const chosen = optIdx >= 0 ? q.options[optIdx] : null;
+        const isCorrect = Boolean(chosen && chosen.correct);
+        const mult = q.isBoss ? 2 : 1;
+
+        b.totalTimeMs += elapsed;
+        let myPts = 0;
+        if (isCorrect) {
+          b.myCombo += 1;
+          b.myCorrect += 1;
+          const spdBonus = Math.max(0, Math.round((10000 - elapsed) / 800));
+          myPts = (12 + spdBonus + Math.min(3, b.myCombo) * 3) * mult;
+          b.myScore += myPts;
+        } else {
+          b.myCombo = 0;
+        }
+        b.myRounds.push({ ok: isCorrect, ms: elapsed, pts: myPts });
+
+        // Đánh giá phản ứng của bé ong đối thủ (nếu có dữ liệu đối thủ / máy)
+        const ghost = b.ghostRounds && b.ghostRounds[b.roundIdx] ? b.ghostRounds[b.roundIdx] : null;
+        if (ghost) b.oppScore += (ghost.pts || 0);
+
+        const isCrit = isCorrect && (b.myCombo >= 3 || q.isBoss);
+        const myDmg = isCorrect ? Math.round((isCrit ? 16 : 11) * (q.isBoss ? 1.45 : 1)) : 0;
+        const oppDmg = !isCorrect ? Math.round(12 * (q.isBoss ? 1.4 : 1)) : (ghost && ghost.ok && ghost.ms < elapsed ? 5 : 0);
+
+        if (isCorrect) {
+          if (ghost && ghost.ok && ghost.ms < elapsed) {
+            // Cả 2 cùng đúng nhưng đối thủ ra đòn nhanh hơn chút -> chạm găng phòng thủ!
+            b.leftMood = "guard"; b.rightMood = "punch";
+            b.leftAnim = "bee-pk-clash-l"; b.rightAnim = "bee-pk-clash-r";
+            b.oppHp = Math.max(6, b.oppHp - Math.max(5, Math.round(myDmg * 0.6)));
+            b.myHp = Math.max(6, b.myHp - oppDmg);
+            b.burstText = t("🛡️ CHẠM GĂNG!", "🛡️ 交锋对拳！");
+            b.dmgRight = `-${Math.max(5, Math.round(myDmg * 0.6))}`;
+            b.dmgLeft = `-${oppDmg}`;
+            b.bannerCallout = t(`Đúng rồi (+${myPts}đ), đối thủ nhanh hơn chút (${(ghost.ms / 1000).toFixed(1)}s)!`, `答对了（+${myPts}分），对手出拳略快（${(ghost.ms / 1000).toFixed(1)}秒）！`);
+            playPkSound("punch");
+          } else {
+            // Bé ong của bạn lao sang tung cú đấm uy lực!
+            b.leftMood = isCrit ? "crit" : "punch";
+            b.rightMood = "hit";
+            b.leftAnim = "bee-pk-punch-l";
+            b.rightAnim = "bee-pk-hit-r";
+            b.ringShake = true;
+            b.oppHp = Math.max(0, b.oppHp - myDmg);
+            b.burstText = isCrit ? t("🔥 BẠO KÍCH!", "🔥 超级暴击！") : t("💥 TRÚNG ĐÒN!", "💥 命中一拳！");
+            b.dmgRight = `-${myDmg}${isCrit ? " 🔥" : ""}`;
+            b.bannerCallout = isCrit
+              ? t(`Tuyệt vời! Chuỗi ${b.myCombo} tung cú đấm bạo kích (+${myPts} điểm)!`, `太棒了！${b.myCombo} 连击触发暴击（+${myPts} 分）！`)
+              : t(`Chuẩn xác! Bé ong tung cú đấm ghi +${myPts} điểm!`, `回答正确！小蜜蜂精准出拳 +${myPts} 分！`);
+            playPkSound(isCrit ? "crit" : "punch");
+          }
+        } else {
+          // Sai hoặc hết giờ -> Bé ong đối thủ lao sang phản đòn!
+          b.leftMood = "hit";
+          b.rightMood = "punch";
+          b.leftAnim = "bee-pk-hit-l";
+          b.rightAnim = "bee-pk-punch-r";
+          b.ringShake = true;
+          b.myHp = Math.max(0, b.myHp - oppDmg);
+          b.burstText = optIdx === -1 ? t("⏰ HẾT GIỜ!", "⏰ 超时被击中！") : t("💫 BỊ PHẢN ĐÒN!", "💫 被反击啦！");
+          b.dmgLeft = `-${oppDmg}`;
+          b.bannerCallout = t(
+            `Đáp án đúng: ${q.word.word} (${q.word.pinyin}) — ${q.word.meaning}`,
+            `正确答案：${q.word.word}（${q.word.pinyin}）— ${q.word.meaning}`
+          );
+          playPkSound("hit");
+        }
+
+        if (typeof updateGameHUD === "function") {
+          updateGameHUD(b.myScore, b.myCombo, `🥊 ${b.roundIdx + 1}/${b.questions.length}`);
+        }
+        renderBattleView(optIdx);
+
+        addBattleTimeout(() => {
+          if (!state.battle) return;
+          state.battle.roundIdx += 1;
+          if (state.battle.roundIdx >= state.battle.questions.length) {
+            finishBattle();
+          } else {
+            beginCurrentRound();
+          }
+        }, 1250);
+      }
+
+      async function finishBattle() {
+        clearBattleTimers();
+        const b = state.battle;
+        if (!b) return;
+        state.activeTab = "result";
+
+        if (typeof recordGameHighScore === "function") {
+          recordGameHighScore("bee_pk", b.myScore);
+        }
+
+        // Xác định kết quả để chọn hoạt ảnh ăn mừng / chóng mặt
+        let outcome = "sent"; // "win" | "lose" | "draw" | "sent"
+        if (b.mode === "bot" || b.mode === "accept") {
+          if (b.myScore > b.oppScore) outcome = "win";
+          else if (b.myScore < b.oppScore) outcome = "lose";
+          else outcome = "draw";
+        }
+        b.outcome = outcome;
+
+        if (outcome === "win" || outcome === "sent") {
+          b.leftMood = "win"; b.rightMood = "lose";
+          b.leftAnim = "bee-pk-win"; b.rightAnim = "";
+          playPkSound("win");
+          if (typeof addXP === "function") addXP(outcome === "win" ? 25 : 15, "Lôi Đài Ong Quyền Anh");
+        } else if (outcome === "lose") {
+          b.leftMood = "lose"; b.rightMood = "win";
+          b.leftAnim = ""; b.rightAnim = "bee-pk-win";
+          playPkSound("lose");
+          if (typeof addXP === "function") addXP(10, "Lôi Đài Ong Quyền Anh");
+        } else {
+          b.leftMood = "idle"; b.rightMood = "idle";
+          b.leftAnim = "bee-pk-idle-l"; b.rightAnim = "bee-pk-idle-r";
+          playPkSound("bell");
+          if (typeof addXP === "function") addXP(15, "Lôi Đài Ong Quyền Anh");
+        }
+
+        if (b.mode === "bot") {
+          saveLocalBotMatch({ level: b.level, myScore: b.myScore, oppScore: b.oppScore, outcome, at: Date.now() });
+          renderResultView();
+          return;
+        }
+
+        // Đồng bộ lên Google Sheet nếu là kèo bạn bè
+        b.saving = true;
+        renderResultView();
+        const me = getCurrentUserEmail();
+        try {
+          if (b.mode === "create") {
+            const res = await callPkServer({
+              action: "community_pk_create",
+              email: me,
+              fullName: getCurrentUserName(),
+              opponentEmail: b.opponentEmail,
+              opponentName: b.opponentName,
+              level: b.level,
+              seed: b.seed,
+              score: b.myScore,
+              correct: b.myCorrect,
+              timeMs: b.totalTimeMs,
+              roundsJson: JSON.stringify(b.myRounds),
+              lang: isZh() ? "zh" : "vi"
+            });
+            b.saving = false;
+            if (res && res.ok) {
+              b.savedOk = true;
+              state.lastFetchAt = 0;
+              fetchPkOverview(true);
+            } else {
+              b.saveErr = (res && res.error) || t("Không lưu được lời thách đấu lên máy chủ.", "未能将战帖保存到服务器。");
+            }
+          } else if (b.mode === "accept") {
+            const res = await callPkServer({
+              action: "community_pk_accept",
+              email: me,
+              fullName: getCurrentUserName(),
+              pkId: b.pkId,
+              score: b.myScore,
+              correct: b.myCorrect,
+              timeMs: b.totalTimeMs,
+              roundsJson: JSON.stringify(b.myRounds),
+              lang: isZh() ? "zh" : "vi"
+            });
+            b.saving = false;
+            if (res && res.ok) {
+              b.savedOk = true;
+              state.lastFetchAt = 0;
+              fetchPkOverview(true);
+            } else {
+              b.saveErr = (res && res.error) || t("Không gửi được kết quả lên máy chủ.", "未能提交对战结果。");
+            }
+          }
+        } catch (err) {
+          b.saving = false;
+          b.saveErr = t("Lỗi kết nối máy chủ.", "网络连接异常。");
+        }
+        renderResultView();
+      }
+
+      function renderBattleView(chosenIdx = null) {
+        if (!state.stageEl || !state.battle) return;
+        const b = state.battle;
+        const q = b.questions[b.roundIdx];
+        if (!q) return;
+
+        const myName = getCurrentUserName();
+        let promptTag = "", promptMain = "", promptSub = "";
+        if (q.fmt === "listen_hanzi") {
+          promptTag = t("🎧 Nghe phát âm chọn chữ Hán", "🎧 听读音选汉字");
+          promptMain = `<button type="button" onclick="if(typeof speakChinese==='function')speakChinese('${esc(q.word.word)}',1)" class="px-4 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-950 font-black text-sm cursor-pointer shadow-xs">🔊 ${t("Bấm để nghe lại", "点击重听发音")}</button>`;
+          promptSub = t("Nghe thật kỹ và chọn đúng chữ Hán tương ứng!", "仔细听发音，选出对应的汉字！");
+        } else if (q.fmt === "pinyin_tone") {
+          promptTag = t("🎵 Bắt chuẩn Pinyin & thanh điệu", "🎵 辨析拼音与声调");
+          promptMain = `<span class="font-hanzi text-3xl sm:text-4xl font-black text-inkCharcoal">${esc(q.word.word)}</span>`;
+          promptSub = esc(q.word.meaning);
+        } else if (q.fmt === "context_blank") {
+          promptTag = t("📖 Điền từ vào câu ví dụ", "📖 语境选词填空");
+          promptMain = `<span class="font-hanzi text-base sm:text-xl font-extrabold text-inkCharcoal leading-snug">${esc(q.blankSentence)}</span>`;
+          promptSub = q.word.exampleVi ? esc(q.word.exampleVi) : t("Chọn từ thích hợp điền vào chỗ trống!", "选择最合适的词语填入空白处！");
+        } else if (q.fmt === "vi_to_hanzi") {
+          promptTag = t("⚡ Nhìn nghĩa chọn chữ Hán", "⚡ 看释义选汉字");
+          promptMain = `<span class="text-lg sm:text-xl font-black text-lanternDark">${esc(q.word.meaning)}</span>`;
+          promptSub = t("Chọn nhanh chữ Hán mang nghĩa trên!", "快速选出对应此词义的汉字！");
+        } else {
+          promptTag = q.isBoss
+            ? t("🔥 HIỆP CUỐI — CÚ ĐẤM QUYẾT ĐỊNH (×2 ĐIỂM!)", "🔥 决胜回合 — 双倍暴击！")
+            : t("🀄 Chọn nghĩa đúng của từ", "🀄 选择准确释义");
+          promptMain = `<span class="font-hanzi text-3xl sm:text-4xl font-black text-inkCharcoal">${esc(q.word.word)}</span>`;
+          promptSub = q.isBoss ? t("Ẩn phiên âm — trả lời nhanh để tung cú đấm quyết định!", "隐藏拼音——快速作答打出决胜一拳！") : esc(q.word.pinyin);
+        }
+
+        const optButtons = q.options.map((o, idx) => {
+          let cls = "bg-white hover:bg-amber-50 hover:border-amber-400 text-inkCharcoal border-bambooLine";
+          if (b.locked) {
+            if (o.correct) cls = "bg-emerald-500 text-white border-emerald-600 shadow";
+            else if (chosenIdx === idx) cls = "bg-rose-500 text-white border-rose-600";
+            else cls = "bg-stone-100 text-stone-400 border-stone-200 opacity-70";
+          }
+          const isHanziOpt = q.fmt === "listen_hanzi" || q.fmt === "vi_to_hanzi" || q.fmt === "context_blank";
+          return `
+            <button type="button" ${b.locked ? "disabled" : ""} onclick="window.BeePkArena.answer(${idx})"
+              class="p-3 sm:p-3.5 rounded-2xl border-2 text-center transition cursor-pointer flex flex-col items-center justify-center gap-0.5 ${cls}">
+              <span class="${isHanziOpt ? "font-hanzi text-xl sm:text-2xl" : "text-xs sm:text-sm"} font-black leading-snug">${esc(o.label)}</span>
+              ${o.sub ? `<span class="text-[11px] font-bold opacity-75">${esc(o.sub)}</span>` : ""}
+            </button>
+          `;
+        }).join("");
+
+        state.stageEl.innerHTML = `
+          <div class="p-3 sm:p-4 space-y-3 bg-gradient-to-b from-amber-50/70 to-paper flex-1" data-keep-vi="true">
+            <!-- Sàn đấu Quyền Anh 2 Bé Ong -->
+            <div class="relative rounded-3xl overflow-hidden border-2 ${q.isBoss ? "border-rose-400" : "border-amber-400"} bg-gradient-to-b from-sky-200 via-amber-50 to-amber-200/80 p-3 sm:p-4 shadow-inner ${b.ringShake ? "bee-ring-shake" : ""}">
+              <!-- Dây đài quyền anh trang trí phía sau -->
+              <div class="pointer-events-none absolute inset-x-0 bottom-11 h-0.5 bg-rose-500/45"></div>
+              <div class="pointer-events-none absolute inset-x-0 bottom-6 h-0.5 bg-amber-600/40"></div>
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-amber-800/25 to-transparent"></div>
+
+              <!-- Thanh HP 2 bên -->
+              <div class="relative z-10 grid grid-cols-11 items-center gap-2 mb-1">
+                <div class="col-span-5 space-y-1">
+                  <div class="flex items-center justify-between text-[11px] font-black text-rose-950">
+                    <span class="truncate">🥊 ${esc(myName)}</span>
+                    <span>${b.myScore} ${t("đ", "分")}</span>
+                  </div>
+                  <div class="h-3 rounded-full bg-stone-900/20 overflow-hidden border border-white/70">
+                    <div class="h-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all duration-300" style="width:${b.myHp}%"></div>
+                  </div>
+                </div>
+                <div class="col-span-1 text-center">
+                  <span class="inline-block px-1.5 py-0.5 rounded-lg ${q.isBoss ? "bg-rose-600 animate-pulse" : "bg-amber-800"} text-white text-[10px] font-black">
+                    ${b.roundIdx + 1}/10
+                  </span>
+                </div>
+                <div class="col-span-5 space-y-1">
+                  <div class="flex items-center justify-between text-[11px] font-black text-sky-950">
+                    <span>${b.mode === "create" ? "⏳" : `${b.oppScore} ${t("đ", "分")}`}</span>
+                    <span class="truncate">${esc(b.opponentName)} 🥊</span>
+                  </div>
+                  <div class="h-3 rounded-full bg-stone-900/20 overflow-hidden border border-white/70">
+                    <div class="h-full bg-gradient-to-l from-sky-500 to-cyan-300 transition-all duration-300 ml-auto" style="width:${b.oppHp}%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2 Bé Ong Quyền Anh đối mặt nhau trên đài -->
+              <div class="relative z-10 flex items-end justify-between px-2 sm:px-10 pt-2 pb-1 min-h-[126px] sm:min-h-[144px]">
+                <div class="relative flex flex-col items-center">
+                  ${b.dmgLeft ? `<span class="bee-dmg-pop absolute -top-2 left-1/2 z-20 px-2 py-0.5 rounded-full bg-rose-600 text-white text-xs font-black shadow">${esc(b.dmgLeft)}</span>` : ""}
+                  <div class="${b.leftAnim}">${buildBoxingBeeSvg("left", b.leftMood)}</div>
+                </div>
+
+                ${b.burstText ? `
+                  <div class="bee-burst-pop pointer-events-none absolute left-1/2 top-1/2 z-20 px-3 py-1 rounded-2xl bg-gradient-to-r from-amber-400 to-rose-500 text-white text-xs sm:text-sm font-black shadow-lg border-2 border-white whitespace-nowrap">
+                    ${esc(b.burstText)}
+                  </div>
+                ` : ""}
+
+                <div class="relative flex flex-col items-center">
+                  ${b.dmgRight ? `<span class="bee-dmg-pop absolute -top-2 left-1/2 z-20 px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 text-xs font-black shadow">${esc(b.dmgRight)}</span>` : ""}
+                  <div class="${b.rightAnim}">${buildBoxingBeeSvg("right", b.rightMood)}</div>
+                </div>
+              </div>
+
+              <!-- Bình luận trực tiếp của trọng tài -->
+              <div class="relative z-10 text-center">
+                <span class="inline-block px-3 py-1 rounded-full bg-white/90 border border-amber-300 text-[11px] font-extrabold text-amber-950 shadow-2xs">
+                  ${esc(b.bannerCallout)}
+                </span>
+              </div>
+            </div>
+
+            <!-- Thanh đếm ngược hiệp đấu -->
+            <div class="flex items-center gap-2">
+              <div class="flex-1 h-2.5 rounded-full bg-amber-100 border border-amber-300 overflow-hidden">
+                <div id="bee-pk-timer-bar" class="h-full bg-gradient-to-r from-emerald-500 via-amber-400 to-rose-500 transition-all duration-75" style="width:100%"></div>
+              </div>
+              <span id="bee-pk-timer-sec" class="text-xs font-black text-lanternDark w-10 text-right">${q.isBoss ? "12.0s" : "10.0s"}</span>
+            </div>
+
+            <!-- Khung câu hỏi & 4 đáp án -->
+            <div class="p-4 rounded-2xl bg-white border-2 ${q.isBoss ? "border-rose-300 bg-rose-50/20" : "border-amber-200"} text-center space-y-2 shadow-xs">
+              <div class="text-[11px] font-black uppercase tracking-wide ${q.isBoss ? "text-rose-600" : "text-emerald-700"}">${promptTag}</div>
+              <div class="py-1">${promptMain}</div>
+              ${promptSub ? `<div class="text-xs text-stone-500 font-semibold">${promptSub}</div>` : ""}
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              ${optButtons}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderResultView() {
+        if (!state.stageEl || !state.battle) return;
+        const b = state.battle;
+        const myName = getCurrentUserName();
+
+        let headline = "", subline = "", boxCls = "from-amber-100 via-yellow-50 to-emerald-100 border-amber-400";
+        if (b.mode === "create") {
+          headline = t("📨 Đã Gửi Lời Thách Đấu Tới Bạn Bè!", "📨 战帖已发出，静候好友应战！");
+          subline = t(
+            `Bạn đạt ${b.myScore} điểm (${b.myCorrect}/10 đúng · ${(b.totalTimeMs / 1000).toFixed(1)} giây). Chuông thông báo đã reo bên phía ${b.opponentName}!`,
+            `你的成绩为 ${b.myScore} 分（答对 ${b.myCorrect}/10 · 用时 ${(b.totalTimeMs / 1000).toFixed(1)} 秒），已通过通知铃铛邀请 ${b.opponentName} 迎战！`
+          );
+        } else if (b.outcome === "win") {
+          headline = t("👑 CHIẾN THẮNG LÔI ĐÀI!", "👑 擂台获胜！");
+          subline = t(`Bé ong của bạn đã tung cú đấm áp đảo (${b.myScore} — ${b.oppScore}) và nhận thưởng +25 XP!`, `你的小蜜蜂强势胜出（${b.myScore} — ${b.oppScore}），获得 +25 经验值奖励！`);
+          boxCls = "from-emerald-100 via-amber-50 to-yellow-100 border-emerald-400";
+        } else if (b.outcome === "draw") {
+          headline = t("🤝 BẤT PHÂN THẮNG BẠI!", "🤝 势均力敌，平分秋色！");
+          subline = t(`Hai bé ong ngang tài ngang sức (${b.myScore} — ${b.oppScore})! Nhận +15 XP.`, `两只小蜜蜂旗鼓相当（${b.myScore} — ${b.oppScore}）！获得 +15 经验值。`);
+        } else {
+          headline = t("💪 ĐỐI THỦ NHỈNH HƠN MỘT CHÚT!", "💪 惜败一筹，下次再来！");
+          subline = t(`Tỷ số chung cuộc ${b.myScore} — ${b.oppScore}. Tặng bạn +10 XP khích lệ tinh thần, đấu lại phục thù ngay nhé!`, `最终比分 ${b.myScore} — ${b.oppScore}。赠送 +10 经验值鼓励，马上再来一局翻盘吧！`);
+          boxCls = "from-rose-100 via-amber-50 to-sky-100 border-rose-300";
+        }
+
+        const syncBanner = b.mode === "bot" ? "" : (
+          b.saving
+            ? `<div class="text-xs font-bold text-amber-800">⏳ ${t("Đang lưu kết quả lên máy chủ...", "正在同步对战记录到服务器……")}</div>`
+            : b.saveErr
+              ? `<div class="text-xs font-bold text-rose-700">⚠️ ${esc(b.saveErr)}</div>`
+              : `<div class="text-xs font-bold text-emerald-700">✅ ${t("Đã lưu trận đấu và gửi chuông thông báo cho bạn bè!", "已保存对局并向好友发送通知！")}</div>`
+        );
+
+        const roundDots = b.myRounds.map((r, i) => `
+          <div class="p-1.5 rounded-xl border text-center ${r.ok ? "bg-emerald-50 border-emerald-200 text-emerald-800" : "bg-rose-50 border-rose-200 text-rose-700"}">
+            <div class="text-[10px] font-black">#${i + 1}</div>
+            <div class="text-xs">${r.ok ? "✅" : "❌"}</div>
+            <div class="text-[9.5px] font-bold">${(r.ms / 1000).toFixed(1)}s</div>
+          </div>
+        `).join("");
+
+        state.stageEl.innerHTML = `
+          ${renderTabsBar()}
+          <div class="p-4 sm:p-5 space-y-4" data-keep-vi="true">
+            <div class="rounded-3xl bg-gradient-to-r ${boxCls} border-2 p-5 text-center space-y-3">
+              <div class="flex items-end justify-center gap-6 sm:gap-12 py-1">
+                <div class="flex flex-col items-center">
+                  <div class="${b.leftAnim}">${buildBoxingBeeSvg("left", b.leftMood)}</div>
+                  <div class="text-xs font-black text-rose-950 mt-1">${esc(myName)} · ${b.myScore} ${t("đ", "分")}</div>
+                </div>
+                <div class="text-2xl font-black text-amber-700 pb-6">VS</div>
+                <div class="flex flex-col items-center">
+                  <div class="${b.rightAnim}">${buildBoxingBeeSvg("right", b.rightMood)}</div>
+                  <div class="text-xs font-black text-sky-950 mt-1">${esc(b.opponentName)} · ${b.mode === "create" ? "⏳" : `${b.oppScore} ${t("đ", "分")}`}</div>
+                </div>
+              </div>
+              <h3 class="text-lg sm:text-xl font-black text-inkCharcoal">${headline}</h3>
+              <p class="text-xs sm:text-sm text-stone-700 max-w-xl mx-auto">${subline}</p>
+              ${syncBanner}
+
+              <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                ${b.mode === "bot"
+                  ? `<button type="button" onclick="window.BeePkArena.startBotBattle()" class="px-4 py-2 rounded-xl bg-lanternRed hover:bg-lanternDark text-white text-xs font-extrabold shadow cursor-pointer">🔁 ${t("Đấu tập thêm trận nữa", "再练一局")}</button>`
+                  : `<button type="button" onclick="window.BeePkArena.startChallengeFriend('${esc(b.opponentEmail)}', '${esc(b.level)}')" class="px-4 py-2 rounded-xl bg-lanternRed hover:bg-lanternDark text-white text-xs font-extrabold shadow cursor-pointer">🔁 ${t("Gửi kèo tái đấu", "发起复仇赛")}</button>`
+                }
+                ${b.mode !== "create" ? `
+                  <button type="button" onclick="window.BeePkArena.shareResultToWall('${esc(b.opponentName)}', ${b.myScore}, ${b.oppScore}, '${esc(b.level)}', '${b.outcome}')"
+                    class="px-4 py-2 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white text-xs font-extrabold shadow cursor-pointer">
+                    📤 ${t("Khoe chiến tích lên Tường học tập", "分享战绩到学习动态墙")}
+                  </button>
+                ` : ""}
+                <button type="button" onclick="window.BeePkArena.openTab('lobby')"
+                  class="px-4 py-2 rounded-xl bg-white hover:bg-amber-50 border border-bambooLine text-xs font-extrabold text-inkCharcoal cursor-pointer">
+                  ← ${t("Về sảnh Lôi Đài", "返回擂台大厅")}
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="text-xs font-black text-lanternDark">📊 ${t("Chi tiết 10 hiệp đấu của bạn:", "你的 10 回合答题详情：")}</div>
+              <div class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">${roundDots}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderShell() {
+        if (!state.stageEl) return;
+        if (state.activeTab === "battle") { renderBattleView(); return; }
+        if (state.activeTab === "result") { renderResultView(); return; }
+        const bodyHtml = state.activeTab === "matches"
+          ? renderMatchesContent()
+          : state.activeTab === "compare"
+            ? renderCompareContent()
+            : renderLobbyContent();
+        state.stageEl.innerHTML = renderTabsBar() + bodyHtml;
+      }
+
+      window.BeePkArena = {
+        mount(stageEl) {
+          state.stageEl = stageEl;
+          state.activeTab = "lobby";
+          state.battle = null;
+          clearBattleTimers();
+          activeGameCleanup = () => {
+            clearBattleTimers();
+            state.battle = null;
+            state.stageEl = null;
+          };
+          if (typeof updateGameHUD === "function") updateGameHUD(0, 0, "🥊 10");
+          renderShell();
+          fetchPkOverview(true);
+        },
+        openTab(tab) {
+          clearBattleTimers();
+          state.activeTab = tab;
+          renderShell();
+          if (tab === "matches" || tab === "compare") fetchPkOverview(false);
+        },
+        refresh() {
+          fetchPkOverview(true);
+        },
+        setLevel(lv) {
+          state.selectedLevel = lv;
+          renderShell();
+        },
+        setBotDiff(d) {
+          state.botDifficulty = d;
+          renderShell();
+        },
+        inspectFriend(email) {
+          state.selectedCompareEmail = email;
+          state.activeTab = "compare";
+          renderShell();
+        },
+        startBotBattle() {
+          startBattleSession({
+            mode: "bot",
+            level: state.selectedLevel,
+            opponentName: t("Ong Diệu Diệu", "耀耀小蜜蜂")
+          });
+        },
+        startChallengeFriend(friendEmail, customLevel) {
+          const f = state.mutualFriends.find(x => x.email === friendEmail);
+          if (!f) {
+            if (typeof showToast === "function") showToast(t("Chỉ có thể thách đấu bạn bè đã theo dõi lẫn nhau!", "仅可向互关好友发起挑战！"), "dark");
+            return;
+          }
+          startBattleSession({
+            mode: "create",
+            level: customLevel || state.selectedLevel,
+            opponentEmail: f.email,
+            opponentName: f.fullName
+          });
+        },
+        acceptChallenge(pkId) {
+          const c = state.challenges.find(x => x.pkId === pkId);
+          if (!c) return;
+          startBattleSession({
+            mode: "accept",
+            pkId: c.pkId,
+            level: c.level,
+            seed: c.seed,
+            opponentEmail: c.challengerEmail,
+            opponentName: c.challengerName,
+            ghostRounds: c.challengerRounds
+          });
+        },
+        answer(idx) {
+          handleRoundAnswer(idx);
+        },
+        shareResultToWall(oppName, mySc, oppSc, level, outcome) {
+          const text = isZh()
+            ? `🥊 刚刚在小蜜蜂拳击擂台（${level}）和 ${oppName} 进行了 10 回合对决，比分 ${mySc} : ${oppSc}（${outcome === "win" ? "顺利胜出" : outcome === "draw" ? "平分秋色" : "继续加油"}）！欢迎大家互相关注一起来切磋汉语词汇哦～`
+            : `🥊 Mình vừa lên Lôi Đài Ong Quyền Anh (${level}) so tài 10 hiệp cùng ${oppName} với tỷ số ${mySc} – ${oppSc} (${outcome === "win" ? "giành chiến thắng!" : outcome === "draw" ? "hòa kịch tính!" : "trận đấu rất vui!"})! Mọi người cùng theo dõi lẫn nhau để lên đài ôn từ vựng nhé!`;
+          if (typeof selectLearningTrack === "function") selectLearningTrack("community");
+          setTimeout(() => {
+            const ta = document.getElementById("comm-post-content");
+            if (ta) {
+              ta.value = text;
+              ta.focus();
+              ta.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+          }, 180);
+        },
+        getPendingCount() {
+          return state.pendingCount;
+        },
+        refreshPendingSilently() {
+          if (!getCurrentUserEmail()) return;
+          if (Date.now() - state.lastFetchAt < 45000) return;
+          const prev = state.pendingCount;
+          fetchPkOverview(true).then(() => {
+            if (state.pendingCount !== prev && !state.stageEl && typeof renderGameLobby === "function") {
+              renderGameLobby();
+            }
+          });
+        }
+      };
+
+      // Tự đồng bộ ngôn ngữ khi người dùng bấm chuyển ngôn ngữ Việt ⇄ Trung
+      const prevToggleLangPk = window.toggleSiteLanguageZh;
+      if (typeof prevToggleLangPk === "function") {
+        window.toggleSiteLanguageZh = function () {
+          const r = prevToggleLangPk.apply(this, arguments);
+          setTimeout(() => {
+            if (state.stageEl) renderShell();
+          }, 50);
+          return r;
+        };
+      }
+    })();
+  </script>
+
+  <!-- ==================== HƯỚNG DẪN SỬ DỤNG WEB CHO NGƯỜI MỚI (YAOYUE ONBOARDING TOUR) ==================== -->
+  <script>
+    (function initYaoYueOnboardingTour() {
+      const TOUR_KEY_PREFIX = "yaoguang_onboarding_tour_done_v1_";
+      let tourState = {
+        active: false,
+        stepIdx: 0,
+        startTimer: null,
+        rootEl: null
+      };
+
+      function isZh() {
+        try {
+          if (localStorage.getItem("yaoguang_site_lang_v1") === "zh") return true;
+        } catch (e) {}
+        return document.documentElement.getAttribute("data-site-lang") === "zh" ||
+               document.documentElement.lang === "zh-CN";
+      }
+
+      function getTourUserKey() {
+        const email = (typeof currentAuthUser !== "undefined" && currentAuthUser && currentAuthUser.email)
+          ? String(currentAuthUser.email).trim().toLowerCase()
+          : "guest";
+        return TOUR_KEY_PREFIX + email;
+      }
+
+      function hasCompletedTour() {
+        try {
+          return localStorage.getItem(getTourUserKey()) === "1";
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function markTourCompleted() {
+        try {
+          localStorage.setItem(getTourUserKey(), "1");
+        } catch (e) {}
+      }
+
+      function getTourSteps(zh) {
+        const name = (typeof currentAuthUser !== "undefined" && currentAuthUser && currentAuthUser.fullName)
+          ? String(currentAuthUser.fullName).trim()
+          : "";
+        const greetName = name ? (zh ? `，${name}` : `, ${name}`) : "";
+
+        return [
+          {
+            id: "welcome",
+            target: null,
+            badge: zh ? "新手导览" : "Chào người mới",
+            icon: "🐝",
+            title: zh ? `欢迎来到耀越中文${greetName}！` : `Chào mừng đến với YaoYue Chinese${greetName}!`,
+            desc: zh
+              ? "我是小蜜蜂耀耀！花 30 秒带你快速认识各个学习专区与实用小工具，立刻就能顺手开始学汉语。如果你想自己慢慢探索，也可以随时点击「跳过」哦！"
+              : "Mình là ong Diệu Diệu! Dành 30 giây cùng mình điểm qua nhanh các phân khu học tập và tiện ích hay trên web nhé. Nếu bạn thích tự do khám phá, có thể bấm «Bỏ qua» bất cứ lúc nào!",
+            highlights: zh
+              ? ["🎓 HSK 1–9 全阶段系统学习与模拟考场", "🎮 10 种练习模式、10 款单人游戏与小蜜蜂拳击擂台", "🌤️ 实时天气山河画卷，支持关闭动态飘落专注考试"]
+              : ["🎓 Lộ trình HSK 1–9 bài bản kèm Phòng Thi Thử IBT", "🎮 10 chế độ luyện tập, 10 trò chơi & Lôi Đài Ong Quyền Anh", "🌤️ Phong cảnh núi sông đổi theo thời tiết & bật/tắt hiệu ứng khi thi"]
+          },
+          {
+            id: "streak",
+            target: "#top-strip-streak-btn",
+            badge: zh ? "每日打卡" : "Tiến độ hằng ngày",
+            icon: "🔥",
+            title: zh ? "学习打卡与每日进度" : "Chuỗi học & Điểm danh hằng ngày",
+            desc: zh
+              ? "将鼠标移到这里（或点击）即可展开今日打卡面板：查看连续学习天数、XP 进度条、最近 7 天打卡记录、打开耀耀今日问候，或一键把成果分享到学习社区。"
+              : "Rê chuột vào nút này (hoặc bấm vào) để mở bảng chuỗi ngày học: xem số ngày học liên tiếp, thanh điểm XP, lịch sử 7 ngày, lời chào từ Diệu Diệu và chia sẻ tiến trình lên cộng đồng.",
+            highlights: zh
+              ? ["💡 每天学 3 个词或拿满 15 XP 即可保持连续打卡"]
+              : ["💡 Học từ 3 từ mới hoặc đạt 15 XP mỗi ngày để giữ vững chuỗi học"]
+          },
+          {
+            id: "hsk",
+            target: "#top-strip-hsk-btn",
+            badge: zh ? "核心专区" : "Phân khu chính",
+            icon: "🎓",
+            title: zh ? "专区一：HSK 1–9 级综合学习" : "Phân Khu 1: Học & Khảo thí HSK 1–9",
+            desc: zh
+              ? "悬停或点击即可直达 8 大核心模块：拼音与动态笔顺入门、HSK 1–9 词库（内置快速搜词）、仿真模拟考场、自选级别的练习与游戏（含小蜜蜂拳击擂台）、古文、探索中国、AI 对话与荣誉榜。"
+              : "Rê chuột hoặc bấm để mở nhanh đủ 8 mục: Nhập Môn (Pinyin & nét viết), Học HSK 1–9 (có sẵn ô tìm từ nhanh), Thi Thử HSK, Luyện & Game (chọn cấp độ trực tiếp + Lôi Đài Ong Quyền Anh), Hán Cổ, Khám Phá TQ, Trò Chuyện AI và Bảng Vàng.",
+            highlights: zh
+              ? ["💡 刚零基础可先从「入门基础」学拼音与汉字笔顺哦"]
+              : ["💡 Nếu mới bắt đầu, hãy mở ngay mục «Nhập Môn» để học Pinyin & tập viết nét"]
+          },
+          {
+            id: "spec",
+            target: "#top-strip-spec-btn",
+            badge: zh ? "职业拓展" : "Ứng dụng nghề nghiệp",
+            icon: "💼",
+            title: zh ? "专区二：专业汉语课程" : "Phân Khu 2: Tiếng Trung Chuyên Ngành",
+            desc: zh
+              ? "悬停或点击即可直接进入实战商务汉语课程，围绕职场情境、高频专业术语与实用对话编排。"
+              : "Rê chuột hoặc bấm để vào thẳng giáo trình Tiếng Trung Thương Mại thực chiến theo tình huống công việc cùng các chuyên ngành nghề nghiệp.",
+            highlights: zh
+              ? ["💡 后续还会持续上线物流、航空航天等更多专业方向"]
+              : ["💡 Các chuyên ngành mở rộng khác cũng sẽ tiếp tục được cập nhật tại đây"]
+          },
+          {
+            id: "comm",
+            target: "#top-strip-comm-btn",
+            badge: zh ? "一起坚持" : "Học cùng bạn bè",
+            icon: "🌱",
+            title: zh ? "学习社区与个人动态墙" : "Cộng Đồng & Tường Học Tập",
+            desc: zh
+              ? "在这里记录每日学习心得、关注学习伙伴、互相点赞评论鼓励并获得老师点评。互相关注的好友还可以直接到「小蜜蜂拳击擂台」发起词汇 PK 哦！"
+              : "Nơi ghi lại nhật ký học tập mỗi ngày, theo dõi bạn bè, cổ vũ nhau và nhận nhận xét từ thầy. Các bạn theo dõi chéo còn có thể rủ nhau lên Lôi Đài Ong Quyền Anh so tài từ vựng nữa!",
+            highlights: zh
+              ? ["💡 悬停可直达：社区动态、正在关注、我的主页或快捷打卡"]
+              : ["💡 Rê chuột để vào thẳng: Bảng Tin Cộng Đồng, Đang Theo Dõi hoặc Tường Của Tôi"]
+          },
+          {
+            id: "tools",
+            target: "#header-sky-wrap",
+            badge: zh ? "个性化工具" : "Tiện ích tùy biến",
+            icon: "🌤️",
+            title: zh ? "天气画卷、专注模式与快捷工具" : "Bầu Trời, Chế Độ Tập Trung & Tiện Ích",
+            desc: zh
+              ? "点击这里可自由切换早中晚四时、天气与四季山河；备考时还可一键关闭落叶、雨雪等动态飘落特效。旁边还有中越界面切换（🇨🇳）、古琴背景乐（🎵）、语音设置（🎙️）以及随时重看导览的「❓」按钮。"
+              : "Bấm vào đây để đổi 4 buổi, thời tiết, mùa của núi sông và tắt hiệu ứng lá rơi/mưa tuyết khi cần tập trung làm bài thi. Ngay cạnh là nút đổi ngôn ngữ Việt ⇄ Trung (🇨🇳), nhạc cổ cầm (🎵), cài đặt giọng đọc (🎙️) và nút «❓» để mở lại hướng dẫn bất cứ lúc nào.",
+            highlights: zh
+              ? ["🎉 导览完成！点击左上角「YaoYue Chinese」可随时回到全屏山水首页"]
+              : ["🎉 Hoàn tất! Bấm logo «YaoYue Chinese» góc trên trái để quay về màn hình phong cảnh bất cứ lúc nào"]
+          }
+        ];
+      }
+
+      function ensureRoot() {
+        if (tourState.rootEl && document.body.contains(tourState.rootEl)) return tourState.rootEl;
+        const root = document.createElement("div");
+        root.id = "yy-onboarding-tour-root";
+        root.setAttribute("data-keep-vi", "true");
+        root.style.cssText = "position:fixed;inset:0;z-index:9998;pointer-events:auto;";
+        root.innerHTML = `
+          <div id="yy-tour-dim" style="position:fixed;inset:0;background:rgba(15,23,42,0.58);transition:opacity 0.25s ease;"></div>
+          <div id="yy-tour-ring" style="display:none;position:fixed;border-radius:9999px;border:3px solid #FACC15;box-shadow:0 0 0 9999px rgba(15,23,42,0.58), 0 0 0 6px rgba(250,204,21,0.38), 0 0 24px rgba(250,204,21,0.65);pointer-events:none;transition:all 0.28s cubic-bezier(0.22,1,0.36,1);"></div>
+          <div id="yy-tour-card" style="position:fixed;width:min(420px,calc(100vw - 24px));transition:top 0.26s cubic-bezier(0.22,1,0.36,1), left 0.26s cubic-bezier(0.22,1,0.36,1);z-index:9999;"></div>
+        `;
+        document.body.appendChild(root);
+        tourState.rootEl = root;
+        return root;
+      }
+
+      function positionCardAndRing(step) {
+        const root = ensureRoot();
+        const dim = root.querySelector("#yy-tour-dim");
+        const ring = root.querySelector("#yy-tour-ring");
+        const card = root.querySelector("#yy-tour-card");
+        if (!card) return;
+
+        const targetEl = step.target ? document.querySelector(step.target) : null;
+        const rect = targetEl ? targetEl.getBoundingClientRect() : null;
+        const hasVisibleTarget = Boolean(rect && rect.width > 0 && rect.height > 0);
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const cardRect = card.getBoundingClientRect();
+        const cw = cardRect.width || Math.min(420, vw - 24);
+        const ch = cardRect.height || 280;
+
+        if (hasVisibleTarget) {
+          if (dim) dim.style.display = "none";
+          if (ring) {
+            const pad = 6;
+            ring.style.display = "block";
+            ring.style.left = Math.max(4, rect.left - pad) + "px";
+            ring.style.top = Math.max(4, rect.top - pad) + "px";
+            ring.style.width = (rect.width + pad * 2) + "px";
+            ring.style.height = (rect.height + pad * 2) + "px";
+            ring.style.borderRadius = (rect.height <= 48 ? "9999px" : "18px");
+          }
+
+          let left = rect.left + rect.width / 2 - cw / 2;
+          left = Math.max(12, Math.min(vw - cw - 12, left));
+          let top = rect.bottom + 18;
+          if (top + ch > vh - 16) {
+            top = Math.max(16, rect.top - ch - 18);
+          }
+          card.style.left = Math.round(left) + "px";
+          card.style.top = Math.round(top) + "px";
+          card.style.transform = "none";
+        } else {
+          if (dim) dim.style.display = "block";
+          if (ring) ring.style.display = "none";
+          card.style.left = "50%";
+          card.style.top = "50%";
+          card.style.transform = "translate(-50%, -50%)";
+        }
+      }
+
+      function renderStep() {
+        if (!tourState.active) return;
+        const zh = isZh();
+        const steps = getTourSteps(zh);
+        const idx = Math.max(0, Math.min(steps.length - 1, tourState.stepIdx));
+        tourState.stepIdx = idx;
+        const step = steps[idx];
+        const isFirst = idx === 0;
+        const isLast = idx === steps.length - 1;
+
+        const root = ensureRoot();
+        const card = root.querySelector("#yy-tour-card");
+        if (!card) return;
+
+        const dotsHtml = steps.map((_, i) => `
+          <button type="button" onclick="window.YaoYueTour && window.YaoYueTour.goTo(${i})"
+            aria-label="${zh ? `第 ${i + 1} 步` : `Bước ${i + 1}`}"
+            class="h-2 rounded-full transition-all cursor-pointer ${i === idx ? "w-6 bg-[#059669]" : "w-2 bg-amber-300/80 hover:bg-amber-400"}"></button>
+        `).join("");
+
+        const highlightsHtml = (step.highlights && step.highlights.length) ? `
+          <div class="space-y-1.5 pt-1">
+            ${step.highlights.map(h => `
+              <div class="px-3 py-1.5 rounded-xl bg-amber-50/90 border border-amber-200/80 text-[11.5px] font-bold text-amber-950 leading-snug">
+                ${escapeHtml(h)}
+              </div>
+            `).join("")}
+          </div>
+        ` : "";
+
+        card.innerHTML = `
+          <div class="rounded-3xl bg-[#FFFDF7] text-inkCharcoal border-2 border-amber-300 shadow-2xl overflow-hidden">
+            <div class="px-4 py-3 bg-[#059669] text-white flex items-center justify-between gap-2 border-b border-amber-200">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-8 h-8 rounded-2xl bg-amber-300/25 border border-amber-200/60 flex items-center justify-center text-lg shrink-0">${step.icon}</span>
+                <div class="min-w-0">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-200 leading-none">
+                    ${escapeHtml(step.badge)} · ${zh ? `第 ${idx + 1} / ${steps.length} 步` : `Bước ${idx + 1} / ${steps.length}`}
+                  </div>
+                  <div class="font-black text-xs sm:text-sm text-white truncate mt-0.5">${escapeHtml(step.title)}</div>
+                </div>
+              </div>
+              <button type="button" onclick="window.YaoYueTour && window.YaoYueTour.skip()"
+                title="${zh ? "跳过导览" : "Bỏ qua hướng dẫn"}"
+                class="w-7 h-7 rounded-lg bg-black/20 hover:bg-black/35 text-xs font-black flex items-center justify-center transition cursor-pointer shrink-0">
+                ✕
+              </button>
+            </div>
+
+            <div class="p-4 space-y-3">
+              <p class="text-xs sm:text-[13px] text-stone-700 leading-relaxed font-medium">
+                ${escapeHtml(step.desc)}
+              </p>
+              ${highlightsHtml}
+              <div class="flex items-center justify-center gap-1.5 pt-1">
+                ${dotsHtml}
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-bambooLine/70">
+                <button type="button" onclick="window.YaoYueTour && window.YaoYueTour.skip()"
+                  class="px-3 py-2 rounded-xl text-xs font-extrabold text-stone-500 hover:text-stone-800 hover:bg-stone-100 transition cursor-pointer">
+                  ${isFirst
+                    ? (zh ? "跳过，我自己探索" : "Bỏ qua, tự khám phá")
+                    : (zh ? "跳过导览" : "Bỏ qua")}
+                </button>
+                <div class="flex items-center gap-2">
+                  ${!isFirst ? `
+                    <button type="button" onclick="window.YaoYueTour && window.YaoYueTour.prev()"
+                      class="px-3 py-2 rounded-xl bg-paperWarm hover:bg-amber-100 text-inkCharcoal border border-bambooLine text-xs font-extrabold transition cursor-pointer">
+                      ${zh ? "← 上一步" : "← Quay lại"}
+                    </button>
+                  ` : ""}
+                  <button type="button" onclick="window.YaoYueTour && window.YaoYueTour.next()"
+                    class="px-4 py-2 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white text-xs font-extrabold shadow transition cursor-pointer">
+                    ${isFirst
+                      ? (zh ? "开始导览 →" : "Bắt đầu xem →")
+                      : isLast
+                        ? (zh ? "🎉 开始学习！" : "🎉 Bắt đầu học ngay!")
+                        : (zh ? "下一步 →" : "Tiếp theo →")}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        requestAnimationFrame(() => positionCardAndRing(step));
+      }
+
+      function closeTour(markDone = true) {
+        if (tourState.startTimer) {
+          clearTimeout(tourState.startTimer);
+          tourState.startTimer = null;
+        }
+        tourState.active = false;
+        if (markDone) markTourCompleted();
+        if (tourState.rootEl && tourState.rootEl.parentNode) {
+          tourState.rootEl.parentNode.removeChild(tourState.rootEl);
+        }
+        tourState.rootEl = null;
+      }
+
+      function startTour(manual = false) {
+        if (!currentAuthUser) return false;
+        if (!manual && hasCompletedTour()) return false;
+        if (typeof closeAllTopStripMenus === "function") closeAllTopStripMenus();
+        if (typeof closeSkyPickerPopover === "function") closeSkyPickerPopover();
+        if (typeof closeNotifPanel === "function") closeNotifPanel();
+        tourState.active = true;
+        tourState.stepIdx = 0;
+        renderStep();
+        return true;
+      }
+
+      window.addEventListener("resize", () => {
+        if (!tourState.active) return;
+        const steps = getTourSteps(isZh());
+        if (steps[tourState.stepIdx]) positionCardAndRing(steps[tourState.stepIdx]);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!tourState.active) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          window.YaoYueTour.skip();
+        } else if (e.key === "ArrowRight" || e.key === "Enter") {
+          e.preventDefault();
+          window.YaoYueTour.next();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          window.YaoYueTour.prev();
+        }
+      });
+
+      window.YaoYueTour = {
+        start: (manual = true) => startTour(manual),
+        maybeAutoStart: () => {
+          if (!currentAuthUser || hasCompletedTour()) return false;
+          if (tourState.startTimer) clearTimeout(tourState.startTimer);
+          tourState.startTimer = setTimeout(() => {
+            if (!currentAuthUser || hasCompletedTour()) return;
+            const examView = document.getElementById("view-exam");
+            if (examView && !examView.classList.contains("hidden")) return;
+            startTour(false);
+          }, 550);
+          return true;
+        },
+        next: () => {
+          const steps = getTourSteps(isZh());
+          if (tourState.stepIdx >= steps.length - 1) {
+            closeTour(true);
+            if (typeof showToast === "function") {
+              showToast(
+                isZh()
+                  ? "🎉 导览已完成！随时可点击右上角「❓」再次查看哦"
+                  : "🎉 Đã hoàn tất hướng dẫn! Bạn luôn có thể bấm nút «❓» góc trên để xem lại nhé",
+                "lantern"
+              );
+            }
+            return;
+          }
+          tourState.stepIdx += 1;
+          renderStep();
+        },
+        prev: () => {
+          if (tourState.stepIdx > 0) {
+            tourState.stepIdx -= 1;
+            renderStep();
+          }
+        },
+        goTo: (i) => {
+          const steps = getTourSteps(isZh());
+          if (i >= 0 && i < steps.length) {
+            tourState.stepIdx = i;
+            renderStep();
+          }
+        },
+        skip: () => {
+          closeTour(true);
+          if (typeof showToast === "function") {
+            showToast(
+              isZh()
+                ? "✨ 已跳过导览！需要时点击右上角「❓」即可重新打开"
+                : "✨ Đã bỏ qua hướng dẫn! Khi cần bạn bấm nút «❓» góc trên để mở lại nhé",
+              "dark"
+            );
+          }
+        },
+        close: (markDone = false) => closeTour(markDone)
+      };
+
+      const prevToggleLangTour = window.toggleSiteLanguageZh;
+      if (typeof prevToggleLangTour === "function") {
+        window.toggleSiteLanguageZh = function () {
+          const r = prevToggleLangTour.apply(this, arguments);
+          setTimeout(() => {
+            if (tourState.active) renderStep();
+          }, 40);
+          return r;
+        };
+      }
     })();
   </script>
 </body>
